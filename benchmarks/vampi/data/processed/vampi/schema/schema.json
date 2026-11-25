@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "upstream_commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+  "entities": {
+    "User": {
+      "table": "users",
+      "fields": {
+        "id": {
+          "sqlalchemy_type": "db.Integer",
+          "nullable": false,
+          "primary_key": true,
+          "unique": true,
+          "declared_unique": true,
+          "autoincrement": true
+        },
+        "username": {
+          "sqlalchemy_type": "db.String(128)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": true,
+          "declared_unique": true,
+          "autoincrement": "auto"
+        },
+        "password": {
+          "sqlalchemy_type": "db.String(128)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "declared_unique": false,
+          "autoincrement": "auto"
+        },
+        "email": {
+          "sqlalchemy_type": "db.String(128)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "declared_unique": false,
+          "autoincrement": "auto"
+        },
+        "admin": {
+          "sqlalchemy_type": "db.Boolean",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "declared_unique": false,
+          "autoincrement": "auto",
+          "default": false
+        }
+      },
+      "relationships": {
+        "books": {
+          "target": "Book",
+          "options": {
+            "order_by": {
+              "source_expression": "Book.id"
+            },
+            "back_populates": "user"
+          }
+        }
+      },
+      "source": "data/raw/vampi/VAmPI/models/user_model.py"
+    },
+    "Book": {
+      "table": "books",
+      "fields": {
+        "id": {
+          "sqlalchemy_type": "db.Integer",
+          "nullable": false,
+          "primary_key": true,
+          "unique": true,
+          "declared_unique": false,
+          "autoincrement": true
+        },
+        "book_title": {
+          "sqlalchemy_type": "db.String(128)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": true,
+          "declared_unique": true,
+          "autoincrement": "auto"
+        },
+        "secret_content": {
+          "sqlalchemy_type": "db.String(128)",
+          "nullable": false,
+          "primary_key": false,
+          "unique": false,
+          "declared_unique": false,
+          "autoincrement": "auto"
+        },
+        "user_id": {
+          "sqlalchemy_type": "db.Integer",
+          "nullable": true,
+          "primary_key": false,
+          "unique": false,
+          "declared_unique": false,
+          "autoincrement": "auto",
+          "foreign_key": "users.id"
+        }
+      },
+      "relationships": {
+        "user": {
+          "target": "User",
+          "options": {
+            "back_populates": "books"
+          }
+        }
+      },
+      "source": "data/raw/vampi/VAmPI/models/books_model.py"
+    }
+  },
+  "notes": [
+    "Passwords are stored directly, not as password hashes.",
+    "JWT is not a database entity; sub contains username, not numeric user id.",
+    "String(128) is declared but SQLite does not enforce a VARCHAR length limit.",
+    "book_title is globally unique; controller duplicate check is owner-scoped.",
+    "No on-delete cascade is declared; bulk user deletion can leave orphan books under default SQLite settings.",
+    "SQLAlchemy autoincrement=True does not enable SQLite AUTOINCREMENT table mode; deleted maximum row IDs can be reused."
+  ]
+}

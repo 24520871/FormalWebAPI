@@ -1,0 +1,69 @@
+# VAmPI ground-truth verification
+
+## Artifacts
+
+- Source commit: `f16052dce83f05847133ec98f01c5193a41de7d8`.
+- 14 operation slices (`spec.yaml`, exact `handler.py`, provenance).
+- Model-derived schema, 5 populated T1–T5 task records, explicit T5 contract delta.
+- 14 VAmPI Lean library source files, including its root module and replay adapter.
+- A single root Lake workspace builds both WebApiBench and VampiFormal on 4.15.0.
+- Vendored Python source is retained; no nested Git repository is required.
+
+## Results
+
+| Check | Result |
+|---|---|
+| `lake build` at repository root | PASS, Lean 4.15.0, both WebApiBench and VampiFormal default targets |
+| `lake env lean benchmarks/vampi/tools/audit_vampi.lean` | PASS, 679 kernel-safe declarations checked, including 170 theorem declarations (also generated equations/instances) |
+| Allowed theorem dependencies | Only standard `propext`, `Classical.choice`, `Quot.sound`; no project axiom or incomplete-proof escape |
+| Source/Lean differential replay | PASS, 43/43 cases, status + normalized wire body + complete users/books |
+| Header parser / single-character splitter vs Python | PASS, 13 header + 7 delimiter cases |
+| Shared toolchain/metadata and core-only lockfile | PASS; no per-benchmark Lean configuration |
+| Processed JSON/YAML, source slices, task references | PASS |
+| Standalone original T5 Lean contract | PASS |
+| `sorry` / `admit` in ground-truth Lean files | No occurrences |
+
+Full replay details and runtime versions: [`vampi_validation.json`](vampi_validation.json).
+Python replay used Python 3.10.22 and upstream Flask/SQLAlchemy/PyJWT/jsonschema
+pins, with Werkzeug 2.2.3 for compatibility. It imports original handlers/models
+unchanged, substitutes only bootstrap/config and symbolic JWT byte names, and
+uses an in-memory SQLite database.
+
+## Baseline migration
+
+The previous Lean 4.8.0 audit (649/162) is superseded by shared Lean 4.15.0
+(679/170). Property statements and proof bodies are retained. The 4.15 library
+`String.splitOn` implementation prevented direct kernel reduction of some
+concrete `rfl`/`decide` examples. A structural single-character splitter now
+implements the same explicit delimiter operations in token parsing and V2
+email validation. Edge observations are compared against Python; no security
+assumption or native-reduction axiom was added to make the port pass.
+
+## Security evidence
+
+- V1 password BOLA: cross-account password change and formal policy negation.
+- V1 book BOLA: cross-owner secret disclosure and formal policy negation.
+- V1 mass assignment: boolean and truthy-string admin assignment; registration
+  → login → admin deletion trace; formal unsafe-registration theorem.
+- V1 public debug password disclosure, enumeration, raw SQL injection witness.
+- V1 email negative control: mismatched URL still updates only token owner's
+  email. Mutation isolation is proven; stronger path consistency is disproven.
+- V2 ownership, registration, diagnostic-output and frame proofs, plus positive
+  authorized examples for password/email/book/deletion/registration.
+
+These results are scoped to the handler/persistent-state abstraction documented
+in [`MODELING.md`](../../formal_ground_truth/MODELING.md). Finite replay is not a
+universal Python-to-Lean refinement proof; untimed regex observations are not a
+proof of ReDoS absence. V2 is a targeted benchmark patch, not a claim that all
+inherited API weaknesses are removed.
+
+## Reproduction
+
+```bash
+# All commands from the FormalWebAPI repository root:
+python benchmarks/vampi/tools/prepare_vampi.py
+lake build
+lake env lean benchmarks/vampi/tools/audit_vampi.lean
+# Python 3.10 with benchmarks/vampi/tools/verification-requirements.txt installed:
+python benchmarks/vampi/tools/verify_vampi.py --report benchmarks/vampi/results/reports/vampi_validation.json
+```

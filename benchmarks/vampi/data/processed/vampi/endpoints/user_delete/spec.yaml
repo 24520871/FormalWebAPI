@@ -1,0 +1,79 @@
+openapi: 3.0.1
+info:
+  title: VAmPI
+  description: OpenAPI v3 specs for VAmPI
+  version: '0.1'
+servers:
+- url: http://localhost:5000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      x-bearerInfoFunc: models.user_model.User.decode_auth_token
+paths:
+  /users/v1/{username}:
+    delete:
+      security:
+      - bearerAuth: []
+      tags:
+      - users
+      summary: Deletes user by username (Only Admins)
+      description: Deletes user by username (Only Admins)
+      operationId: api_views.users.delete_user
+      parameters:
+      - name: username
+        in: path
+        description: Delete username
+        required: true
+        schema:
+          type: string
+          example: name1
+      responses:
+        '200':
+          description: Successfully deleted user
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: User deleted.
+                  status:
+                    type: string
+                    enum:
+                    - success
+                    - fail
+                    example: success
+        '401':
+          description: User not authorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: fail
+                    enum:
+                    - fail
+                  message:
+                    type: string
+                    example: Only Admins may delete users!
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: fail
+                    enum:
+                    - fail
+                  message:
+                    type: string
+                    example: User not found!
