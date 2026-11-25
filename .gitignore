@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+pipeline/config.yaml
+*.key
+
+# Lean
+.lake/
+build/
+
+# pipeline logs / 9router data
+pipeline/logs/
+9router/
+*.9router.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# private (anti-leak)
+private/

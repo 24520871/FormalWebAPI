@@ -1,0 +1,25 @@
+# Copy to pipeline/config.yaml (gitignored). NEVER put the API key here: use the env var below.
+gateway:
+  base_url: http://localhost:20128/v1   # 9router, OpenAI-compatible
+  api_key_env: NINEROUTER_API_KEY       # name of the env var holding the 9router API key
+
+models:
+  # IDs as listed by GET /v1/models on 9router (provider prefix "ds/").
+  model1: ds/deepseek-v4-pro     # writes Spec.lean (session A) and Impl.lean (session B)
+  model2: ds/deepseek-v4-flash   # checks the spec (never sees Impl.lean)
+
+generation:
+  temperature: 0.2
+  max_tokens: 8192
+  max_repair_rounds: 4        # lake build -> feed errors back to model1, at most N times
+
+paths:
+  raw_dir: raw
+  lean_dir: WebApiBench
+  prompts_dir: pipeline/prompts
+  log_dir: pipeline/logs      # gitignored
+  dataset: metadata/dataset.jsonl
+
+harness:
+  name: direct-api            # direct calls via the openai client, no DeepSeek Harness
+  version: null
