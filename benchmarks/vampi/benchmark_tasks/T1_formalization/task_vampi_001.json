@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "target_api": "vampi",
+  "lean_toolchain": "leanprover/lean4:v4.15.0",
+  "path_base": "benchmarks/vampi",
+  "upstream_commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+  "split": "ground_truth_seed",
+  "assumptions_document": "formal_ground_truth/MODELING.md",
+  "evaluation": {
+    "compile_command": "lake build",
+    "working_directory": ".",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "new axioms"
+    ],
+    "requirements": [
+      "Preserve fixed model and property declarations for proof tasks.",
+      "Check semantic behavior, not only compilation.",
+      "Patch must retain successful authorized examples."
+    ]
+  },
+  "task_id": "T1_vampi_001",
+  "task_type": "T1_formalization",
+  "name": "Faithful email update: token subject, not URL target",
+  "endpoint": "user_update_email",
+  "inputs": {
+    "openapi_spec": "data/processed/vampi/endpoints/user_update_email/spec.yaml",
+    "source_code": "data/processed/vampi/endpoints/user_update_email/handler.py",
+    "provenance": "data/processed/vampi/endpoints/user_update_email/provenance.json",
+    "database_schema": "data/processed/vampi/schema/schema.json",
+    "common_context": "formal_ground_truth/VampiFormal/Common/State.lean"
+  },
+  "natural_language_requirement": "Formalize validation before authentication, vulnerable regex, subject-based update and HTTP 204. Do not invent URL-target BOLA.",
+  "expected_output": {
+    "kind": "lean_model",
+    "declarations": [
+      "VampiFormal.V1.handleUpdateEmail"
+    ]
+  },
+  "ground_truth": {
+    "model": "formal_ground_truth/VampiFormal/V1_Vulnerable/Users.lean",
+    "declaration": "VampiFormal.V1.handleUpdateEmail"
+  }
+}

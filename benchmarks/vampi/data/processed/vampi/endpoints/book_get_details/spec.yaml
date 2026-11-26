@@ -1,0 +1,82 @@
+openapi: 3.0.1
+info:
+  title: VAmPI
+  description: OpenAPI v3 specs for VAmPI
+  version: '0.1'
+servers:
+- url: http://localhost:5000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      x-bearerInfoFunc: models.user_model.User.decode_auth_token
+paths:
+  /books/v1/{book_title}:
+    get:
+      security:
+      - bearerAuth: []
+      tags:
+      - books
+      summary: Retrieves book by title along with secret
+      description: Retrieves book by title along with secret. Only the owner may retrieve
+        it
+      operationId: api_views.books.get_by_title
+      parameters:
+      - name: book_title
+        in: path
+        description: retrieve book data
+        required: true
+        schema:
+          type: string
+          example: bookTitle77
+      responses:
+        '200':
+          description: Successfully retrieve book info
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    book_title:
+                      type: string
+                      example: bookTitle77
+                    owner:
+                      type: string
+                      example: name1
+                    secret:
+                      type: string
+                      example: secret for bookTitle77
+        '401':
+          description: User not authorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - fail
+                    example: fail
+                  message:
+                    type: string
+                    example: Invalid token. Please log in again.
+        '404':
+          description: Book not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - fail
+                    example: fail
+                  message:
+                    type: string
+                    example: Book not found!

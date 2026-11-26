@@ -1,0 +1,14 @@
+{
+  "version_origin": "benchmark-designed",
+  "from": "V1_Vulnerable",
+  "to": "V2_Patched",
+  "endpoint": "user_update_email",
+  "changes": [
+    "Retain schema validation before authentication.",
+    "After authentication require JWT subject equal to URL username; mismatch returns 403 without mutation.",
+    "Use a linear ASCII email validator, replacing the vulnerable Python regex.",
+    "Retain successful updates as HTTP 204 with no wire body."
+  ],
+  "retained_property": "EmailIsolation",
+  "new_property": "EmailPathOwnerOnly"
+}
