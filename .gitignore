@@ -2,6 +2,7 @@
 .env
 .env.*
 pipeline/config.yaml
+harness/config.yaml
 *.key
 *.pem
 *.p12

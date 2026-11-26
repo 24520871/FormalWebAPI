@@ -82,7 +82,8 @@ def emitDiagnostics (messages : MessageLog) : IO Unit := do
   for message in messages.toList do
     IO.eprint (← message.toString)
 
-def audit (fileName : String) (targets : List Name) : IO Json := do
+def audit (fileName : String) (targets : List Name)
+    (contracts : List (Name × Name × Name) := []) : IO Json := do
   let input ← IO.FS.readFile fileName
   let context := Parser.mkInputContext input fileName
   let (header, parserState, headerMessages) ← Parser.parseHeader context
@@ -122,10 +123,33 @@ def audit (fileName : String) (targets : List Name) : IO Json := do
       throw (IO.userError s!"Target is imported, not proved by this candidate: {target}")
     unless proofs.contains target do
       throw (IO.userError s!"Missing candidate theorem: {target}")
+  for (target, property, handler) in contracts do
+    if initialEnv.contains target || !proofs.contains target then
+      throw (IO.userError s!"Contract target must be proved by this candidate: {target}")
+    unless initialEnv.contains property && initialEnv.contains handler do
+      throw (IO.userError "Contract property and handler must come from fixed input imports")
+    let some info := env.find? target
+      | throw (IO.userError s!"Missing contract target: {target}")
+    let expected := mkApp (mkConst property) (mkConst handler)
+    let (same, _, _) ← (Meta.isDefEq info.type expected).toIO
+      { fileName, fileMap := context.fileMap } { env }
+    unless same do
+      throw (IO.userError s!"Theorem type does not match the fixed task contract: {target}")
   return Json.mkObj [
     ("result", toJson "PASS"), ("declarations", toJson declarations),
     ("proofs", toJson (proofs.map Name.toString)),
-    ("allowed_axioms", toJson (allowedAxioms.map Name.toString))]
+    ("allowed_axioms", toJson (allowedAxioms.map Name.toString)),
+    ("contracts_checked", toJson (contracts.map fun (target, _, _) => target.toString))]
+
+def parseTargets : List String → Except String (List Name × List (Name × Name × Name))
+  | [] => .ok ([], [])
+  | "--contract" :: target :: property :: handler :: rest => do
+    let (targets, contracts) ← parseTargets rest
+    return (targets, (target.toName, property.toName, handler.toName) :: contracts)
+  | "--contract" :: _ => .error "--contract requires target, property, and handler names"
+  | target :: rest => do
+    let (targets, contracts) ← parseTargets rest
+    return (target.toName :: targets, contracts)
 
 end CandidateProofAudit
 
@@ -134,12 +158,15 @@ def main (args : List String) : IO UInt32 := do
   | fileName :: nonce :: targets =>
     try
       Lean.initSearchPath (← Lean.findSysroot)
-      let report ← CandidateProofAudit.audit fileName (targets.map String.toName)
+      let (targets, contracts) ← match CandidateProofAudit.parseTargets targets with
+        | .ok parsed => pure parsed
+        | .error message => throw (IO.userError message)
+      let report ← CandidateProofAudit.audit fileName targets contracts
       IO.println s!"PROOF_CHECK_RESULT {nonce} {report.compress}"
-      return 0
+      return (0 : UInt32)
     catch error =>
       IO.eprintln s!"Candidate proof rejected: {error}"
-      return 1
+      return (1 : UInt32)
   | _ =>
     IO.eprintln "Usage: CandidateAudit.lean <candidate.lean> <receipt-nonce> [theorem ...]"
     return 2
