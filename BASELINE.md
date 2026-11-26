@@ -52,6 +52,33 @@ có thể dùng JVM. Đây là phần tái lập nguồn, tách khỏi baseline 
 - Verifier kiểm tra toolchain metadata, lockfile core-only và không có config
   Lean riêng trong các thư mục benchmark trực tiếp.
 
+## Ranh giới property và mô hình VAmPI
+
+`Properties/Invariants.lean` chỉ import `Common.Views` và các common dependency
+bắc cầu. Response projections (`userSummary`, `bookDetail`) được định nghĩa ở
+`Common`, không chứa handler hoặc logic vá. Model V1 giữ tên cũ qua alias tương
+đương; `Properties/Proofs.lean` import V1/V2 tường minh ở phía ground truth.
+
+`tools/check_property_boundary.lean` kiểm tra module/constant thực sự được nạp,
+từ chối V1/V2, fixtures và reference proofs trong property input. CI và verifier
+chạy kiểm tra này. Audit hiện tại là **681 declarations / 170 theorem declarations**.
+
+Đây là tách dependency của property (bước A1). Để đánh giá LLM chính thức, cần
+cách ly candidate workspace/allowlist imports riêng: module gốc `VampiFormal`
+vẫn tổng hợp toàn bộ ground truth cho evaluator.
+
+## Candidate proof checker
+
+`harness/evaluators/proof_checker.py` của VAmPI chạy một Lean frontend riêng để
+elaborate source và audit các declaration/dependency mới. Checker không dựa vào
+regex tìm `sorry`; `sorryAx` và axiom ngoài policy bị từ chối, kể cả qua helper
+hoặc import. CLI trả `0` khi PASS, `1` khi proof/tool thất bại, `2` khi sai usage.
+24 integration tests gọi Lean thực tế và được CI chạy. Xem
+[hướng dẫn evaluator](benchmarks/vampi/harness/evaluators/README.md).
+
+Việc so sánh theorem type với property cố định, hạn chế import/reference answers
+và sandbox candidate là trách nhiệm của task runner, tách khỏi dependency audit.
+
 ## Migration VAmPI
 Sau migration: root build, audit, **43 ca handler**, **13 ca header** và **7 ca
 splitter** đều PASS. Parser được đối chiếu với Python `split` thực tế; mô hình

@@ -1,46 +1,48 @@
 # FormalWebAPI — Web API → Lean benchmarks
 
-Repository nghiên cứu benchmark LLM mô hình hóa và kiểm chứng Web API bằng Lean 4.
-Các benchmark được tổ chức theo API trong `benchmarks/<api_id>/`, cùng sử dụng
-**Lean 4.15.0**, một Lake workspace và dependency lockfile tại root. Xem
-[BASELINE.md](BASELINE.md) để biết quy tắc môi trường chung và cách bổ sung API.
+Research repository for benchmarks on LLM modeling and verification of Web APIs in Lean 4.
+Benchmarks are organized by API under `benchmarks/<api_id>/` and share **Lean 4.15.0**,
+one Lake workspace, and a dependency lockfile at the repository root. See
+[BASELINE.md](BASELINE.md) for shared environment rules and how to add an API.
 
-## Benchmark có thể tự xác minh
+## Self-verifiable benchmarks
 
-| Benchmark | Lean | Nội dung | Hướng dẫn |
+| Benchmark | Lean | Contents | Guide |
 |---|---|---|---|
-| [VAmPI](benchmarks/vampi/README.md) | 4.15.0 | 14 operation, task T1–T5, V1 có lỗ hổng, V2 vá có chủ đích; 43 ca handler + 20 ca parser đối chiếu Python–Lean | [VERIFICATION.md](benchmarks/vampi/VERIFICATION.md) |
+| [VAmPI](benchmarks/vampi/README.md) | 4.15.0 | 14 operations, tasks T1–T5, vulnerable V1, deliberately patched V2; 43 handler cases + 20 parser cases comparing Python and Lean | [VERIFICATION.md](benchmarks/vampi/VERIFICATION.md) |
 
 ```bash
-# Trong bản tích hợp ở branch benchmark/vampi-lean4:
+# In the integrated version on branch benchmark/vampi-lean4:
 git switch benchmark/vampi-lean4
-# Chạy tại root FormalWebAPI:
+# Run from the FormalWebAPI root:
 lake build
 lake env lean benchmarks/vampi/tools/audit_vampi.lean
 ```
 
-Để đối chiếu Python–Lean, làm theo hướng dẫn Python 3.10 và dependency được khóa
-trong [Verification Guide](benchmarks/vampi/VERIFICATION.md). Không cần API key
-hay gọi LLM cho các bước xác minh này.
+To independently verify the API → Lean translation, start with the
+[Verification Guide](benchmarks/vampi/VERIFICATION.md): install the environment,
+inspect the source, build/audit, compare behavior, and collect review evidence.
+These steps require no API key and make no LLM calls.
 
-## Cấu trúc baseline chung
+## Shared baseline layout
 
 ```text
-lean-toolchain           Lean 4.15.0 dùng chung
-lakefile.lean            đăng ký mọi thư viện benchmark làm default target
-lake-manifest.json       dependency Lean dùng chung (hiện chỉ core/Std)
-benchmarks/<api_id>/     source, metadata, proof, tools và báo cáo theo API
-benchmarks/vampi/        thư viện VampiFormal và dữ liệu VAmPI
-WebApiBench/            thư viện/pipeline hiện có
-pipeline/, raw/, ...    pipeline tạo dataset và dữ liệu hiện có
+lean-toolchain           shared Lean 4.15.0
+lakefile.lean            registers all benchmark libraries as default targets
+lake-manifest.json       shared Lean dependencies (currently core/Std only)
+benchmarks/<api_id>/     per-API source, metadata, proofs, tools, and reports
+benchmarks/vampi/        VampiFormal library and VAmPI data
+WebApiBench/             existing library/pipeline
+pipeline/, raw/, ...     dataset-generation pipeline and existing data
 ```
 
-Chạy `lake build` **tại root** để build cả `WebApiBench` và `VampiFormal`.
-Tên thư viện/namespace có thể khác nhau, nhưng compiler và dependency Lean giống
-nhau. Benchmark con không có `lean-toolchain`, Lake config hoặc lockfile riêng.
-Dependency của API nguồn (Flask, Spring, ...) được khóa riêng để giữ đúng nguồn.
+Run `lake build` **at the repository root** to build both `WebApiBench` and
+`VampiFormal`. Library and namespace names may differ, but the Lean compiler and
+dependencies are shared. Child benchmarks have no separate `lean-toolchain`, Lake
+configuration, or lockfile. Source API dependencies (Flask, Spring, etc.) are
+pinned separately to preserve the original source.
 
-## Pipeline WebApiBench hiện có
+## Existing WebApiBench pipeline
 
 Benchmark for LLM formal verification of Web APIs (with SkillNet as an experimental condition).
 Phase 1 (this repo today): turn raw Web API code into Lean 4 `Spec` + `Impl` + `Theorem` (with `sorry`) using two

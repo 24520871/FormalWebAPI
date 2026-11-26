@@ -1,4 +1,5 @@
 import VampiFormal.Properties.Fixtures
+import VampiFormal.V1_Vulnerable.Main
 
 /-! Executable differential-replay adapter, separate from the API models.
 Rendering fails explicitly on excessive JSON depth; it never truncates a body. -/

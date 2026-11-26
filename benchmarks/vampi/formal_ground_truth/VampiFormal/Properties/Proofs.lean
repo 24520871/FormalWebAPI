@@ -1,4 +1,6 @@
 import VampiFormal.Properties.Fixtures
+import VampiFormal.V1_Vulnerable.Main
+import VampiFormal.V2_Patched.Books
 
 namespace VampiFormal.Properties
 open Common

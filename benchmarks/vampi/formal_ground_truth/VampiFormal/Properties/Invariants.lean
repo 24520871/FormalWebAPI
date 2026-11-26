@@ -1,5 +1,7 @@
-import VampiFormal.V1_Vulnerable.Main
-import VampiFormal.V2_Patched.Books
+import VampiFormal.Common.Views
+
+/-! Handler-parametric contracts. Import only version-neutral common definitions:
+candidate property inputs must not load vulnerable handlers, patches or proofs. -/
 
 namespace VampiFormal.Properties
 open Common
@@ -59,7 +61,7 @@ def BookOwnerOnly (handler : BookHandler) : Prop :=
       authenticate req.authorization s = .accepted token ∧
       tokenUser s token = some actor ∧ book ∈ s.books ∧
       book.bookTitle = req.title ∧ book.userId = some actor.id ∧
-      (handler req s).1 = jsonResponse .ok (V1.bookDetail book actor)
+      (handler req s).1 = jsonResponse .ok (Common.bookDetail book actor)
 
 def BookReadOnly (handler : BookHandler) : Prop :=
   ∀ req s, (handler req s).2 = s
@@ -68,6 +70,6 @@ def BookReadOnly (handler : BookHandler) : Prop :=
 must not be included, even when the request has no authentication. -/
 def DebugPublicOnly (handler : Unit → State → ApiResponse × State) : Prop :=
   ∀ s, handler () s =
-    (jsonResponse .ok (.object [("users", .array (s.users.map V1.userSummary))]), s)
+    (jsonResponse .ok (.object [("users", .array (s.users.map Common.userSummary))]), s)
 
 end VampiFormal.Properties

@@ -1,10 +1,10 @@
 import VampiFormal.V1_Vulnerable.Auth
+import VampiFormal.Common.Views
 
 namespace VampiFormal.V1
 open Common
 
-def userSummary (user : User) : Value :=
-  .object [("username", .str user.username), ("email", .str user.email)]
+abbrev userSummary := Common.userSummary
 
 def userDebug (user : User) : Value :=
   .object [("username", .str user.username), ("password", .str user.password),

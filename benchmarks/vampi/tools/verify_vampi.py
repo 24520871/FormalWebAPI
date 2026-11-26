@@ -246,6 +246,12 @@ def main():
     parser.add_argument("--report", type=Path, help="Write a JSON report to an existing parent directory")
     args = parser.parse_args()
     artifacts = check_artifacts()
+    boundary = subprocess.run(
+        ["lake", "env", "lean", str(ROOT / "tools/check_property_boundary.lean")],
+        cwd=WORKSPACE, text=True, capture_output=True)
+    if boundary.returncode:
+        print(boundary.stdout + boundary.stderr)
+        raise SystemExit(boundary.returncode)
     subprocess.run(["lake", "env", "lean", str(ROOT / "data/processed/vampi/evolution/EmailV1Contract.lean")], cwd=WORKSPACE, check=True)
     output = subprocess.run(["lake", "env", "lean", "--run", str(ROOT / "tools/replay_vampi.lean")], cwd=WORKSPACE,
                             check=True, text=True, capture_output=True)
@@ -270,6 +276,7 @@ def main():
         print(json.dumps(failures, indent=2))
         raise SystemExit(1)
     report = {"artifacts": artifacts, "handler_differential_cases": len(source), "result": "PASS",
+              "property_import_boundary": "PASS",
               "header_parser_cases": len(observations["header_parser"]),
               "single_character_split_cases": len(observations["split_parser"]),
               "scope": "parsed-request handlers, normalized JSON/wire-204, committed persistent state",

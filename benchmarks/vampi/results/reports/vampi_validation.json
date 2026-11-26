@@ -6,6 +6,7 @@
   },
   "handler_differential_cases": 43,
   "result": "PASS",
+  "property_import_boundary": "PASS",
   "header_parser_cases": 13,
   "single_character_split_cases": 7,
   "scope": "parsed-request handlers, normalized JSON/wire-204, committed persistent state",

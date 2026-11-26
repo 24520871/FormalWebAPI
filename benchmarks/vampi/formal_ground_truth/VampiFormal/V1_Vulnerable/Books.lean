@@ -3,9 +3,7 @@ import VampiFormal.V1_Vulnerable.Users
 namespace VampiFormal.V1
 open Common
 
-def bookDetail (book : Book) (owner : User) : Value :=
-  .object [("book_title", .str book.bookTitle), ("secret", .str book.secretContent),
-           ("owner", .str owner.username)]
+abbrev bookDetail := Common.bookDetail
 
 def bookSummary (s : State) (book : Book) : Option Value := do
   let owner ← bookOwner s book

@@ -1,6 +1,7 @@
 import VampiFormal.Common.Basic
 import VampiFormal.Common.Security
 import VampiFormal.Common.State
+import VampiFormal.Common.Views
 import VampiFormal.V1_Vulnerable.Auth
 import VampiFormal.V1_Vulnerable.Users
 import VampiFormal.V1_Vulnerable.Books

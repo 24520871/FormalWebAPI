@@ -118,7 +118,17 @@ it does not claim to block a forged admin token.
 
 ## Properties and evidence
 
-`Invariants.lean` defines handler-parametric policies; it does not import proofs.
+`Invariants.lean` defines handler-parametric policies and imports only
+`Common.Views` (transitively Common.State/Security/Basic). Response projections
+are version-neutral data formatting functions. It does not load V1/V2 handlers,
+fixtures or reference proofs. V1 projection names remain definitionally equal
+aliases so model outputs and policy meaning are preserved.
+
+`Properties/Proofs.lean` explicitly imports the concrete V1/V2 models;
+`Validation.lean` explicitly imports V1. `tools/check_property_boundary.lean`
+checks the actual imported module/constant environment of the property input.
+The full `VampiFormal` root still loads ground truth for the evaluator: candidate
+workspace isolation and an import allowlist remain a separate evaluation step.
 
 | Policy | V1 | V2 / evidence in `Properties/Proofs.lean` |
 |---|---|---|
@@ -142,6 +152,7 @@ Run from the **FormalWebAPI repository root**, using its shared Lake workspace:
 
 ```bash
 lake build
+lake env lean benchmarks/vampi/tools/check_property_boundary.lean
 lake env lean benchmarks/vampi/tools/audit_vampi.lean
 
 # In an isolated Python 3.10 environment:
@@ -163,7 +174,8 @@ Unicode characters. This preserves Python's explicit-space header behavior and
 V2's delimiter policy while allowing concrete kernel proofs to reduce. Thirteen
 header and seven delimiter edge cases are additionally compared against Python.
 The 43 original handler cases and all property statements/proofs remain in place.
-Current audit baseline: 679 kernel-safe declarations / 170 theorem declarations.
+Current audit baseline after property separation: 681 kernel-safe declarations /
+170 theorem declarations. The two additional declarations are shared views.
 The earlier 4.8 baseline (649/162) is superseded; compiler-generated declarations
 account for part of the change, not newly assumed security facts.
 
