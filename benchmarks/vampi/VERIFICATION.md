@@ -142,7 +142,7 @@ Mỗi bước phải trả exit code `0`; chuỗi lệnh dừng khi có lỗi.
 |---|---|
 | Build | `Build completed successfully.`, cả WebApiBench và VampiFormal |
 | Property boundary | PASS, chỉ Common/contracts được nạp, không có V1/V2/reference proofs |
-| Audit | PASS, **681 kernel-safe declarations / 170 theorem declarations** |
+| Audit | PASS, **696 kernel-safe declarations / 175 theorem declarations** |
 
 Property-boundary check duyệt module/constant thực sự được Lean nạp.
 `Invariants.lean` chỉ phụ thuộc `Common.Views`; proof và replay import model
@@ -152,7 +152,7 @@ Audit cho phép `propext`, `Classical.choice`, `Quot.sound`; dependency `sorryAx
 và axiom ngoài policy bị từ chối. Dòng kết quả hiện tại:
 
 ```text
-PASS: audited 681 kernel-safe project declarations (170 theorem declarations); only standard Lean axioms allowed.
+PASS: audited 696 kernel-safe project declarations (175 theorem declarations); only standard Lean axioms allowed.
 ```
 
 Ground truth không có `sorry`/`admit`. Unsafe compiler IR không phải proof term
@@ -254,7 +254,7 @@ sửa expected result để ép PASS. Artifact paths trong metadata tương đ�
 ### Kiểm tra bộ chấm và candidate mới
 
 ```bash
-python -m unittest discover -s benchmarks/vampi/harness/tests -v \
+python -m unittest discover -s benchmarks/vampi/verification/tests -v \
   2>&1 | tee "$LOG_DIR/proof-checker-tests.log"
 ```
 
@@ -264,15 +264,15 @@ hiện root build, property-boundary check, audit, checker tests và source repl
 Với file candidate, dùng compiler và proof checker như sau:
 
 ```bash
-python benchmarks/vampi/harness/evaluators/lean_compiler.py candidate.lean
-python benchmarks/vampi/harness/evaluators/proof_checker.py candidate.lean \
+python benchmarks/vampi/verification/evaluators/lean_compiler.py candidate.lean
+python benchmarks/vampi/verification/evaluators/proof_checker.py candidate.lean \
   --theorem Candidate.security_property --timeout 60
 ```
 
 Candidate phải có theorem đúng tên truyền vào. Exit code proof checker: `0`
 accepted, `1` proof/compiler/tool/timeout failure, `2` CLI usage error. Dependency
 audit bắt `sorryAx`/axiom ngoài policy, không báo nhầm comment/string chứa từ khóa.
-Hướng dẫn chuyên sâu: [evaluators/README.md](harness/evaluators/README.md).
+Hướng dẫn chuyên sâu: [evaluators/README.md](verification/evaluators/README.md).
 
 **`verify_vampi.py` kiểm tra mô hình V1 đã đăng ký trong repo, chưa tự nhận model
 candidate tùy ý.** Runner chấm bản dịch LLM mới cần adapter nối candidate vào

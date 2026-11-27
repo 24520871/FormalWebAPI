@@ -5,7 +5,7 @@ phản ví dụ và bản vá có chủ đích. Dùng **Lean 4.15.0 từ workspa
 và **Python 3.10** cho đối chiếu với controller Python gốc.
 
 **Bắt đầu tại [VERIFICATION.md](VERIFICATION.md)** để cài môi trường và chạy toàn
-bộ kiểm chứng: root build, audit **681 khai báo / 170 theorem declarations**,
+bộ kiểm chứng: root build, audit **696 khai báo / 175 theorem declarations**,
 **43/43 ca handler**, **13 ca header** và **7 ca splitter** Python–Lean.
 Hướng dẫn cũng có review source–model, lưu log độc lập và mẫu báo cáo bằng chứng.
 
@@ -47,13 +47,13 @@ kiểm tra admin; mass assignment khi đăng ký tạo chuỗi leo thang đặc 
 V2 là bản vá cho các policy được chỉ định, không phải upstream release VAmPI.
 
 Trường `ground_truth` trong metadata dành cho evaluator. Khi sinh đề cho LLM,
-chỉ cung cấp input/yêu cầu của task. Các runner trong `harness/` là khung phát
-triển, không phải một thí nghiệm LLM end-to-end đã hoàn tất.
+chỉ cung cấp input/yêu cầu của task. Runner LLM end-to-end nằm ở `harness/` tại
+root; `verification/` chỉ chứa evaluator/proof checker độc lập.
 
 Compiler/proof evaluator dùng workspace chung. Proof checker đã có Lean frontend,
-dependency audit và exit code phù hợp runner; xem
-[hướng dẫn evaluator](harness/evaluators/README.md). Bộ 24 integration tests được
-CI chạy để kiểm tra proof hợp lệ, trường hợp chưa hoàn chỉnh và axiom ngoài policy.
+dependency audit và exit code phù hợp evaluator; xem
+[hướng dẫn evaluator](verification/evaluators/README.md). Bộ 24 integration tests
+được CI chạy để kiểm tra proof hợp lệ, trường hợp chưa hoàn chỉnh và axiom ngoài policy.
 
 Các artifact path trong metadata tương đối với `path_base: benchmarks/vampi`;
 lệnh compile chạy tại root theo `evaluation.working_directory`. Xem

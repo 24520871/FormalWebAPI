@@ -74,9 +74,17 @@ Domain restrictions:
   uses `initialBookChoices` and models partial population after a collision.
 
 Runtime cost is outside the untimed state model: V1 retains its vulnerable regex
-boundary and exact source; these proofs do **not** establish a ReDoS time bound.
-No rate limiting is introduced into V1. Other claims about availability require
-a resource/timed extension.
+boundary and exact source. `V1_Vulnerable/RegexDos.lean` adds an abstract
+backtracking cost model for the local part (`2^n` partitions), but this is not a
+proof about Python's regex engine or an end-to-end ReDoS time bound. No rate
+limiting is introduced into V1. Other claims about availability require a
+resource/timed extension.
+
+`V1_Vulnerable/JwtWeakKey.lean` models an attacker-created HS256 token when the
+key `random` is known; `Properties/AdditionalVulnerabilities.lean` shows that a
+forged admin token can delete another account through the existing V1 handler.
+These are V1 vulnerability witnesses only; no V2 patch is added for RegexDoS or
+JWT weak key.
 
 ## Source fidelity and OWASP mapping
 
@@ -174,10 +182,11 @@ Unicode characters. This preserves Python's explicit-space header behavior and
 V2's delimiter policy while allowing concrete kernel proofs to reduce. Thirteen
 header and seven delimiter edge cases are additionally compared against Python.
 The 43 original handler cases and all property statements/proofs remain in place.
-Current audit baseline after property separation: 681 kernel-safe declarations /
-170 theorem declarations. The two additional declarations are shared views.
-The earlier 4.8 baseline (649/162) is superseded; compiler-generated declarations
-account for part of the change, not newly assumed security facts.
+Current audit baseline after the RegexDoS/JWT translations: 696 kernel-safe
+declarations / 175 theorem declarations. The earlier property-separation
+baseline was 681/170; the 4.8 baseline (649/162) is superseded.
+Compiler-generated declarations account for part of the change, not newly assumed
+security facts.
 
 `tools/prepare_vampi.py` regenerates source slices, schema, metadata and the
 benchmark-designed OpenAPI delta. Ground-truth solution references are evaluator
