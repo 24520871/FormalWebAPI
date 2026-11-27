@@ -61,7 +61,7 @@ bắc cầu. Response projections (`userSummary`, `bookDetail`) được định
 
 `tools/check_property_boundary.lean` kiểm tra module/constant thực sự được nạp,
 từ chối V1/V2, fixtures và reference proofs trong property input. CI và verifier
-chạy kiểm tra này. Audit hiện tại là **681 declarations / 170 theorem declarations**.
+chạy kiểm tra này. Audit hiện tại là **696 declarations / 175 theorem declarations**.
 
 Đây là tách dependency của property (bước A1). Để đánh giá LLM chính thức, cần
 cách ly candidate workspace/allowlist imports riêng: module gốc `VampiFormal`
@@ -69,12 +69,12 @@ vẫn tổng hợp toàn bộ ground truth cho evaluator.
 
 ## Candidate proof checker
 
-`harness/evaluators/proof_checker.py` của VAmPI chạy một Lean frontend riêng để
+`benchmarks/vampi/verification/evaluators/proof_checker.py` của VAmPI chạy một Lean frontend riêng để
 elaborate source và audit các declaration/dependency mới. Checker không dựa vào
 regex tìm `sorry`; `sorryAx` và axiom ngoài policy bị từ chối, kể cả qua helper
 hoặc import. CLI trả `0` khi PASS, `1` khi proof/tool thất bại, `2` khi sai usage.
 24 integration tests gọi Lean thực tế và được CI chạy. Xem
-[hướng dẫn evaluator](benchmarks/vampi/harness/evaluators/README.md).
+[hướng dẫn evaluator](benchmarks/vampi/verification/evaluators/README.md).
 
 Việc so sánh theorem type với property cố định, hạn chế import/reference answers
 và sandbox candidate là trách nhiệm của task runner, tách khỏi dependency audit.

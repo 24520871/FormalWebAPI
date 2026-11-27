@@ -8,13 +8,13 @@ Python evaluator chỉ dùng standard library, không cần API key/dependency L
 Compilation đơn thuần:
 
 ```bash
-python benchmarks/vampi/harness/evaluators/lean_compiler.py candidate.lean
+python benchmarks/vampi/verification/evaluators/lean_compiler.py candidate.lean
 ```
 
 Kiểm tra proof và dependency, với tên theorem do candidate khai báo:
 
 ```bash
-python benchmarks/vampi/harness/evaluators/proof_checker.py candidate.lean \
+python benchmarks/vampi/verification/evaluators/proof_checker.py candidate.lean \
   --theorem Candidate.identity --timeout 60
 ```
 
@@ -77,7 +77,7 @@ không cung cấp reference proofs cho môi trường chấm candidate.
 ## Regression tests
 
 ```bash
-python -m unittest discover -s benchmarks/vampi/harness/tests -v
+python -m unittest discover -s benchmarks/vampi/verification/tests -v
 ```
 
 24 integration tests thực sự chạy CLI và Lean: proof hợp lệ/anonymous/namespace,

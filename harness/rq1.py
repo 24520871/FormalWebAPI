@@ -25,7 +25,7 @@ from .tasks import ROOT, digest, export_inputs, load_task
 
 TASK = ROOT / "benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json"
 SKILL = ROOT / "skills/webapi-lean-method/SKILL.md"
-AUDITOR = ROOT / "benchmarks/vampi/harness/evaluators/CandidateAudit.lean"
+AUDITOR = ROOT / "benchmarks/vampi/verification/evaluators/CandidateAudit.lean"
 TARGET = "VampiFormal.Properties.patchedPasswordOwnerOnly"
 PROPERTY = "VampiFormal.Properties.PasswordOwnerOnly"
 HANDLER = "VampiFormal.V2.handleUpdatePassword"

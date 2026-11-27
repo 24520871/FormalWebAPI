@@ -1,7 +1,7 @@
 """Integration tests for the actual candidate CLI, Lean kernel and dependency audit.
 
 Run from repository root:
-    python -m unittest discover -s benchmarks/vampi/harness/tests -v
+    python -m unittest discover -s benchmarks/vampi/verification/tests -v
 """
 from __future__ import annotations
 

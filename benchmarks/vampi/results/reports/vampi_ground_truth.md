@@ -14,7 +14,7 @@
 | Check | Result |
 |---|---|
 | `lake build` at repository root | PASS, Lean 4.15.0, both WebApiBench and VampiFormal default targets |
-| `lake env lean benchmarks/vampi/tools/audit_vampi.lean` | PASS, 681 kernel-safe declarations checked, including 170 theorem declarations (also generated equations/instances) |
+| `lake env lean benchmarks/vampi/tools/audit_vampi.lean` | PASS, 696 kernel-safe declarations checked, including 175 theorem declarations (also generated equations/instances) |
 | Property import boundary | PASS; only Common + Invariants are loaded, no V1/V2/fixtures/reference proofs |
 | Allowed theorem dependencies | Only standard `propext`, `Classical.choice`, `Quot.sound`; no project axiom or incomplete-proof escape |
 | Source/Lean differential replay | PASS, 43/43 cases, status + normalized wire body + complete users/books |
@@ -48,8 +48,9 @@ The property module previously imported V1.Main and V2.Books, transitively makin
 the patched Users handler available to a T4 property input. It now imports only
 Common.Views; user/book response projections moved there and V1 retains aliases.
 Proofs and replay import their concrete models explicitly. Policy meaning,
-proof bodies and handler behavior are preserved. The shared projections add two
-declarations, changing the current audit from 679/170 to **681/170**.
+proof bodies and handler behavior are preserved. The shared projections added
+two declarations, changing the audit at that step from 679/170 to **681/170**.
+The later RegexDoS/JWT translations raise the current total to **696/175**.
 
 `check_property_boundary.lean` passes for the isolated property input and rejects
 an injected V2 dependency. A Lean probe importing the exact T4 V1 + property
@@ -85,14 +86,20 @@ or an OS/import sandbox for arbitrary candidate metaprograms.
 - V1 public debug password disclosure, enumeration, raw SQL injection witness.
 - V1 email negative control: mismatched URL still updates only token owner's
   email. Mutation isolation is proven; stronger path consistency is disproven.
+- V1 RegexDoS: exact vulnerable regex plus an abstract backtracking cost model
+  (`2^n` partitions). This is not a Python timing proof or an end-to-end ReDoS
+  bound.
+- V1 JWT weak key: attacker-created token accepted with the known key, plus a
+  forged-admin-token deletion witness.
 - V2 ownership, registration, diagnostic-output and frame proofs, plus positive
   authorized examples for password/email/book/deletion/registration.
 
 These results are scoped to the handler/persistent-state abstraction documented
 in [`MODELING.md`](../../formal_ground_truth/MODELING.md). Finite replay is not a
-universal Python-to-Lean refinement proof; untimed regex observations are not a
-proof of ReDoS absence. V2 is a targeted benchmark patch, not a claim that all
-inherited API weaknesses are removed.
+universal Python-to-Lean refinement proof; the RegexDoS result is an abstract
+cost model, not a proof about Python's regex engine. V2 is a targeted benchmark
+patch, not a claim that all inherited API weaknesses are removed; no V2 patch is
+added for RegexDoS or JWT weak key.
 
 ## Reproduction
 
@@ -102,7 +109,7 @@ python benchmarks/vampi/tools/prepare_vampi.py
 lake build
 lake env lean benchmarks/vampi/tools/check_property_boundary.lean
 lake env lean benchmarks/vampi/tools/audit_vampi.lean
-python -m unittest discover -s benchmarks/vampi/harness/tests -v
+python -m unittest discover -s benchmarks/vampi/verification/tests -v
 # Python 3.10 with benchmarks/vampi/tools/verification-requirements.txt installed:
 python benchmarks/vampi/tools/verify_vampi.py --report benchmarks/vampi/results/reports/vampi_validation.json
 ```
