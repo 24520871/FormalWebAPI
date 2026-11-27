@@ -21,6 +21,22 @@ python -m harness doctor
 Lean 4.15.0/Lake cần có trong PATH khi muốn agent tự build/check code. Dry-run và
 smoke test SDK không cần Lean hoặc model thật.
 
+Có thể cài toolchain được khóa trong `lean-toolchain` vào riêng dự án bằng
+[elan chính thức](https://github.com/leanprover/elan):
+
+```bash
+bash harness/setup-lean.sh
+source harness/env.sh
+lake --version
+lake build
+python -m harness doctor
+```
+
+Compiler và elan nằm trong `.tools/` (Git ignore). Script không sửa shell profile;
+chạy `source harness/env.sh` trong mỗi Bash shell mới. PATH và `ELAN_HOME` được
+worker/agent kế thừa, kể cả khi compiler chạy trong workspace của trajectory.
+Cài toolchain chỉ cung cấp compiler; workspace của harness chưa phải sandbox OS.
+
 ## Chuẩn bị một trajectory, không gọi model
 
 ```bash
@@ -67,6 +83,34 @@ Không cần `export` khi dùng `api_key` trong YAML. Với server không yêu c
 auth, có thể dùng giá trị không bí mật, ví dụ `local-unused`; không bỏ biến này.
 Không tự thêm `/v1` trong runner: `base_url` phải đúng prefix của deployment.
 Không fallback sang model khác hoặc tự đổi endpoint.
+
+### Modal: model `formal`
+
+Có sẵn cấu hình cho deployment Modal phục vụ model `formal`:
+
+```bash
+source .venv/bin/activate
+source harness/env.sh  # Sau khi chạy bash harness/setup-lean.sh.
+cp harness/config.modal.example.yaml harness/config.yaml
+# Đặt WEBAPI_MODEL_API_KEY trong .env tại root repository.
+set -a
+source .env
+set +a
+python -m harness doctor
+python -m harness run \
+  --config harness/config.yaml \
+  --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
+  --dry-run
+```
+
+Bỏ `--dry-run` để chạy agent thật. Loader không tự đọc `.env`; cần nạp biến môi
+trường như trên trong mỗi shell mới. File mẫu chỉ chứa URL/model và tên biến
+token; token thật nằm trong `.env` đã được Git ignore.
+
+`max_output_tokens` được đặt là 2048 như request mẫu. Harness dùng native tool
+loop của SDK; các tham số `temperature`, `top_p`, `stream` và `reasoning_effort`
+trong lệnh curl không được tự động áp dụng từ cấu hình này. Giới hạn context
+32768 là budget của harness, cần đối chiếu với deployment trước thực nghiệm.
 
 SDK dùng profile `sdk-minimal`, chèn plugin chính thức `dsh-llm-pi-ai`, tạo route
 `webapi-model` với protocol `openai-completions`. Route DeepSeek gốc bị tắt vì

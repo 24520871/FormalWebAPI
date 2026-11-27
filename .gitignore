@@ -9,6 +9,7 @@ harness/config.yaml
 
 # Lean
 .lake/
+.tools/
 build/
 
 # pipeline logs / 9router data
