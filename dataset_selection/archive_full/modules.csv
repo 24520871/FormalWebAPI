@@ -1,0 +1,279 @@
+﻿app,module_or_controller,kept_endpoints,auth_yes,state_changing,ownership_yes_or_possible,example_paths
+familie-ba-sak,ForvalterController,15,15,12,2,/api/forvalter/ferdigstill-oppgaver; /api/forvalter/finnBehandlingerMedPotensieltFeilUtbetalingsoppdrag; /api/forvalter/finnFagsakerSomSkalAvsluttes
+familie-ba-sak,FagsakController,11,11,7,4,/api/fagsaker; /api/fagsaker/hent-fagsak-paa-person; /api/fagsaker/hent-fagsaker-paa-person
+familie-ba-sak,BehandlingStegController,9,9,8,9,/api/behandlinger/{behandlingId}/steg/behandlingsresultat; /api/behandlinger/{behandlingId}/steg/behandlingsresultat/valider; /api/behandlinger/{behandlingId}/steg/henlegg
+familie-ba-sak,OppgaveController,8,8,6,5,/api/oppgave/fjern-behandles-av-applikasjon; /api/oppgave/hent-frister-for-apne-utvidet-barnetrygd-behandlinger; /api/oppgave/hent-oppgaver
+familie-ba-sak,SatsendringController,7,7,5,3,/api/satsendring/henleggBehandlingerMedLangFristSenereEnn/{valideringsdato}; /api/satsendring/kjorsatsendring; /api/satsendring/kjorsatsendring/{fagsakId}
+familie-ba-sak,VilkårController,6,6,5,5,/api/vilkaarsvurdering/vilkaarsbegrunnelser; /api/vilkaarsvurdering/{behandlingId}; /api/vilkaarsvurdering/{behandlingId}/annenvurdering/{annenVurderingId}
+familie-ba-sak,DokumentController,6,6,5,6,/api/dokument/fagsak/{fagsakId}/forhaandsvis-brev; /api/dokument/fagsak/{fagsakId}/send-brev; /api/dokument/forhaandsvis-brev/{behandlingId}
+familie-ba-sak,VedtaksperiodeMedBegrunnelserController,5,5,3,4,/api/vedtaksperioder/behandling/{behandlingId}/hent-vedtaksperioder; /api/vedtaksperioder/brevbegrunnelser/{vedtaksperiodeId}; /api/vedtaksperioder/endringstidspunkt
+familie-ba-sak,PersonController,5,5,1,2,/api/person; /api/person/adresse; /api/person/enkel
+familie-ba-sak,JournalføringController,5,5,2,4,/api/journalpost/for-bruker; /api/journalpost/{journalpostId}/dokument/{dokumentInfoId}; /api/journalpost/{journalpostId}/hent
+familie-ba-sak,RefusjonEøsController,4,4,3,4,/api/refusjon-eøs/behandlinger/{behandlingId}; /api/refusjon-eøs/behandlinger/{behandlingId}/perioder/{id}
+familie-ba-sak,FeilutbetaltValutaController,4,4,3,4,/api/feilutbetalt-valuta/behandling/{behandlingId}; /api/feilutbetalt-valuta/behandling/{behandlingId}/periode/{id}
+familie-ba-sak,EndretUtbetalingAndelController,4,4,4,4,/api/endretutbetalingandel/{behandlingId}; /api/endretutbetalingandel/{behandlingId}/tilbakestill; /api/endretutbetalingandel/{behandlingId}/{endretUtbetalingAndelId}
+familie-ba-sak,BehandlingController,4,4,3,2,/api/behandlinger; /api/behandlinger/{behandlingId}/behandlingstema; /api/behandlinger/{behandlingId}/personer-med-ugyldig-etterbetalingsperiode
+familie-ba-sak,TestVerktøyController,4,0,2,0,/internal/behandling/{behandlingId}/begrunnelsetest; /internal/behandling/{behandlingId}/vedtaksperiodertest; /internal/foedselshendelse
+familie-ba-sak,StønadsstatistikkController,4,4,4,0,/api/stonadsstatistikk/ettersend-manuell-migrering/{dryRun}; /api/stonadsstatistikk/send-til-dvh; /api/stonadsstatistikk/send-til-dvh-manuell
+familie-ba-sak,SkatteetatenController,4,4,2,0,/api/skatt/perioder; /api/skatt/perioder/test; /api/skatt/personer
+familie-ba-sak,SettPåVentController,3,3,3,3,/api/sett-på-vent/{behandlingId}; /api/sett-på-vent/{behandlingId}/fortsettbehandling
+familie-ba-sak,SaksstatistikkController,3,3,1,2,/api/saksstatistikk/behandling/{behandlingId}; /api/saksstatistikk/registrer-sendt-fra-statistikk; /api/saksstatistikk/sak/{fagsakId}
+familie-ba-sak,KorrigertEtterbetalingController,3,3,2,3,/api/korrigertetterbetaling/behandling/{behandlingId}
+familie-ba-sak,EksternKlageController,3,3,1,3,/api/klage/fagsaker/{fagsakId}/kan-opprette-revurdering-klage; /api/klage/fagsaker/{fagsakId}/opprett-revurdering-klage/; /api/klage/fagsaker/{fagsakId}/vedtak
+familie-ba-sak,InfotrygdController,3,3,3,0,/api/infotrygd/har-lopende-sak; /api/infotrygd/hent-infotrygdsaker-for-soker; /api/infotrygd/hent-infotrygdstonader-for-soker
+familie-ba-sak,BrevmottakerController,3,3,2,3,/api/brevmottaker/{behandlingId}; /api/brevmottaker/{behandlingId}/{mottakerId}
+familie-ba-sak,KompetanseController,2,2,2,2,/api/kompetanse/{behandlingId}; /api/kompetanse/{behandlingId}/{kompetanseId}
+familie-ba-sak,ValutakursController,2,2,2,2,/api/differanseberegning/valutakurs/{behandlingId}; /api/differanseberegning/valutakurs/{behandlingId}/{valutakursId}
+familie-ba-sak,UtenlandskPeriodebeløpController,2,2,2,2,/api/differanseberegning/utenlandskperidebeløp/{behandlingId}; /api/differanseberegning/utenlandskperidebeløp/{behandlingId}/{utenlandskPeriodebeløpId}
+familie-ba-sak,SmåbarnstilleggKorrigeringController,2,2,2,2,/api/småbarnstilleggkorrigering/behandling/{behandlingId}
+familie-ba-sak,SamhandlerController,2,2,1,0,/api/samhandler/navn; /api/samhandler/orgnr/{orgnr}
+familie-ba-sak,KorrigertVedtakController,2,2,2,2,/api/korrigertvedtak/behandling/{behandlingId}
+familie-ba-sak,KonsistensavstemmingController,2,2,2,0,/api/konsistensavstemming/dryrun; /api/konsistensavstemming/run
+familie-ba-sak,KlageController,2,2,1,2,/api/fagsaker/{fagsakId}/hent-klagebehandlinger; /api/fagsaker/{fagsakId}/opprett-klagebehandling
+familie-ba-sak,PensjonController,2,2,1,0,/api/ekstern/pensjon/bestill-personer-med-barnetrygd/{år}; /api/ekstern/pensjon/hent-barnetrygd
+familie-ba-sak,InternStatistikkController,2,2,0,0,/api/internstatistikk; /api/internstatistikk/antallSoknader
+familie-ba-sak,(không khớp controller) /task/rekjor,1,0,1,0,/api/task/rekjor
+familie-ba-sak,(không khớp controller) /task/rekjorAlle,1,0,1,0,/api/task/rekjorAlle
+familie-ba-sak,(không khớp controller) /task/kommenter,1,0,1,0,/api/task/kommenter
+familie-ba-sak,(không khớp controller) /task/avvikshaandter,1,0,1,0,/api/task/avvikshaandter
+familie-ba-sak,PreprodController,1,1,1,1,/api/preprod/{behandlingId}/fyll-ut-vilkarsvurdering
+familie-ba-sak,ArbeidsfordelingController,1,1,1,1,/api/arbeidsfordeling/{behandlingId}
+familie-ba-sak,(không khớp controller) /testverktoy/vedtak-om-overgangsstønad,1,0,1,0,/testverktoy/vedtak-om-overgangsstønad
+familie-ba-sak,(không khớp controller) /testverktoy/foedselshendelse,1,0,1,0,/testverktoy/foedselshendelse
+familie-ba-sak,TilgangController,1,1,1,0,/api/tilgang
+familie-ba-sak,TilbakekrevingController,1,1,1,1,/api/tilbakekreving/{behandlingId}/forhandsvis-varselbrev
+familie-ba-sak,VedtakOmOvergangsstønadController,1,1,1,0,/api/overgangsstonad
+familie-ba-sak,IdentController,1,1,1,0,/api/ident
+familie-ba-sak,FeatureToggleController,1,1,1,0,/api/feature
+familie-ba-sak,BisysController,1,1,1,0,/api/bisys/hent-utvidet-barnetrygd
+familie-ba-sak,GrunnlagController,1,1,1,1,/api/behandlinger/{behandlingId}/legg-til-barn
+familie-ba-sak,TidslinjeController,1,1,0,1,/api/tidslinjer/{behandlingId}
+familie-ba-sak,(không khớp controller) /task,1,0,0,0,/api/task/v2
+familie-ba-sak,LoggController,1,1,0,1,/api/logg/{behandlingId}
+familie-ba-sak,UtvidetBehandlingController,1,1,0,1,/api/behandlinger/{behandlingId}
+familie-ba-sak,SimuleringController,1,1,0,1,/api/behandlinger/{behandlingId}/simulering
+familie-ba-sak,EndringstidspunktController,1,1,0,1,/api/behandlinger/{behandlingId}/endringstidspunkt
+gravitee,(không khớp controller) /organizations/environments,316,0,282,0,/organizations/{orgId}/environments/{envId}/apis/{api}; /organizations/{orgId}/environments/{envId}/apis/{api}/alerts; /organizations/{orgId}/environments/{envId}/apis/{api}/alerts/{alert}
+gravitee,(không khớp controller) /organizations/configuration,50,0,44,0,/organizations/{orgId}/configuration/custom-user-fields; /organizations/{orgId}/configuration/custom-user-fields/{key}; /organizations/{orgId}/configuration/entrypoints
+gravitee,UserResource,40,32,20,40,/organizations/{orgId}/environments/{envId}/apis/{api}/groups; /organizations/{orgId}/environments/{envId}/applications; /organizations/{orgId}/environments/{envId}/configuration/groups
+gravitee,ApiResource,34,34,24,34,/organizations/{orgId}/environments/{envId}/apis/{api}/_debug; /organizations/{orgId}/environments/{envId}/apis/{api}/_promote; /organizations/{orgId}/environments/{envId}/apis/{api}/crd
+gravitee,ApisResource,22,14,16,14,/organizations/{orgId}/environments/{envId}/apis; /organizations/{orgId}/environments/{envId}/apis/_paged; /organizations/{orgId}/environments/{envId}/apis/_search
+gravitee,ApiAlertsResource,18,18,0,18,/organizations/{orgId}/environments/{envId}/analytics; /organizations/{orgId}/environments/{envId}/apis/{api}/alerts/analytics; /organizations/{orgId}/environments/{envId}/apis/{api}/alerts/status
+gravitee,(không khớp controller) /organizations/user,14,0,14,0,/organizations/{orgId}/user; /organizations/{orgId}/user/notifications; /organizations/{orgId}/user/notifications/{notification}
+gravitee,ApiHealthResource,12,12,0,12,/organizations/{orgId}/environments/{envId}/apis/{api}/logs; /organizations/{orgId}/environments/{envId}/apis/{api}/logs/{log}; /organizations/{orgId}/environments/{envId}/applications/{application}/logs
+gravitee,ApplicationResource,12,10,4,10,/organizations/{orgId}/environments/{envId}/applications/{application}/_restore; /organizations/{orgId}/environments/{envId}/applications/{application}/background; /organizations/{orgId}/environments/{envId}/applications/{application}/configuration
+gravitee,CurrentUserResource,12,0,8,12,/organizations/{orgId}/environments/{envId}/user/avatar; /organizations/{orgId}/environments/{envId}/user/login; /organizations/{orgId}/environments/{envId}/user/logout
+gravitee,EnvironmentResource,10,10,2,10,/organizations/{orgId}/configuration/identities; /organizations/{orgId}/environments/{envId}/configuration/identities; /organizations/{orgId}/environments/{envId}/identities
+gravitee,PortalPagesResource,10,10,8,10,/organizations/{orgId}/environments/{envId}/portal/pages/_fetch; /organizations/{orgId}/environments/{envId}/portal/pages/_import; /organizations/{orgId}/environments/{envId}/portal/pages/{page}/_fetch
+gravitee,(không khớp controller) /organizations/users,10,0,8,0,/organizations/{orgId}/users; /organizations/{orgId}/users/{userId}; /organizations/{orgId}/users/{userId}/tokens
+gravitee,GroupsResource,8,8,0,8,/organizations/{orgId}/environments/{envId}/apis/{api}/members; /organizations/{orgId}/environments/{envId}/applications/{application}/members; /organizations/{orgId}/environments/{envId}/configuration/groups/_paged
+gravitee,ApiPlansResource,8,8,8,8,/organizations/{orgId}/environments/{envId}/apis/{api}/plans/{plan}/_close; /organizations/{orgId}/environments/{envId}/apis/{api}/plans/{plan}/_deprecate; /organizations/{orgId}/environments/{envId}/apis/{api}/plans/{plan}/_depreciate
+gravitee,ApiPagesResource,6,6,6,6,/organizations/{orgId}/environments/{envId}/apis/{api}/pages/_fetch; /organizations/{orgId}/environments/{envId}/apis/{api}/pages/_import; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/pages/_fetch
+gravitee,ApiPageResource,6,6,6,6,/organizations/{orgId}/environments/{envId}/apis/{api}/pages/{page}/_fetch; /organizations/{orgId}/environments/{envId}/apis/{api}/pages/{page}/content; /organizations/{orgId}/environments/{envId}/portal/pages/{page}/content
+gravitee,ApiSubscriptionResource,6,6,6,6,/organizations/{orgId}/environments/{envId}/apis/{api}/subscriptions/{subscription}/_process; /organizations/{orgId}/environments/{envId}/apis/{api}/subscriptions/{subscription}/_transfer; /organizations/{orgId}/environments/{envId}/apis/{api}/subscriptions/{subscription}/status
+gravitee,PolicyResource,6,6,0,6,/organizations/{orgId}/environments/{envId}/policies/{policy}/documentation; /organizations/{orgId}/environments/{envId}/policies/{policy}/icon; /organizations/{orgId}/environments/{envId}/policies/{policy}/schema
+gravitee,AuditResource,4,4,0,4,/organizations/{orgId}/audit/events; /organizations/{orgId}/environments/{envId}/audit/events; /v1/organizations/{orgId}/audit/events
+gravitee,OAuth2AuthenticationResource,4,0,4,0,/organizations/{orgId}/auth/oauth2/{identity}/exchange; /organizations/{orgId}/environments/{envId}/auth/oauth2/{identity}/exchange; /v1/organizations/{orgId}/auth/oauth2/{identity}/exchange
+gravitee,ApiAuditResource,4,4,0,4,/organizations/{orgId}/environments/{envId}/apis/{api}/audit/events; /organizations/{orgId}/environments/{envId}/platform/events; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/audit/events
+gravitee,ApiMembersResource,4,2,2,4,/organizations/{orgId}/environments/{envId}/apis/{api}/members/permissions; /organizations/{orgId}/environments/{envId}/apis/{api}/members/transfer_ownership; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/members/permissions
+gravitee,ApiRatingResource,4,4,4,4,/organizations/{orgId}/environments/{envId}/apis/{api}/ratings/{rating}/answers; /organizations/{orgId}/environments/{envId}/apis/{api}/ratings/{rating}/answers/{answer}; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/ratings/{rating}/answers
+gravitee,ApiSubscriptionsResource,4,4,0,4,/organizations/{orgId}/environments/{envId}/apis/{api}/subscriptions/_canCreate; /organizations/{orgId}/environments/{envId}/apis/{api}/subscriptions/export; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/subscriptions/_canCreate
+gravitee,ApplicationApiKeysResource,4,4,4,4,/organizations/{orgId}/environments/{envId}/applications/{application}/apikeys/_renew; /organizations/{orgId}/environments/{envId}/applications/{application}/subscriptions/{subscription}/apikeys/_renew; /v1/organizations/{orgId}/environments/{envId}/applications/{application}/apikeys/_renew
+gravitee,DictionaryResource,4,4,4,4,/organizations/{orgId}/environments/{envId}/configuration/dictionaries/{dictionary}/_deploy; /organizations/{orgId}/environments/{envId}/configuration/dictionaries/{dictionary}/_undeploy; /v1/organizations/{orgId}/environments/{envId}/configuration/dictionaries/{dictionary}/_deploy
+gravitee,GroupResource,4,4,2,4,/organizations/{orgId}/environments/{envId}/configuration/groups/{group}/memberships; /v1/organizations/{orgId}/environments/{envId}/configuration/groups/{group}/memberships
+gravitee,ConnectorResource,4,4,0,4,/organizations/{orgId}/environments/{envId}/connectors/{connector}/documentation; /organizations/{orgId}/environments/{envId}/connectors/{connector}/schema; /v1/organizations/{orgId}/environments/{envId}/connectors/{connector}/documentation
+gravitee,PlatformAlertsResource,4,4,0,4,/organizations/{orgId}/environments/{envId}/platform/alerts/status; /organizations/{orgId}/environments/{envId}/platform/alerts/{alert}/events; /v1/organizations/{orgId}/environments/{envId}/platform/alerts/status
+gravitee,ResourceResource,4,4,0,4,/organizations/{orgId}/environments/{envId}/resources/{resource}/documentation; /organizations/{orgId}/environments/{envId}/resources/{resource}/schema; /v1/organizations/{orgId}/environments/{envId}/resources/{resource}/documentation
+gravitee,NewsletterResource,4,0,4,4,/organizations/{orgId}/environments/{envId}/user/newsletter/_subscribe; /organizations/{orgId}/user/newsletter/_subscribe; /v1/organizations/{orgId}/environments/{envId}/user/newsletter/_subscribe
+gravitee,UsersResource,4,0,4,0,/organizations/{orgId}/environments/{envId}/users/registration; /organizations/{orgId}/users/registration; /v1/organizations/{orgId}/environments/{envId}/users/registration
+gravitee,UsersRegistrationResource,4,0,4,0,/organizations/{orgId}/environments/{envId}/users/registration/finalize; /organizations/{orgId}/users/registration/finalize; /v1/organizations/{orgId}/environments/{envId}/users/registration/finalize
+gravitee,OrganizationResource,4,4,2,4,/organizations/{orgId}/identities; /v1/organizations/{orgId}/identities
+gravitee,(không khớp controller) /organizations,2,0,2,0,/organizations/{orgId}; /v1/organizations/{orgId}
+gravitee,(không khớp controller) /organizations/audit,2,0,0,0,/organizations/{orgId}/audit; /v1/organizations/{orgId}/audit
+gravitee,(không khớp controller) /organizations/auth,2,0,2,0,/organizations/{orgId}/auth/oauth2/{identity}; /v1/organizations/{orgId}/auth/oauth2/{identity}
+gravitee,(không khớp controller) /organizations/console,2,0,2,0,/organizations/{orgId}/console; /v1/organizations/{orgId}/console
+gravitee,ApiEventsResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/apis/{api}/events/search; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/events/search
+gravitee,ApiLogsResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/apis/{api}/logs/export; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/logs/export
+gravitee,ApiMediaResource,2,2,2,2,/organizations/{orgId}/environments/{envId}/apis/{api}/media/upload; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/media/upload
+gravitee,ApiSubscribersResource,2,0,0,0,/organizations/{orgId}/environments/{envId}/apis/{api}/subscribers/_paged; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/subscribers/_paged
+gravitee,ApiSubscriptionApiKeysResource,2,2,2,2,/organizations/{orgId}/environments/{envId}/apis/{api}/subscriptions/{subscription}/apikeys/_renew; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/subscriptions/{subscription}/apikeys/_renew
+gravitee,ApiSubscriptionApiKeyResource,2,2,2,2,/organizations/{orgId}/environments/{envId}/apis/{api}/subscriptions/{subscription}/apikeys/{apikey}/_reactivate; /v1/organizations/{orgId}/environments/{envId}/apis/{api}/subscriptions/{subscription}/apikeys/{apikey}/_reactivate
+gravitee,ApplicationsResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/applications/_paged; /v1/organizations/{orgId}/environments/{envId}/applications/_paged
+gravitee,ApplicationAlertsResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/applications/{application}/alerts/status; /v1/organizations/{orgId}/environments/{envId}/applications/{application}/alerts/status
+gravitee,ApplicationClientCertificatesResource,2,2,2,2,/organizations/{orgId}/environments/{envId}/applications/{application}/certificates/_validate; /v1/organizations/{orgId}/environments/{envId}/applications/{application}/certificates/_validate
+gravitee,ApplicationLogsResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/applications/{application}/logs/export; /v1/organizations/{orgId}/environments/{envId}/applications/{application}/logs/export
+gravitee,ApplicationMembersResource,2,2,2,2,/organizations/{orgId}/environments/{envId}/applications/{application}/members/transfer_ownership; /v1/organizations/{orgId}/environments/{envId}/applications/{application}/members/transfer_ownership
+gravitee,ApplicationSubscriptionResource,2,2,2,2,/organizations/{orgId}/environments/{envId}/applications/{application}/subscriptions/{subscription}/_changeConsumerStatus; /v1/organizations/{orgId}/environments/{envId}/applications/{application}/subscriptions/{subscription}/_changeConsumerStatus
+gravitee,GroupMembersResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/configuration/groups/{group}/members/_paged; /v1/organizations/{orgId}/environments/{envId}/configuration/groups/{group}/members/_paged
+gravitee,EnvironmentConfigurationResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/configuration/notifiers; /v1/organizations/{orgId}/environments/{envId}/configuration/notifiers
+gravitee,ThemesResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/configuration/themes/current; /v1/organizations/{orgId}/environments/{envId}/configuration/themes/current
+gravitee,ThemeResource,2,2,2,2,/organizations/{orgId}/environments/{envId}/configuration/themes/{themeId}/reset; /v1/organizations/{orgId}/environments/{envId}/configuration/themes/{themeId}/reset
+gravitee,NotifierResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/notifiers/{notifier}/schema; /v1/organizations/{orgId}/environments/{envId}/notifiers/{notifier}/schema
+gravitee,PlatformLogsResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/platform/logs/export; /v1/organizations/{orgId}/environments/{envId}/platform/logs/export
+gravitee,PortalApisResource,2,0,2,0,/organizations/{orgId}/environments/{envId}/portal/apis/_search; /v1/organizations/{orgId}/environments/{envId}/portal/apis/_search
+gravitee,PortalMediaResource,2,2,2,2,/organizations/{orgId}/environments/{envId}/portal/media/upload; /v1/organizations/{orgId}/environments/{envId}/portal/media/upload
+gravitee,PortalRedirectResource,2,0,0,2,/organizations/{orgId}/environments/{envId}/portal/redirect; /v1/organizations/{orgId}/environments/{envId}/portal/redirect
+gravitee,ServiceDiscoveryResource,2,2,0,2,/organizations/{orgId}/environments/{envId}/services-discovery/{plugin}/schema; /v1/organizations/{orgId}/environments/{envId}/services-discovery/{plugin}/schema
+gravitee,PromotionsResource,2,0,2,0,/organizations/{orgId}/promotions/_search; /v1/organizations/{orgId}/promotions/_search
+gravitee,PromotionResource,2,0,2,0,/organizations/{orgId}/promotions/{promotion}/_process; /v1/organizations/{orgId}/promotions/{promotion}/_process
+gravitee,(không khớp controller) /organizations/search,2,0,0,0,/organizations/{orgId}/search/users; /v1/organizations/{orgId}/search/users
+gravitee,(không khớp controller) /organizations/settings,2,0,2,0,/organizations/{orgId}/settings; /v1/organizations/{orgId}/settings
+jasper,BackupController,8,8,6,4,/api/v1/backup; /api/v1/backup/key; /api/v1/backup/regen
+jasper,TaggingController,7,7,6,0,/api/v1/tags; /api/v1/tags/response
+jasper,UserController,6,6,4,0,/api/v1/user; /api/v1/user/keygen; /api/v1/user/page
+jasper,RefController,6,5,3,0,/api/v1/ref; /api/v1/ref/count; /api/v1/ref/page
+jasper,ExtController,6,6,3,0,/api/v1/ext; /api/v1/ext/count; /api/v1/ext/page
+jasper,TemplateController,5,5,3,0,/api/v1/template; /api/v1/template/page
+jasper,PluginController,5,5,3,0,/api/v1/plugin; /api/v1/plugin/page
+jasper,ProxyController,4,4,2,0,/api/v1/proxy; /api/v1/proxy/prefetch
+jasper,OEmbedController,2,2,1,0,/api/v1/oembed; /api/v1/oembed/defaults
+jasper,OriginController,2,2,1,0,/api/v1/origin
+jasper,(không khớp controller) /user,1,0,1,0,/api/v1/user
+jasper,(không khớp controller) /template,1,0,1,0,/api/v1/template
+jasper,(không khớp controller) /ref,1,0,1,0,/api/v1/ref
+jasper,(không khớp controller) /plugin,1,0,1,0,/api/v1/plugin
+jasper,(không khớp controller) /ext,1,0,1,0,/api/v1/ext
+jasper,WebhookController,1,1,1,0,/api/v1/webhook/smtp
+jasper,(không khớp controller) /proxy/prefetch,1,0,0,0,/api/v1/proxy/prefetch/{filename}
+jasper,(không khớp controller) /proxy,1,0,0,0,/api/v1/proxy/{filename}
+jasper,GraphController,1,0,0,0,/api/v1/graph/list
+komga,BookController,32,32,13,26,/api/v1/books; /api/v1/books/duplicates; /api/v1/books/import
+komga,SeriesController,25,25,12,23,/api/v1/series; /api/v1/series/alphabetical-groups; /api/v1/series/latest
+komga,ReadListController,18,18,8,16,/api/v1/readlists; /api/v1/readlists/match/comicrack; /api/v1/readlists/{id}
+komga,UserController,13,13,7,5,/api/v2/users; /api/v2/users/authentication-activity; /api/v2/users/me
+komga,ReferentialV1Controller,12,12,0,10,/api/v1/age-ratings; /api/v1/authors; /api/v1/authors/names
+komga,SeriesCollectionController,12,12,6,11,/api/v1/collections; /api/v1/collections/{id}; /api/v1/collections/{id}/series
+komga,LibraryController,10,10,8,8,/api/v1/libraries; /api/v1/libraries/{libraryId}; /api/v1/libraries/{libraryId}/analyze
+komga,ReferentialV2Controller,10,10,0,10,/api/v2/age-ratings; /api/v2/authors; /api/v2/authors/names
+komga,PageHashController,8,8,3,0,/api/v1/page-hashes; /api/v1/page-hashes/unknown; /api/v1/page-hashes/unknown/{pageHash}/thumbnail
+komga,ClientSettingsController,6,6,4,0,/api/v1/client-settings/global; /api/v1/client-settings/global/list; /api/v1/client-settings/user
+komga,CommonBookController,5,5,1,5,/api/v1/books/{bookId}/file; /api/v1/books/{bookId}/pages/{pageNumber}/raw; /api/v1/books/{bookId}/progression
+komga,TransientBooksController,3,3,2,2,/api/v1/transient-books; /api/v1/transient-books/{id}/analyze; /api/v1/transient-books/{id}/pages/{pageNumber}
+komga,(không khớp controller) /logout,2,2,1,0,/api/logout
+komga,AnnouncementController,2,2,1,0,/api/v1/announcements
+komga,SettingsController,2,2,1,0,/api/v1/settings
+komga,(không khớp controller) /books/file,1,1,0,1,/api/v1/books/{bookId}/file/*
+komga,ClaimController,1,0,1,0,/api/v1/claim
+komga,FileSystemController,1,1,1,0,/api/v1/filesystem
+komga,FontsController,1,1,0,0,/api/v1/fonts/families
+komga,HistoricalEventController,1,1,0,0,/api/v1/history
+komga,LoginController,1,1,0,0,/api/v1/login/set-cookie
+komga,ReleaseController,1,1,0,0,/api/v1/releases
+komga,SyncPointController,1,1,1,1,/api/v1/syncpoints/me
+komga,TaskController,1,1,1,0,/api/v1/tasks
+microcks,RestController,11,0,8,0,/rest-valid/{service}/{version}/**; /rest/{service}/{version}/**
+microcks,JobController,10,10,6,6,/api/jobs; /api/jobs/count; /api/jobs/search
+microcks,ServiceController,9,9,5,3,/api/services/count; /api/services/generic; /api/services/generic/event
+microcks,SecretController,7,7,3,3,/api/secrets; /api/secrets/count; /api/secrets/search
+microcks,DynamicMockRestController,5,0,3,0,/dynarest/{service}/{version}/{resource}; /dynarest/{service}/{version}/{resource}/{resourceId}
+microcks,AICopilotController,4,0,3,0,/api/copilot/samples/{id}; /api/copilot/samples/{id}/cleanup; /api/copilot/samples/{id}/export
+microcks,MicrocksAPIConnector,3,2,1,1,/api/services; /api/services/{id}; /api/tests/{id}/testCaseResult
+microcks,GraphQLController,2,0,1,0,/graphql/{service}/{version}/**
+microcks,McpController,2,0,2,0,/mcp/{service}/{version}; /mcp/{service}/{version}/message
+microcks,UploadArtifactController,2,2,2,0,/api/artifact/download; /api/artifact/upload
+microcks,DocumentationController,2,0,0,0,/api/documentation/id/{id}/{resourceType}; /api/documentation/{name}/{resourceType}
+microcks,SoapController,1,0,1,0,/soap/{service}/{version}/**
+microcks,TestController,1,0,1,0,/api/tests
+microcks,ImportController,1,1,1,0,/api/import
+microcks,ResourceController,1,0,0,0,/api/resources/{serviceId}/{resourceType}
+microcks,ExportController,1,1,0,0,/api/export
+ocvn,CorruptionRiskDashboardIndicatorsStatsController,22,22,11,22,/api/percentOfEligibleProjectsFlaggedByYear; /api/percentTotalProjectsEligibleByYear; /api/percentTotalProjectsFlaggedByYear
+ocvn,TenderPercentagesController,14,0,7,0,/api/avgTimeFromPlanToTenderPhase; /api/percentTendersAwardedWithTwoOrMoreTenderers; /api/percentTendersCancelled
+ocvn,TenderPercentagesExcelController,10,0,5,0,/api/ocds/cancelledFundingPercentageExcelChart; /api/ocds/numberCancelledFundingExcelChart; /api/ocds/numberTendersUsingEBidExcelChart
+ocvn,OcdsController,10,0,8,0,/api/ocds/package/all; /api/ocds/package/budgetProjectId/{projectId}; /api/ocds/package/ocid/{ocid}
+ocvn,AverageTenderAndAwardPeriodsController,8,0,4,0,/api/averageAwardPeriod; /api/averageTenderPeriod; /api/qualityAverageAwardPeriod
+ocvn,FundingByLocationController,8,0,4,0,/api/fundingByTenderDeliveryLocation; /api/plannedFundingByLocation; /api/qualityFundingByTenderDeliveryLocation
+ocvn,LocationInfowindowController,6,0,3,0,/api/awardsByLocation; /api/planningByLocation; /api/tendersByLocation
+ocvn,CostEffectivenessVisualsController,6,0,3,0,/api/costEffectivenessAwardAmount; /api/costEffectivenessTenderAmount; /api/costEffectivenessTenderAwardAmount
+ocvn,CountPlansTendersAwardsController,6,0,3,0,/api/countAwardsByYear; /api/countBidPlansByYear; /api/countTendersByYear
+ocvn,TenderPriceByTypeYearController,6,0,3,0,/api/tenderPriceByAllBidSelectionMethods; /api/tenderPriceByBidSelectionMethod; /api/tenderPriceByProcurementMethod
+ocvn,TopTenController,6,0,3,0,/api/topTenLargestAwards; /api/topTenLargestTenders; /api/topTenSuppliers
+ocvn,OrganizationSearchController,5,0,3,0,/api/ocds/organization/all; /api/ocds/organization/id/{id}; /api/ocds/organization/ids
+ocvn,FrequentTenderersController,4,0,2,0,/api/activeAwardsCount; /api/frequentTenderers
+ocvn,TendersAwardsValueIntervals,4,0,2,0,/api/awardValueInterval; /api/tenderValueInterval
+ocvn,TenderPriceExcelController,4,0,2,0,/api/ocds/bidSelectionExcelChart; /api/ocds/procurementMethodExcelChart
+ocvn,TotalCancelledTendersExcelController,4,0,2,0,/api/ocds/cancelledFundingExcelChart; /api/ocds/cancelledTendersByYearByRationaleExcelChart
+ocvn,TotalCancelledTendersByYearController,4,0,2,0,/api/totalCancelledTendersByYear; /api/totalCancelledTendersByYearByRationale
+ocvn,CitySearchController,3,0,2,0,/api/ocds/city/all; /api/ocds/city/search
+ocvn,LocationSearchController,3,0,2,0,/api/ocds/location/all; /api/ocds/location/search
+ocvn,OrgDepartmentSearchController,3,0,2,0,/api/ocds/orgDepartment/all; /api/ocds/orgDepartment/search
+ocvn,OrgGroupSearchController,3,0,2,0,/api/ocds/orgGroup/all; /api/ocds/orgGroup/search
+ocvn,BuyerSearchController,3,0,2,0,/api/ocds/organization/buyer/all; /api/ocds/organization/buyer/id/{id}
+ocvn,ProcuringEntitySearchController,3,0,2,0,/api/ocds/organization/procuringEntity/all; /api/ocds/organization/procuringEntity/id/{id}
+ocvn,SupplierSearchController,3,0,2,0,/api/ocds/organization/supplier/all; /api/ocds/organization/supplier/id/{id}
+ocvn,AverageNumberOfTenderersController,2,0,1,0,/api/averageNumberOfTenderers
+ocvn,CorruptionRiskDashboardTablesController,2,2,1,2,/api/corruptionRiskOverviewTable
+ocvn,FlagI002CrosstabController,2,2,1,2,/api/flags/i002/crosstab
+ocvn,FlagI002ReleaseSearchController,2,2,1,2,/api/flags/i002/releases
+ocvn,FlagI002StatsController,2,2,1,2,/api/flags/i002/stats
+ocvn,FlagI003CrosstabController,2,2,1,2,/api/flags/i003/crosstab
+ocvn,FlagI003ReleaseSearchController,2,2,1,2,/api/flags/i003/releases
+ocvn,FlagI003StatsController,2,2,1,2,/api/flags/i003/stats
+ocvn,FlagI004CrosstabController,2,2,1,2,/api/flags/i004/crosstab
+ocvn,FlagI004ReleaseSearchController,2,2,1,2,/api/flags/i004/releases
+ocvn,FlagI004StatsController,2,2,1,2,/api/flags/i004/stats
+ocvn,FlagI007CrosstabController,2,2,1,2,/api/flags/i007/crosstab
+ocvn,FlagI007ReleaseSearchController,2,2,1,2,/api/flags/i007/releases
+ocvn,FlagI007StatsController,2,2,1,2,/api/flags/i007/stats
+ocvn,FlagI019CrosstabController,2,2,1,2,/api/flags/i019/crosstab
+ocvn,FlagI019ReleaseSearchController,2,2,1,2,/api/flags/i019/releases
+ocvn,FlagI019StatsController,2,2,1,2,/api/flags/i019/stats
+ocvn,FlagI038CrosstabController,2,2,1,2,/api/flags/i038/crosstab
+ocvn,FlagI038ReleaseSearchController,2,2,1,2,/api/flags/i038/releases
+ocvn,FlagI038StatsController,2,2,1,2,/api/flags/i038/stats
+ocvn,FlagI077CrosstabController,2,2,1,2,/api/flags/i077/crosstab
+ocvn,FlagI077ReleaseSearchController,2,2,1,2,/api/flags/i077/releases
+ocvn,FlagI077StatsController,2,2,1,2,/api/flags/i077/stats
+ocvn,FlagI085CrosstabController,2,2,1,2,/api/flags/i085/crosstab
+ocvn,FlagI085ReleaseSearchController,2,2,1,2,/api/flags/i085/releases
+ocvn,FlagI085StatsController,2,2,1,2,/api/flags/i085/stats
+ocvn,FlagI171CrosstabController,2,2,1,2,/api/flags/i171/crosstab
+ocvn,FlagI171ReleaseSearchController,2,2,1,2,/api/flags/i171/releases
+ocvn,FlagI171StatsController,2,2,1,2,/api/flags/i171/stats
+ocvn,FlagI180CrosstabController,2,2,1,2,/api/flags/i180/crosstab
+ocvn,FlagI180ReleaseSearchController,2,2,1,2,/api/flags/i180/releases
+ocvn,FlagI180StatsController,2,2,1,2,/api/flags/i180/stats
+ocvn,IndicatorsTypesMappingController,2,2,1,0,/api/indicatorTypesMapping
+ocvn,AverageNumberOfTenderersExcelController,2,0,1,0,/api/ocds/averageNumberBidsExcelChart
+ocvn,AverageTenderAndAwardsExcelController,2,0,1,0,/api/ocds/bidTimelineExcelChart
+ocvn,CostEffectivenessExcelController,2,0,1,0,/api/ocds/costEffectivenessExcelChart
+ocvn,ExcelExportController,2,0,1,0,/api/ocds/excelExport
+ocvn,ProcurementActivityByYearController,2,0,1,0,/api/ocds/procurementActivityExcelChart
+ocvn,TendersByItemExcelController,2,0,1,0,/api/ocds/tendersByItemExcelChart
+ocvn,PercentageAwardsNarrowPublicationDates,2,0,1,0,/api/percentageAwardsNarrowPublicationDates
+ocvn,TendersByItemClassification,2,0,1,0,/api/tendersByItemClassification
+ocvn,FrequentSuppliersTimeIntervalController,1,0,1,0,/api/frequentSuppliersTimeInterval
+ocvn,BidSelectionMethodSearchController,1,0,1,0,/api/ocds/bidSelectionMethod/all
+ocvn,BidTypesSearchController,1,0,1,0,/api/ocds/bidType/all
+ocvn,ContrMethodSearchController,1,0,1,0,/api/ocds/contrMethod/all
+ocvn,ProcurementMethodSearchController,1,0,1,0,/api/ocds/procurementMethod/all
+ocvn,TendersAwardsYears,1,0,1,0,/api/tendersAwardsYears
+ocvn,TranslationController,1,0,1,0,/api/translations/{language}
+traccar,ReportResource,15,15,0,14,/devices/{id}; /geofences; /reports/combined
+traccar,ServerResource,7,7,3,0,/server; /server/cache; /server/file/{path}
+traccar,(không khớp controller) /commands,5,5,3,4,/commands; /commands/{id}
+traccar,(không khớp controller) /orders,5,5,3,4,/orders; /orders/{id}
+traccar,(không khớp controller) /groups,5,5,3,4,/groups; /groups/{id}
+traccar,PermissionsResource,5,5,4,0,/permissions; /permissions/bulk
+traccar,PositionResource,5,5,2,5,/positions; /positions/csv; /positions/gpx
+traccar,SessionResource,5,4,4,1,/session; /session/token; /session/token/revoke
+traccar,(không khớp controller) /notifications,5,5,3,4,/notifications; /notifications/{id}
+traccar,NotificationResource,5,5,3,1,/notifications/notificators; /notifications/send/{notificator}; /notifications/test
+traccar,(không khớp controller) /calendars,5,5,3,4,/calendars; /calendars/{id}
+traccar,(không khớp controller) /drivers,5,5,3,4,/drivers; /drivers/{id}
+traccar,(không khớp controller) /maintenance,5,5,3,4,/maintenance; /maintenance/{id}
+traccar,UserResource,4,2,3,2,/users; /users/totp; /users/{id}
+traccar,(không khớp controller) /geofences,4,4,3,3,/geofences; /geofences/{id}
+traccar,AttributeResource,4,4,4,3,/attributes/computed; /attributes/computed/test; /attributes/computed/{id}
+traccar,CommandResource,3,3,1,3,/commands/send; /commands/types
+traccar,DeviceResource,3,3,2,3,/devices; /devices/{id}/accumulators; /devices/{id}/image
+traccar,(không khớp controller) /devices,3,3,3,2,/devices; /devices/{id}
+traccar,ShareResource,2,2,2,0,/share/device; /share/group
+traccar,PasswordResource,2,0,2,0,/password/reset; /password/update
+traccar,(không khớp controller) /users,2,2,1,2,/users/{id}
+traccar,VideoStreamResource,2,2,0,2,/stream/{deviceId}/{channel}/live.m3u8; /stream/{deviceId}/{channel}/{index}.ts
+traccar,(không khớp controller) /attributes/computed,2,2,0,2,/attributes/computed; /attributes/computed/{id}
+traccar,AuditResource,1,1,0,0,/audit
+traccar,(không khớp controller) /positions/kml,1,1,0,1,/positions/kml
+traccar,EventResource,1,1,0,1,/events/{id}
+traccar,StatisticsResource,1,1,0,0,/statistics
