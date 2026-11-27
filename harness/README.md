@@ -1,0 +1,225 @@
+# DeepSeek Harness — benchmark interface
+
+Interface ban đầu để chạy task Web API → Lean bằng DeepSeek Harness chính thức.
+Runner không phụ thuộc nơi host model: 9router, server tự host và Modal cùng đi
+qua endpoint **OpenAI Chat Completions**. Model phải hỗ trợ tool calling.
+
+SDK và bundled runtime được khóa ở **0.2.2rc2**. Không cần cài Node hoặc `dsh`
+global. Phiên bản này đang là prerelease; nâng SDK/runtime phải chạy lại smoke test.
+
+## Cài đặt và kiểm tra
+
+Từ root repository, Python 3.10 trở lên:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r harness/requirements.txt
+python -m harness doctor
+```
+
+Lean 4.15.0/Lake cần có trong PATH khi muốn agent tự build/check code. Dry-run và
+smoke test SDK không cần Lean hoặc model thật.
+
+## Chuẩn bị một trajectory, không gọi model
+
+```bash
+python -m harness run \
+  --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
+  --dry-run
+```
+
+Cả năm task seed VAmPI T1–T5 đều export được. Đây là adapter export VAmPI ban đầu;
+khi thêm API khác cần khai báo cách resolve Lean imports/dependency của API đó.
+
+Một lần thử tạo một `run_id`, session, Harness home và workspace mới. Export chỉ
+lấy các trường public và input của task, dependency Lean bắc cầu, cùng dependency
+nguồn trong provenance. Không export trường `ground_truth`, reference proofs,
+fixtures, root `VampiFormal` module hoặc cache `.lake` của repo.
+
+Task T4 chỉ có V1 + property nên không nhận V2. T3/T5 có V2 nếu nó thuộc input
+được chỉ định của task. Prompt và từng input được ghi SHA-256 để đối chiếu.
+
+## Cấu hình endpoint và chạy
+
+```bash
+cp harness/config.example.yaml harness/config.yaml
+# Sửa model/base_url/context_window theo deployment thật.
+export WEBAPI_MODEL_API_KEY='your-key'
+python -m harness run \
+  --config harness/config.yaml \
+  --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
+  --attempts 3
+```
+
+| Deployment | `base_url` ví dụ | `model` |
+|---|---|---|
+| 9router | `http://localhost:20128/v1` | ID chính xác mà gateway phục vụ |
+| Self-hosted | `http://127.0.0.1:8000/v1` | ID được serving engine công bố |
+| Modal | `https://YOUR-APP.modal.run/v1` | ID được endpoint Modal phục vụ |
+
+Đặt key ở biến môi trường được `api_key_env` chỉ định, hoặc thêm
+`endpoint.api_key: 'your-key'` vào `harness/config.yaml` (đã được Git ignore).
+`api_key_env` luôn là tên biến, ví dụ `WEBAPI_MODEL_API_KEY`, không phải key thật.
+Nếu có `api_key`, loader nạp giá trị này vào biến môi trường của process, ghi đè
+giá trị cũ; key không được đưa vào Settings, manifest hoặc runtime patch.
+Không cần `export` khi dùng `api_key` trong YAML. Với server không yêu cầu
+auth, có thể dùng giá trị không bí mật, ví dụ `local-unused`; không bỏ biến này.
+Không tự thêm `/v1` trong runner: `base_url` phải đúng prefix của deployment.
+Không fallback sang model khác hoặc tự đổi endpoint.
+
+SDK dùng profile `sdk-minimal`, chèn plugin chính thức `dsh-llm-pi-ai`, tạo route
+`webapi-model` với protocol `openai-completions`. Route DeepSeek gốc bị tắt vì
+transport của nó dùng Messages. Profile tối thiểu không mount skill discovery;
+agent nhận skill qua interface của benchmark. Auto-compaction, session-title
+generation và LLM retry bị tắt để tránh các lần gọi model phụ không khai báo.
+
+## Interface skill
+
+| Điều kiện | Bản đầu hỗ trợ |
+|---|---|
+| `none` | Không inject skill; CLI từ chối `--skill` |
+| `static` | Inject các file instruction cố định, giữ thứ tự và snapshot/hash |
+| `skillnet` | Python adapter `SkillNetSkills(route)`; chưa nối SDK SkillNet/routing thực tế |
+
+```bash
+python -m harness run \
+  --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
+  --skill-mode static --skill /path/to/approved-skill/SKILL.md \
+  --dry-run
+```
+
+Static mode hiện chỉ inject nội dung instruction; chưa đóng gói script/resource
+của skill hoặc thực hiện retrieval. Corpus được người chạy chuẩn bị; runner
+chưa tự đánh giá contamination của nội dung skill.
+
+Repo có sẵn [skill Web API → Lean](../skills/webapi-lean-method/SKILL.md) áp dụng
+dependency modeling → contracts → state properties → prove/check/repair theo
+phạm vi từng task. Xem [hướng dẫn phương pháp](../docs/lean-method.md) để chạy,
+phân biệt phản ví dụ với proof failure và chọn hướng nâng cấp controller.
+
+```bash
+python -m harness run \
+  --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
+  --skill-mode static --skill skills/webapi-lean-method/SKILL.md \
+  --dry-run
+```
+
+`SkillProvider.select(public_task) -> list[Skill]` là interface chung. Có thể nối
+SkillNet bằng Python, sau khi adapter thực sự được triển khai:
+
+```python
+from pathlib import Path
+from harness.config import load_settings
+from harness.runner import DeepSeekRunner, prepare
+from harness.skills import SkillNetSkills
+
+# route_with_skillnet là adapter của experiment, trả list[harness.interfaces.Skill].
+# Adapter phải ghi nhận corpus/index snapshot, selection trace và routing cost.
+settings = load_settings(Path("harness/config.yaml"))
+provider = SkillNetSkills(route_with_skillnet)
+prepared = prepare(Path("benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json"), settings, provider)
+result = DeepSeekRunner().run(prepared, settings)
+```
+
+CLI `--skill-mode skillnet` từ chối chạy thay vì giả lập bằng static retrieval.
+Protocol thích nghi v1→v2, cập nhật skill và tính budget cho routing/adaptation
+chưa được triển khai trong bản interface này.
+
+## Budget và vòng lặp
+
+- `wall_seconds`: deadline cho **toàn bộ trajectory**, tính cả khởi động SDK.
+  Parent giám sát worker; khi timeout dừng process group trên POSIX và ghi
+  `timed_out`. Windows hiện chỉ dừng worker process.
+- `max_output_tokens`: cap output **mỗi lần gọi model**, truyền qua SDK. Đây
+  không phải cap tổng token input/output của trajectory; reasoning phụ thuộc
+  serving engine/model.
+- `--attempts`: tạo các trajectory độc lập với context mới, mỗi trajectory có
+  cùng budget. Tổng ngân sách có thể tăng theo số attempts.
+
+DeepSeek Harness quản lý native agent/tool loop. Agent được hướng dẫn dùng Lean
+diagnostics để sửa code. Chưa có bộ đếm repair `r`, aggregate token cap, LLM
+reviewer hay vòng evaluator–repair độc lập ở bên ngoài runtime.
+
+## Artifacts và aggregation
+
+### Pilot RQ1 có chấm độc lập
+
+```bash
+python -m harness.rq1 --config harness/config.yaml --attempts 1 --max-repairs 2
+```
+
+Pilot hiện chỉ chạy seed `T3_proof_bola_001` cho `none` và `static`; chưa chấm
+toàn bộ T1–T5 hoặc giả lập SkillNet. Mỗi attempt có session mới, budget wall-clock
+theo config và tối đa `r` lần sửa sau khi bộ chấm từ chối final submission.
+Các lần agent tự gọi Lean trong native tool loop không tính là outer repair.
+
+Mỗi submission được compile và audit trên bản public input sạch. Auditor kiểm
+tra dependency axioms và type của theorem phải definitionally equal với
+`PasswordOwnerOnly V2.handleUpdatePassword`, không chỉ kiểm tên declaration.
+Input bị agent sửa làm attempt không đạt. Evaluator không dùng reference proof.
+
+`results/raw_outputs/rq1/<experiment>/report.json` chứa ba metrics RQ1:
+task-level Pass@k quan sát được (`k = attempts`), Δ theo điểm phần trăm so với
+`none`, và trung bình outer repair của các attempt giải được. Với một seed,
+Pass@k chỉ nhận 0 hoặc 1 và không đại diện toàn benchmark. Không có bài giải
+được thì mean repair là `null`, không phải 0. Lỗi hạ tầng là `null`, không bị
+đánh đồng với model giải sai; hết budget của attempt đang chạy là thất bại.
+SkillNet và Δ không đủ dữ liệu cũng để `null`.
+
+Artifact mỗi run thêm `response-<round>.md`, `evaluations.json`, và
+`evaluation/round-<index>/` chứa input sạch/candidate/diagnostics. Đây là pilot
+chức năng; giới hạn OS isolation của runner bên dưới vẫn áp dụng.
+
+Mặc định: `results/raw_outputs/harness/run-<uuid>/` (Git ignore).
+
+| Artifact | Nội dung |
+|---|---|
+| `manifest.json` | Task/model/config, phiên bản SDK/runtime, git revision/dirty, input và skill hashes |
+| `workspace/` | Task public, input/dependency, cấu hình Lake, file agent tạo |
+| `prompt.md`, `skills/` | Prompt và instruction skill đã snapshot |
+| `runtime.patch.yaml` | Cấu hình runtime, endpoint và tên biến môi trường chứa key |
+| `events.jsonl` | Notification/event stream từ SDK, flush trong lúc chạy |
+| `worker.log` | Diagnostics runtime/worker |
+| `response.md` | Final response của agent |
+| `submission.lean` | Lean block cuối trong final response, nếu có |
+| `summary.json` | Execution status, wall time, event count, input bị sửa |
+| `dsh-home/` | Profile/session persistence riêng cho trajectory |
+
+Key không được serialize vào manifest/runtime patch/argv. Known key được che khỏi
+events, final response và worker diagnostics. Không commit run artifacts; chúng
+có thể chứa source/prompt/candidate.
+
+```bash
+python -m harness aggregate results/raw_outputs/harness
+```
+
+Aggregation hiện nhóm theo `model × skill_mode × task_type` và đếm trạng thái
+thực thi. `completed` nghĩa là runtime kết thúc bình thường, không có nghĩa giải
+đúng task. `solved` luôn là `null` cho đến khi có evaluator độc lập; chưa tính
+Pass@k/Δ/transfer từ dữ liệu này. File `submission.lean` chưa được tự động chấm.
+
+Workspace riêng là cơ chế đóng gói input, **chưa phải OS/container isolation**.
+Profile đặt `workspace-write`, nhưng bản đầu chưa ngăn mọi đường đọc filesystem,
+network, hoặc metaprogramming của candidate. Cần thêm isolation và evaluator
+trước thực nghiệm chính thức. Không đưa cả repo/reference answers vào container
+agent khi bổ sung bước đó.
+
+## Kiểm thử
+
+```bash
+python -m unittest discover -s harness/tests -v
+RUN_DSH_INTEGRATION=1 python -m unittest discover -s harness/tests -v
+```
+
+Integration test chạy **SDK và bundled runtime thật**, với HTTP endpoint giả lập
+trên localhost. Nó kiểm tra custom model ID, OpenAI request/output cap, native
+bash tool loop, artifacts và credential redaction; không gọi model bên ngoài.
+Code Lean trong test chỉ là fixture, không phải dataset hay kết quả benchmark.
+CI có job riêng chạy bộ test này.
+
+## Tài liệu upstream
+
+- [Python SDK](https://github.com/deepseek-ai/deepseek-harness/blob/master/python/sdk/README.md)
+- [Multi-provider adapter](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/llm/llm-pi-ai/README.md)
+- [Runtime wheel](https://github.com/deepseek-ai/deepseek-harness/blob/master/python/sdk-runtime/README.md)

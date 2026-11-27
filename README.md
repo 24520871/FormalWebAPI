@@ -5,6 +5,14 @@ Benchmarks are organized by API under `benchmarks/<api_id>/` and share **Lean 4.
 one Lake workspace, and a dependency lockfile at the repository root. See
 [BASELINE.md](BASELINE.md) for shared environment rules and how to add an API.
 
+## Agent harness interface
+
+[harness/README.md](harness/README.md) documents the initial DeepSeek Harness SDK
+runner, endpoint configuration for 9router/self-hosted/Modal, task export,
+independent trajectories, deadlines, and execution logs. It is separate from the
+older dataset-generation pipeline. A completed agent trajectory is not yet an
+independently evaluated benchmark solution.
+
 ## Self-verifiable benchmarks
 
 | Benchmark | Lean | Contents | Guide |
