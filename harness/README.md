@@ -4,6 +4,45 @@ Interface ban đầu để chạy task Web API → Lean bằng DeepSeek Harness 
 Runner không phụ thuộc nơi host model: 9router, server tự host và Modal cùng đi
 qua endpoint **OpenAI Chat Completions**. Model phải hỗ trợ tool calling.
 
+## ReAct thử nghiệm (tách khỏi SDK/RQ1)
+
+`python -m harness run` và `python -m harness.rq1` **vẫn dùng SDK như cũ**.
+Lệnh `agent` mới gọi trực tiếp OpenAI-compatible `/v1/chat/completions` và điều
+phối JSON `Think → Action → Observation`. Nó dùng input public được export
+riêng theo task; không tự chấm điểm chứng minh và **không** thay thế RQ1.
+Sau khi agent dừng, chấm các task VAmPI T1–T5 bằng
+`python -m harness.evaluate --run <run-dir>`; chi tiết từng gate và review
+ở [EVALUATION.md](EVALUATION.md).
+
+```bash
+cp harness/config.example.yaml harness/config.yaml
+# Chỉnh endpoint.base_url và endpoint.model trong config.yaml.
+# Riêng lệnh agent: có thể bỏ model nếu /v1/models trả đúng một model.
+export WEBAPI_MODEL_API_KEY='your-rotated-key'
+python -m harness agent \
+  --config harness/config.yaml \
+  --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
+  --max-steps 15
+```
+
+Tùy chọn `--request '...'`, `--skill-mode static --skill path/to/SKILL.md`,
+`--model MODEL_ID`, `--output-dir path`. Lệnh shell **luôn yêu cầu xác nhận
+[y/N]** trên terminal; không có terminal thì bị từ chối. `MAX_STEPS` mặc định
+15; mỗi lệnh có timeout 60 giây và toàn trajectory bị giới hạn bởi
+`budget.wall_seconds`. Các lần sửa JSON tối đa 2 lần/bước; mỗi call dùng
+temperature 0.1 và max_tokens 8192. Có thể set `endpoint.model: auto` cho
+`agent` nếu `/v1/models` chỉ công bố một model; SDK `run` vẫn cần ID tường minh.
+
+Kết quả lưu tại `results/raw_outputs/react/run-*/` (Git ignored):
+`workspace/`, `manifest.json` (controller version/model/settings), `summary.json`
+(`solved: null`) và `react-events.jsonl`. Các lượt ReAct **không** dùng làm
+Pass@k RQ1 hay so sánh trực tiếp với lượt SDK. Không chạy agent trên repo gốc:
+quy tắc đường dẫn chỉ áp dụng cho tool file; shell vẫn chạy trên host và có thể
+đọc ngoài workspace. Xác nhận lệnh **không phải sandbox**. Cần container riêng
+cho agent và evaluator trước khi chấm benchmark chính thức. Nếu
+`/home/seno/apik/chat.py` từng chứa key thực mặc định, hãy thu hồi/đổi key;
+ReAct không import file đó hoặc đọc key từ nó.
+
 SDK và bundled runtime được khóa ở **0.2.2rc2**. Không cần cài Node hoặc `dsh`
 global. Phiên bản này đang là prerelease; nâng SDK/runtime phải chạy lại smoke test.
 

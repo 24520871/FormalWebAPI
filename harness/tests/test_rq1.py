@@ -15,6 +15,7 @@ from harness.interfaces import Endpoint, Settings
 from harness.runner import prepare, write_json
 from harness.rq1 import AUDITOR, TASK, run_worker, score
 from harness.skills import NoSkills
+from harness.tasks import ROOT
 
 
 class ScoreTests(unittest.TestCase):
@@ -94,14 +95,16 @@ class ContractTests(unittest.TestCase):
         (self.directory / "Fixed.lean").write_text(
             "def Fixed.handler (n : Nat) : Nat := n\n"
             "def Fixed.property (f : Nat → Nat) : Prop := ∀ n, f n = n\n")
+        env = dict(os.environ, ELAN_TOOLCHAIN=(ROOT / "lean-toolchain").read_text().strip())
         result = subprocess.run(["lean", "-o", "Fixed.olean", "Fixed.lean"],
-                                cwd=self.directory, capture_output=True, text=True)
+                                cwd=self.directory, env=env, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def check(self, declaration, accepted):
         candidate = self.directory / "Candidate.lean"
         candidate.write_text("import Fixed\n" + declaration)
-        env = dict(os.environ, LEAN_PATH=str(self.directory))
+        env = dict(os.environ, LEAN_PATH=str(self.directory),
+                   ELAN_TOOLCHAIN=(ROOT / "lean-toolchain").read_text().strip())
         result = subprocess.run(["lean", "--run", str(AUDITOR), "--", str(candidate), "test-nonce",
                                  "Pilot.result", "--contract", "Pilot.result", "Fixed.property", "Fixed.handler"],
                                 cwd=self.directory, env=env, capture_output=True, text=True, timeout=30)
