@@ -1,0 +1,114 @@
+flowchart LR
+
+    %% ============================
+    %% DATASET & EXPERIMENT CONTROL
+    %% ============================
+    subgraph DATA["DATASET & EXPERIMENT CONTROL"]
+        direction LR
+        DS["🗄️ Benchmark Dataset<br/>T1–T5 · API Versions · Task Inputs"]
+        OR["📅 Benchmark Orchestrator<br/>Task Scheduler · Model Config<br/>Budget · Repetitions · Run IDs"]
+        DS --> OR
+    end
+
+    %% ============================
+    %% SKILL MANAGEMENT
+    %% ============================
+    subgraph SKILL["SKILL MANAGEMENT"]
+        direction LR
+
+        COR["📚 Approved Skill Corpus"]
+        ING["📄 Offline Skill Ingestion<br/>SkillNet Build · Contracts<br/>Ontology · Index · Versions"]
+        SP["🔗 Skill Provider Interface"]
+
+        C0["🚫 C0: No Skill"]
+        C1["🔎 C1: Static Skill Retrieval"]
+        C2["🧩 C2: SkillNet Retrieval"]
+
+        COR --> ING
+        COR --> C1
+        ING --> C2
+
+        SP --> C0
+        SP --> C1
+        SP --> C2
+    end
+
+    %% ============================
+    %% AGENT EXECUTION
+    %% ============================
+    subgraph AGENT["AGENT EXECUTION"]
+        direction LR
+
+        LLM["⚙️ OpenAI-compatible Model Endpoint<br/>9router · Self-hosted · Modal"]
+
+        AG["🤖 DeepSeek Harness SDK<br/>Agent Loop · Prompt · History<br/>Bash Tool · Trajectory"]
+
+        ENV["🖥️ Isolated Agent Sandbox<br/>API Repository · Lean 4 · Lake"]
+
+        LLM <--> AG
+        AG <--> ENV
+    end
+
+    %% ============================
+    %% VERIFICATION & SECURITY
+    %% ============================
+    subgraph VERIFY["VERIFICATION & SECURITY"]
+        direction LR
+
+        GT["🛡️ Private Ground Truth<br/>Reference Specs · Proofs · Tests"]
+
+        EV["⚖️ Independent Evaluator<br/>Proof Integrity · Semantics<br/>Counterexample Validation"]
+
+        AU["📊 Audit & Metrics<br/>Success · Cost · Leakage<br/>Reward Hacking · Transfer"]
+
+        GT --> EV
+        EV --> AU
+    end
+
+    %% ============================
+    %% OUTPUTS
+    %% ============================
+    subgraph OUTPUT["OUTPUTS"]
+        RES["🏆 Results & Leaderboard"]
+    end
+
+    %% ============================
+    %% CROSS-LAYER CONNECTIONS
+    %% ============================
+    OR --> SP
+    OR --> AG
+    OR --> AU
+
+    SP <--> AG
+
+    AG --> EV
+    AG --> AU
+    ENV --> EV
+
+    AU --> RES
+
+    %% ============================
+    %% NODE STYLES
+    %% ============================
+    classDef blue fill:#E8F3FF,stroke:#3B82F6,stroke-width:1.5px,color:#102A56
+    classDef green fill:#EAF8EC,stroke:#43A047,stroke-width:1.5px,color:#174D29
+    classDef orange fill:#FFF3E5,stroke:#E59A28,stroke-width:1.5px,color:#713D10
+    classDef agent fill:#D5E8FF,stroke:#2563EB,stroke-width:2.5px,color:#102A56
+    classDef output fill:#CCE7FF,stroke:#2563EB,stroke-width:2px,color:#102A56
+
+    class DS,OR,LLM,ENV blue
+    class COR,ING,SP,C0,C1,C2 green
+    class AG agent
+    class GT,EV,AU orange
+    class RES output
+
+    %% ============================
+    %% LAYER STYLES
+    %% ============================
+    style DATA fill:#E6F3FF,stroke:#83BCFF,stroke-width:1.5px,color:#102A56
+    style SKILL fill:#EAF8EE,stroke:#8DC8A5,stroke-width:1.5px,color:#164B2E
+    style AGENT fill:#E6F3FF,stroke:#83BCFF,stroke-width:1.5px,color:#102A56
+    style VERIFY fill:#FFF2DF,stroke:#F0B866,stroke-width:1.5px,color:#713D10
+    style OUTPUT fill:#E6F3FF,stroke:#83BCFF,stroke-width:1.5px,color:#102A56
+
+    linkStyle default stroke:#64748B,stroke-width:1.5px

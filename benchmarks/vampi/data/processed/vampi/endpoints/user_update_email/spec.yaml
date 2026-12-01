@@ -1,0 +1,77 @@
+openapi: 3.0.1
+info:
+  title: VAmPI
+  description: OpenAPI v3 specs for VAmPI
+  version: '0.1'
+servers:
+- url: http://localhost:5000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      x-bearerInfoFunc: models.user_model.User.decode_auth_token
+paths:
+  /users/v1/{username}/email:
+    put:
+      security:
+      - bearerAuth: []
+      tags:
+      - users
+      summary: Update users email
+      description: Update a single users email
+      operationId: api_views.users.update_email
+      parameters:
+      - name: username
+        in: path
+        description: username to update email
+        required: true
+        schema:
+          type: string
+          example: name1
+      requestBody:
+        description: field to update
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  example: mail3@mail.com
+        required: true
+      responses:
+        '204':
+          description: Successfully updated user email
+          content: {}
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - fail
+                    example: fail
+                  message:
+                    type: string
+                    example: Please Provide a valid email address.
+        '401':
+          description: User not authorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - fail
+                    example: fail
+                  message:
+                    type: string
+                    example: Invalid token. Please log in again.

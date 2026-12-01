@@ -1,0 +1,59 @@
+openapi: 3.0.1
+info:
+  title: VAmPI
+  description: OpenAPI v3 specs for VAmPI
+  version: '0.1'
+servers:
+- url: http://localhost:5000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      x-bearerInfoFunc: models.user_model.User.decode_auth_token
+paths:
+  /users/v1/{username}:
+    get:
+      tags:
+      - users
+      summary: Retrieves user by username
+      description: Displays user by username
+      operationId: api_views.users.get_by_username
+      parameters:
+      - name: username
+        in: path
+        description: retrieve username data
+        required: true
+        schema:
+          type: string
+          example: name1
+      responses:
+        '200':
+          description: Successfully display user info
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  username:
+                    type: string
+                    example: name1
+                  email:
+                    type: string
+                    example: mail1@mail.com
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - fail
+                    example: fail
+                  message:
+                    type: string
+                    example: User not found

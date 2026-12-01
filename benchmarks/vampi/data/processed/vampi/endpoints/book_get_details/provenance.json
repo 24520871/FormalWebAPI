@@ -1,0 +1,29 @@
+{
+  "endpoint": "book_get_details",
+  "upstream_commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+  "method": "GET",
+  "path": "/books/v1/{book_title}",
+  "source": "data/raw/vampi/VAmPI/api_views/books.py",
+  "function": "get_by_title",
+  "source_lines": [
+    45,
+    72
+  ],
+  "operation_id": "api_views.books.get_by_title",
+  "configuration": {
+    "vulnerable": 1,
+    "tokentimetolive": 60
+  },
+  "owasp_2023": [
+    "API1:2023"
+  ],
+  "dependencies": [
+    "data/raw/vampi/VAmPI/api_views/users.py",
+    "data/raw/vampi/VAmPI/api_views/json_schemas.py",
+    "data/raw/vampi/VAmPI/models/user_model.py",
+    "data/raw/vampi/VAmPI/models/books_model.py",
+    "data/raw/vampi/VAmPI/config.py",
+    "data/raw/vampi/VAmPI/app.py"
+  ],
+  "extraction_contract": "Exact function source plus original imports; dependency slice, not standalone Flask application."
+}

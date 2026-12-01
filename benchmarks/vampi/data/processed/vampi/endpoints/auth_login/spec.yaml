@@ -1,0 +1,71 @@
+openapi: 3.0.1
+info:
+  title: VAmPI
+  description: OpenAPI v3 specs for VAmPI
+  version: '0.1'
+servers:
+- url: http://localhost:5000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      x-bearerInfoFunc: models.user_model.User.decode_auth_token
+paths:
+  /users/v1/login:
+    post:
+      tags:
+      - users
+      summary: Login to VAmPI
+      description: Login to VAmPI
+      operationId: api_views.users.login_user
+      requestBody:
+        description: Username of the user
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: name1
+                password:
+                  type: string
+                  example: pass1
+        required: true
+      responses:
+        '200':
+          description: Sucessfully logged in user
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  auth_token:
+                    type: string
+                    example: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE2NzAxNjA2MTcsImlhdCI6MTY3MDE2MDU1Nywic3ViIjoiSm9obi5Eb2UifQ.n17N4AxTbL4_z65-NR46meoytauPDjImUxrLiUMSTQw
+                  message:
+                    type: string
+                    example: Successfully logged in.
+                  status:
+                    type: string
+                    enum:
+                    - success
+                    - fail
+                    example: success
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - fail
+                    example: fail
+                  message:
+                    type: string
+                    example: Password is not correct for the given username.

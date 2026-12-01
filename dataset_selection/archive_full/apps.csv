@@ -1,0 +1,69 @@
+﻿app,license,license_verified,license_evidence,loc,endpoints,auth,status,reason,endpoints_kept_tier2,endpoints_unclear_tier2,workflows_tier3,source_dir
+tiltaksgjennomforing,MIT,yes,jdk_17_maven/cs/rest/tiltaksgjennomforing/LICENSE.md,27316,79,yes,giữ,đạt tất cả tiêu chí,75,,4,jdk_17_maven/cs/rest/tiltaksgjennomforing
+person-controller,Apache-2.0,yes,jdk_21_maven/cs/rest/person-controller/LICENSE,1112,12,no,loại,không có authentication; LOC 1112 < 1500,,,,jdk_21_maven/cs/rest/person-controller
+tracking-system,Not known,no,,5947,67,yes,loại,license Not known / không rõ,,,,jdk_11_maven/cs/rest/tracking-system
+blogapi,AGPL,yes,jdk_8_maven/cs/rest/original/blogapi/LICENSE,4787,52,yes,cân nhắc,license copyleft AGPL,42,,13,jdk_8_maven/cs/rest/original/blogapi
+user-management,MIT,yes,jdk_8_maven/cs/rest/original/user-management/LICENSE,4274,21,no,loại,không có authentication,,,,jdk_8_maven/cs/rest/original/user-management
+youtube-mock,Not known,no,,3229,1,no,loại,license Not known / không rõ,,,,jdk_8_maven/cs/rest/original/youtube-mock
+familie-ba-sak,MIT,yes,jdk_17_maven/cs/rest/familie-ba-sak/LICENSE,143556,183,yes,chỉ lấy module,LOC 143556 > 40000: chỉ lấy module,164,14,6,jdk_17_maven/cs/rest/familie-ba-sak
+pay-publicapi,MIT,yes,jdk_11_maven/cs/rest/pay-publicapi/LICENSE,34576,16,yes,giữ,đạt tất cả tiêu chí,16,,8,jdk_11_maven/cs/rest/pay-publicapi
+session-service,Not known,no,,1471,8,no,loại,license Not known / không rõ,,,,jdk_8_maven/cs/rest/original/session-service
+bibliothek,MIT,yes,jdk_17_gradle/cs/rest/bibliothek/license.txt,2176,8,no,loại,không có authentication,,,,jdk_17_gradle/cs/rest/bibliothek
+reservations-api,Not known,no,,1853,7,yes,loại,license Not known / không rõ,,,,jdk_11_gradle/cs/rest/reservations-api
+catwatch,Apache-2.0,yes,jdk_8_maven/cs/rest/original/catwatch/LICENSE,9636,23,no,loại,không có authentication,,,,jdk_8_maven/cs/rest/original/catwatch
+cwa-verification,Apache-2.0,no,,3955,5,no,loại,"license chỉ theo README/CSV, không tìm thấy file LICENSE trong SUT; không có authentication; endpoint 5 < 7",,,,
+erc20-rest-service,Not known,no,,1378,13,no,loại,license Not known / không rõ,,,,jdk_8_gradle/cs/rest/erc20-rest-service
+features-service,Apache-2.0,no,,2275,18,no,loại,"license chỉ theo README/CSV, không tìm thấy file LICENSE trong SUT; không có authentication",,,,jdk_8_maven/cs/rest/original/features-service
+gestaohospital,Not known,no,,3506,20,no,loại,license Not known / không rõ,,,,jdk_8_maven/cs/rest-gui/gestaohospital
+http-patch-spring,MIT,yes,jdk_11_maven/cs/rest/http-patch-spring/LICENSE,1450,6,no,loại,không có authentication; endpoint 6 < 7; LOC 1450 < 1500,,,,jdk_11_maven/cs/rest/http-patch-spring
+languagetool,LGPL,yes,jdk_8_maven/cs/rest/original/languagetool/COPYING.txt,174781,2,no,loại,license copyleft LGPL; không có authentication; endpoint 2 < 7,,,,jdk_8_maven/cs/rest/original/languagetool
+ocvn,MIT,yes,jdk_8_maven/cs/rest-gui/ocvn/LICENSE,45521,258,yes,chỉ lấy module,LOC 45521 > 40000: chỉ lấy module,237,,,jdk_8_maven/cs/rest-gui/ocvn
+ohsome-api,AGPL,yes,jdk_17_maven/cs/rest/ohsome-api/LICENSE,14166,134,no,loại,license copyleft AGPL; không có authentication,,,,jdk_17_maven/cs/rest/ohsome-api
+proxyprint,Apache-2.0,yes,jdk_8_maven/cs/rest/original/proxyprint/LICENSE,8338,115,yes,giữ,đạt tất cả tiêu chí,67,,3,jdk_8_maven/cs/rest/original/proxyprint
+quartz-manager,Apache-2.0,yes,jdk_11_maven/cs/rest-gui/quartz-manager/LICENSE,5068,11,yes,giữ,đạt tất cả tiêu chí,11,,1,jdk_11_maven/cs/rest-gui/quartz-manager
+rest-ncs,Not known,no,,605,6,no,loại,app nhân tạo,,,,jdk_8_maven/cs/rest/artificial/ncs
+rest-news,LGPL,no,,857,7,no,loại,app nhân tạo,,,,jdk_8_maven/cs/rest/artificial/news
+rest-scs,Not known,no,,862,11,no,loại,app nhân tạo,,,,jdk_8_maven/cs/rest/artificial/scs
+restcountries,MPL,conflict,jdk_8_maven/cs/rest/original/restcountries/LICENSE,1977,22,no,loại,license copyleft AGPL; LICENSE file (AGPL) khác CSV (MPL); không có authentication,,,,jdk_8_maven/cs/rest/original/restcountries
+scout-api,MIT,no,,9736,49,yes,cân nhắc,"license chỉ theo README/CSV, không tìm thấy file LICENSE trong SUT",35,,9,jdk_8_maven/cs/rest/original/scout-api
+spring-actuator-demo,Not known,no,,117,2,yes,loại,license Not known / không rõ,,,,jdk_8_maven/cs/rest/original/spring-actuator-demo
+spring-batch-rest,Apache-2.0,yes,jdk_8_maven/cs/rest/original/spring-batch-rest/LICENSE,3668,5,no,loại,không có authentication; endpoint 5 < 7,,,,jdk_8_maven/cs/rest/original/spring-batch-rest
+spring-ecommerce,Not known,no,,2223,27,yes,loại,license Not known / không rõ,,,,jdk_8_maven/cs/rest/original/spring-ecommerce
+spring-rest-example,MIT,yes,jdk_17_maven/cs/rest/spring-rest-example/LICENSE,1426,9,no,loại,không có authentication; LOC 1426 < 1500,,,,jdk_17_maven/cs/rest/spring-rest-example
+swagger-petstore,Apache-2.0,yes,jdk_8_maven/cs/rest/original/swagger-petstore/LICENSE,1631,19,no,loại,không có authentication,,,,jdk_8_maven/cs/rest/original/swagger-petstore
+genome-nexus,MIT,yes,jdk_8_maven/cs/rest-gui/genome-nexus/LICENSE,30004,23,no,loại,không có authentication,,,,jdk_8_maven/cs/rest-gui/genome-nexus
+market,MIT,yes,jdk_11_maven/cs/rest-gui/market/LICENSE,9861,13,yes,giữ,đạt tất cả tiêu chí,11,2,,jdk_11_maven/cs/rest-gui/market
+microcks,Apache-2.0,yes,jdk_21_maven/cs/rest-gui/microcks/LICENSE,66186,88,yes,chỉ lấy module,LOC 66186 > 40000: chỉ lấy module,62,,5,jdk_21_maven/cs/rest-gui/microcks
+petclinic-graphql,Apache-2.0,no,,5212,15,no,loại,không phải REST (GraphQL),,,,
+patio-api,GPL,no,,18048,20,yes,loại,không phải REST (GraphQL),,,,
+timbuctoo,GPL,no,,107729,18,yes,loại,không phải REST (GraphQL),,,,
+graphql-ncs,Not known,no,,548,6,no,loại,không phải REST (GraphQL),,,,
+graphql-scs,Not known,no,,577,11,no,loại,không phải REST (GraphQL),,,,
+thrift-ncs,Not known,no,,585,6,no,loại,không phải REST (Thrift),,,,
+thrift-scs,Not known,no,,772,11,no,loại,không phải REST (Thrift),,,,
+grpc-ncs,Not known,no,,638,6,no,loại,không phải REST (gRPC),,,,
+grpc-scs,Not known,no,,894,11,no,loại,không phải REST (gRPC),,,,
+signal-registration,Not known,no,,13652,5,no,loại,không phải REST (gRPC),,,,
+webgoat,GPL,yes,jdk_21_maven/cs/rest-gui/webgoat/LICENSE.txt,27638,204,yes,cân nhắc,license copyleft GPL,196,,1,jdk_21_maven/cs/rest-gui/webgoat
+commafeed,Apache-2.0,yes,jdk_25_maven/cs/rest/commafeed/LICENSE,21287,44,yes,giữ,đạt tất cả tiêu chí,42,,,jdk_25_maven/cs/rest/commafeed
+jasper,MIT,yes,jdk_25_maven/cs/rest/jasper/LICENSE,46791,61,yes,chỉ lấy module,LOC 46791 > 40000: chỉ lấy module,60,,2,jdk_25_maven/cs/rest/jasper
+joinus,Not known,no,,7906,37,yes,loại,license Not known / không rõ,,,,jdk_21_maven/cs/rest/joinus
+redis-sample,Not known,no,,1006,4,no,loại,license Not known / không rõ,,,,jdk_21_maven/cs/rest/redis-sample
+adoptme,Not known,no,,6158,14,no,loại,license Not known / không rõ,,,,jdk_21_maven/cs/rest/adoptme
+arimaa,Not known,no,,9460,38,yes,loại,license Not known / không rõ,,,,jdk_21_maven/cs/rest/arimaa
+lovemining,Not known,no,,1793,18,yes,loại,license Not known / không rõ,,,,jdk_21_maven/cs/rest/lovemining
+digitalbanking,Not known,no,,2835,55,no,loại,license Not known / không rõ,,,,jdk_17_maven/cs/rest/digitalbanking
+komga,MIT,yes,jdk_17_gradle/cs/rest/komga/LICENSE,62303,174,yes,chỉ lấy module,LOC 62303 > 40000: chỉ lấy module,169,,19,jdk_17_gradle/cs/rest/komga
+testing-system,MIT,yes,jdk_21_maven/cs/rest/testing-system/LICENSE,3692,11,yes,giữ,đạt tất cả tiêu chí,11,,2,jdk_21_maven/cs/rest/testing-system
+gdpr-kv,Not known,no,,6399,7,no,loại,license Not known / không rõ,,,,jdk_21_gradle/cs/rest/gdpr-kv
+ind0,Proprietary,no,,17039,20,no,loại,không có mã nguồn công khai (proprietary),,,,
+ind1,Proprietary,no,,15240,53,no,loại,không có mã nguồn công khai (proprietary),,,,
+movies-xml,LGPL,yes,jdk_21_maven/cs/rest/movies-xml/LICENSE,2502,7,no,loại,license copyleft LGPL; không có authentication,,,,jdk_21_maven/cs/rest/movies-xml
+kafka-rest,Confluent,yes,jdk_17_maven/cs/rest/kafka-rest/LICENSE,81418,50,no,loại,license Confluent / không rõ,,,,jdk_17_maven/cs/rest/kafka-rest
+management-cassandra,Apache-2.0,yes,jdk_11_maven/cs/rest/management-cassandra/LICENSE.txt,35096,63,no,loại,không có authentication,,,,jdk_11_maven/cs/rest/management-cassandra
+petclinic-rest,Apache-2.0,yes,jdk_17_maven/cs/rest/petclinic-rest/LICENSE.txt,8675,43,no,loại,không có authentication,,,,jdk_17_maven/cs/rest/petclinic-rest
+traccar,Apache-2.0,yes,jdk_21_gradle/cs/rest/traccar/LICENSE.txt,141962,117,yes,chỉ lấy module,LOC 141962 > 40000: chỉ lấy module,112,,15,jdk_21_gradle/cs/rest/traccar
+flight-search-api,MIT,yes,jdk_21_maven/cs/rest/flight-search-api/LICENSE.md,14440,40,yes,giữ,đạt tất cả tiêu chí,15,,3,jdk_21_maven/cs/rest/flight-search-api
+notebook-manager,Not known,no,,826,5,no,loại,license Not known / không rõ,,,,jdk_8_maven/cs/rest/original/notebook-manager
+pn-paper-tracker,Eupl,conflict,jdk_21_maven/cs/rest/pn-paper-tracker/LICENSE,24197,8,no,loại,license copyleft AGPL; LICENSE file (AGPL) khác CSV (Eupl); không có authentication,,,,jdk_21_maven/cs/rest/pn-paper-tracker
+gravitee,Apache-2.0,yes,jdk_21_maven/cs/rest/gravitee/LICENSE.txt,886852,1007,yes,chỉ lấy module,LOC 886852 > 40000: chỉ lấy module,724,265,30,jdk_21_maven/cs/rest/gravitee

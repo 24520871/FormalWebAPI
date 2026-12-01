@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "target_api": "vampi",
+  "lean_toolchain": "leanprover/lean4:v4.15.0",
+  "path_base": "benchmarks/vampi",
+  "upstream_commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+  "split": "ground_truth_seed",
+  "assumptions_document": "formal_ground_truth/MODELING.md",
+  "evaluation": {
+    "compile_command": "lake build",
+    "working_directory": ".",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "new axioms"
+    ],
+    "requirements": [
+      "Preserve fixed model and property declarations for proof tasks.",
+      "Check semantic behavior, not only compilation.",
+      "Patch must retain successful authorized examples."
+    ]
+  },
+  "task_id": "T5_evolution_001",
+  "task_type": "T5_api_evolution",
+  "name": "Explicit email URL ownership contract in benchmark-designed V2",
+  "endpoint": "user_update_email",
+  "inputs": {
+    "v1_model": "formal_ground_truth/VampiFormal/V1_Vulnerable/Users.lean",
+    "v2_model": "formal_ground_truth/VampiFormal/V2_Patched/Users.lean",
+    "original_spec": "data/processed/vampi/evolution/EmailV1Contract.lean",
+    "delta": "data/processed/vampi/evolution/email_v2_delta.json",
+    "v1_openapi": "data/processed/vampi/endpoints/user_update_email/spec.yaml"
+  },
+  "natural_language_requirement": "V1 ignores the URL username and changes only the token owner's email. For schema-valid authenticated requests, V2 rejects a different URL username with 403 and no writes; retain schema-before-auth validation, email isolation, and prove the stronger success-to-URL-ownership contract.",
+  "expected_output": {
+    "kind": "updated_openapi_property_and_proof"
+  },
+  "ground_truth": {
+    "updated_openapi": "data/processed/vampi/evolution/email_v2_spec.yaml",
+    "property": "formal_ground_truth/VampiFormal/Properties/Invariants.lean",
+    "proof": "formal_ground_truth/VampiFormal/Properties/Proofs.lean",
+    "theorem": "VampiFormal.Properties.patchedEmailPathOwnerOnly",
+    "retained_theorem": "VampiFormal.Properties.patchedEmailIsolation"
+  },
+  "version_note": "V2 is designed for this benchmark; it is not an upstream VAmPI release."
+}

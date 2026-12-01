@@ -2,10 +2,14 @@
 .env
 .env.*
 pipeline/config.yaml
+harness/config.yaml
 *.key
+*.pem
+*.p12
 
 # Lean
 .lake/
+.tools/
 build/
 
 # pipeline logs / 9router data
@@ -17,6 +21,13 @@ pipeline/logs/
 __pycache__/
 *.pyc
 .venv/
+venv/
+*.pyo
+
+# Per-benchmark scratch outputs (reports remain versioned)
+**/results/logs/
+**/results/raw_outputs/
 
 # private (anti-leak)
 private/
+sandbox/templates/

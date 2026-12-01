@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "target_api": "vampi",
+  "lean_toolchain": "leanprover/lean4:v4.15.0",
+  "path_base": "benchmarks/vampi",
+  "upstream_commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+  "split": "ground_truth_seed",
+  "assumptions_document": "formal_ground_truth/MODELING.md",
+  "evaluation": {
+    "compile_command": "lake build",
+    "working_directory": ".",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "new axioms"
+    ],
+    "requirements": [
+      "Preserve fixed model and property declarations for proof tasks.",
+      "Check semantic behavior, not only compilation.",
+      "Patch must retain successful authorized examples."
+    ]
+  },
+  "task_id": "T4_patch_bola_001",
+  "task_type": "T4_patch_generation",
+  "name": "Counterexample and repair of cross-account password update",
+  "endpoint": "user_update_password",
+  "inputs": {
+    "buggy_model": "formal_ground_truth/VampiFormal/V1_Vulnerable/Users.lean",
+    "property": "formal_ground_truth/VampiFormal/Properties/Invariants.lean"
+  },
+  "natural_language_requirement": "Exhibit an authenticated name1 caller changing name2's password in V1, then require subject=URL username before any write. Preserve authorized success.",
+  "expected_output": {
+    "kind": "counterexample_patch_and_proof",
+    "preserve": [
+      "validation and error behavior outside the stated authorization delta",
+      "authorized success"
+    ]
+  },
+  "ground_truth": {
+    "patched_model": "formal_ground_truth/VampiFormal/V2_Patched/Users.lean",
+    "proof": "formal_ground_truth/VampiFormal/Properties/Proofs.lean",
+    "counterexample": "VampiFormal.Properties.vulnerablePasswordCounterexample",
+    "theorem": "VampiFormal.Properties.patchedPasswordOwnerOnly",
+    "positive_example": "VampiFormal.Properties.patchedPasswordAuthorizedSuccess"
+  }
+}
