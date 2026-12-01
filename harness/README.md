@@ -37,6 +37,11 @@ chạy `source harness/env.sh` trong mỗi Bash shell mới. PATH và `ELAN_HOME
 worker/agent kế thừa, kể cả khi compiler chạy trong workspace của trajectory.
 Cài toolchain chỉ cung cấp compiler; workspace của harness chưa phải sandbox OS.
 
+Để dựng executor Docker + gVisor có khóa phiên bản, xem
+[sandbox/README.md](../sandbox/README.md). Bộ này có setup host, image, offline
+smoke test và lệnh compile public task/candidate trong container riêng. CLI harness
+hiện chưa tự chuyển sang executor đó.
+
 ## Chuẩn bị một trajectory, không gọi model
 
 ```bash

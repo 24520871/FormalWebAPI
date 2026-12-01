@@ -13,6 +13,11 @@ independent trajectories, deadlines, and execution logs. It is separate from the
 older dataset-generation pipeline. A completed agent trajectory is not yet an
 independently evaluated benchmark solution.
 
+[sandbox/README.md](sandbox/README.md) provides the reproducible Docker + gVisor
+setup, locked toolchain image, offline smoke tests, and isolated command executor
+for exported public benchmark inputs. The agent harness does not yet select this
+executor automatically.
+
 ## Self-verifiable benchmarks
 
 | Benchmark | Lean | Contents | Guide |

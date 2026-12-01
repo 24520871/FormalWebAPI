@@ -30,3 +30,4 @@ venv/
 
 # private (anti-leak)
 private/
+sandbox/templates/
