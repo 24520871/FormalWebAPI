@@ -1,5 +1,5 @@
 {
- "facts_version": "facts/v3",
+ "facts_version": "facts/v4",
  "sample_id": "blogapi-AlbumController",
  "app": "blogapi",
  "controller_file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
@@ -8,7 +8,7 @@
   "base": "raw/blogapi-AlbumController/source",
   "index_root": "."
  },
- "generated_at": "2026-12-02T07:37:47+00:00",
+ "generated_at": "2026-12-02T08:05:01+00:00",
  "endpoints": [
   {
    "id": "GET /api/albums",
@@ -62,6 +62,8 @@
       ]
      }
     ],
+    "consumes": [],
+    "produces": [],
     "annotations": [
      "GetMapping"
     ]
@@ -152,6 +154,8 @@
       ]
      }
     ],
+    "consumes": [],
+    "produces": [],
     "annotations": [
      "PostMapping",
      "PreAuthorize(\"hasRole('USER')\")"
@@ -263,6 +267,8 @@
       ]
      }
     ],
+    "consumes": [],
+    "produces": [],
     "annotations": [
      "PutMapping",
      "PreAuthorize(\"hasRole('USER') or hasRole('ADMIN')\")"
@@ -363,6 +369,8 @@
       ]
      }
     ],
+    "consumes": [],
+    "produces": [],
     "annotations": [
      "DeleteMapping",
      "PreAuthorize(\"hasRole('USER') or hasRole('ADMIN')\")"
@@ -463,6 +471,8 @@
       ]
      }
     ],
+    "consumes": [],
+    "produces": [],
     "annotations": [
      "GetMapping"
     ]

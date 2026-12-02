@@ -222,10 +222,40 @@ cấu hình không có trong mẫu. Bước này cũng xác nhận hoặc sửa 
 - Ngữ cảnh vượt ngân sách token thì chia theo phương thức (`method_edges`). Nếu vẫn vượt thì đánh dấu
   `budget_exceeded`, không cắt ngầm.
 
-### P5. Sinh router (code)
-Từ mapping trong `facts.json`, sinh `step : State → Request → State × Response`:
-tách path param, gọi handler, áp mapping exception → status.
-Khi chưa có handler thật thì dùng stub trả 501, đánh dấu rõ là stub.
+### P5. Sinh router (code) — đã cài
+`pipeline/scripts/gen_router.py` đọc `facts.json` và sinh, trong namespace `WebApiBench.<ApiId>.Impl`:
+
+| File | Nội dung |
+|---|---|
+| `WebApiBench/<ApiId>/Impl/Router.lean` | bảng `routes : List (Route State)` và `step := Route.dispatch routes`; luôn sinh lại |
+| `WebApiBench/<ApiId>/Impl/Handlers.lean` | **stub**: mỗi handler trả 501, state giữ nguyên, có đánh dấu "STUB … NOT part of the dataset". Chỉ ghi khi file chưa có hoặc vẫn là stub; P4 sẽ thay bằng bản dịch |
+| `raw/<sample>/router.json` | **hợp đồng cho P4**: mỗi endpoint một handler, gồm tên Lean, chữ ký `State → Request → PathParams → State × Response`, route, `consumes`, vị trí trong code |
+
+- **Thứ tự route** theo kiểu Spring "cụ thể nhất thắng": ở vị trí khác nhau đầu tiên, segment cố định
+  đứng trước `{biến}`; route có `consumes` đứng trước route nhận mọi media type. `dispatch` lấy route khớp đầu tiên.
+- Path của route lấy theo OpenAPI nếu endpoint đến từ `dataset_selection` (trace và Spec dùng path này),
+  nếu không thì lấy path trong code. Khi hai path lệch nhau thì có cảnh báo.
+- `@RequestMapping` không có `method` → đăng ký cho GET/POST/PUT/PATCH/DELETE.
+- Tên handler là tên phương thức Java; overload được tách bằng hậu tố (`updateContact_patch`, `updateContact_patch2`).
+- **Kiểm định tuyến** (`--build`): với mỗi route, sinh một request cụ thể và kiểm rằng `dispatch` đưa nó đến
+  đúng route đó. Bước này bắt được lỗi thật ở `http-patch-spring`: có hai `PATCH /contacts/{id}` mà Spring
+  phân biệt bằng `Content-Type`. Vì vậy đã thêm `consumes`:
+  - `Route.consumes`, `Request.contentType`, và 415 khi path và method khớp nhưng media type không khớp
+    (mặc định của Spring);
+  - P1 trích `consumes`/`produces` từ `@XxxMapping`/`@Consumes`/`@Produces`, và tra ra giá trị thật của hằng
+    (bảng hằng `MediaType` của Spring/JAX-RS, rồi đến hằng của app như `PatchMediaType.APPLICATION_JSON_PATCH_VALUE`).
+- Mapping exception → status **không** nằm trong router: exception là nhánh của `inductive` kết quả trong
+  handler (quy ước 5.1(3), (7)), còn `@ControllerAdvice` được đưa vào P3.
+
+Đã thử trên 9 mẫu (3 mẫu trong repo và 6 module thử): build và kiểm định tuyến đều qua.
+
+**Thứ tự chạy lại:** `package.py --force` (P0) xóa và tạo lại `raw/<sample>/`, nên sau đó phải chạy lại
+`gen_types.py` (P2) và `gen_router.py` (P5).
+
+Chạy:
+```
+python pipeline/scripts/gen_router.py --raw blogapi-AlbumController --build
+```
 
 ### P6–P7. Kiểm máy và metadata (code)
 - `lake build` toàn module; grep chặn `sorry`/`axiom`/`partial`/`unsafe`/`panic!`;
@@ -266,9 +296,9 @@ inductive GetProjectResult where
 | File | Nội dung |
 |---|---|
 | `Json.lean` | `JVal`: null/bool/num/str/arr/obj, trong đó object là danh sách cặp khóa/giá trị. `DecidableEq` viết tay (Lean 4.15 không tự sinh được cho kiểu lồng). Có `field?`, `fieldStr?`, `fieldInt?`, `setField`, `removeField` |
-| `Request.lean`, `Response.lean` | `Method`; `Request` gồm method, path (không có query), query, headers, token, `body : Option JVal`; `Response` gồm status, `body : Option JVal`, headers; `Response.empty`, `Response.json` |
+| `Request.lean`, `Response.lean` | `Method`; `Request` gồm method, path (không có query), query, headers, token, `contentType`, `body : Option JVal`; `Response` gồm status, `body : Option JVal`, headers; `Response.empty`, `Response.json` |
 | `Status.lean` | hằng số status code đặt tên; `isSuccess`, `isClientError`… |
-| `Route.lean` | `matchPath` khớp template `/api/project/{code}` (bỏ qua `{x:regex}`); `Route σ`; `Route.dispatch routes`: route khớp đầu tiên xử lý; path khớp nhưng sai method → 405; không khớp → 404; state giữ nguyên. **`step` của mọi Impl có dạng này** (P5 sinh bảng route) |
+| `Route.lean` | `matchPath` khớp template `/api/project/{code}` (bỏ qua `{x:regex}`); `Route σ` (có `consumes`); `Route.dispatch routes`: route khớp đầu tiên (method, path, media type) xử lý; khớp method và path nhưng sai media type → 415; path khớp nhưng sai method → 405; không khớp → 404; state giữ nguyên. **`step` của mọi Impl có dạng này** (P5 sinh bảng route) |
 | `Table.lean` | `Table α` = các row + `nextId`; `HasKey`, `AutoId`; `findByKey?`, `findBy`, `findFirstBy?`, `existsBy`, `countBy`, `upsert`, `update`, `insertAuto`, `save` (kiểu JPA: key 0 thì thêm mới với id sinh ra), `deleteBy`, `deleteByKey`, `modifyBy`, `clear`. Không gắn riêng với ORM nào |
 | `Auth.lean` | `Principal {id, name, roles}`, `hasRole` (khớp cả dạng có tiền tố `ROLE_`), `Sessions` (login/logout), `authenticate` |
 | `Oracle.lean` | `now`, dãy `randoms`, dãy `uuids`; `nextRandom`, `nextBelow`, `nextUuid`, `tick` |
@@ -329,7 +359,8 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | P0 đóng gói mẫu (`package.py`), mẫu thử `raw/blogapi-AlbumController` | code | ✅ |
 | Hạ tầng `Common/` (mục 5.2) | Claude | ✅ |
 | P2 `Types.lean` (`gen_types.py`), 3 mẫu thử trong `WebApiBench/` | code | ✅ |
-| P5 router, P6 kiểm máy | code | ⬜ |
+| P5 router (`gen_router.py`), stub handler cho 3 mẫu | code | ✅ |
+| P6 kiểm máy | code | ⬜ |
 | Prompt P3 (`hidden_behavior.md`), P4 (`impl_translator/v2`) + `--dry-run` | prompt + code | ⬜ |
 | P7 metadata, nối vào `convert.py` (cờ `--offline`) | code | ⬜ |
 | Chạy mốc v1 trên 3 mẫu; chạy thật P3–P4; so sánh v2 với mốc | cần 9router | ⏸ |
@@ -337,7 +368,7 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | Kiểm thử đối chiếu (`traces.json`), test mutant | để sau tuần này | ⏸ |
 | Hỗ trợ stack ngoài Java/Kotlin: P1 cắm được, backend `llm` (mục 10) | LLM + code | ⏸ để sau |
 
-Thứ tự dự kiến: P5/P6 → prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
+Thứ tự dự kiến: P6 → prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
 
 So sánh v2 với mốc v1 trên cùng 3 mẫu theo: tỷ lệ build qua, số vòng sửa, token, và kết quả người đọc.
 

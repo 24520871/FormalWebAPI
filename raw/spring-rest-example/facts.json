@@ -1,5 +1,5 @@
 {
- "facts_version": "facts/v3",
+ "facts_version": "facts/v4",
  "sample_id": "spring-rest-example",
  "app": "spring-rest-example",
  "controller_file": "java/com/sw/project/controller/ProblemController.java",
@@ -8,7 +8,7 @@
   "base": "raw/spring-rest-example/source",
   "index_root": "."
  },
- "generated_at": "2026-12-02T07:37:45+00:00",
+ "generated_at": "2026-12-02T08:05:00+00:00",
  "endpoints": [
   {
    "id": "GET /api/problem/{code}",
@@ -50,6 +50,10 @@
        "PathVariable"
       ]
      }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json"
     ],
     "annotations": [
      "RequestMapping"
@@ -122,6 +126,10 @@
       ]
      }
     ],
+    "consumes": [
+     "application/json"
+    ],
+    "produces": [],
     "annotations": [
      "RequestMapping"
     ]
@@ -186,6 +194,8 @@
       ]
      }
     ],
+    "consumes": [],
+    "produces": [],
     "annotations": [
      "RequestMapping"
     ]
@@ -242,6 +252,8 @@
       ]
      }
     ],
+    "consumes": [],
+    "produces": [],
     "annotations": [
      "RequestMapping"
     ]
@@ -302,6 +314,11 @@
       ]
      }
     ],
+    "consumes": [],
+    "produces": [
+     "application/json",
+     "application/xml"
+    ],
     "annotations": [
      "RequestMapping"
     ]
@@ -360,6 +377,12 @@
       ]
      }
     ],
+    "consumes": [
+     "application/json"
+    ],
+    "produces": [
+     "application/json"
+    ],
     "annotations": [
      "RequestMapping"
     ]
@@ -413,6 +436,8 @@
       ]
      }
     ],
+    "consumes": [],
+    "produces": [],
     "annotations": [
      "RequestMapping"
     ]
@@ -480,6 +505,12 @@
       ]
      }
     ],
+    "consumes": [
+     "application/json"
+    ],
+    "produces": [
+     "application/json"
+    ],
     "annotations": [
      "RequestMapping"
     ]
@@ -544,6 +575,10 @@
        "RequestBody"
       ]
      }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json"
     ],
     "annotations": [
      "RequestMapping"

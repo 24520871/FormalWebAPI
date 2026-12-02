@@ -13,14 +13,17 @@ inductive Method where
 * `query` and `headers` are lists in the order received; header names are lower-case.
 * `token` is the credential the server authenticates with (bearer token, session id or cookie value),
   already extracted from the headers. `Auth.lean` maps it to a principal.
+* `contentType` is the media type of the body, lower-case and without parameters
+  (`application/json`, not `application/json; charset=UTF-8`). Routes may require one (`Route.consumes`).
 * `body` is the parsed JSON body, if any. -/
 structure Request where
-  method  : Method
-  path    : String
-  query   : List (String × String) := []
-  headers : List (String × String) := []
-  token   : Option String := none
-  body    : Option JVal := none
+  method      : Method
+  path        : String
+  query       : List (String × String) := []
+  headers     : List (String × String) := []
+  token       : Option String := none
+  contentType : Option String := none
+  body        : Option JVal := none
   deriving DecidableEq, Repr, Inhabited
 
 namespace Request

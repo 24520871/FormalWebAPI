@@ -105,9 +105,14 @@ def postRow (s : Db) (r : Request) (_ : PathParams) : Db × Response :=
     let (rows, row) := s.rows.insertAuto ⟨0, p.id, t⟩
     ({ s with rows }, Response.json Status.created (.obj [("id", .int row.id)]))
 
+def patchJson (s : Db) (_ : Request) (_ : PathParams) : Db × Response := (s, Response.empty 291)
+def patchMerge (s : Db) (_ : Request) (_ : PathParams) : Db × Response := (s, Response.empty 292)
+
 def routes : List (Route Db) :=
   [{ method := .get, path := "/rows/{id}", handler := getRow },
-   { method := .post, path := "/rows", handler := postRow }]
+   { method := .post, path := "/rows", handler := postRow },
+   { method := .patch, path := "/rows/{id}", consumes := ["application/json-patch+json"], handler := patchJson },
+   { method := .patch, path := "/rows/{id}", consumes := ["application/merge-patch+json"], handler := patchMerge }]
 
 def step : Db → Request → Db × Response := Route.dispatch routes
 
@@ -115,6 +120,11 @@ def step : Db → Request → Db × Response := Route.dispatch routes
 example : (step {} { method := .delete, path := "/rows/1" }).2.status = 405 := by decide
 example : (step {} { method := .get, path := "/nope" }).2.status = 404 := by decide
 example : (step {} { method := .post, path := "/rows", body := some (.obj []) }).2.status = 401 := by decide
+-- same method and path, chosen by media type (Spring `consumes`); no match -> 415
+example : (step {} { method := .patch, path := "/rows/1", contentType := some "application/json-patch+json" }).2.status = 291 := by decide
+example : (step {} { method := .patch, path := "/rows/1", contentType := some "application/merge-patch+json" }).2.status = 292 := by decide
+example : (step {} { method := .patch, path := "/rows/1", contentType := some "text/plain" }).2.status = 415 := by decide
+example : (step {} { method := .patch, path := "/rows/1" }).2.status = 415 := by decide
 
 #eval do
   let s0 : Db := {}

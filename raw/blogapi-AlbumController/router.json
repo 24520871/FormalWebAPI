@@ -1,0 +1,139 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "BlogapiAlbumController",
+ "namespace": "WebApiBench.BlogapiAlbumController.Impl",
+ "handlers_module": "WebApiBench.BlogapiAlbumController.Impl.Handlers",
+ "router_module": "WebApiBench.BlogapiAlbumController.Impl.Router",
+ "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /api/albums",
+   "lean": "getAllAlbums",
+   "java_method": "getAllAlbums",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/api/albums",
+   "consumes": [],
+   "code_path": "/api/albums",
+   "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "lines": [
+    47,
+    54
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "POST /api/albums",
+   "lean": "addAlbum",
+   "java_method": "addAlbum",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/api/albums",
+   "consumes": [],
+   "code_path": "/api/albums",
+   "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "lines": [
+    56,
+    60
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "PUT /api/albums/{id}",
+   "lean": "updateAlbum",
+   "java_method": "updateAlbum",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/api/albums/{id}",
+   "consumes": [],
+   "code_path": "/api/albums/{id}",
+   "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "lines": [
+    67,
+    72
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "DELETE /api/albums/{id}",
+   "lean": "deleteAlbum",
+   "java_method": "deleteAlbum",
+   "verbs": [
+    "DELETE"
+   ],
+   "path": "/api/albums/{id}",
+   "consumes": [],
+   "code_path": "/api/albums/{id}",
+   "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "lines": [
+    74,
+    78
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "GET /api/albums/{id}/photos",
+   "lean": "getAllPhotosByAlbum",
+   "java_method": "getAllPhotosByAlbum",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/api/albums/{id}/photos",
+   "consumes": [],
+   "code_path": "/api/albums/{id}/photos",
+   "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "lines": [
+    80,
+    88
+   ],
+   "params": [
+    "id"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/api/albums",
+   "consumes": [],
+   "handler": "getAllAlbums",
+   "endpoint": "GET /api/albums"
+  },
+  {
+   "verb": "POST",
+   "path": "/api/albums",
+   "consumes": [],
+   "handler": "addAlbum",
+   "endpoint": "POST /api/albums"
+  },
+  {
+   "verb": "PUT",
+   "path": "/api/albums/{id}",
+   "consumes": [],
+   "handler": "updateAlbum",
+   "endpoint": "PUT /api/albums/{id}"
+  },
+  {
+   "verb": "DELETE",
+   "path": "/api/albums/{id}",
+   "consumes": [],
+   "handler": "deleteAlbum",
+   "endpoint": "DELETE /api/albums/{id}"
+  },
+  {
+   "verb": "GET",
+   "path": "/api/albums/{id}/photos",
+   "consumes": [],
+   "handler": "getAllPhotosByAlbum",
+   "endpoint": "GET /api/albums/{id}/photos"
+  }
+ ],
+ "warnings": []
+}

@@ -14,11 +14,13 @@ abbrev PathParams := List (String × String)
 
 def PathParams.get? (ps : PathParams) (k : String) : Option String := (ps.find? (·.1 == k)).map (·.2)
 
-/-- One route of an API whose state has type `σ`. -/
+/-- One route of an API whose state has type `σ`. `consumes` lists the accepted request media types
+    (Spring `consumes`, JAX-RS `@Consumes`); empty = any. -/
 structure Route (σ : Type) where
-  method  : Method
-  path    : String
-  handler : σ → Request → PathParams → σ × Response
+  method   : Method
+  path     : String
+  consumes : List String := []
+  handler  : σ → Request → PathParams → σ × Response
 
 namespace Route
 
@@ -67,15 +69,25 @@ def parseQuery (q : String) : List (String × String) :=
     | k :: v => (k, "=".intercalate v)
     | [] => ("", "")
 
-/-- Dispatch a request: the first route whose method and template match handles it.
-    If some template matches the path but none with this method: `405` (Spring's default);
-    if no template matches: `404`. The state is unchanged in both error cases. -/
+/-- Does a route accept the request's media type? (no `consumes` = any; otherwise exact match) -/
+def accepts {σ : Type} (rt : Route σ) (r : Request) : Bool :=
+  rt.consumes.isEmpty || match r.contentType with
+    | some ct => rt.consumes.contains ct
+    | none => false
+
+/-- Dispatch a request, with Spring's defaults for the error cases (state unchanged in all of them):
+    the first route whose method, template and media type match handles it;
+    method and template match but no media type does: `415`;
+    the template matches but no route has this method: `405`;
+    no template matches: `404`. -/
 def dispatch {σ : Type} (routes : List (Route σ)) (s : σ) (r : Request) : σ × Response :=
   match routes.findSome? (fun rt =>
-      if rt.method = r.method then (matchPath rt.path r.path).map (rt, ·) else none) with
+      if rt.method = r.method && accepts rt r then (matchPath rt.path r.path).map (rt, ·) else none) with
   | some (rt, ps) => rt.handler s r ps
   | none =>
-    if routes.any (fun rt => (matchPath rt.path r.path).isSome) then (s, Response.empty Status.methodNotAllowed)
+    if routes.any (fun rt => rt.method = r.method && (matchPath rt.path r.path).isSome) then
+      (s, Response.empty Status.unsupportedMediaType)
+    else if routes.any (fun rt => (matchPath rt.path r.path).isSome) then (s, Response.empty Status.methodNotAllowed)
     else (s, Response.empty Status.notFound)
 
 end Route

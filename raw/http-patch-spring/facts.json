@@ -1,5 +1,5 @@
 {
- "facts_version": "facts/v3",
+ "facts_version": "facts/v4",
  "sample_id": "http-patch-spring",
  "app": "http-patch-spring",
  "controller_file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
@@ -8,7 +8,7 @@
   "base": "raw/http-patch-spring/source",
   "index_root": "."
  },
- "generated_at": "2026-12-02T07:37:46+00:00",
+ "generated_at": "2026-12-02T08:04:59+00:00",
  "endpoints": [
   {
    "id": "POST /contacts",
@@ -53,6 +53,10 @@
       ]
      }
     ],
+    "consumes": [
+     "application/json"
+    ],
+    "produces": [],
     "annotations": [
      "PostMapping"
     ]
@@ -110,6 +114,10 @@
     "verb": "GET",
     "path": "/contacts",
     "params": [],
+    "consumes": [],
+    "produces": [
+     "application/json"
+    ],
     "annotations": [
      "GetMapping"
     ]
@@ -168,6 +176,10 @@
        "PathVariable"
       ]
      }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json"
     ],
     "annotations": [
      "GetMapping"
@@ -237,6 +249,10 @@
       ]
      }
     ],
+    "consumes": [
+     "application/json"
+    ],
+    "produces": [],
     "annotations": [
      "PutMapping"
     ]
@@ -309,6 +325,10 @@
       ]
      }
     ],
+    "consumes": [
+     "application/json-patch+json"
+    ],
+    "produces": [],
     "annotations": [
      "PatchMapping"
     ]
@@ -381,6 +401,10 @@
       ]
      }
     ],
+    "consumes": [
+     "application/merge-patch+json"
+    ],
+    "produces": [],
     "annotations": [
      "PatchMapping"
     ]
@@ -437,6 +461,8 @@
       ]
      }
     ],
+    "consumes": [],
+    "produces": [],
     "annotations": [
      "DeleteMapping"
     ]

@@ -35,7 +35,7 @@ import jslice as J                     # noqa: E402
 from jslice import F                   # noqa: E402
 import scan_sources                    # noqa: E402  (controller mapping scanner, dataset_selection)
 
-FACTS_VERSION = "facts/v3"
+FACTS_VERSION = "facts/v4"
 DS = ROOT / "dataset_selection"
 
 # ---------------------------------------------------------------- small helpers
@@ -469,6 +469,50 @@ def parse_params(params: str) -> list[dict]:
     return out
 
 
+MEDIA_CONST = {   # Spring org.springframework.http.MediaType / JAX-RS javax.ws.rs.core.MediaType
+    "APPLICATION_JSON": "application/json", "APPLICATION_JSON_UTF8": "application/json",
+    "APPLICATION_XML": "application/xml", "TEXT_XML": "text/xml", "TEXT_PLAIN": "text/plain", "TEXT_HTML": "text/html",
+    "APPLICATION_FORM_URLENCODED": "application/x-www-form-urlencoded", "MULTIPART_FORM_DATA": "multipart/form-data",
+    "APPLICATION_OCTET_STREAM": "application/octet-stream", "APPLICATION_PDF": "application/pdf",
+    "APPLICATION_PROBLEM_JSON": "application/problem+json", "APPLICATION_JSON_PATCH_JSON": "application/json-patch+json",
+    "APPLICATION_MERGE_PATCH_JSON": "application/merge-patch+json", "APPLICATION_NDJSON": "application/x-ndjson",
+    "TEXT_EVENT_STREAM": "text/event-stream", "WILDCARD": "*/*", "ALL": "*/*"}
+
+
+def media_types(text: str, attr: str, jaxrs: str, ctx, from_rp: str) -> tuple[list[str] | None, list[str]]:
+    """Media types of `<attr> = ...` (Spring) or `@<jaxrs>(...)` (JAX-RS) in annotation text.
+    Constants are resolved (framework tables, then `NAME = "..."` in the app). `None` = not declared;
+    `[]` = declared as any (`*/*`). Second value: tokens that could not be resolved."""
+    m = re.search(r'\b' + attr + r'\s*=\s*(\{[^}]*\}|"[^"]*"|[\w.]+)', text) or \
+        re.search(r'@' + jaxrs + r'\s*\(\s*(\{[^}]*\}|"[^"]*"|[\w.]+)', text)
+    if not m:
+        return None, []
+    out, unresolved = [], []
+    for tok in re.findall(r'"([^"]*)"|([\w.]+)', m.group(1)):
+        lit, const = tok
+        if lit:
+            out.append(lit)
+            continue
+        name = const.split(".")[-1]
+        base = re.sub(r'_VALUE$', '', name)
+        if base in MEDIA_CONST:
+            out.append(MEDIA_CONST[base])
+            continue
+        owner = const.split(".")[-2] if "." in const else None
+        val = None
+        for rp in (ctx[0].get(owner, []) if owner else []) + [from_rp]:
+            vm = re.search(r'\b' + re.escape(name) + r'\s*=\s*"([^"]+)"', F.get(rp).nocomment)
+            if vm:
+                val = vm.group(1)
+                break
+        if val:
+            out.append(val)
+        else:
+            unresolved.append(const)
+    out = sorted({re.split(r'\s*;', v)[0].strip().lower() for v in out})
+    return ([] if "*/*" in out else out), unresolved
+
+
 def mappings_of(rp: str) -> list[dict]:
     """HTTP mappings of a controller file (scan_sources), minus those inside comments:
     scan_sources reads raw text, so a commented-out handler would otherwise count as an endpoint."""
@@ -772,7 +816,16 @@ def build(args) -> dict:
               "slice": {"files": J.fmt_ranges(sl), "loc": sl.loc(), "capped": sl.capped},
               "hard_reasons": J.detect_hard(raw_t, cln_t)}
         if mp:
+            consumes, unres = media_types(mp["annotations"], "consumes", "Consumes", ctx, rp)
+            if consumes is None:                                  # class-level @RequestMapping / @Consumes
+                consumes, unres = media_types(mp.get("cls_ann", ""), "consumes", "Consumes", ctx, rp)
+            produces, unres_p = media_types(mp["annotations"], "produces", "Produces", ctx, rp)
+            if produces is None:
+                produces, unres_p = media_types(mp.get("cls_ann", ""), "produces", "Produces", ctx, rp)
+            for u in unres + unres_p:
+                warnings.append(f"{mp['verb']} {mp['path']}: media type constant {u} not resolved")
             ep["mapping"] = {"verb": mp["verb"], "path": mp["path"], "params": parse_params(mp["params"]),
+                             "consumes": consumes or [], "produces": produces or [],
                              "annotations": [a["name"] + (f'({a["args"]})' if a["name"] in ('PreAuthorize', 'Secured', 'RolesAllowed', 'ResponseStatus') else '')
                                              for a in ann_list(mp["annotations"]) if a["name"] not in ('Operation', 'ApiOperation', 'ApiResponses', 'ApiResponse')]}
         if row:

@@ -132,5 +132,5 @@
   "owning @ManyToOne/@OneToOne relations are foreign keys `<field>Id` (or `<field><Column>` when @JoinColumn(referencedColumnName) names another column); inverse sides (mappedBy) are omitted"
  ],
  "types_version": "types/v1",
- "facts_sha256": "934dbf0eca313efa6f06e2b583310da1d4b6d380fe1728147f2f2c27ebf9fc14"
+ "facts_sha256": "33a46d94217b40f5ed3e04c3063a797f6049ec61b7bc10694250c07e7b24de31"
 }
