@@ -257,12 +257,37 @@ Chạy:
 python pipeline/scripts/gen_router.py --raw blogapi-AlbumController --build
 ```
 
-### P6–P7. Kiểm máy và metadata (code)
-- `lake build` toàn module; grep chặn `sorry`/`axiom`/`partial`/`unsafe`/`panic!`;
-  `#eval step` trên vài request lấy từ ví dụ trong OpenAPI.
-- Kiểm thử đối chiếu với `traces.json` thật để sau (cần lấy test từ EMB; `raw_slices` không có `src/test`).
-- Dòng metadata ghi thêm: số đơn vị, đơn vị hỏng, nhãn lỗi (mục 6), danh sách `ASSUMPTION`,
-  token từng bước, `impl_translator/v2`, `facts_version`.
+### P6. Kiểm máy (code) — đã cài
+`pipeline/scripts/check.py` kiểm các file Lean của một mẫu và ghi `raw/<sample>/check.json`
+(file này không commit vì có dấu thời gian; P7 sẽ chép kết quả vào metadata). Có 4 lớp, từ nông đến sâu:
+
+| Lớp | Kiểm gì |
+|---|---|
+| build | `lake build` cho `Types`, `Impl.Handlers`, `Impl.Router`. Mỗi lỗi kèm file/dòng và **nhãn** theo mục 6, ví dụ `unknown identifier` → `missing_dep` |
+| lexical | trên mã nguồn đã bỏ comment và chuỗi (trừ `Theorem.lean`, vốn để `sorry` có chủ đích): `sorry`, `admit`, `axiom`, `partial`, `unsafe`, `opaque`, `noncomputable`, `panic!`, `native_decide`, `implemented_by`, `@[extern]`, `IO`, `#eval`, `run_cmd`, `dbg_trace`, `macro`/`elab`/`syntax`… |
+| meta | chạy trong Lean: `collectAxioms step` chỉ được gồm `propext`, `Classical.choice`, `Quot.sound`. Không hằng nào (trừ hằng nội bộ do trình biên dịch sinh) trong `WebApiBench.<ApiId>` được là `axiom`, `opaque` (dạng biên dịch của `partial def`) hay `unsafe`. Lớp này bắt được cả trường hợp quét chữ bỏ sót |
+| smoke | `step` chạy từ `State` rỗng trên một request cho mỗi route. Path param điền theo kiểu trong OpenAPI, body JSON dựng từ schema, `Content-Type` theo `consumes`. Phải dừng (có timeout, giết cả cây tiến trình) và trả status trong 100..599. Ghi thêm status, và cảnh báo nếu một GET làm đổi state |
+
+`ok` = build qua, không có cấu trúc cấm, không có axiom hay hằng lạ, và mọi smoke đều trả status hợp lệ.
+Handler còn là stub thì vẫn `ok` nhưng được đánh dấu `stub: true`.
+
+**Đã kiểm âm tính** (cố tình viết `Handlers.lean` sai):
+- `sorry`/`axiom`/`partial`/`IO`/`native_decide` đều bị phần quét chữ bắt.
+- Khi build vẫn qua, phần meta bắt `sorryAx`, axiom tự khai báo, và hàm `partial` (dưới dạng `opaque`).
+- Một handler `partial` không dừng → smoke timeout và **chỉ đúng route bị treo** (tiến độ được ghi ra file,
+  flush sau mỗi dòng).
+- Gọi tên không tồn tại → lỗi build có nhãn `missing_dep`.
+
+Chạy:
+```
+python pipeline/scripts/check.py --raw blogapi-AlbumController [--timeout 600]
+```
+
+Kiểm thử đối chiếu với `traces.json` thật để sau (cần lấy test từ EMB; `raw_slices` không có `src/test`).
+
+### P7. Metadata (code)
+Dòng metadata ghi thêm: số đơn vị, đơn vị hỏng, nhãn lỗi (mục 6), danh sách `ASSUMPTION`,
+token từng bước, `impl_translator/v2`, `facts_version`, và kết quả của P6.
 
 ## 5. Quy ước biểu diễn Lean
 
@@ -360,7 +385,7 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | Hạ tầng `Common/` (mục 5.2) | Claude | ✅ |
 | P2 `Types.lean` (`gen_types.py`), 3 mẫu thử trong `WebApiBench/` | code | ✅ |
 | P5 router (`gen_router.py`), stub handler cho 3 mẫu | code | ✅ |
-| P6 kiểm máy | code | ⬜ |
+| P6 kiểm máy (`check.py`), có kiểm âm tính | code | ✅ |
 | Prompt P3 (`hidden_behavior.md`), P4 (`impl_translator/v2`) + `--dry-run` | prompt + code | ⬜ |
 | P7 metadata, nối vào `convert.py` (cờ `--offline`) | code | ⬜ |
 | Chạy mốc v1 trên 3 mẫu; chạy thật P3–P4; so sánh v2 với mốc | cần 9router | ⏸ |
@@ -368,7 +393,7 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | Kiểm thử đối chiếu (`traces.json`), test mutant | để sau tuần này | ⏸ |
 | Hỗ trợ stack ngoài Java/Kotlin: P1 cắm được, backend `llm` (mục 10) | LLM + code | ⏸ để sau |
 
-Thứ tự dự kiến: P6 → prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
+Thứ tự dự kiến: prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
 
 So sánh v2 với mốc v1 trên cùng 3 mẫu theo: tỷ lệ build qua, số vòng sửa, token, và kết quả người đọc.
 
