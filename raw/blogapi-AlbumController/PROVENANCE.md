@@ -2,7 +2,7 @@
 - Dataset: WebFuzzing/Dataset (WFD, formerly EMB), https://github.com/WebFuzzing/EMB.git, commit `88d85509568cf542f3c72dc7a51eb5cbc086b51e`
 - App: `blogapi`, source dir `jdk_8_maven/cs/rest/original/blogapi` -> `source/` (paths kept relative to the source dir; tests excluded)
 - Module: controller `AlbumController`, 5 endpoints (Java, Spring Boot)
-- Files: 32 copied verbatim, unmodified (1550 non-blank lines); sha256 in `manifest.json`
+- Files: 32 copied verbatim, unmodified (1550 non-blank lines); upstream git blob id and sha256 (LF-normalised) per file in `manifest.json`
   - component: 1
   - controller: 1
   - dto: 10

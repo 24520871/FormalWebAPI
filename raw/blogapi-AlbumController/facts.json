@@ -8,7 +8,7 @@
   "base": "raw/blogapi-AlbumController/source",
   "index_root": "."
  },
- "generated_at": "2026-12-02T06:56:26+00:00",
+ "generated_at": "2026-12-02T06:57:49+00:00",
  "endpoints": [
   {
    "id": "GET /api/albums",

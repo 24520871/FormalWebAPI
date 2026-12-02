@@ -47,7 +47,9 @@ SELECTION_DROP = {"slice_files"}      # long and recomputed by P1; everything el
 
 
 def sha256(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    """sha256 of the content with line endings normalised to LF, so the value does not depend on
+    core.autocrlf of the EMB checkout or of this repo's checkout."""
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def git(emb: str, *args) -> str | None:
@@ -164,7 +166,8 @@ def package(module: str, emb: str, force: bool, out_dir: Path | None = None) -> 
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
         loc = sum(1 for ln in dst.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip())
-        files.append({"path": "source/" + rel(up), "from": up, "role": roles[up], "sha256": sha256(dst), "loc": loc})
+        files.append({"path": "source/" + rel(up), "from": up, "role": roles[up], "sha256_lf": sha256(dst),
+                      "git_blob": git(emb, "rev-parse", f"HEAD:{up}"), "loc": loc})
 
     # 3. OpenAPI restricted to the module's operations
     rows = [r for r in P1.load_endpoint_rows(app)
@@ -178,7 +181,7 @@ def package(module: str, emb: str, force: bool, out_dir: Path | None = None) -> 
         if missing:
             warnings.append("operations not found in upstream OpenAPI: " + ", ".join(missing))
         oas_info = {"from": f"openapi/{oas_src.name}", "operations": sum(len([m for m in v if m in HTTP_METHODS]) for v in sub["paths"].values()),
-                    "sha256_upstream": sha256(oas_src)}
+                    "sha256_lf_upstream": sha256(oas_src), "git_blob": git(emb, "rev-parse", f"HEAD:openapi/{oas_src.name}")}
     else:
         warnings.append(f"no JSON OpenAPI for {app} under {emb}/openapi (YAML not supported yet)")
 
@@ -236,7 +239,8 @@ def package(module: str, emb: str, force: bool, out_dir: Path | None = None) -> 
         + (" (working tree had local changes)" if dirty else ""),
         f"- App: `{app}`, source dir `{sdir}` -> `source/` (paths kept relative to the source dir; tests excluded)",
         f"- Module: controller `{controller}`, {len(endpoints)} endpoints ({rows[0]['language']}, {rows[0]['framework']})",
-        f"- Files: {len(files)} copied verbatim, unmodified ({manifest['total_loc']} non-blank lines); sha256 in `manifest.json`",
+        f"- Files: {len(files)} copied verbatim, unmodified ({manifest['total_loc']} non-blank lines); upstream git blob id "
+        "and sha256 (LF-normalised) per file in `manifest.json`",
         *[f"  - {role}: {len(fs)}" for role, fs in sorted(by_role.items())],
         "- Selection of files: union of the endpoints' slices computed by `pipeline/scripts/facts.py` on the full app, "
         "plus app-wide exception handlers and security configs",
