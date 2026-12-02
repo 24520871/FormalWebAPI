@@ -71,6 +71,25 @@ python -m harness agent \
   --max-steps 15
 ```
 
+Để agent **tự tiếp tục trong cùng một run/workspace** khi hết một khối bước,
+đồng thời retry có giới hạn khi model trả rỗng hoặc JSON sai:
+
+```bash
+python -m harness agent \
+  --config harness/config.yaml \
+  --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
+  --max-steps 40 --max-rounds 3 --max-model-retries 2
+```
+
+Ví dụ này cho tối đa **120 bước** và tối đa **5 lần gọi model cho mỗi bước**
+(3 lần thường + 2 retry); toàn lượt vẫn chịu `budget.wall_seconds`. Khi hết
+một khối 40 bước, agent tiếp tục với cùng lịch sử và file đã viết, không tạo
+run mới. Response rỗng được nhắc trả JSON ngắn; không thể nối lại phần
+reasoning ẩn bị cắt. Lỗi auth/network/context vượt giới hạn không được retry
+vô hạn. Mặc định là `--max-rounds 1 --max-model-retries 0` để không tự tăng
+số lần gọi trên các cấu hình cũ. Nếu process đã kết thúc hoặc máy tắt,
+không có resume từ file: chạy lại CLI tạo run mới.
+
 Ví dụ bổ sung yêu cầu tiếng Việt và skill tĩnh:
 
 ```bash
@@ -86,6 +105,10 @@ repository. Các action hỗ trợ: `list_dir`, `read_file`, `write_file`,
 `edit_file`, `run_command`, `ask_user`, `finish`. Sau khi sửa file, agent phải
 chạy một lệnh kiểm tra thành công trước khi `finish`. Mỗi lệnh có timeout
 60 giây; hết `--max-steps` (mặc định 15) sẽ dừng và báo tóm tắt.
+CLI từ chối `finish` nếu thiếu `Candidate.lean` (T4 còn cần
+`Counterexample.json`, T5 còn cần `UpdatedOpenAPI.yaml`). Agent được yêu cầu
+tiếp tục tạo file thay vì báo `completed` chỉ vì đã đọc/giải thích task.
+Đây chỉ là kiểm tra **có file**, không thay thế bộ chấm độc lập.
 
 **Mọi `run_command` đều hỏi `[y/N]`, mặc định từ chối.** Xem kỹ nội dung lệnh
 trước khi trả lời `y`. Nếu chạy không có terminal tương tác, hành động shell
@@ -136,7 +159,8 @@ RUN_DSH_INTEGRATION=1 python -m unittest harness.tests.test_sdk_integration -v
   `/v1/models` công bố; `auto` chỉ hoạt động nếu duy nhất một ID.
 - **Lệnh bị từ chối:** chạy trong terminal tương tác và chỉ xác nhận lệnh đã
   kiểm tra. Agent nhận observation về việc từ chối và có thể đổi hướng.
-- **Hết bước/thời gian:** xem `summary.json` và `react-events.jsonl`; tăng
-  `--max-steps` hoặc `budget.wall_seconds` cho *lần chạy mới*.
+- **Hết bước/thời gian:** xem `summary.json` và `react-events.jsonl`; chọn
+  `--max-rounds` từ đầu nếu muốn tự tiếp tục; sau khi process đã kết thúc,
+  tăng `--max-steps` hoặc `budget.wall_seconds` cho *lần chạy mới*.
 - **Lean chọn nhầm phiên bản:** `lean-toolchain` của repo yêu cầu 4.15.0;
   evaluator pin `ELAN_TOOLCHAIN` cho lệnh chạy trong thư mục tạm.

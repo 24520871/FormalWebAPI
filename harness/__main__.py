@@ -32,6 +32,10 @@ def main() -> int:
     agent.add_argument("--skill-mode", choices=("none", "static"), default="none")
     agent.add_argument("--skill", type=Path, action="append", default=[])
     agent.add_argument("--max-steps", type=int, default=15)
+    agent.add_argument("--max-rounds", type=int, default=1,
+                       help="Continue in the same run for this many blocks of max-steps")
+    agent.add_argument("--max-model-retries", type=int, default=0,
+                       help="Extra attempts per step for empty or invalid model responses")
     agent.add_argument("--output-dir", help="Separate artifacts; defaults to results/raw_outputs/react")
     commands.add_parser("doctor", help="Report installed tools; no model calls")
     aggregate = commands.add_parser("aggregate", help="Summarize execution status, not scientific solve rates")

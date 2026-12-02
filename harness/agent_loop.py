@@ -6,6 +6,7 @@ import re
 import time
 from typing import Callable
 
+from .llm_client import EmptyContentError
 from .tools import WorkspaceTools, clip
 
 ACTIONS = {"list_dir", "read_file", "write_file", "edit_file",
@@ -35,42 +36,69 @@ def decision(text: str) -> dict:
 
 
 def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 15,
-              log: Callable[[dict], None] | None = None,
-              wall_seconds: float | None = None) -> dict:
-    if max_steps < 1:
-        raise ValueError("max_steps must be positive")
+               log: Callable[[dict], None] | None = None,
+               wall_seconds: float | None = None, max_rounds: int = 1,
+               max_model_retries: int = 0,
+               required_outputs: tuple[str, ...] = ()) -> dict:
+    if max_steps < 1 or max_rounds < 1 or max_model_retries < 0:
+        raise ValueError("max_steps and max_rounds must be positive; retries cannot be negative")
+    total_steps = max_steps * max_rounds
     messages = [{"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": request}]
+                 {"role": "user", "content": request}]
     history: list[dict] = []
     edited = False
     checked = False
     deadline = time.monotonic() + wall_seconds if wall_seconds is not None else None
-    for step in range(1, max_steps + 1):
-        for repair in range(3):
+    for step in range(1, total_steps + 1):
+        if step > 1 and (step - 1) % max_steps == 0:
+            messages.append({"role": "user", "content":
+                             "Continue this same task in the existing workspace. "
+                             "Inspect work already done and finish a checked Candidate.lean; "
+                             "do not start over."})
+        for repair in range(3 + max_model_retries):
             if deadline is not None:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     return {"status": "timed_out", "steps": history, "answer": "Trajectory deadline exceeded."}
                 client.timeout = min(client.timeout, remaining)
-            raw = client.complete(messages)
+            try:
+                raw = client.complete(messages)
+            except EmptyContentError as error:
+                messages.append({"role": "user", "content":
+                                 f"{error}. Respond with one short JSON action, "
+                                 "with no markdown or reasoning outside the JSON."})
+                if repair == 2 + max_model_retries:
+                    return {"status": "empty_response", "steps": history, "answer": str(error)}
+                continue
+            except RuntimeError as error:
+                # Authentication, context overflow and transport errors need
+                # intervention; repeating the same request can loop forever.
+                return {"status": "failed", "steps": history, "answer": str(error)}
             try:
                 item = decision(raw)
                 break
             except (ValueError, json.JSONDecodeError, TypeError) as error:
                 messages.extend([
-                    {"role": "assistant", "content": raw},
+                    {"role": "assistant", "content": clip(raw, 2000)},
                     {"role": "user", "content": "Invalid decision JSON/schema: "
-                     + str(error)[:300] + ". Return exactly one valid JSON decision."},
+                     + str(error)[:300] + ". Return exactly one short valid JSON decision."},
                 ])
-                if repair == 2:
+                if repair == 2 + max_model_retries:
                     return {"status": "invalid_decision", "steps": history,
-                            "answer": "Model did not return valid JSON after two repairs."}
+                            "answer": f"Model did not return valid JSON after {repair} repairs."}
         action, args = item["action"], item["args"]
         messages.append({"role": "assistant", "content": json.dumps(item, ensure_ascii=False)})
         if action == "finish":
             answer = args.get("answer")
+            missing = [name for name in required_outputs
+                       if not (tools.root / name).is_file()
+                       or (tools.root / name).is_symlink()
+                       or (tools.root / name).stat().st_size == 0]
             if not isinstance(answer, str) or not answer.strip():
                 observation = {"ok": False, "error": "finish requires a nonempty answer"}
+            elif missing:
+                observation = {"ok": False, "error": "Cannot finish: write required output files "
+                               + ", ".join(missing) + " in the workspace, then check them."}
             elif edited and not checked:
                 observation = {"ok": False, "error": "Run a successful check after the last edit before finishing"}
             else:
@@ -88,7 +116,7 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
             if action == "run_command" and observation.get("ok"):
                 checked = True
         observation = json.loads(json.dumps(observation, ensure_ascii=False))
-        note = f"[Observation | step {step}/{max_steps} | action={action}] " + clip(
+        note = f"[Observation | step {step}/{total_steps} | action={action}] " + clip(
             json.dumps(observation, ensure_ascii=False))
         messages.append({"role": "user", "content": note})
         history.append({"step": step, "action": action, "ok": observation.get("ok", False)})
@@ -96,4 +124,4 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
             log({"step": step, "thought": clip(item["thought"], 200),
                  "action": action, "observation": observation})
     return {"status": "max_steps", "steps": history,
-            "answer": "Reached MAX_STEPS without finish; review recorded steps."}
+            "answer": f"Reached {total_steps} total steps without finish; review recorded steps."}

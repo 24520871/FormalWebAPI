@@ -11,7 +11,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from harness.llm_client import ChatClient
+from harness.llm_client import ChatClient, EmptyContentError
 from harness.tasks import ROOT
 
 
@@ -65,6 +65,17 @@ class ChatHTTPTests(unittest.TestCase):
         self.assertEqual(payload["temperature"], 0.1)
         self.assertEqual(auth, "Bearer fake-private-key")
 
+    def test_empty_content_reports_token_usage_without_response_body(self):
+        client = ChatClient(self.base, "mock-one", "fake-private-key")
+        client._request = lambda *args: {"choices": [
+            {"message": {"content": ""}, "finish_reason": "length"}],
+            "usage": {"prompt_tokens": 32000, "completion_tokens": 99}}
+        with self.assertRaises(EmptyContentError) as error:
+            client.complete([{"role": "user", "content": "Hello"}])
+        self.assertIn("prompt_tokens=32000", str(error.exception))
+        self.assertIn("completion_tokens=99", str(error.exception))
+        self.assertNotIn("fake-private-key", str(error.exception))
+
     def test_cli_agent_stays_separate_from_sdk(self):
         with tempfile.TemporaryDirectory() as directory:
             config = Path(directory) / "config.yaml"
@@ -78,14 +89,16 @@ class ChatHTTPTests(unittest.TestCase):
                  "--config", str(config), "--output-dir", str(output), "--max-steps", "3"],
                 cwd=ROOT, env=env, capture_output=True, text=True, timeout=60,
             )
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            # A mocked "finish" without Candidate.lean must not pass the CLI.
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             run = next(output.glob("run-*"))
             summary = json.loads((run / "summary.json").read_text())
             manifest = json.loads((run / "manifest.json").read_text())
             self.assertEqual(summary["controller"], "react")
-            self.assertEqual(summary["status"], "completed")
+            self.assertEqual(summary["status"], "max_steps")
             self.assertIsNone(summary["solved"])
             self.assertEqual(manifest["controller"]["model"], "mock-one")
+            self.assertEqual(manifest["controller"]["required_outputs"], ["Candidate.lean"])
             self.assertFalse(list((run / "workspace").rglob("Proofs.lean")))
             self.assertNotIn("fake-private-key", result.stdout)
             for name in ("manifest.json", "summary.json", "react-events.jsonl"):
