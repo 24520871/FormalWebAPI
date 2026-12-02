@@ -14,6 +14,7 @@ build/
 
 # pipeline logs / 9router data
 pipeline/logs/
+pipeline/out/
 9router/
 *.9router.log
 

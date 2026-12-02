@@ -1,0 +1,1461 @@
+{
+ "facts_version": "facts/v1",
+ "sample_id": "http-patch-spring",
+ "app": "http-patch-spring",
+ "controller_file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+ "source": {
+  "mode": "raw",
+  "base": "raw/http-patch-spring/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-02T03:43:19+00:00",
+ "endpoints": [
+  {
+   "id": "POST /contacts",
+   "handler": {
+    "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+    "method": "updateContact",
+    "lines": [
+     34,
+     46
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/cassiomolin/patch/service/ContactService.java:10-10,14-14,16-16",
+     "java/com/cassiomolin/patch/service/impl/DefaultContactService.java:21-28,35-40,42-46",
+     "java/com/cassiomolin/patch/web/controller/ContactController.java:34-46,66-75,77-89,91-103",
+     "java/com/cassiomolin/patch/web/mapper/ContactMapper.java:14-14,16-16,18-18",
+     "java/com/cassiomolin/patch/web/util/PatchHelper.java:34-38,49-53,55-61,63-69,71-75,77-82",
+     "java/com/cassiomolin/patch/domain/Contact.java",
+     "java/com/cassiomolin/patch/domain/Email.java",
+     "java/com/cassiomolin/patch/domain/Phone.java",
+     "java/com/cassiomolin/patch/domain/Work.java",
+     "java/com/cassiomolin/patch/web/PatchMediaType.java",
+     "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java",
+     "java/com/cassiomolin/patch/web/exception/UnprocessableEntityException.java",
+     "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java"
+    ],
+    "loc": 255,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/contacts",
+    "params": [
+     {
+      "name": "contactResource",
+      "type": "ContactResourceInput",
+      "source": "RequestBody",
+      "annotations": [
+       "Valid",
+       "RequestBody"
+      ]
+     }
+    ],
+    "annotations": [
+     "PostMapping"
+    ]
+   }
+  },
+  {
+   "id": "GET /contacts",
+   "handler": {
+    "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+    "method": "findContacts",
+    "lines": [
+     48,
+     55
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/cassiomolin/patch/service/ContactService.java:12-12",
+     "java/com/cassiomolin/patch/service/impl/DefaultContactService.java:30-33",
+     "java/com/cassiomolin/patch/web/controller/ContactController.java:48-55",
+     "java/com/cassiomolin/patch/web/mapper/ContactMapper.java:20-20,22-22",
+     "java/com/cassiomolin/patch/domain/Contact.java",
+     "java/com/cassiomolin/patch/domain/Email.java",
+     "java/com/cassiomolin/patch/domain/Phone.java",
+     "java/com/cassiomolin/patch/domain/Work.java",
+     "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+     "java/com/cassiomolin/patch/web/resource/output/EmailResourceOutput.java",
+     "java/com/cassiomolin/patch/web/resource/output/PhoneResourceOutput.java",
+     "java/com/cassiomolin/patch/web/resource/output/WorkResourceOutput.java"
+    ],
+    "loc": 142,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/contacts",
+    "params": [],
+    "annotations": [
+     "GetMapping"
+    ]
+   }
+  },
+  {
+   "id": "GET /contacts/{id}",
+   "handler": {
+    "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+    "method": "findContact",
+    "lines": [
+     57,
+     64
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/cassiomolin/patch/service/ContactService.java:14-14",
+     "java/com/cassiomolin/patch/service/impl/DefaultContactService.java:35-40",
+     "java/com/cassiomolin/patch/web/controller/ContactController.java:57-64",
+     "java/com/cassiomolin/patch/web/mapper/ContactMapper.java:20-20,22-22",
+     "java/com/cassiomolin/patch/domain/Contact.java",
+     "java/com/cassiomolin/patch/domain/Email.java",
+     "java/com/cassiomolin/patch/domain/Phone.java",
+     "java/com/cassiomolin/patch/domain/Work.java",
+     "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java",
+     "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+     "java/com/cassiomolin/patch/web/resource/output/EmailResourceOutput.java",
+     "java/com/cassiomolin/patch/web/resource/output/PhoneResourceOutput.java",
+     "java/com/cassiomolin/patch/web/resource/output/WorkResourceOutput.java"
+    ],
+    "loc": 150,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/contacts/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     }
+    ],
+    "annotations": [
+     "GetMapping"
+    ]
+   }
+  },
+  {
+   "id": "PUT /contacts/{id}",
+   "handler": {
+    "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+    "method": "updateContact",
+    "lines": [
+     66,
+     75
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/cassiomolin/patch/service/ContactService.java:10-10,14-14,16-16",
+     "java/com/cassiomolin/patch/service/impl/DefaultContactService.java:21-28,35-40,42-46",
+     "java/com/cassiomolin/patch/web/controller/ContactController.java:34-46,66-75,77-89,91-103",
+     "java/com/cassiomolin/patch/web/mapper/ContactMapper.java:14-14,16-16,18-18",
+     "java/com/cassiomolin/patch/web/util/PatchHelper.java:34-38,49-53,55-61,63-69,71-75,77-82",
+     "java/com/cassiomolin/patch/domain/Contact.java",
+     "java/com/cassiomolin/patch/domain/Email.java",
+     "java/com/cassiomolin/patch/domain/Phone.java",
+     "java/com/cassiomolin/patch/domain/Work.java",
+     "java/com/cassiomolin/patch/web/PatchMediaType.java",
+     "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java",
+     "java/com/cassiomolin/patch/web/exception/UnprocessableEntityException.java",
+     "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java"
+    ],
+    "loc": 255,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PUT",
+    "path": "/contacts/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "contactResource",
+      "type": "ContactResourceInput",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Valid"
+      ]
+     }
+    ],
+    "annotations": [
+     "PutMapping"
+    ]
+   }
+  },
+  {
+   "id": "PATCH /contacts/{id}",
+   "handler": {
+    "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+    "method": "updateContact",
+    "lines": [
+     77,
+     89
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/cassiomolin/patch/service/ContactService.java:10-10,14-14,16-16",
+     "java/com/cassiomolin/patch/service/impl/DefaultContactService.java:21-28,35-40,42-46",
+     "java/com/cassiomolin/patch/web/controller/ContactController.java:34-46,66-75,77-89,91-103",
+     "java/com/cassiomolin/patch/web/mapper/ContactMapper.java:14-14,16-16,18-18",
+     "java/com/cassiomolin/patch/web/util/PatchHelper.java:34-38,49-53,55-61,63-69,71-75,77-82",
+     "java/com/cassiomolin/patch/domain/Contact.java",
+     "java/com/cassiomolin/patch/domain/Email.java",
+     "java/com/cassiomolin/patch/domain/Phone.java",
+     "java/com/cassiomolin/patch/domain/Work.java",
+     "java/com/cassiomolin/patch/web/PatchMediaType.java",
+     "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java",
+     "java/com/cassiomolin/patch/web/exception/UnprocessableEntityException.java",
+     "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java"
+    ],
+    "loc": 255,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PATCH",
+    "path": "/contacts/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "patchDocument",
+      "type": "JsonPatch",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "annotations": [
+     "PatchMapping"
+    ]
+   }
+  },
+  {
+   "id": "PATCH /contacts/{id}",
+   "handler": {
+    "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+    "method": "updateContact",
+    "lines": [
+     91,
+     103
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/cassiomolin/patch/service/ContactService.java:10-10,14-14,16-16",
+     "java/com/cassiomolin/patch/service/impl/DefaultContactService.java:21-28,35-40,42-46",
+     "java/com/cassiomolin/patch/web/controller/ContactController.java:34-46,66-75,77-89,91-103",
+     "java/com/cassiomolin/patch/web/mapper/ContactMapper.java:14-14,16-16,18-18",
+     "java/com/cassiomolin/patch/web/util/PatchHelper.java:34-38,49-53,55-61,63-69,71-75,77-82",
+     "java/com/cassiomolin/patch/domain/Contact.java",
+     "java/com/cassiomolin/patch/domain/Email.java",
+     "java/com/cassiomolin/patch/domain/Phone.java",
+     "java/com/cassiomolin/patch/domain/Work.java",
+     "java/com/cassiomolin/patch/web/PatchMediaType.java",
+     "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java",
+     "java/com/cassiomolin/patch/web/exception/UnprocessableEntityException.java",
+     "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java",
+     "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java"
+    ],
+    "loc": 255,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PATCH",
+    "path": "/contacts/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "mergePatchDocument",
+      "type": "JsonMergePatch",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "annotations": [
+     "PatchMapping"
+    ]
+   }
+  },
+  {
+   "id": "DELETE /contacts/{id}",
+   "handler": {
+    "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+    "method": "deleteContact",
+    "lines": [
+     105,
+     112
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/cassiomolin/patch/service/ContactService.java:14-14,18-18",
+     "java/com/cassiomolin/patch/service/impl/DefaultContactService.java:35-40,48-51",
+     "java/com/cassiomolin/patch/web/controller/ContactController.java:105-112",
+     "java/com/cassiomolin/patch/domain/Contact.java",
+     "java/com/cassiomolin/patch/domain/Email.java",
+     "java/com/cassiomolin/patch/domain/Phone.java",
+     "java/com/cassiomolin/patch/domain/Work.java",
+     "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java"
+    ],
+    "loc": 89,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "DELETE",
+    "path": "/contacts/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     }
+    ],
+    "annotations": [
+     "DeleteMapping"
+    ]
+   }
+  }
+ ],
+ "nodes": [
+  {
+   "file": "java/com/cassiomolin/patch/domain/Contact.java",
+   "kind": "dto",
+   "type": "Contact",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/domain/Email.java",
+   "kind": "dto",
+   "type": "Email",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/domain/Phone.java",
+   "kind": "dto",
+   "type": "Phone",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/domain/Work.java",
+   "kind": "dto",
+   "type": "Work",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/service/ContactService.java",
+   "kind": "service",
+   "type": "ContactService",
+   "stage": "P4_translate"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/service/impl/DefaultContactService.java",
+   "kind": "service",
+   "type": "DefaultContactService",
+   "stage": "P4_translate"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/PatchMediaType.java",
+   "kind": "dto",
+   "type": "PatchMediaType",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "kind": "controller",
+   "type": "ContactController",
+   "stage": "P4_translate"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java",
+   "kind": "exception",
+   "type": "ResourceNotFoundException",
+   "stage": "P3_context"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/exception/UnprocessableEntityException.java",
+   "kind": "exception",
+   "type": "UnprocessableEntityException",
+   "stage": "P3_context"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/mapper/ContactMapper.java",
+   "kind": "component",
+   "type": "ContactMapper",
+   "stage": "P4_translate"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+   "kind": "dto",
+   "type": "ContactResourceInput",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java",
+   "kind": "dto",
+   "type": "EmailResourceInput",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java",
+   "kind": "dto",
+   "type": "PhoneResourceInput",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java",
+   "kind": "dto",
+   "type": "WorkResourceInput",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+   "kind": "dto",
+   "type": "ContactResourceOutput",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/resource/output/EmailResourceOutput.java",
+   "kind": "dto",
+   "type": "EmailResourceOutput",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/resource/output/PhoneResourceOutput.java",
+   "kind": "dto",
+   "type": "PhoneResourceOutput",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/resource/output/WorkResourceOutput.java",
+   "kind": "dto",
+   "type": "WorkResourceOutput",
+   "stage": "P2_types"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/web/util/PatchHelper.java",
+   "kind": "component",
+   "type": "PatchHelper",
+   "stage": "P4_translate"
+  }
+ ],
+ "edges": [
+  {
+   "from": "java/com/cassiomolin/patch/domain/Contact.java",
+   "to": "java/com/cassiomolin/patch/domain/Email.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/domain/Contact.java",
+   "to": "java/com/cassiomolin/patch/domain/Phone.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/domain/Contact.java",
+   "to": "java/com/cassiomolin/patch/domain/Work.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/service/ContactService.java",
+   "to": "java/com/cassiomolin/patch/domain/Contact.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/service/impl/DefaultContactService.java",
+   "to": "java/com/cassiomolin/patch/domain/Contact.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "to": "java/com/cassiomolin/patch/domain/Contact.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "to": "java/com/cassiomolin/patch/service/ContactService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "to": "java/com/cassiomolin/patch/service/impl/DefaultContactService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "to": "java/com/cassiomolin/patch/web/PatchMediaType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "to": "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "to": "java/com/cassiomolin/patch/web/mapper/ContactMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "to": "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "to": "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "to": "java/com/cassiomolin/patch/web/util/PatchHelper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/mapper/ContactMapper.java",
+   "to": "java/com/cassiomolin/patch/domain/Contact.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/mapper/ContactMapper.java",
+   "to": "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/mapper/ContactMapper.java",
+   "to": "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+   "to": "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+   "to": "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+   "to": "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+   "to": "java/com/cassiomolin/patch/web/resource/output/EmailResourceOutput.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+   "to": "java/com/cassiomolin/patch/web/resource/output/PhoneResourceOutput.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+   "to": "java/com/cassiomolin/patch/web/resource/output/WorkResourceOutput.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/cassiomolin/patch/web/util/PatchHelper.java",
+   "to": "java/com/cassiomolin/patch/web/exception/UnprocessableEntityException.java",
+   "kind": "uses_type"
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "java/com/cassiomolin/patch/domain/Email.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "java/com/cassiomolin/patch/domain/Phone.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u03",
+   "files": [
+    "java/com/cassiomolin/patch/domain/Work.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "java/com/cassiomolin/patch/domain/Contact.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u02",
+    "u03"
+   ]
+  },
+  {
+   "id": "u05",
+   "files": [
+    "java/com/cassiomolin/patch/web/PatchMediaType.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u06",
+   "files": [
+    "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u07",
+   "files": [
+    "java/com/cassiomolin/patch/web/exception/UnprocessableEntityException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u08",
+   "files": [
+    "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u09",
+   "files": [
+    "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u10",
+   "files": [
+    "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u11",
+   "files": [
+    "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u08",
+    "u09",
+    "u10"
+   ]
+  },
+  {
+   "id": "u12",
+   "files": [
+    "java/com/cassiomolin/patch/web/resource/output/EmailResourceOutput.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u13",
+   "files": [
+    "java/com/cassiomolin/patch/web/resource/output/PhoneResourceOutput.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u14",
+   "files": [
+    "java/com/cassiomolin/patch/web/resource/output/WorkResourceOutput.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u15",
+   "files": [
+    "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u12",
+    "u13",
+    "u14"
+   ]
+  },
+  {
+   "id": "u16",
+   "files": [
+    "java/com/cassiomolin/patch/web/mapper/ContactMapper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u04",
+    "u11",
+    "u15"
+   ]
+  },
+  {
+   "id": "u17",
+   "files": [
+    "java/com/cassiomolin/patch/web/util/PatchHelper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u07"
+   ]
+  },
+  {
+   "id": "u18",
+   "files": [
+    "java/com/cassiomolin/patch/service/ContactService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u04"
+   ]
+  },
+  {
+   "id": "u19",
+   "files": [
+    "java/com/cassiomolin/patch/service/impl/DefaultContactService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u04"
+   ]
+  },
+  {
+   "id": "u20",
+   "files": [
+    "java/com/cassiomolin/patch/web/controller/ContactController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u04",
+    "u05",
+    "u06",
+    "u11",
+    "u15",
+    "u16",
+    "u17",
+    "u18",
+    "u19"
+   ]
+  }
+ ],
+ "entities": {
+  "Contact": {
+   "file": "java/com/cassiomolin/patch/domain/Contact.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Include",
+       "args": ""
+      }
+     ]
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      }
+     ],
+     "constraints": {
+      "NotBlank": true
+     }
+    },
+    {
+     "name": "birthday",
+     "type": "LocalDate",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "work",
+     "type": "Work",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "phones",
+     "type": "List<Phone>",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "emails",
+     "type": "List<Email>",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "groups",
+     "type": "List<String>",
+     "line": 31,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "favorite",
+     "type": "Boolean",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "notes",
+     "type": "String",
+     "line": 35,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "createdDateTime",
+     "type": "OffsetDateTime",
+     "line": 37,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "lastModifiedDateTime",
+     "type": "OffsetDateTime",
+     "line": 39,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "Email": {
+   "file": "java/com/cassiomolin/patch/domain/Email.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "email",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "type",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "Phone": {
+   "file": "java/com/cassiomolin/patch/domain/Phone.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "phone",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "type",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "Work": {
+   "file": "java/com/cassiomolin/patch/domain/Work.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "title",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "company",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "PatchMediaType": {
+   "file": "java/com/cassiomolin/patch/web/PatchMediaType.java",
+   "kind": "dto",
+   "fields": [],
+   "table": null
+  },
+  "ContactResourceInput": {
+   "file": "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "name",
+     "type": "String",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      }
+     ],
+     "constraints": {
+      "NotBlank": true
+     }
+    },
+    {
+     "name": "birthday",
+     "type": "LocalDate",
+     "line": 21,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "work",
+     "type": "WorkResourceInput",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "phones",
+     "type": "List<PhoneResourceInput>",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "emails",
+     "type": "List<EmailResourceInput>",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "groups",
+     "type": "List<String>",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "favorite",
+     "type": "Boolean",
+     "line": 31,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "notes",
+     "type": "String",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "EmailResourceInput": {
+   "file": "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "email",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "type",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "PhoneResourceInput": {
+   "file": "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "phone",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "type",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "WorkResourceInput": {
+   "file": "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "title",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "company",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "ContactResourceOutput": {
+   "file": "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "birthday",
+     "type": "LocalDate",
+     "line": 22,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "work",
+     "type": "WorkResourceOutput",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "phones",
+     "type": "List<PhoneResourceOutput>",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "emails",
+     "type": "List<EmailResourceOutput>",
+     "line": 28,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "groups",
+     "type": "List<String>",
+     "line": 30,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "favorite",
+     "type": "Boolean",
+     "line": 32,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "notes",
+     "type": "String",
+     "line": 34,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "createdDateTime",
+     "type": "OffsetDateTime",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "lastModifiedDateTime",
+     "type": "OffsetDateTime",
+     "line": 38,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "EmailResourceOutput": {
+   "file": "java/com/cassiomolin/patch/web/resource/output/EmailResourceOutput.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "email",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "type",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "PhoneResourceOutput": {
+   "file": "java/com/cassiomolin/patch/web/resource/output/PhoneResourceOutput.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "phone",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "type",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "WorkResourceOutput": {
+   "file": "java/com/cassiomolin/patch/web/resource/output/WorkResourceOutput.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "title",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "company",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  }
+ },
+ "repositories": {},
+ "in_memory_stores": [
+  {
+   "file": "java/com/cassiomolin/patch/service/impl/DefaultContactService.java",
+   "class": "DefaultContactService",
+   "name": "CONTACTS",
+   "type": "List<Contact>",
+   "static": true,
+   "role": "table",
+   "line": 17,
+   "init": "new ArrayList<>()"
+  },
+  {
+   "file": "java/com/cassiomolin/patch/service/impl/DefaultContactService.java",
+   "class": "DefaultContactService",
+   "name": "ID_GENERATOR",
+   "type": "AtomicLong",
+   "static": true,
+   "role": "counter",
+   "line": 19,
+   "init": "new AtomicLong()"
+  }
+ ],
+ "exceptions": {
+  "ResourceNotFoundException": {
+   "file": "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java",
+   "name": "ResourceNotFoundException",
+   "extends": [
+    "RuntimeException"
+   ],
+   "response_status": [
+    404
+   ]
+  },
+  "UnprocessableEntityException": {
+   "file": "java/com/cassiomolin/patch/web/exception/UnprocessableEntityException.java",
+   "name": "UnprocessableEntityException",
+   "extends": [
+    "RuntimeException"
+   ],
+   "response_status": [
+    422
+   ]
+  }
+ },
+ "exception_handlers": [
+  {
+   "file": "java/com/cassiomolin/patch/web/exception/WebApiExceptionHandler.java",
+   "class": "WebApiExceptionHandler",
+   "handlers": [
+    {
+     "method": "handleConstraintViolation",
+     "exceptions": [
+      "ConstraintViolationException"
+     ],
+     "statuses": [
+      422
+     ],
+     "line": 51,
+     "via": "ExceptionHandler"
+    }
+   ]
+  }
+ ],
+ "security_configs": [],
+ "oracles": [],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": []
+}
