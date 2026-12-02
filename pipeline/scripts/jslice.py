@@ -252,18 +252,55 @@ def decl_type(f, recv, known=None):
     return None
 
 
+def _close(t, i, o='(', c=')'):
+    """Index just after the bracket matching t[i] (t is comment/string-blanked text)."""
+    d = 0
+    for j in range(i, len(t)):
+        if t[j] == o:
+            d += 1
+        elif t[j] == c:
+            d -= 1
+            if d == 0:
+                return j + 1
+    return len(t)
+
+
+def blank_annotations(t):
+    """Replace annotations (with balanced argument lists) by spaces, keeping offsets."""
+    out, i = list(t), 0
+    for m in re.finditer(r'@[\w.]+', t):
+        if m.start() < i:
+            continue
+        k = m.end()
+        while k < len(t) and t[k] in ' \t':
+            k += 1
+        e = _close(t, k) if k < len(t) and t[k] == '(' else m.end()
+        for j in range(m.start(), e):
+            if out[j] != '\n':
+                out[j] = ' '
+        i = e
+    return ''.join(out)
+
+
 class Slice:
     """Transitive closure from one handler method: called methods (by line range) plus referenced
     data types / repositories (whole files). `ctx` is the result of `build_index`.
 
     `lower_types=True` also follows type names starting with a lower-case letter (e.g. `class subProblem`)
-    when they are declared in the app. Off by default so that tier 2b output is unchanged."""
+    when they are declared in the app.
+    `skip_signature=True` ignores call-like text in a method's own header (annotations + signature, up to the
+    body's '{' or Kotlin '='). Otherwise the method's own name `foo(` counts as a call to `foo`, which pulls in
+    every overload of the same name.
+    Both flags are off by default so that tier 2b output is unchanged."""
     lower_types = False
+    skip_signature = False
 
-    def __init__(self, ctx, rp, s, e, lower_types=None):
+    def __init__(self, ctx, rp, s, e, lower_types=None, skip_signature=None):
         self.ctx = ctx
         if lower_types is not None:
             self.lower_types = lower_types
+        if skip_signature is not None:
+            self.skip_signature = skip_signature
         self.type_rx = re.compile(r'\b([A-Za-z_]\w+)\b' if self.lower_types else r'\b([A-Z]\w+)\b')
         self.meths = C.defaultdict(set)     # rp -> {(s,e)}
         self.whole = {}                     # rp -> depth
@@ -352,7 +389,17 @@ class Slice:
         for m in re.finditer(r'@(\w+)\.(\w+)\s*\(', ' '.join(re.findall(r'@PreAuthorize\s*\(\s*"([^"]*)"', raw))):
             bean, meth = m.group(1), m.group(2)
             self.call_type(bean[:1].upper() + bean[1:], meth, rp, f)
-        # calls
+        # calls (optionally only in the body, not in the method's own header)
+        if self.skip_signature:
+            hdr = blank_annotations(txt)
+            po = hdr.find('(')
+            pe = _close(hdr, po) if po >= 0 else 0
+            ends = [pe + i for i in (hdr[pe:].find('{'),) if i >= 0]
+            if f.kotlin:
+                eq = re.search(r'(?<![=!<>])=(?![=>])', hdr[pe:])
+                if eq:
+                    ends.append(pe + eq.start())
+            txt = txt[min(ends):] if ends else ''       # no body (interface / abstract): no calls
         for m in re.finditer(r'\b(\w+)\s*(?:\?\.|\.|::)\s*(\w+)\s*(?=[(<:]|\s*$)', txt):
             recv, meth = m.group(1), m.group(2)
             if recv in CALLKW:

@@ -35,7 +35,7 @@ import jslice as J                     # noqa: E402
 from jslice import F                   # noqa: E402
 import scan_sources                    # noqa: E402  (controller mapping scanner, dataset_selection)
 
-FACTS_VERSION = "facts/v1"
+FACTS_VERSION = "facts/v2"
 DS = ROOT / "dataset_selection"
 
 # ---------------------------------------------------------------- small helpers
@@ -493,6 +493,111 @@ def topo_units(nodes: dict, edges: set) -> list[dict]:
     return units
 
 
+# ---------------------------------------------------------------- state access (read / write)
+
+ATOMIC_WRITE = {'incrementAndGet', 'getAndIncrement', 'decrementAndGet', 'getAndDecrement', 'addAndGet', 'getAndAdd',
+                'getAndSet', 'compareAndSet', 'lazySet', 'updateAndGet', 'getAndUpdate', 'accumulateAndGet'}
+WRITE_OP = re.compile(r'^(save|insert|update|delete|remove|persist|merge|flush|create|add|put|set|clear|replace|compute'
+                      r'|increment|decrement|retain|push|pop|poll|offer|sort|truncate|drop|upsert)')
+READ_OP = re.compile(r'^(find|get|read|query|search|stream|count|exists|load|fetch|select|list|is|contains|size|values'
+                     r'|keySet|entrySet|iterator|forEach|filter|indexOf|toList|toArray|peek|first|last|any|all|none|map'
+                     r'|copy|sorted|equals|hashCode|toString)')
+CALL_RX = re.compile(r'\b(\w+)\s*(?:\?\.|!!\.|\.)\s*(\w+)\s*\(')
+
+
+def op_mode(name: str) -> str:
+    """read / write / unknown for a method called on a repository or an in-memory collection, by name."""
+    if name in ATOMIC_WRITE or WRITE_OP.match(name):
+        return "write"
+    if READ_OP.match(name):
+        return "read"
+    return "unknown"
+
+
+def repo_call_mode(name: str, repo: dict) -> str:
+    m = next((x for x in repo["custom_methods"] if x["name"] == name), None)
+    if m and m.get("query"):
+        q = m["query"]["value"].strip().lower()
+        if m.get("modifying") or re.match(r'(delete|update|insert)\b', q):
+            return "write"
+        if re.match(r'(select|from)\b', q) or q.startswith('{'):
+            return "read"
+    if m and m.get("derived"):
+        return "write" if m["derived"]["op"] in ("delete", "remove") else "read"
+    return op_mode(name)            # inherited CRUD (findById, save, deleteById, ...) or unknown custom
+
+
+def merge_modes(modes) -> str:
+    s = set(modes) - {"unknown"}
+    if s == {"read", "write"}:
+        return "read_write"
+    return s.pop() if s else "unknown"
+
+
+def regions(sl, rp: str) -> list[tuple[int, int]]:
+    """Line ranges of `rp` that belong to the slice (whole file for type-level inclusions)."""
+    f = F.get(rp)
+    spans = sl.meths.get(rp) or set()
+    return [(1, len(f.lines))] if rp in sl.whole or not spans else sorted(spans)
+
+
+def state_access(sl, nodes: dict, repos: dict, stores: list, index) -> tuple[list, dict]:
+    """What state one endpoint's slice touches: repository calls and in-memory store operations.
+    Returns (per-target list, {(from_file, repo_file): {method: mode}})."""
+    repo_by_type = {k: v for k, v in repos.items()}
+    repo_file = {v["file"]: k for k, v in repos.items()}
+    calls = C.defaultdict(lambda: C.defaultdict(set))       # repo type -> method -> {caller file}
+    store_ops = C.defaultdict(dict)                          # "Class.NAME" -> {op: mode}
+    edge_acc = C.defaultdict(dict)
+    for rp in sl.meths:
+        if nodes.get(rp, {}).get("kind") in ("entity", "document", "embeddable", "dto", "exception", "enum") or rp in repo_file:
+            continue
+        f = F.get(rp)
+        for s, e in regions(sl, rp):
+            txt = '\n'.join(f.cl[s - 1:e])
+            for m in CALL_RX.finditer(txt):
+                recv, meth = m.group(1), m.group(2)
+                if recv == 'this':
+                    continue
+                t = recv if recv in repo_by_type else J.decl_type(f, recv, index)
+                if t in repo_by_type:
+                    calls[t][meth].add(rp)
+                    edge_acc[(rp, repo_by_type[t]["file"])][meth] = repo_call_mode(meth, repo_by_type[t])
+            for st in stores:
+                if st["file"] != rp:
+                    continue
+                key = f'{st["class"]}.{st["name"]}'
+                for m in re.finditer(r'\b' + re.escape(st["name"]) + r'\b(\s*\.\s*(\w+)\s*\()?', txt):
+                    if m.group(2):
+                        store_ops[key][m.group(2)] = op_mode(m.group(2))
+                    elif not re.match(r'\s*=(?!=)', txt[m.end():]) and not re.search(r'(List|Map|Set|Long|Integer)\S*\s*$', txt[:m.start()]):
+                        store_ops[key]["<alias>"] = "read"      # collection returned or passed on as a whole
+    out = []
+    for t in sorted(calls):
+        ms = {k: repo_call_mode(k, repo_by_type[t]) for k in sorted(calls[t])}
+        out.append({"target": t, "kind": "repository", "entity": repo_by_type[t]["entity"], "methods": ms,
+                    "mode": merge_modes(ms.values()),
+                    **({"unknown": [k for k, v in ms.items() if v == "unknown"]} if "unknown" in ms.values() else {})})
+    for key in sorted(store_ops):
+        ops = dict(sorted(store_ops[key].items()))
+        out.append({"target": key, "kind": "store", "ops": ops, "mode": merge_modes(ops.values()),
+                    **({"unknown": [k for k, v in ops.items() if v == "unknown"]} if "unknown" in ops.values() else {})})
+    return out, edge_acc
+
+
+def same_method(x, y) -> bool:
+    """Self-edge, or the handler root span vs the same method's span as found by F.methods()
+    (they differ only by where the annotation block starts)."""
+    return x == y or (x[0] == y[0] and x[2] == y[2] and x[1] is not None and y[1] is not None)
+
+
+def method_ref(rp: str, s: int, e: int, root_names: dict) -> dict:
+    name = root_names.get((rp, s, e))
+    if name is None:
+        name = next((nm for nm, spans in F.get(rp).methods().items() if (s, e) in spans), None)
+    return {"file": rp, "method": name, "lines": [s, e]}
+
+
 # ---------------------------------------------------------------- main
 
 def build(args) -> dict:
@@ -547,9 +652,11 @@ def build(args) -> dict:
         ctrl_rp = endpoints[0][0]
 
     nodes, edges, ep_out, oracles = {}, set(), [], {}
+    slices, mcalls, root_names, node_spans = [], set(), {}, C.defaultdict(set)
     for rp, hs, he, mp, row in endpoints:
         hf = F.get(rp)
-        sl = J.Slice(ctx, rp, hf._ann_start(hs), he, lower_types=True)
+        sl = J.Slice(ctx, rp, hf._ann_start(hs), he, lower_types=True, skip_signature=True)
+        root_names[sl.root] = (mp or {}).get("method") or (row or {}).get("handler")
         sec_notes = []
         if row and row["auth_location"].startswith("framework_config"):
             sec = re.search(r'security (\S+?\.(?:java|kt))', row["source_files"]) or \
@@ -561,8 +668,11 @@ def build(args) -> dict:
         for x in list(sl.whole):
             sl.meths.setdefault(x, set())
         edges |= sl.edges
+        mcalls |= sl.mcalls
         for f_rp in sl.meths:
             nodes.setdefault(f_rp, None)
+            if f_rp not in sl.whole:
+                node_spans[f_rp] |= sl.meths[f_rp]
         raw_t, cln_t = J.slice_text(sl)
         ep = {"id": f"{(mp or {}).get('verb') or (row or {}).get('method')} {(row or {}).get('path') or (mp or {}).get('path')}",
               "handler": {"file": rp, "method": (mp or {}).get("method") or (row or {}).get("handler"), "lines": [hs, he]},
@@ -579,6 +689,7 @@ def build(args) -> dict:
         if sec_notes:
             ep["notes"] = sec_notes
         ep_out.append(ep)
+        slices.append((ep, sl, row))
         # oracles inside this slice (method ranges + whole files)
         for f_rp, spans in sl.meths.items():
             f = F.get(f_rp)
@@ -609,6 +720,25 @@ def build(args) -> dict:
         elif kind == "exception":
             exceptions[d.name] = {"file": rp, **exception_of(f, d)}
         stores += stores_of(f, d, kind)
+        if rp in node_spans:
+            nodes[rp]["methods_in_slice"] = [method_ref(rp, s, e, root_names) for s, e in sorted(node_spans[rp])]
+        else:
+            nodes[rp]["whole_file"] = True
+
+    # read / write access to state (repositories, in-memory stores), per endpoint and per edge
+    edge_access = C.defaultdict(dict)
+    for ep, sl, row in slices:
+        acc, eacc = state_access(sl, nodes, repos, stores, ctx[0])
+        ep["state_access"] = acc
+        ep["writes_state"] = any(a["mode"] in ("write", "read_write") for a in acc)
+        for k, v in eacc.items():
+            edge_access[k].update(v)
+        unknown = [f'{a["target"]}.{u}' for a in acc for u in a.get("unknown", [])]
+        if unknown:
+            warnings.append(f"{ep['id']}: read/write mode unknown for {', '.join(unknown)}")
+        if row and row["state_changing"] in ("yes", "no") and (row["state_changing"] == "yes") != ep["writes_state"]:
+            warnings.append(f"{ep['id']}: endpoints.csv state_changing={row['state_changing']} but facts writes_state="
+                            f"{ep['writes_state']} (check cascade / framework writes / heuristics)")
 
     # app-wide context: exception handlers, @ResponseStatus exceptions, security configs (not only in slice)
     exc_handlers, sec_configs = [], []
@@ -641,7 +771,13 @@ def build(args) -> dict:
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "endpoints": ep_out,
         "nodes": [{"file": rp, **v} for rp, v in sorted(nodes.items())],
-        "edges": [{"from": a, "to": b, "kind": k} for a, b, k in sorted(edges) if a in nodes and b in nodes],
+        "edges": [{"from": a, "to": b, "kind": k,
+                   **({"access": {"methods": dict(sorted(edge_access[(a, b)].items())),
+                                  "mode": merge_modes(edge_access[(a, b)].values())}} if (a, b) in edge_access and k == "calls" else {})}
+                  for a, b, k in sorted(edges) if a in nodes and b in nodes],
+        "method_edges": sorted(({"from": method_ref(*x, root_names), "to": method_ref(*y, root_names)}
+                                for x, y in mcalls if x[0] in nodes and y[0] in nodes and not same_method(x, y)),
+                               key=lambda d: (d["from"]["file"], d["from"]["lines"], d["to"]["file"], d["to"]["lines"])),
         "units": units,
         "entities": entities,
         "repositories": repos,
@@ -650,7 +786,7 @@ def build(args) -> dict:
         "exception_handlers": exc_handlers,
         "security_configs": sec_configs,
         "oracles": sorted(oracles.values(), key=lambda o: (o["file"], o["line"])),
-        "slicer": {"module": "pipeline/scripts/jslice.py", "lower_types": True, "stop_at": J.STOP_AT,
+        "slicer": {"module": "pipeline/scripts/jslice.py", "lower_types": True, "skip_signature": True, "stop_at": J.STOP_AT,
                    "depth_types": J.DEPTH_TYPES},
         "warnings": warnings,
     }
