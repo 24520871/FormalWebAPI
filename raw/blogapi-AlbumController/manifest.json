@@ -1,0 +1,464 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "blogapi-AlbumController",
+ "lean_api_id": "BlogapiAlbumController",
+ "app": "blogapi",
+ "controller": "AlbumController",
+ "language": "Java",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/EMB.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_8_maven/cs/rest/original/blogapi"
+ },
+ "license": {
+  "name": "AGPL",
+  "verified": "yes",
+  "file": "jdk_8_maven/cs/rest/original/blogapi/LICENSE"
+ },
+ "openapi": {
+  "from": "openapi/blogapi.json",
+  "operations": 5,
+  "sha256_upstream": "9455cfe36c778716301a268929764aa43e5ea6f61081401b051962f30d38889a"
+ },
+ "endpoints": [
+  {
+   "id": "GET /api/albums",
+   "method": "GET",
+   "path": "/api/albums",
+   "operation_id": "em0",
+   "handler": {
+    "file": "source/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "getAllAlbums",
+    "lines": [
+     47,
+     54
+    ]
+   },
+   "slice_loc_upstream": 435,
+   "selection": {
+    "app": "blogapi",
+    "method": "GET",
+    "path": "/api/albums",
+    "requires_auth": "no",
+    "auth_evidence": "SecutiryConfig.java:54 (GET /api/** permitAll)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "page.minimum; page.exclusiveMinimum; size.minimum; size.maximum; size.exclusiveMinimum; size.exclusiveMaximum",
+    "ownership_check": "no",
+    "source_files": "controller jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:47-54 | service jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/service/AlbumService.java:13 | security SecutiryConfig.java:54 (GET /api/** permitAll)",
+    "decision": "giữ",
+    "reason": "có ràng buộc tham số",
+    "operation_id": "em0",
+    "handler": "getAllAlbums",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "435",
+    "auth_location": "none",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "POST /api/albums",
+   "method": "POST",
+   "path": "/api/albums",
+   "operation_id": "em1",
+   "handler": {
+    "file": "source/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "addAlbum",
+    "lines": [
+     56,
+     60
+    ]
+   },
+   "slice_loc_upstream": 916,
+   "selection": {
+    "app": "blogapi",
+    "method": "POST",
+    "path": "/api/albums",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:56 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:56-60 | service jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/service/AlbumService.java:15",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số",
+    "operation_id": "em1",
+    "handler": "addAlbum",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "916",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "PUT /api/albums/{id}",
+   "method": "PUT",
+   "path": "/api/albums/{id}",
+   "operation_id": "em3",
+   "handler": {
+    "file": "source/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "updateAlbum",
+    "lines": [
+     67,
+     72
+    ]
+   },
+   "slice_loc_upstream": 974,
+   "selection": {
+    "app": "blogapi",
+    "method": "PUT",
+    "path": "/api/albums/{id}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:67 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "annotation validation",
+    "ownership_check": "yes",
+    "source_files": "controller jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:67-72 | service jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/service/AlbumService.java:19",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số; truy cập resource theo id (ownership: yes)",
+    "operation_id": "em3",
+    "handler": "updateAlbum",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "974",
+    "auth_location": "annotation+code",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "DELETE /api/albums/{id}",
+   "method": "DELETE",
+   "path": "/api/albums/{id}",
+   "operation_id": "em4",
+   "handler": {
+    "file": "source/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "deleteAlbum",
+    "lines": [
+     74,
+     78
+    ]
+   },
+   "slice_loc_upstream": 907,
+   "selection": {
+    "app": "blogapi",
+    "method": "DELETE",
+    "path": "/api/albums/{id}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:74 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "yes",
+    "source_files": "controller jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:74-78 | service jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/service/AlbumService.java:21",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: yes)",
+    "operation_id": "em4",
+    "handler": "deleteAlbum",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "907",
+    "auth_location": "annotation+code",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "GET /api/albums/{id}/photos",
+   "method": "GET",
+   "path": "/api/albums/{id}/photos",
+   "operation_id": "em5",
+   "handler": {
+    "file": "source/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "getAllPhotosByAlbum",
+    "lines": [
+     80,
+     88
+    ]
+   },
+   "slice_loc_upstream": 405,
+   "selection": {
+    "app": "blogapi",
+    "method": "GET",
+    "path": "/api/albums/{id}/photos",
+    "requires_auth": "no",
+    "auth_evidence": "SecutiryConfig.java:54 (GET /api/** permitAll)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "page.minimum; page.exclusiveMinimum; size.minimum; size.maximum; size.exclusiveMinimum; size.exclusiveMaximum",
+    "ownership_check": "no",
+    "source_files": "controller jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:80-88 | service jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/service/PhotoService.java:21 | security SecutiryConfig.java:54 (GET /api/** permitAll)",
+    "decision": "giữ",
+    "reason": "có ràng buộc tham số",
+    "operation_id": "em5",
+    "handler": "getAllPhotosByAlbum",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "405",
+    "auth_location": "none",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/config/SecutiryConfig.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/config/SecutiryConfig.java",
+   "role": "security_config",
+   "sha256": "eed2ad9758222537e7b49523358ffc83da56dd7392c73e2aee4a22fd2a7659c9",
+   "loc": 67
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "role": "controller",
+   "sha256": "9dce07be569f900fccf35881d83403b7aa6497571a86b15ddda0bec1b45290c4",
+   "loc": 75
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java",
+   "role": "exception",
+   "sha256": "b9d65d7c2585e1cc0be54f16a6b485f45354e20248eebb6e5011c321989778ab",
+   "loc": 23
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java",
+   "role": "exception",
+   "sha256": "316f5ae245c89a902e3003d7487edfa07e4606d10f93ddad987c038628bed5c1",
+   "loc": 34
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/exception/RestControllerExceptionHandler.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/exception/RestControllerExceptionHandler.java",
+   "role": "exception_handler",
+   "sha256": "9581035846f61c175b5131e5183c79cfbe2b1f389a78c12f80bec91ff2e4ad6f",
+   "loc": 97
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "role": "entity",
+   "sha256": "a645ead773fcdac5dff58d62c9b1ef40de3e742e7160558928e21338df3ae61a",
+   "loc": 54
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/Comment.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/Comment.java",
+   "role": "entity",
+   "sha256": "63d14f115820fa6292a04d81d9cb3f060a56b8c7f6c621d51497520bc1155af2",
+   "loc": 60
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "role": "entity",
+   "sha256": "462c94d34033197f2325187550252218404d82c1ed38d1bf0d2798c1b9a96399",
+   "loc": 50
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/Post.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/Post.java",
+   "role": "entity",
+   "sha256": "7f0190f74ba1d9a36b623ce006b4e134fc52092889e66670a4a0ca38ec81232c",
+   "loc": 79
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/Todo.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/Todo.java",
+   "role": "entity",
+   "sha256": "22e27068b997cc7b8ea7c7158c61883842556e3aa1318de3d9c5e127ba2122d7",
+   "loc": 39
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
+   "role": "dto",
+   "sha256": "528774062add0ca98b948cf8b61bcbc030c642243f2f4d419f3130593dc5a378",
+   "loc": 27
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "role": "dto",
+   "sha256": "be53d98884106dc7e121ed3c87da25066deedf04a0e73fb2d9ba9f3ea0bc396f",
+   "loc": 23
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+   "role": "entity",
+   "sha256": "da385b5bf0c6a7c3157367a23b56ea1c9dfc32a0304b6438cb5cc3d00d94c529",
+   "loc": 28
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+   "role": "entity",
+   "sha256": "f6670054a26a0b6b4c1f4f0262a6585f1b3745487e02803ecc4c9ed1af9d15bf",
+   "loc": 92
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+   "role": "entity",
+   "sha256": "e0162c381ac68855454a1801c3d9e4be13f64f280fa64fdedbbc47316736f3f6",
+   "loc": 85
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "role": "entity",
+   "sha256": "e8f48e95162453c40c9d1eeb82afe20935f40164c4370c8a4dbe95a256b09ff8",
+   "loc": 151
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "role": "dto",
+   "sha256": "80bc32a37500e56bb2b1632efba109e54cc03bbde3a48b37aef0cf48a8e4d8b9",
+   "loc": 29
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+   "role": "dto",
+   "sha256": "28e13e4dbe657524d55031b733172458553572dec8d99023f8d51ead901dfa35",
+   "loc": 33
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+   "role": "dto",
+   "sha256": "c749a862ba8c1b15502fc90d0f7ec2f46ffbb8cbf3bb3558a4eb12f3f2ad9d3c",
+   "loc": 37
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java",
+   "role": "dto",
+   "sha256": "090e9d2a13d767de22a7678b8b42836d8f9a7de74e651fb8895715495d1e23ea",
+   "loc": 17
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+   "role": "dto",
+   "sha256": "1ad84292f1b5c607c11be1ea8a97ea22d7263e5835583ac8e72474e905142bbe",
+   "loc": 9
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "role": "dto",
+   "sha256": "08503a0a0f3451bb783f2f0b78e780e57b739bbc628f29d305e5494cd9aa268b",
+   "loc": 25
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
+   "role": "repository",
+   "sha256": "75c29cde8c7df3a34a9350b098d46ceeb3f51ee86250f344771c8c5899b46189",
+   "loc": 10
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java",
+   "role": "repository",
+   "sha256": "3e2f711e8ceefee48d843ec5bd14da19aa5ba527c171dc0f1447316d3fa706ec",
+   "loc": 10
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+   "role": "repository",
+   "sha256": "2d69080e6e3ffee565b61b088e38fb9f5e2f691eca887c6e9d76da1786276ffe",
+   "loc": 23
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "role": "dto",
+   "sha256": "86b3cd8054a4ae9f88bb87b1cfd46240dfc5c46c6ae81fe976b702721397242a",
+   "loc": 94
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+   "role": "service",
+   "sha256": "150081c1f4f390429e83187d22f84124503eb2df9ad8f9c2c52ee42e9e282fff",
+   "loc": 16
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/service/PhotoService.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/service/PhotoService.java",
+   "role": "service",
+   "sha256": "f25181c59869532b9aad2a7919728a91d33ccc51c0a6dfd3d9933ab87d9b0616",
+   "loc": 14
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "role": "service",
+   "sha256": "d2264be8331e86cec30f836b15089b280a407e55239930499f8279facd29bca0",
+   "loc": 101
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "role": "service",
+   "sha256": "c542035378a83257ab378da69aa6b88b425994075e2bbdacf7919a03f48f601e",
+   "loc": 115
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/utils/AppConstants.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/utils/AppConstants.java",
+   "role": "dto",
+   "sha256": "c7d583ff4b401be13b96ab3e1bf843814981cd5c1bf6eb0279d5385c75a862cf",
+   "loc": 17
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+   "role": "component",
+   "sha256": "5f755fa2d4136dda3cd7767805f989c92b473c8bcdc77207806af1c1ed8399e1",
+   "loc": 16
+  }
+ ],
+ "total_loc": 1550,
+ "generated_at": "2026-12-02T06:56:26+00:00",
+ "warnings": [
+  "copyleft license (AGPL): redistribution of this sample must keep the license"
+ ]
+}

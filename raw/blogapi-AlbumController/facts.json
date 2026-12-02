@@ -1,0 +1,4089 @@
+{
+ "facts_version": "facts/v2",
+ "sample_id": "blogapi-AlbumController",
+ "app": "blogapi",
+ "controller_file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/blogapi-AlbumController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-02T06:56:26+00:00",
+ "endpoints": [
+  {
+   "id": "GET /api/albums",
+   "handler": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "getAllAlbums",
+    "lines": [
+     47,
+     54
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:47-54",
+     "src/main/java/com/sopromadze/blogapi/service/AlbumService.java:13-13",
+     "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java:51-68",
+     "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java:7-19",
+     "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java",
+     "src/main/java/com/sopromadze/blogapi/model/Album.java",
+     "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+     "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+     "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+     "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+     "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+     "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
+     "src/main/java/com/sopromadze/blogapi/utils/AppConstants.java"
+    ],
+    "loc": 435,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/api/albums",
+    "params": [
+     {
+      "name": "page",
+      "type": "Integer",
+      "source": "RequestParam",
+      "annotations": [
+       "RequestParam"
+      ]
+     },
+     {
+      "name": "size",
+      "type": "Integer",
+      "source": "RequestParam",
+      "annotations": [
+       "RequestParam"
+      ]
+     }
+    ],
+    "annotations": [
+     "GetMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "no",
+    "auth_location": "none",
+    "auth_evidence": "SecutiryConfig.java:54 (GET /api/** permitAll)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "page.minimum; page.exclusiveMinimum; size.minimum; size.maximum; size.exclusiveMinimum; size.exclusiveMaximum",
+    "ownership_check": "no",
+    "operation_id": "em0",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [
+    {
+     "target": "AlbumRepository",
+     "kind": "repository",
+     "entity": "Album",
+     "methods": {
+      "findAll": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  },
+  {
+   "id": "POST /api/albums",
+   "handler": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "addAlbum",
+    "lines": [
+     56,
+     60
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:56-60",
+     "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java:14-14,24-26,28-31",
+     "src/main/java/com/sopromadze/blogapi/service/AlbumService.java:15-15",
+     "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java:70-81",
+     "src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java",
+     "src/main/java/com/sopromadze/blogapi/model/Album.java",
+     "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+     "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+     "src/main/java/com/sopromadze/blogapi/model/Post.java",
+     "src/main/java/com/sopromadze/blogapi/model/Todo.java",
+     "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
+     "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+     "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+     "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+     "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+     "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+     "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
+     "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java"
+    ],
+    "loc": 916,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/api/albums",
+    "params": [
+     {
+      "name": "albumRequest",
+      "type": "AlbumRequest",
+      "source": "RequestBody",
+      "annotations": [
+       "Valid",
+       "RequestBody"
+      ]
+     },
+     {
+      "name": "currentUser",
+      "type": "UserPrincipal",
+      "source": "CurrentUser",
+      "annotations": [
+       "CurrentUser"
+      ]
+     }
+    ],
+    "annotations": [
+     "PostMapping",
+     "PreAuthorize(\"hasRole('USER')\")"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:56 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "annotation validation",
+    "ownership_check": "no",
+    "operation_id": "em1",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [
+    {
+     "target": "AlbumRepository",
+     "kind": "repository",
+     "entity": "Album",
+     "methods": {
+      "save": "write"
+     },
+     "mode": "write"
+    },
+    {
+     "target": "UserRepository",
+     "kind": "repository",
+     "entity": "User",
+     "methods": {
+      "getUser": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "PUT /api/albums/{id}",
+   "handler": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "updateAlbum",
+    "lines": [
+     67,
+     72
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:67-72",
+     "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java:14-14,24-26,28-31",
+     "src/main/java/com/sopromadze/blogapi/service/AlbumService.java:19-19",
+     "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java:89-106",
+     "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java",
+     "src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java",
+     "src/main/java/com/sopromadze/blogapi/model/Album.java",
+     "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+     "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+     "src/main/java/com/sopromadze/blogapi/model/Post.java",
+     "src/main/java/com/sopromadze/blogapi/model/Todo.java",
+     "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
+     "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+     "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+     "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+     "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+     "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+     "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+     "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
+     "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java"
+    ],
+    "loc": 974,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PUT",
+    "path": "/api/albums/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "newAlbum",
+      "type": "AlbumRequest",
+      "source": "RequestBody",
+      "annotations": [
+       "Valid",
+       "RequestBody"
+      ]
+     },
+     {
+      "name": "currentUser",
+      "type": "UserPrincipal",
+      "source": "CurrentUser",
+      "annotations": [
+       "CurrentUser"
+      ]
+     }
+    ],
+    "annotations": [
+     "PutMapping",
+     "PreAuthorize(\"hasRole('USER') or hasRole('ADMIN')\")"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation+code",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:67 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "annotation validation",
+    "ownership_check": "yes",
+    "operation_id": "em3",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [
+    {
+     "target": "AlbumRepository",
+     "kind": "repository",
+     "entity": "Album",
+     "methods": {
+      "findById": "read",
+      "save": "write"
+     },
+     "mode": "read_write"
+    },
+    {
+     "target": "UserRepository",
+     "kind": "repository",
+     "entity": "User",
+     "methods": {
+      "getUser": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "DELETE /api/albums/{id}",
+   "handler": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "deleteAlbum",
+    "lines": [
+     74,
+     78
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:74-78",
+     "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java:14-14,24-26,28-31",
+     "src/main/java/com/sopromadze/blogapi/service/AlbumService.java:21-21",
+     "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java:108-119",
+     "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java",
+     "src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java",
+     "src/main/java/com/sopromadze/blogapi/model/Album.java",
+     "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+     "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+     "src/main/java/com/sopromadze/blogapi/model/Post.java",
+     "src/main/java/com/sopromadze/blogapi/model/Todo.java",
+     "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
+     "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+     "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+     "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+     "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
+     "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java"
+    ],
+    "loc": 907,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "DELETE",
+    "path": "/api/albums/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "currentUser",
+      "type": "UserPrincipal",
+      "source": "CurrentUser",
+      "annotations": [
+       "CurrentUser"
+      ]
+     }
+    ],
+    "annotations": [
+     "DeleteMapping",
+     "PreAuthorize(\"hasRole('USER') or hasRole('ADMIN')\")"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation+code",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:74 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "yes",
+    "operation_id": "em4",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [
+    {
+     "target": "AlbumRepository",
+     "kind": "repository",
+     "entity": "Album",
+     "methods": {
+      "deleteById": "write",
+      "findById": "read"
+     },
+     "mode": "read_write"
+    },
+    {
+     "target": "UserRepository",
+     "kind": "repository",
+     "entity": "User",
+     "methods": {
+      "getUser": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "GET /api/albums/{id}/photos",
+   "handler": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "getAllPhotosByAlbum",
+    "lines": [
+     80,
+     88
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java:80-88",
+     "src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java:11-11",
+     "src/main/java/com/sopromadze/blogapi/service/PhotoService.java:21-21",
+     "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java:125-141",
+     "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java:7-19",
+     "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java",
+     "src/main/java/com/sopromadze/blogapi/model/Album.java",
+     "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+     "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+     "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+     "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+     "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java",
+     "src/main/java/com/sopromadze/blogapi/utils/AppConstants.java"
+    ],
+    "loc": 405,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/api/albums/{id}/photos",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "page",
+      "type": "Integer",
+      "source": "RequestParam",
+      "annotations": [
+       "RequestParam"
+      ]
+     },
+     {
+      "name": "size",
+      "type": "Integer",
+      "source": "RequestParam",
+      "annotations": [
+       "RequestParam"
+      ]
+     }
+    ],
+    "annotations": [
+     "GetMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "no",
+    "auth_location": "none",
+    "auth_evidence": "SecutiryConfig.java:54 (GET /api/** permitAll)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "page.minimum; page.exclusiveMinimum; size.minimum; size.maximum; size.exclusiveMinimum; size.exclusiveMaximum",
+    "ownership_check": "no",
+    "operation_id": "em5",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [
+    {
+     "target": "PhotoRepository",
+     "kind": "repository",
+     "entity": "Photo",
+     "methods": {
+      "findByAlbumId": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "kind": "controller",
+   "type": "AlbumController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+     "method": "getAllAlbums",
+     "lines": [
+      47,
+      54
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+     "method": "addAlbum",
+     "lines": [
+      56,
+      60
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+     "method": "updateAlbum",
+     "lines": [
+      67,
+      72
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+     "method": "deleteAlbum",
+     "lines": [
+      74,
+      78
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+     "method": "getAllPhotosByAlbum",
+     "lines": [
+      80,
+      88
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java",
+   "kind": "exception",
+   "type": "BlogapiException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java",
+   "kind": "exception",
+   "type": "ResourceNotFoundException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "kind": "entity",
+   "type": "Album",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+   "kind": "entity",
+   "type": "Comment",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "kind": "entity",
+   "type": "Photo",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/Post.java",
+   "kind": "entity",
+   "type": "Post",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/Todo.java",
+   "kind": "entity",
+   "type": "Todo",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
+   "kind": "dto",
+   "type": "DateAudit",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "kind": "dto",
+   "type": "UserDateAudit",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+   "kind": "entity",
+   "type": "Role",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+   "kind": "entity",
+   "type": "Address",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+   "kind": "entity",
+   "type": "Company",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "entity",
+   "type": "User",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "kind": "dto",
+   "type": "AlbumResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+   "kind": "dto",
+   "type": "ApiResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+   "kind": "dto",
+   "type": "PagedResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java",
+   "kind": "dto",
+   "type": "PhotoResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+   "kind": "dto",
+   "type": "UserDateAuditPayload",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "kind": "dto",
+   "type": "AlbumRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
+   "kind": "repository",
+   "type": "AlbumRepository",
+   "stage": "P4_translate",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java",
+   "kind": "repository",
+   "type": "PhotoRepository",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java",
+     "method": "findByAlbumId",
+     "lines": [
+      11,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+   "kind": "repository",
+   "type": "UserRepository",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+     "method": "findByUsername",
+     "lines": [
+      14,
+      14
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+     "method": "getUser",
+     "lines": [
+      24,
+      26
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+     "method": "getUserByName",
+     "lines": [
+      28,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "kind": "dto",
+   "type": "UserPrincipal",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+   "kind": "service",
+   "type": "AlbumService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+     "method": "getAllAlbums",
+     "lines": [
+      13,
+      13
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+     "method": "addAlbum",
+     "lines": [
+      15,
+      15
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+     "method": "updateAlbum",
+     "lines": [
+      19,
+      19
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+     "method": "deleteAlbum",
+     "lines": [
+      21,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/service/PhotoService.java",
+   "kind": "service",
+   "type": "PhotoService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/service/PhotoService.java",
+     "method": "getAllPhotosByAlbum",
+     "lines": [
+      21,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "kind": "service",
+   "type": "AlbumServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+     "method": "getAllAlbums",
+     "lines": [
+      51,
+      68
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+     "method": "addAlbum",
+     "lines": [
+      70,
+      81
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+     "method": "updateAlbum",
+     "lines": [
+      89,
+      106
+     ]
+    },
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+     "method": "deleteAlbum",
+     "lines": [
+      108,
+      119
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "kind": "service",
+   "type": "PhotoServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+     "method": "getAllPhotosByAlbum",
+     "lines": [
+      125,
+      141
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/utils/AppConstants.java",
+   "kind": "dto",
+   "type": "AppConstants",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+   "kind": "component",
+   "type": "AppUtils",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+     "method": "validatePageNumberAndSize",
+     "lines": [
+      7,
+      19
+     ]
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/service/PhotoService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/utils/AppConstants.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+   "to": "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Post.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Post.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Post.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Post.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Todo.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/Todo.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Post.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Todo.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+   "to": "src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+   "to": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+   "to": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+   "to": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/PhotoService.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/PhotoService.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "deleteById": "write",
+     "findAll": "read",
+     "findById": "read",
+     "save": "write"
+    },
+    "mode": "read_write"
+   }
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "getUser": "read"
+    },
+    "mode": "read"
+   }
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findByAlbumId": "read"
+    },
+    "mode": "read"
+   }
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/utils/AppConstants.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+   "to": "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+   "to": "src/main/java/com/sopromadze/blogapi/utils/AppConstants.java",
+   "kind": "uses_type"
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "getAllAlbums",
+    "lines": [
+     47,
+     54
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+    "method": "getAllAlbums",
+    "lines": [
+     13,
+     13
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "getAllAlbums",
+    "lines": [
+     47,
+     54
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "getAllAlbums",
+    "lines": [
+     51,
+     68
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "getAllAlbums",
+    "lines": [
+     47,
+     54
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+    "method": "validatePageNumberAndSize",
+    "lines": [
+     7,
+     19
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "addAlbum",
+    "lines": [
+     56,
+     60
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+    "method": "addAlbum",
+    "lines": [
+     15,
+     15
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "addAlbum",
+    "lines": [
+     56,
+     60
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "addAlbum",
+    "lines": [
+     70,
+     81
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "updateAlbum",
+    "lines": [
+     67,
+     72
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+    "method": "updateAlbum",
+    "lines": [
+     19,
+     19
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "updateAlbum",
+    "lines": [
+     67,
+     72
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "updateAlbum",
+    "lines": [
+     89,
+     106
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "deleteAlbum",
+    "lines": [
+     74,
+     78
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/AlbumService.java",
+    "method": "deleteAlbum",
+    "lines": [
+     21,
+     21
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "deleteAlbum",
+    "lines": [
+     74,
+     78
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "deleteAlbum",
+    "lines": [
+     108,
+     119
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "getAllPhotosByAlbum",
+    "lines": [
+     80,
+     88
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/PhotoService.java",
+    "method": "getAllPhotosByAlbum",
+    "lines": [
+     21,
+     21
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+    "method": "getAllPhotosByAlbum",
+    "lines": [
+     80,
+     88
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+    "method": "getAllPhotosByAlbum",
+    "lines": [
+     125,
+     141
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+    "method": "getUser",
+    "lines": [
+     24,
+     26
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+    "method": "getUserByName",
+    "lines": [
+     28,
+     31
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+    "method": "getUser",
+    "lines": [
+     24,
+     26
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+    "method": "getUsername",
+    "lines": [
+     76,
+     79
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+    "method": "getUserByName",
+    "lines": [
+     28,
+     31
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+    "method": "findByUsername",
+    "lines": [
+     14,
+     14
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "getAllAlbums",
+    "lines": [
+     51,
+     68
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+    "method": "validatePageNumberAndSize",
+    "lines": [
+     7,
+     19
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "addAlbum",
+    "lines": [
+     70,
+     81
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+    "method": "getUser",
+    "lines": [
+     24,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "updateAlbum",
+    "lines": [
+     89,
+     106
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+    "method": "getUser",
+    "lines": [
+     48,
+     51
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "updateAlbum",
+    "lines": [
+     89,
+     106
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+    "method": "getUser",
+    "lines": [
+     24,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "updateAlbum",
+    "lines": [
+     89,
+     106
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+    "method": "getAuthorities",
+    "lines": [
+     66,
+     69
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "deleteAlbum",
+    "lines": [
+     108,
+     119
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+    "method": "getUser",
+    "lines": [
+     48,
+     51
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "deleteAlbum",
+    "lines": [
+     108,
+     119
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+    "method": "getUser",
+    "lines": [
+     24,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+    "method": "deleteAlbum",
+    "lines": [
+     108,
+     119
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+    "method": "getAuthorities",
+    "lines": [
+     66,
+     69
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+    "method": "getAllPhotosByAlbum",
+    "lines": [
+     125,
+     141
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+    "method": "getAlbum",
+    "lines": [
+     56,
+     59
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+    "method": "getAllPhotosByAlbum",
+    "lines": [
+     125,
+     141
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java",
+    "method": "findByAlbumId",
+    "lines": [
+     11,
+     11
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java",
+    "method": "getAllPhotosByAlbum",
+    "lines": [
+     125,
+     141
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java",
+    "method": "validatePageNumberAndSize",
+    "lines": [
+     7,
+     19
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/model/role/Role.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u03",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u03"
+   ]
+  },
+  {
+   "id": "u05",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/model/Album.java",
+    "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+    "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+    "src/main/java/com/sopromadze/blogapi/model/Post.java",
+    "src/main/java/com/sopromadze/blogapi/model/Todo.java",
+    "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+    "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+    "src/main/java/com/sopromadze/blogapi/model/user/User.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": true,
+   "depends_on": [
+    "u01",
+    "u03",
+    "u04"
+   ]
+  },
+  {
+   "id": "u06",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u07",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": [
+    "u06"
+   ]
+  },
+  {
+   "id": "u08",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u09",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u10",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u11",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u05",
+    "u10"
+   ]
+  },
+  {
+   "id": "u12",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u05",
+    "u10"
+   ]
+  },
+  {
+   "id": "u13",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u05"
+   ]
+  },
+  {
+   "id": "u14",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/utils/AppConstants.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u15",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u05"
+   ]
+  },
+  {
+   "id": "u16",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u05"
+   ]
+  },
+  {
+   "id": "u17",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u05",
+    "u07",
+    "u13"
+   ]
+  },
+  {
+   "id": "u18",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u14"
+   ]
+  },
+  {
+   "id": "u19",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/service/AlbumService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u05",
+    "u06",
+    "u08",
+    "u11",
+    "u12",
+    "u13"
+   ]
+  },
+  {
+   "id": "u20",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/service/PhotoService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u08",
+    "u09"
+   ]
+  },
+  {
+   "id": "u21",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u05",
+    "u06",
+    "u07",
+    "u08",
+    "u11",
+    "u12",
+    "u13",
+    "u15",
+    "u17",
+    "u18"
+   ]
+  },
+  {
+   "id": "u22",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u05",
+    "u08",
+    "u09",
+    "u14",
+    "u16",
+    "u18"
+   ]
+  },
+  {
+   "id": "u23",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u05",
+    "u06",
+    "u08",
+    "u09",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u18",
+    "u19",
+    "u20",
+    "u21",
+    "u22"
+   ]
+  }
+ ],
+ "entities": {
+  "Album": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "title",
+     "type": "String",
+     "line": 37,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"title\""
+      }
+     ],
+     "column": {
+      "name": "title"
+     },
+     "constraints": {
+      "NotBlank": true
+     }
+    },
+    {
+     "name": "user",
+     "type": "User",
+     "line": 41,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "fetch = FetchType.LAZY"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"user_id\""
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "User",
+      "fetch": "FetchType.LAZY"
+     }
+    },
+    {
+     "name": "photo",
+     "type": "List<Photo>",
+     "line": 45,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "OneToMany",
+       "args": "mappedBy = \"album\", cascade = CascadeType.ALL, orphanRemoval = true"
+      }
+     ],
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Photo",
+      "mappedBy": "album",
+      "cascade": [
+       "ALL"
+      ],
+      "orphanRemoval": "true"
+     }
+    }
+   ],
+   "table": "albums"
+  },
+  "Comment": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 31,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "line": 35,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"name\""
+      },
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Size",
+       "args": "min = 4, max = 50"
+      }
+     ],
+     "column": {
+      "name": "name"
+     },
+     "constraints": {
+      "NotBlank": true,
+      "Size": "min = 4, max = 50"
+     }
+    },
+    {
+     "name": "email",
+     "type": "String",
+     "line": 40,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"email\""
+      },
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Email",
+       "args": ""
+      },
+      {
+       "name": "Size",
+       "args": "min = 4, max = 50"
+      }
+     ],
+     "column": {
+      "name": "email"
+     },
+     "constraints": {
+      "NotBlank": true,
+      "Size": "min = 4, max = 50",
+      "Email": true
+     }
+    },
+    {
+     "name": "body",
+     "type": "String",
+     "line": 46,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"body\""
+      },
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Size",
+       "args": "min = 10, message = \"Comment body must be minimum 10 characters\""
+      }
+     ],
+     "column": {
+      "name": "body"
+     },
+     "constraints": {
+      "NotBlank": true,
+      "Size": "min = 10, message = \"Comment body must be minimum 10 characters\""
+     }
+    },
+    {
+     "name": "post",
+     "type": "Post",
+     "line": 51,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "fetch = FetchType.LAZY"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"post_id\""
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "Post",
+      "fetch": "FetchType.LAZY"
+     }
+    },
+    {
+     "name": "user",
+     "type": "User",
+     "line": 55,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "fetch = FetchType.LAZY"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"user_id\""
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "User",
+      "fetch": "FetchType.LAZY"
+     }
+    }
+   ],
+   "table": "comments"
+  },
+  "Photo": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "title",
+     "type": "String",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"title\""
+      }
+     ],
+     "column": {
+      "name": "title"
+     },
+     "constraints": {
+      "NotBlank": true
+     }
+    },
+    {
+     "name": "url",
+     "type": "String",
+     "line": 37,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"url\""
+      }
+     ],
+     "column": {
+      "name": "url"
+     },
+     "constraints": {
+      "NotBlank": true
+     }
+    },
+    {
+     "name": "thumbnailUrl",
+     "type": "String",
+     "line": 41,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"thumbnail_url\""
+      }
+     ],
+     "column": {
+      "name": "thumbnail_url"
+     },
+     "constraints": {
+      "NotBlank": true
+     }
+    },
+    {
+     "name": "album",
+     "type": "Album",
+     "line": 45,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "fetch = FetchType.LAZY"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"album_id\""
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "Album",
+      "fetch": "FetchType.LAZY"
+     }
+    }
+   ],
+   "table": "photos"
+  },
+  "Post": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/Post.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 37,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "title",
+     "type": "String",
+     "line": 41,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"title\""
+      }
+     ],
+     "column": {
+      "name": "title"
+     }
+    },
+    {
+     "name": "body",
+     "type": "String",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"body\""
+      }
+     ],
+     "column": {
+      "name": "body"
+     }
+    },
+    {
+     "name": "user",
+     "type": "User",
+     "line": 47,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "fetch = FetchType.LAZY"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"user_id\""
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "User",
+      "fetch": "FetchType.LAZY"
+     }
+    },
+    {
+     "name": "category",
+     "type": "Category",
+     "line": 51,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "fetch = FetchType.LAZY"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"category_id\""
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "Category",
+      "fetch": "FetchType.LAZY"
+     }
+    },
+    {
+     "name": "comments",
+     "type": "List<Comment>",
+     "line": 55,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "OneToMany",
+       "args": "mappedBy = \"post\", cascade = CascadeType.ALL, orphanRemoval = true"
+      }
+     ],
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Comment",
+      "mappedBy": "post",
+      "cascade": [
+       "ALL"
+      ],
+      "orphanRemoval": "true"
+     }
+    },
+    {
+     "name": "tags",
+     "type": "List<Tag>",
+     "line": 59,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToMany",
+       "args": "fetch = FetchType.LAZY"
+      },
+      {
+       "name": "JoinTable",
+       "args": "name = \"post_tag\", joinColumns = @JoinColumn(name = \"post_id\", referencedColumnName = \"id\"), inverseJoinColumns = @JoinColumn(name = \"tag_id\", referencedColumnName = \"id\")"
+      }
+     ],
+     "relation": {
+      "kind": "ManyToMany",
+      "target": "Tag",
+      "fetch": "FetchType.LAZY"
+     }
+    }
+   ],
+   "table": "posts"
+  },
+  "Todo": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/Todo.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "title",
+     "type": "String",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"title\""
+      }
+     ],
+     "column": {
+      "name": "title"
+     },
+     "constraints": {
+      "NotBlank": true
+     }
+    },
+    {
+     "name": "completed",
+     "type": "Boolean",
+     "line": 37,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"completed\""
+      }
+     ],
+     "column": {
+      "name": "completed"
+     }
+    },
+    {
+     "name": "user",
+     "type": "User",
+     "line": 40,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "fetch = FetchType.LAZY"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"user_id\""
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "User",
+      "fetch": "FetchType.LAZY"
+     }
+    }
+   ],
+   "table": "todos"
+  },
+  "DateAudit": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "createdAt",
+     "type": "Instant",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "CreatedDate",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "nullable = false, updatable = false"
+      }
+     ],
+     "column": {
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "updatedAt",
+     "type": "Instant",
+     "line": 30,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "LastModifiedDate",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "nullable = false"
+      }
+     ],
+     "column": {
+      "nullable": "false"
+     }
+    }
+   ],
+   "table": null
+  },
+  "UserDateAudit": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "createdBy",
+     "type": "Long",
+     "line": 22,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "CreatedBy",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "updatable = false"
+      }
+     ],
+     "column": {}
+    },
+    {
+     "name": "updatedBy",
+     "type": "Long",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "LastModifiedBy",
+       "args": ""
+      }
+     ]
+    }
+   ],
+   "table": null
+  },
+  "Role": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 21,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "name",
+     "type": "RoleName",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Enumerated",
+       "args": "EnumType.STRING"
+      },
+      {
+       "name": "NaturalId",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"name\""
+      }
+     ],
+     "column": {
+      "name": "name"
+     }
+    }
+   ],
+   "table": "roles"
+  },
+  "Address": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "street",
+     "type": "String",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"street\""
+      }
+     ],
+     "column": {
+      "name": "street"
+     }
+    },
+    {
+     "name": "suite",
+     "type": "String",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"suite\""
+      }
+     ],
+     "column": {
+      "name": "suite"
+     }
+    },
+    {
+     "name": "city",
+     "type": "String",
+     "line": 39,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"city\""
+      }
+     ],
+     "column": {
+      "name": "city"
+     }
+    },
+    {
+     "name": "zipcode",
+     "type": "String",
+     "line": 42,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"zipcode\""
+      }
+     ],
+     "column": {
+      "name": "zipcode"
+     }
+    },
+    {
+     "name": "geo",
+     "type": "Geo",
+     "line": 45,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "OneToOne",
+       "args": "cascade = CascadeType.ALL"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"geo_id\""
+      }
+     ],
+     "relation": {
+      "kind": "OneToOne",
+      "target": "Geo",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "user",
+     "type": "User",
+     "line": 49,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "OneToOne",
+       "args": "mappedBy = \"address\""
+      }
+     ],
+     "relation": {
+      "kind": "OneToOne",
+      "target": "User",
+      "mappedBy": "address"
+     }
+    }
+   ],
+   "table": "address"
+  },
+  "Company": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "line": 30,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"name\""
+      }
+     ],
+     "column": {
+      "name": "name"
+     }
+    },
+    {
+     "name": "catchPhrase",
+     "type": "String",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"catch_phrase\""
+      }
+     ],
+     "column": {
+      "name": "catch_phrase"
+     }
+    },
+    {
+     "name": "bs",
+     "type": "String",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"bs\""
+      }
+     ],
+     "column": {
+      "name": "bs"
+     }
+    },
+    {
+     "name": "user",
+     "type": "User",
+     "line": 39,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "OneToOne",
+       "args": "mappedBy = \"company\""
+      }
+     ],
+     "relation": {
+      "kind": "OneToOne",
+      "target": "User",
+      "mappedBy": "company"
+     }
+    }
+   ],
+   "table": "company"
+  },
+  "User": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 46,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      },
+      {
+       "name": "Column",
+       "args": "name = \"id\""
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY",
+     "column": {
+      "name": "id"
+     }
+    },
+    {
+     "name": "firstName",
+     "type": "String",
+     "line": 51,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"first_name\""
+      },
+      {
+       "name": "Size",
+       "args": "max = 40"
+      }
+     ],
+     "column": {
+      "name": "first_name"
+     },
+     "constraints": {
+      "NotBlank": true,
+      "Size": "max = 40"
+     }
+    },
+    {
+     "name": "lastName",
+     "type": "String",
+     "line": 56,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"last_name\""
+      },
+      {
+       "name": "Size",
+       "args": "max = 40"
+      }
+     ],
+     "column": {
+      "name": "last_name"
+     },
+     "constraints": {
+      "NotBlank": true,
+      "Size": "max = 40"
+     }
+    },
+    {
+     "name": "username",
+     "type": "String",
+     "line": 61,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"username\""
+      },
+      {
+       "name": "Size",
+       "args": "max = 15"
+      }
+     ],
+     "column": {
+      "name": "username"
+     },
+     "constraints": {
+      "NotBlank": true,
+      "Size": "max = 15"
+     }
+    },
+    {
+     "name": "password",
+     "type": "String",
+     "line": 66,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "JsonProperty",
+       "args": "access = JsonProperty.Access.WRITE_ONLY"
+      },
+      {
+       "name": "Size",
+       "args": "max = 100"
+      },
+      {
+       "name": "Column",
+       "args": "name = \"password\""
+      }
+     ],
+     "column": {
+      "name": "password"
+     },
+     "constraints": {
+      "NotBlank": true,
+      "Size": "max = 100"
+     }
+    },
+    {
+     "name": "email",
+     "type": "String",
+     "line": 72,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      },
+      {
+       "name": "NaturalId",
+       "args": ""
+      },
+      {
+       "name": "Size",
+       "args": "max = 40"
+      },
+      {
+       "name": "Column",
+       "args": "name = \"email\""
+      },
+      {
+       "name": "Email",
+       "args": ""
+      }
+     ],
+     "column": {
+      "name": "email"
+     },
+     "constraints": {
+      "NotBlank": true,
+      "Size": "max = 40",
+      "Email": true
+     }
+    },
+    {
+     "name": "address",
+     "type": "Address",
+     "line": 79,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "OneToOne",
+       "args": "cascade = CascadeType.ALL, orphanRemoval = true"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"address_id\""
+      }
+     ],
+     "relation": {
+      "kind": "OneToOne",
+      "target": "Address",
+      "cascade": [
+       "ALL"
+      ],
+      "orphanRemoval": "true"
+     }
+    },
+    {
+     "name": "phone",
+     "type": "String",
+     "line": 83,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"phone\""
+      }
+     ],
+     "column": {
+      "name": "phone"
+     }
+    },
+    {
+     "name": "website",
+     "type": "String",
+     "line": 86,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"website\""
+      }
+     ],
+     "column": {
+      "name": "website"
+     }
+    },
+    {
+     "name": "roles",
+     "type": "List<Role>",
+     "line": 89,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToMany",
+       "args": "fetch = FetchType.EAGER"
+      },
+      {
+       "name": "JoinTable",
+       "args": "name = \"user_role\", joinColumns = @JoinColumn(name = \"user_id\", referencedColumnName = \"id\"), inverseJoinColumns = @JoinColumn(name = \"role_id\", referencedColumnName = \"id\")"
+      }
+     ],
+     "relation": {
+      "kind": "ManyToMany",
+      "target": "Role",
+      "fetch": "FetchType.EAGER"
+     }
+    },
+    {
+     "name": "todos",
+     "type": "List<Todo>",
+     "line": 93,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "OneToMany",
+       "args": "mappedBy = \"user\", cascade = CascadeType.ALL, orphanRemoval = true"
+      }
+     ],
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Todo",
+      "mappedBy": "user",
+      "cascade": [
+       "ALL"
+      ],
+      "orphanRemoval": "true"
+     }
+    },
+    {
+     "name": "albums",
+     "type": "List<Album>",
+     "line": 97,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "OneToMany",
+       "args": "mappedBy = \"user\", cascade = CascadeType.ALL, orphanRemoval = true"
+      }
+     ],
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Album",
+      "mappedBy": "user",
+      "cascade": [
+       "ALL"
+      ],
+      "orphanRemoval": "true"
+     }
+    },
+    {
+     "name": "posts",
+     "type": "List<Post>",
+     "line": 101,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "OneToMany",
+       "args": "mappedBy = \"user\", cascade = CascadeType.ALL, orphanRemoval = true"
+      }
+     ],
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Post",
+      "mappedBy": "user",
+      "cascade": [
+       "ALL"
+      ],
+      "orphanRemoval": "true"
+     }
+    },
+    {
+     "name": "comments",
+     "type": "List<Comment>",
+     "line": 105,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "OneToMany",
+       "args": "mappedBy = \"user\", cascade = CascadeType.ALL, orphanRemoval = true"
+      }
+     ],
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Comment",
+      "mappedBy": "user",
+      "cascade": [
+       "ALL"
+      ],
+      "orphanRemoval": "true"
+     }
+    },
+    {
+     "name": "company",
+     "type": "Company",
+     "line": 109,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "OneToOne",
+       "args": "cascade = CascadeType.ALL, orphanRemoval = true"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"company_id\""
+      }
+     ],
+     "relation": {
+      "kind": "OneToOne",
+      "target": "Company",
+      "cascade": [
+       "ALL"
+      ],
+      "orphanRemoval": "true"
+     }
+    }
+   ],
+   "table": "users"
+  },
+  "AlbumResponse": {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "title",
+     "type": "String",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "user",
+     "type": "User",
+     "line": 22,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "photo",
+     "type": "List<Photo>",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "ApiResponse": {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "success",
+     "type": "Boolean",
+     "line": 21,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"success\""
+      }
+     ]
+    },
+    {
+     "name": "message",
+     "type": "String",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"message\""
+      }
+     ]
+    },
+    {
+     "name": "status",
+     "type": "HttpStatus",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      }
+     ]
+    }
+   ],
+   "table": null
+  },
+  "PagedResponse": {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "content",
+     "type": "List<T>",
+     "line": 11,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "page",
+     "type": "int",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "size",
+     "type": "int",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "totalElements",
+     "type": "long",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "totalPages",
+     "type": "int",
+     "line": 15,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "last",
+     "type": "boolean",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "PhotoResponse": {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 7,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "title",
+     "type": "String",
+     "line": 8,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "url",
+     "type": "String",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "thumbnailUrl",
+     "type": "String",
+     "line": 10,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "albumId",
+     "type": "Long",
+     "line": 11,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "UserDateAuditPayload": {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "createdBy",
+     "type": "Long",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "updatedBy",
+     "type": "Long",
+     "line": 11,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "AlbumRequest": {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 15,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "title",
+     "type": "String",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "user",
+     "type": "User",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "photo",
+     "type": "List<Photo>",
+     "line": 21,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "UserPrincipal": {
+   "file": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "firstName",
+     "type": "String",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "lastName",
+     "type": "String",
+     "line": 22,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "username",
+     "type": "String",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "email",
+     "type": "String",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      }
+     ]
+    },
+    {
+     "name": "password",
+     "type": "String",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      }
+     ]
+    },
+    {
+     "name": "authorities",
+     "type": "Collection<?extendsGrantedAuthority>",
+     "line": 32,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null
+  },
+  "AppConstants": {
+   "file": "src/main/java/com/sopromadze/blogapi/utils/AppConstants.java",
+   "kind": "dto",
+   "fields": [],
+   "table": null
+  }
+ },
+ "repositories": {
+  "AlbumRepository": {
+   "file": "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
+   "entity": "Album",
+   "id_type": "Long",
+   "bases": [
+    "JpaRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "findByCreatedBy",
+     "line": 11,
+     "signature": "Page<Album> findByCreatedBy(Long userId, Pageable pageable);",
+     "derived": {
+      "op": "find",
+      "all": false,
+      "props": [
+       "CreatedBy"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    }
+   ]
+  },
+  "PhotoRepository": {
+   "file": "src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java",
+   "entity": "Photo",
+   "id_type": "Long",
+   "bases": [
+    "JpaRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "findByAlbumId",
+     "line": 11,
+     "signature": "Page<Photo> findByAlbumId(Long albumId, Pageable pageable);",
+     "derived": {
+      "op": "find",
+      "all": false,
+      "props": [
+       "AlbumId"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    }
+   ]
+  },
+  "UserRepository": {
+   "file": "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java",
+   "entity": "User",
+   "id_type": "Long",
+   "bases": [
+    "JpaRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "existsByEmail",
+     "line": 20,
+     "signature": "Boolean existsByEmail(@NotBlank String email);",
+     "derived": {
+      "op": "exists",
+      "all": false,
+      "props": [
+       "Email"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    },
+    {
+     "name": "existsByUsername",
+     "line": 18,
+     "signature": "Boolean existsByUsername(@NotBlank String username);",
+     "derived": {
+      "op": "exists",
+      "all": false,
+      "props": [
+       "Username"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    },
+    {
+     "name": "findByEmail",
+     "line": 16,
+     "signature": "Optional<User> findByEmail(@NotBlank String email);",
+     "derived": {
+      "op": "find",
+      "all": false,
+      "props": [
+       "Email"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    },
+    {
+     "name": "findByUsername",
+     "line": 14,
+     "signature": "Optional<User> findByUsername(@NotBlank String username);",
+     "derived": {
+      "op": "find",
+      "all": false,
+      "props": [
+       "Username"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    },
+    {
+     "name": "findByUsernameOrEmail",
+     "line": 22,
+     "signature": "Optional<User> findByUsernameOrEmail(String username, String email);",
+     "derived": {
+      "op": "find",
+      "all": false,
+      "props": [
+       "Username",
+       "Email"
+      ],
+      "connectives": [
+       "Or"
+      ],
+      "order_by": null
+     }
+    },
+    {
+     "name": "getUser",
+     "line": 24,
+     "signature": "default User getUser(UserPrincipal currentUser) { return getUserByName(currentUser.getUsername()); }"
+    },
+    {
+     "name": "getUserByName",
+     "line": 28,
+     "signature": "default User getUserByName(String username) { return findByUsername(username) .orElseThrow(() -> new ResourceNotFoundException(\"User\", \"username\", username)); }"
+    }
+   ]
+  }
+ },
+ "in_memory_stores": [],
+ "exceptions": {
+  "BlogapiException": {
+   "file": "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java",
+   "name": "BlogapiException",
+   "extends": [
+    "RuntimeException"
+   ]
+  },
+  "ResourceNotFoundException": {
+   "file": "src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java",
+   "name": "ResourceNotFoundException",
+   "extends": [
+    "RuntimeException"
+   ],
+   "response_status": [
+    404
+   ]
+  }
+ },
+ "exception_handlers": [
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/exception/RestControllerExceptionHandler.java",
+   "class": "RestControllerExceptionHandler",
+   "handlers": [
+    {
+     "method": "resolveException",
+     "exceptions": [
+      "UnauthorizedException"
+     ],
+     "statuses": [
+      401
+     ],
+     "line": 36,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "resolveException",
+     "exceptions": [
+      "BadRequestException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 46,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "resolveException",
+     "exceptions": [
+      "ResourceNotFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 54,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "resolveException",
+     "exceptions": [
+      "AccessDeniedException"
+     ],
+     "statuses": [
+      403
+     ],
+     "line": 62,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "resolveException",
+     "exceptions": [
+      "MethodArgumentNotValidException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 70,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "resolveException",
+     "exceptions": [
+      "MethodArgumentTypeMismatchException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 83,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "resolveException",
+     "exceptions": [
+      "HttpRequestMethodNotSupportedException"
+     ],
+     "statuses": [
+      405
+     ],
+     "line": 95,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "resolveException",
+     "exceptions": [
+      "HttpMessageNotReadableException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 108,
+     "via": "ExceptionHandler"
+    }
+   ]
+  }
+ ],
+ "security_configs": [
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/config/SecutiryConfig.java",
+   "class": "SecutiryConfig",
+   "in_slice": false
+  }
+ ],
+ "oracles": [],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": []
+}

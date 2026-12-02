@@ -94,16 +94,45 @@ dataset_selection (modules.csv, endpoints.csv, raw_slices) + EMB (openapi, file 
 `suggested_properties` trong `workflows.csv` là gợi ý cho Spec. Nó **chỉ** được đưa vào session A,
 không bao giờ vào session B.
 
-### P0. Đóng gói mẫu (code)
-Từ một dòng của `modules.csv`, tạo `raw/<app>-<controller>/` gồm:
-- slice của các endpoint trong controller;
-- OpenAPI lấy từ `EMB/openapi/<app>.json` (không có trong repo), lọc theo path;
-- **các file thiếu trong `raw_slices`**: exception handler (`@ControllerAdvice`) và security config;
-- `PROVENANCE.md` (nguồn, commit, license) và `manifest.json`.
+### P0. Đóng gói mẫu (code) — đã cài
+`pipeline/scripts/package.py` đóng gói một dòng của `modules.csv` (`<app>:<Controller>`) từ EMB thành
+`raw/<app>-<Controller>/`:
 
-Lý do phải bổ sung file: với blogapi, chỉ khi đọc EMB mới thấy `RestControllerExceptionHandler`.
+| File | Nội dung |
+|---|---|
+| `source/` | file **copy nguyên văn** (giữ số dòng), đường dẫn tính từ `source_dir` của app: hợp các slice của endpoint trong module, cộng **mọi exception handler và security config của app** (chúng áp dụng toàn cục và thường không có trong `raw_slices`) |
+| `openapi.json` | OpenAPI upstream (`EMB/openapi/<app>.json`) chỉ giữ các operation của module, cùng các `$ref` mà chúng dùng (lấy bao đóng bắc cầu) và `securitySchemes` |
+| `LICENSE` | file license upstream; license copyleft (GPL/AGPL) có cảnh báo |
+| `manifest.json` | endpoint kèm metadata đầy đủ từ `endpoints.csv`; danh sách file (vai trò, sha256, số dòng); commit EMB, cờ `dirty`; license; tên `lean_api_id` |
+| `PROVENANCE.md` | bản tóm tắt cho người đọc |
+| `facts.json` | P1 chạy lại trên chính mẫu đã đóng gói |
+
+- Chọn file nào là do P1 quyết định, bằng cách chạy P1 trên toàn bộ app ở EMB. Vì vậy mẫu **tự đủ**:
+  với blogapi, P1 chạy trên mẫu cho cùng slice, cùng nhãn đọc/ghi, cùng 23 đơn vị như P1 chạy trên EMB.
+- Ở chế độ `--raw`, P1 đọc `manifest.json` để giữ metadata chọn dataset và đúng danh sách endpoint.
+- `convert.py` v1 đọc được mẫu P0 (`openapi.json` + `source/`). Các file `manifest.json`, `facts.json`
+  không được gửi cho model.
+
+Chạy:
+```
+python pipeline/scripts/package.py --module blogapi:AlbumController --emb <EMB> [--force] [--out-dir DIR]
+```
+
+Đã thử trên 5 module: `blogapi:AlbumController` (Spring, JPA, auth), `komga:ClientSettingsController` (Kotlin),
+`traccar:ServerResource` (JAX-RS), `pay-publicapi:PaymentsResource` (Dropwizard, 24 `ExceptionMapper`),
+`testing-system:AuthController` (auth ở cấu hình framework). Chỉ `blogapi-AlbumController` được đưa vào
+`raw/` (mẫu thử D6); các mẫu khác chỉ dùng để kiểm.
+
+Lý do phải lấy thêm file từ EMB: với blogapi, chỉ khi đọc EMB mới thấy `RestControllerExceptionHandler`.
 Lớp này map `AccessDeniedException` → **403**, trái với `@ResponseStatus(401)` khai báo trên chính
 exception đó.
+
+Giới hạn hiện tại:
+- Chỉ đọc được OpenAPI dạng JSON.
+- Chưa sinh `description.md`.
+- Khi state nằm ngoài Repository (DAO riêng, gọi HTTP sang dịch vụ khác, session/token, lệnh hệ thống),
+  P1 sẽ báo lệch với cột `state_changing`. Đây là cảnh báo đúng: P3 phải mô hình hóa phần state này,
+  hoặc đánh dấu là ngoài phạm vi.
 
 ### P1. Trích facts (code) — đã cài
 `pipeline/scripts/facts.py` dùng bộ cắt slice chung `pipeline/scripts/jslice.py`
@@ -243,7 +272,7 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | Bước | Ai làm | Trạng thái |
 |---|---|---|
 | P1 trích facts + nhãn đọc/ghi + cạnh mức phương thức | code | ✅ `3c70a99`, `610771e` |
-| P0 đóng gói mẫu | code | ⬜ |
+| P0 đóng gói mẫu (`package.py`), mẫu thử `raw/blogapi-AlbumController` | code | ✅ |
 | Hạ tầng `Common/` (mục 5.2) | Claude | ⬜ cần chốt D4 |
 | P2 `Types.lean` | code | ⬜ |
 | P5 router, P6 kiểm máy | code | ⬜ |
@@ -254,7 +283,7 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | Kiểm thử đối chiếu (`traces.json`), test mutant | để sau tuần này | ⏸ |
 | Hỗ trợ stack ngoài Java/Kotlin: P1 cắm được, backend `llm` (mục 10) | LLM + code | ⏸ để sau |
 
-Thứ tự dự kiến: P0 → hạ tầng `Common/` → P2 → P5/P6 → prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
+Thứ tự dự kiến: hạ tầng `Common/` → P2 → P5/P6 → prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
 
 So sánh v2 với mốc v1 trên cùng 3 mẫu theo: tỷ lệ build qua, số vòng sửa, token, và kết quả người đọc.
 

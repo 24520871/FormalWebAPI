@@ -384,14 +384,19 @@ def parse_params(params: str) -> list[dict]:
         if not p:
             continue
         anns = ann_list(p)
-        rest = re.sub(r'@[\w.]+(?:\s*\((?:[^()]|\([^()]*\))*\))?', ' ', p).replace('final ', ' ').strip()
+        rest = re.sub(r'@[\w.]+(?:\s*\((?:[^()]|\([^()]*\))*\))?', ' ', p).replace('final ', ' ')
+        rest = re.sub(r'\s+', ' ', rest).strip()           # multi-line generic types (Kotlin type-use annotations)
+        rest = re.sub(r'\s*([<>,])\s*', r'\1', rest).rstrip(',').replace(',>', '>')
         km = re.match(r'(\w+)\s*:\s*(.+)$', rest)            # Kotlin  name: Type
         if km:
             name, typ = km.group(1), km.group(2)
         else:
             jm = re.match(r'(.+?)\s+(\w+)$', rest)            # Java    Type name
             typ, name = (jm.group(1), jm.group(2)) if jm else (rest, '')
-        src = next((a["name"] for a in anns if a["name"] in ('PathVariable', 'RequestParam', 'RequestBody', 'RequestHeader', 'CookieValue', 'PathParam', 'QueryParam', 'HeaderParam', 'FormParam', 'AuthenticationPrincipal', 'CurrentUser')), None)
+        src = next((a["name"] for a in anns if a["name"] in (
+            'PathVariable', 'RequestParam', 'RequestBody', 'RequestHeader', 'CookieValue', 'RequestPart', 'ModelAttribute',
+            'MatrixVariable', 'PathParam', 'QueryParam', 'HeaderParam', 'FormParam', 'CookieParam', 'BeanParam', 'Context',
+            'Auth', 'AuthenticationPrincipal', 'CurrentUser')), None)
         out.append({"name": name, "type": re.sub(r'\s+', '', typ), "source": src,
                     "annotations": [a["name"] for a in anns]})
     return out
@@ -600,6 +605,14 @@ def method_ref(rp: str, s: int, e: int, root_names: dict) -> dict:
 
 # ---------------------------------------------------------------- main
 
+def repo_rel(p: str) -> str:
+    """Path relative to the repo when inside it, else '<external>/<name>' (no absolute local paths in output)."""
+    try:
+        return Path(p).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return "<external>/" + Path(p).parent.name + "/" + Path(p).name
+
+
 def build(args) -> dict:
     warnings, csv_rows = [], []
     if args.module:
@@ -622,16 +635,29 @@ def build(args) -> dict:
         sample_id = f"{app}-{controller}"
         ctrl_rp = re.search(r'controller (\S+):\d+-\d+', csv_rows[0]["source_files"]).group(1)
     else:
-        F.base = str(ROOT / "raw" / args.raw / "source")
+        raw_root = Path(getattr(args, "raw_root", None) or ROOT / "raw")
+        F.base = str(raw_root / args.raw / "source")
         index_root, source_mode, app = F.base, "raw", args.raw
         sample_id = args.raw
         ctrl_rp = None
+        man_p = raw_root / args.raw / "manifest.json"
+        manifest = json.load(open(man_p, encoding="utf-8")) if man_p.exists() else None
+        if manifest:                      # sample packaged by P0: endpoints + selection metadata come from it
+            app = manifest["app"]
+            for e in manifest["endpoints"]:
+                row = dict(e["selection"])
+                row["source_files"] = re.sub(r'controller \S+:', f'controller {e["handler"]["file"][len("source/"):]}:',
+                                             row.get("source_files", ""), count=1)
+                csv_rows.append(row)
+            source_mode = "raw+manifest"
     F.cache.clear()
     ctx = J.build_index(index_root)
     all_files = sorted({rp for rps in ctx[0].values() for rp in rps})
 
     # endpoints: (rp, start, end, mapping, csv row)
     endpoints = []
+    if csv_rows and ctrl_rp is None:
+        ctrl_rp = re.search(r'controller (\S+):\d+-\d+', csv_rows[0]["source_files"]).group(1)
     if csv_rows:
         maps = mappings_of(ctrl_rp)
         for r in csv_rows:
@@ -766,7 +792,7 @@ def build(args) -> dict:
         "sample_id": sample_id,
         "app": app,
         "controller_file": ctrl_rp,
-        "source": {"mode": source_mode, "base": os.path.relpath(F.base, ROOT).replace(chr(92), '/') if source_mode != "emb" else "<EMB>",
+        "source": {"mode": source_mode, "base": repo_rel(F.base) if source_mode != "emb" else "<EMB>",
                    "index_root": os.path.relpath(index_root, F.base).replace(chr(92), '/')},
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "endpoints": ep_out,
