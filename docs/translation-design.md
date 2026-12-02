@@ -211,6 +211,40 @@ Ví dụ thật trong `spring-rest-example`:
 Mục nào không xác định được thì ghi `ASSUMPTION`, nhất là khi auth nằm ở cấu hình framework mà file
 cấu hình không có trong mẫu. Bước này cũng xác nhận hoặc sửa đồ thị phụ thuộc của P1 (heuristic, có thể sai).
 
+**Đã chuẩn bị** (chưa gọi model vì chưa dùng 9router):
+- **Prompt** `pipeline/prompts/hidden_behavior.md` (`hidden_behavior/v1`) gồm:
+  - vai trò và đầu vào; những gì cần báo cáo cho từng endpoint (`auth`, `checks_in_order` đúng thứ tự thực
+    thi, `status_codes`, `state_effects` kể cả gián tiếp, `external`) và cho cả module (`global`,
+    `dependency_corrections`, `assumptions`);
+  - bảng mặc định của Spring (401/403/400/404/405/415/500…);
+  - schema `hidden/v1`, kèm một ví dụ few-shot viết tay về một API **hư cấu**, ghi rõ không thuộc dataset.
+- **`pipeline/scripts/hidden.py`:**
+  - **Ráp prompt:** OpenAPI của module, `facts.json` rút gọn (cạnh gộp theo file), tên trường `State`
+    (`types.json`), tên handler (`router.json`), và mọi file nguồn có đánh số dòng để model trích bằng chứng.
+  - **Cách ly:** prompt không được chứa `Spec.lean` của mẫu, cũng không được chứa `suggested_properties` của
+    `workflows.csv` (gợi ý cho Spec). Có kiểm cả trước khi gửi lẫn mỗi vòng sửa.
+  - **Bộ kiểm `hidden.json`:**
+    - schema: khóa, kiểu, giá trị cho phép, status 100..599;
+    - đối chiếu với mẫu: phủ đủ mọi handler của `router.json` (mỗi handler đúng một lần, đúng endpoint);
+      `state_effects.target` phải là trường của `State`; bằng chứng phải trỏ tới file và dòng có thật
+      (hoặc `framework`, dòng 0); `dependency_corrections` phải nêu file có thật.
+  - **Vòng sửa:** lỗi kiểm được gửi lại cho model, tối đa `max_repair_rounds` vòng. Kết quả `hidden.json`
+    kèm `provenance` (prompt version, model yêu cầu và model đã trả lời, temperature, token, số vòng sửa,
+    hợp lệ hay không).
+  - **`--dry-run`:** ghi toàn bộ prompt ra `pipeline/logs/<sample>/hidden_prompt.dryrun.md` và ước lượng
+    token đầu vào: khoảng 18k (http-patch-spring), 24k (spring-rest-example), 33k (blogapi).
+- **Test** `pipeline/tests/test_hidden.py` (19 test, chạy trong CI, không gọi model):
+  - bộ kiểm chấp nhận câu trả lời tổng hợp và bắt đúng 15 loại lỗi;
+  - phần cách ly bắt được gợi ý spec hoặc Spec bị chèn vào;
+  - vòng sửa với **model giả** (không phải JSON → sai trường State → hợp lệ) cho kết quả hợp lệ sau 2 vòng.
+  - Câu trả lời dùng trong test là **dữ liệu tổng hợp do code sinh**, không phải phân tích thật, không thuộc dataset.
+
+Chạy:
+```
+python pipeline/scripts/hidden.py --raw blogapi-AlbumController --dry-run
+python pipeline/scripts/hidden.py --raw blogapi-AlbumController     # cần 9router + NINEROUTER_API_KEY
+```
+
 ### P4. Dịch theo topo (Model 1, session B)
 - Đơn vị theo `facts.json/units` (D3). Đơn vị có stage P2/P3 (entity, dto, exception) không dịch ở đây.
 - Prompt của mỗi đơn vị gồm: code đơn vị, `Types.lean`, chữ ký Lean (đã build qua) của các đơn vị
@@ -386,14 +420,15 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | P2 `Types.lean` (`gen_types.py`), 3 mẫu thử trong `WebApiBench/` | code | ✅ |
 | P5 router (`gen_router.py`), stub handler cho 3 mẫu | code | ✅ |
 | P6 kiểm máy (`check.py`), có kiểm âm tính | code | ✅ |
-| Prompt P3 (`hidden_behavior.md`), P4 (`impl_translator/v2`) + `--dry-run` | prompt + code | ⬜ |
+| P3: prompt `hidden_behavior/v1`, `hidden.py` (ráp prompt, cách ly, bộ kiểm, vòng sửa, `--dry-run`), test | prompt + code | ✅ (chưa gọi model) |
+| P4: prompt `impl_translator/v2` + điều phối theo đơn vị + `--dry-run` | prompt + code | ⬜ |
 | P7 metadata, nối vào `convert.py` (cờ `--offline`) | code | ⬜ |
 | Chạy mốc v1 trên 3 mẫu; chạy thật P3–P4; so sánh v2 với mốc | cần 9router | ⏸ |
 | Đợt thử 30 module | cần 9router | ⏸ |
 | Kiểm thử đối chiếu (`traces.json`), test mutant | để sau tuần này | ⏸ |
 | Hỗ trợ stack ngoài Java/Kotlin: P1 cắm được, backend `llm` (mục 10) | LLM + code | ⏸ để sau |
 
-Thứ tự dự kiến: prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
+Thứ tự dự kiến: prompt P4 + `--dry-run` → P7 + `convert.py`.
 
 So sánh v2 với mốc v1 trên cùng 3 mẫu theo: tỷ lệ build qua, số vòng sửa, token, và kết quả người đọc.
 
