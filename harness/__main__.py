@@ -24,6 +24,15 @@ def main() -> int:
     run.add_argument("--skill", type=Path, action="append", default=[], help="Fixed skill instruction file; repeatable")
     run.add_argument("--attempts", type=int, default=1)
     run.add_argument("--dry-run", action="store_true", help="Export inputs and prompt, with no SDK/model calls")
+    agent = commands.add_parser("agent", help="Experimental JSON ReAct loop (not the SDK benchmark)")
+    agent.add_argument("--task", type=Path, required=True)
+    agent.add_argument("--config", type=Path, default=ROOT / "harness/config.yaml")
+    agent.add_argument("--request", help="User instruction; default: complete the exported task")
+    agent.add_argument("--model", help="Explicit model ID or 'auto' (only one model allowed)")
+    agent.add_argument("--skill-mode", choices=("none", "static"), default="none")
+    agent.add_argument("--skill", type=Path, action="append", default=[])
+    agent.add_argument("--max-steps", type=int, default=15)
+    agent.add_argument("--output-dir", help="Separate artifacts; defaults to results/raw_outputs/react")
     commands.add_parser("doctor", help="Report installed tools; no model calls")
     aggregate = commands.add_parser("aggregate", help="Summarize execution status, not scientific solve rates")
     aggregate.add_argument("directory", type=Path)
@@ -48,6 +57,9 @@ def main() -> int:
                        "solved": None} for key, group in sorted(groups.items())]
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0
+        if args.command == "agent":
+            from .react import main as run_react
+            return run_react(args)
         if args.attempts < 1:
             raise ValueError("--attempts must be positive")
         if args.skill_mode == "skillnet":

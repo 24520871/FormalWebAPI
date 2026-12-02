@@ -1,4 +1,5 @@
 import Lean
+import Lean.Util.CollectAxioms
 
 /-! Trusted frontend for candidate proof checking. Candidate source is parsed and
 elaborated in its own environment; audit code is never appended to that source.
@@ -83,7 +84,7 @@ def emitDiagnostics (messages : MessageLog) : IO Unit := do
     IO.eprint (← message.toString)
 
 def audit (fileName : String) (targets : List Name)
-    (contracts : List (Name × Name × Name) := []) : IO Json := do
+    (contracts : List (Name × Name × Name) := []) (requireProof : Bool := true) : IO Json := do
   let input ← IO.FS.readFile fileName
   let context := Parser.mkInputContext input fileName
   let (header, parserState, headerMessages) ← Parser.parseHeader context
@@ -116,13 +117,17 @@ def audit (fileName : String) (targets : List Name)
         for dependency in dependencies.axioms do
           unless allowedAxioms.contains dependency do
             throw (IO.userError s!"Forbidden dependency {dependency} in {name}")
-  if proofs.isEmpty || !state.commands.any hasProofCommand then
+  if requireProof && (proofs.isEmpty || !state.commands.any hasProofCommand) then
     throw (IO.userError "Candidate must introduce at least one theorem/proof example")
   for target in targets do
     if initialEnv.contains target then
       throw (IO.userError s!"Target is imported, not proved by this candidate: {target}")
-    unless proofs.contains target do
-      throw (IO.userError s!"Missing candidate theorem: {target}")
+    if requireProof then
+      unless proofs.contains target do
+        throw (IO.userError s!"Missing candidate theorem: {target}")
+    else
+      unless env.contains target do
+        throw (IO.userError s!"Missing candidate declaration: {target}")
   for (target, property, handler) in contracts do
     if initialEnv.contains target || !proofs.contains target then
       throw (IO.userError s!"Contract target must be proved by this candidate: {target}")
@@ -158,10 +163,14 @@ def main (args : List String) : IO UInt32 := do
   | fileName :: nonce :: targets =>
     try
       Lean.initSearchPath (← Lean.findSysroot)
+      let requireProof := targets.head? != some "--declarations"
+      let targets := if requireProof then targets else targets.drop 1
       let (targets, contracts) ← match CandidateProofAudit.parseTargets targets with
         | .ok parsed => pure parsed
         | .error message => throw (IO.userError message)
-      let report ← CandidateProofAudit.audit fileName targets contracts
+      if !requireProof && !contracts.isEmpty then
+        throw (IO.userError "Declaration mode does not accept proof contracts")
+      let report ← CandidateProofAudit.audit fileName targets contracts requireProof
       IO.println s!"PROOF_CHECK_RESULT {nonce} {report.compress}"
       return (0 : UInt32)
     catch error =>
