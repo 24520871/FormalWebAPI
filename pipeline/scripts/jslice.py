@@ -156,8 +156,14 @@ SUPER_KW = {'extends', 'implements', 'permits', 'where', 'out', 'in', 'by', 'val
             'public', 'internal', 'constructor', 'final', 'override'}
 
 
-def build_index(root):
-    """Index every non-test .java/.kt under `root`: (types: simple name -> [rp], impls: super -> [(cls, rp)])."""
+TYPE_DECL_ENUM = re.compile(r'(?m)^[ \t]*(?:@\w+(?:\([^)]*\))?\s*)*(?:(?:public|protected|private|abstract|final|static|sealed|open|data|enum|internal|inline|value|annotation)\s+)*(class|interface|object|record|enum)\s+(\w+)([^{=;]*)')
+
+
+def build_index(root, include_enums=False):
+    """Index every non-test .java/.kt under `root`: (types: simple name -> [rp], impls: super -> [(cls, rp)]).
+    `include_enums=True` also indexes Java `enum X` declarations (Kotlin `enum class` is always indexed).
+    Off by default so that tier 2b output is unchanged."""
+    decl = TYPE_DECL_ENUM if include_enums else TYPE_DECL
     rel = lambda p: os.path.relpath(p, F.base).replace(chr(92), '/')
     types = C.defaultdict(list)
     impls = C.defaultdict(list)
@@ -174,7 +180,7 @@ def build_index(root):
                 raw = open(lp(p), encoding='utf-8', errors='replace').read()
             except Exception:
                 continue
-            for m in TYPE_DECL.finditer(raw):
+            for m in decl.finditer(raw):
                 nm = m.group(2)
                 types[nm].append(rp)
                 # Lower-case supertypes (e.g. `implements subProblemService`) are indexed too; they are only

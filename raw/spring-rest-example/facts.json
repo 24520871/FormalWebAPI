@@ -1,5 +1,5 @@
 {
- "facts_version": "facts/v2",
+ "facts_version": "facts/v3",
  "sample_id": "spring-rest-example",
  "app": "spring-rest-example",
  "controller_file": "java/com/sw/project/controller/ProblemController.java",
@@ -8,7 +8,7 @@
   "base": "raw/spring-rest-example/source",
   "index_root": "."
  },
- "generated_at": "2026-12-02T03:52:15+00:00",
+ "generated_at": "2026-12-02T07:37:45+00:00",
  "endpoints": [
   {
    "id": "GET /api/problem/{code}",
@@ -2339,6 +2339,11 @@
        "args": "name = \"code\", referencedColumnName = \"code\", nullable = false"
       }
      ],
+     "join_column": {
+      "name": "code",
+      "referencedColumnName": "code",
+      "nullable": "false"
+     },
      "relation": {
       "kind": "ManyToOne",
       "target": "Project",
@@ -2372,7 +2377,15 @@
      "init": "new HashSet<>()"
     }
    ],
-   "table": "Problem"
+   "table": "Problem",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
   },
   "Project": {
    "file": "java/com/sw/project/domain/Project.java",
@@ -2483,7 +2496,15 @@
      "init": "new HashSet<>()"
     }
    ],
-   "table": "Project"
+   "table": "Project",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
   },
   "subProblem": {
    "file": "java/com/sw/project/domain/subProblem.java",
@@ -2531,6 +2552,11 @@
        "args": "name = \"pro_idx\", referencedColumnName = \"idx\", nullable = false"
       }
      ],
+     "join_column": {
+      "name": "pro_idx",
+      "referencedColumnName": "idx",
+      "nullable": "false"
+     },
      "relation": {
       "kind": "ManyToOne",
       "target": "Problem",
@@ -2586,7 +2612,15 @@
      "init": "0"
     }
    ],
-   "table": "subproblem"
+   "table": "subproblem",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
   },
   "subProblemBody": {
    "file": "java/com/sw/project/domain/subProblemBody.java",
@@ -2609,9 +2643,13 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
   }
  },
+ "enums": {},
  "repositories": {
   "ProblemRepository": {
    "file": "java/com/sw/project/repository/ProblemRepository.java",

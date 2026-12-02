@@ -1,5 +1,5 @@
 {
- "facts_version": "facts/v2",
+ "facts_version": "facts/v3",
  "sample_id": "blogapi-AlbumController",
  "app": "blogapi",
  "controller_file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
@@ -8,7 +8,7 @@
   "base": "raw/blogapi-AlbumController/source",
   "index_root": "."
  },
- "generated_at": "2026-12-02T06:57:49+00:00",
+ "generated_at": "2026-12-02T07:37:47+00:00",
  "endpoints": [
   {
    "id": "GET /api/albums",
@@ -218,6 +218,7 @@
      "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
      "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
      "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+     "src/main/java/com/sopromadze/blogapi/model/role/RoleName.java",
      "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
      "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
      "src/main/java/com/sopromadze/blogapi/model/user/User.java",
@@ -228,7 +229,7 @@
      "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
      "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java"
     ],
-    "loc": 974,
+    "loc": 979,
     "capped": false
    },
    "hard_reasons": [],
@@ -329,6 +330,7 @@
      "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
      "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
      "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+     "src/main/java/com/sopromadze/blogapi/model/role/RoleName.java",
      "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
      "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
      "src/main/java/com/sopromadze/blogapi/model/user/User.java",
@@ -336,7 +338,7 @@
      "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java",
      "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java"
     ],
-    "loc": 907,
+    "loc": 912,
     "capped": false
    },
    "hard_reasons": [],
@@ -592,14 +594,14 @@
   },
   {
    "file": "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
-   "kind": "dto",
+   "kind": "mapped_superclass",
    "type": "DateAudit",
    "stage": "P2_types",
    "whole_file": true
   },
   {
    "file": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
-   "kind": "dto",
+   "kind": "mapped_superclass",
    "type": "UserDateAudit",
    "stage": "P2_types",
    "whole_file": true
@@ -608,6 +610,13 @@
    "file": "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
    "kind": "entity",
    "type": "Role",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/model/role/RoleName.java",
+   "kind": "enum",
+   "type": "RoleName",
    "stage": "P2_types",
    "whole_file": true
   },
@@ -644,6 +653,14 @@
    "kind": "dto",
    "type": "ApiResponse",
    "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/DateAuditPayload.java",
+   "kind": "dto",
+   "type": "DateAuditPayload",
+   "stage": "P2_types",
+   "added_by": "data_closure",
    "whole_file": true
   },
   {
@@ -1014,6 +1031,11 @@
    "kind": "uses_type"
   },
   {
+   "from": "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/role/RoleName.java",
+   "kind": "uses_type"
+  },
+  {
    "from": "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
    "to": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
    "kind": "uses_type"
@@ -1086,6 +1108,11 @@
   {
    "from": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
    "to": "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+   "to": "src/main/java/com/sopromadze/blogapi/payload/DateAuditPayload.java",
    "kind": "uses_type"
   },
   {
@@ -1196,6 +1223,11 @@
   {
    "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
    "to": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java",
+   "to": "src/main/java/com/sopromadze/blogapi/model/role/RoleName.java",
    "kind": "uses_type"
   },
   {
@@ -1771,10 +1803,10 @@
   {
    "id": "u01",
    "files": [
-    "src/main/java/com/sopromadze/blogapi/model/role/Role.java"
+    "src/main/java/com/sopromadze/blogapi/model/role/RoleName.java"
    ],
    "kinds": [
-    "entity"
+    "enum"
    ],
    "stage": "P2_types",
    "cycle": false,
@@ -1783,39 +1815,41 @@
   {
    "id": "u02",
    "files": [
-    "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java"
+    "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java"
    ],
    "kinds": [
-    "exception"
+    "mapped_superclass"
    ],
-   "stage": "P3_context",
+   "stage": "P2_types",
    "cycle": false,
    "depends_on": []
   },
   {
    "id": "u03",
    "files": [
-    "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java"
-   ],
-   "kinds": [
-    "dto"
-   ],
-   "stage": "P2_types",
-   "cycle": false,
-   "depends_on": []
-  },
-  {
-   "id": "u04",
-   "files": [
     "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java"
    ],
    "kinds": [
-    "dto"
+    "mapped_superclass"
    ],
    "stage": "P2_types",
    "cycle": false,
    "depends_on": [
-    "u03"
+    "u02"
+   ]
+  },
+  {
+   "id": "u04",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/model/role/Role.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01"
    ]
   },
   {
@@ -1836,13 +1870,25 @@
    "stage": "P2_types",
    "cycle": true,
    "depends_on": [
-    "u01",
+    "u02",
     "u03",
     "u04"
    ]
   },
   {
    "id": "u06",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/exception/BlogapiException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u07",
    "files": [
     "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java"
    ],
@@ -1854,7 +1900,7 @@
    "depends_on": []
   },
   {
-   "id": "u07",
+   "id": "u08",
    "files": [
     "src/main/java/com/sopromadze/blogapi/exception/ResourceNotFoundException.java"
    ],
@@ -1864,25 +1910,13 @@
    "stage": "P3_context",
    "cycle": false,
    "depends_on": [
-    "u06"
+    "u07"
    ]
-  },
-  {
-   "id": "u08",
-   "files": [
-    "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java"
-   ],
-   "kinds": [
-    "dto"
-   ],
-   "stage": "P2_types",
-   "cycle": false,
-   "depends_on": []
   },
   {
    "id": "u09",
    "files": [
-    "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java"
+    "src/main/java/com/sopromadze/blogapi/payload/DateAuditPayload.java"
    ],
    "kinds": [
     "dto"
@@ -1894,7 +1928,7 @@
   {
    "id": "u10",
    "files": [
-    "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java"
+    "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java"
    ],
    "kinds": [
     "dto"
@@ -1906,6 +1940,32 @@
   {
    "id": "u11",
    "files": [
+    "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u12",
+   "files": [
+    "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u09"
+   ]
+  },
+  {
+   "id": "u13",
+   "files": [
     "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java"
    ],
    "kinds": [
@@ -1915,11 +1975,11 @@
    "cycle": false,
    "depends_on": [
     "u05",
-    "u10"
+    "u12"
    ]
   },
   {
-   "id": "u12",
+   "id": "u14",
    "files": [
     "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java"
    ],
@@ -1930,11 +1990,11 @@
    "cycle": false,
    "depends_on": [
     "u05",
-    "u10"
+    "u12"
    ]
   },
   {
-   "id": "u13",
+   "id": "u15",
    "files": [
     "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java"
    ],
@@ -1948,7 +2008,7 @@
    ]
   },
   {
-   "id": "u14",
+   "id": "u16",
    "files": [
     "src/main/java/com/sopromadze/blogapi/utils/AppConstants.java"
    ],
@@ -1960,7 +2020,7 @@
    "depends_on": []
   },
   {
-   "id": "u15",
+   "id": "u17",
    "files": [
     "src/main/java/com/sopromadze/blogapi/repository/AlbumRepository.java"
    ],
@@ -1974,7 +2034,7 @@
    ]
   },
   {
-   "id": "u16",
+   "id": "u18",
    "files": [
     "src/main/java/com/sopromadze/blogapi/repository/PhotoRepository.java"
    ],
@@ -1988,7 +2048,7 @@
    ]
   },
   {
-   "id": "u17",
+   "id": "u19",
    "files": [
     "src/main/java/com/sopromadze/blogapi/repository/UserRepository.java"
    ],
@@ -1999,12 +2059,12 @@
    "cycle": false,
    "depends_on": [
     "u05",
-    "u07",
-    "u13"
+    "u08",
+    "u15"
    ]
   },
   {
-   "id": "u18",
+   "id": "u20",
    "files": [
     "src/main/java/com/sopromadze/blogapi/utils/AppUtils.java"
    ],
@@ -2014,12 +2074,12 @@
    "stage": "P4_translate",
    "cycle": false,
    "depends_on": [
-    "u02",
-    "u14"
+    "u06",
+    "u16"
    ]
   },
   {
-   "id": "u19",
+   "id": "u21",
    "files": [
     "src/main/java/com/sopromadze/blogapi/service/AlbumService.java"
    ],
@@ -2030,15 +2090,15 @@
    "cycle": false,
    "depends_on": [
     "u05",
-    "u06",
-    "u08",
-    "u11",
-    "u12",
-    "u13"
+    "u07",
+    "u10",
+    "u13",
+    "u14",
+    "u15"
    ]
   },
   {
-   "id": "u20",
+   "id": "u22",
    "files": [
     "src/main/java/com/sopromadze/blogapi/service/PhotoService.java"
    ],
@@ -2048,12 +2108,12 @@
    "stage": "P4_translate",
    "cycle": false,
    "depends_on": [
-    "u08",
-    "u09"
+    "u10",
+    "u11"
    ]
   },
   {
-   "id": "u21",
+   "id": "u23",
    "files": [
     "src/main/java/com/sopromadze/blogapi/service/impl/AlbumServiceImpl.java"
    ],
@@ -2063,21 +2123,22 @@
    "stage": "P4_translate",
    "cycle": false,
    "depends_on": [
-    "u02",
+    "u01",
     "u05",
     "u06",
     "u07",
     "u08",
-    "u11",
-    "u12",
+    "u10",
     "u13",
+    "u14",
     "u15",
     "u17",
-    "u18"
+    "u19",
+    "u20"
    ]
   },
   {
-   "id": "u22",
+   "id": "u24",
    "files": [
     "src/main/java/com/sopromadze/blogapi/service/impl/PhotoServiceImpl.java"
    ],
@@ -2088,15 +2149,15 @@
    "cycle": false,
    "depends_on": [
     "u05",
-    "u08",
-    "u09",
-    "u14",
+    "u10",
+    "u11",
     "u16",
-    "u18"
+    "u18",
+    "u20"
    ]
   },
   {
-   "id": "u23",
+   "id": "u25",
    "files": [
     "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java"
    ],
@@ -2107,18 +2168,18 @@
    "cycle": false,
    "depends_on": [
     "u05",
-    "u06",
-    "u08",
-    "u09",
+    "u07",
+    "u10",
     "u11",
-    "u12",
     "u13",
     "u14",
-    "u18",
-    "u19",
+    "u15",
+    "u16",
     "u20",
     "u21",
-    "u22"
+    "u22",
+    "u23",
+    "u24"
    ]
   }
  ],
@@ -2185,6 +2246,9 @@
        "args": "name = \"user_id\""
       }
      ],
+     "join_column": {
+      "name": "user_id"
+     },
      "relation": {
       "kind": "ManyToOne",
       "target": "User",
@@ -2214,7 +2278,17 @@
      }
     }
    ],
-   "table": "albums"
+   "table": "albums",
+   "extends": [
+    "UserDateAudit"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "Entity",
+    "Data",
+    "Table"
+   ]
   },
   "Comment": {
    "file": "src/main/java/com/sopromadze/blogapi/model/Comment.java",
@@ -2344,6 +2418,9 @@
        "args": "name = \"post_id\""
       }
      ],
+     "join_column": {
+      "name": "post_id"
+     },
      "relation": {
       "kind": "ManyToOne",
       "target": "Post",
@@ -2366,6 +2443,9 @@
        "args": "name = \"user_id\""
       }
      ],
+     "join_column": {
+      "name": "user_id"
+     },
      "relation": {
       "kind": "ManyToOne",
       "target": "User",
@@ -2373,7 +2453,18 @@
      }
     }
    ],
-   "table": "comments"
+   "table": "comments",
+   "extends": [
+    "UserDateAudit"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "Entity",
+    "Data",
+    "NoArgsConstructor",
+    "Table"
+   ]
   },
   "Photo": {
    "file": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
@@ -2483,6 +2574,9 @@
        "args": "name = \"album_id\""
       }
      ],
+     "join_column": {
+      "name": "album_id"
+     },
      "relation": {
       "kind": "ManyToOne",
       "target": "Album",
@@ -2490,7 +2584,18 @@
      }
     }
    ],
-   "table": "photos"
+   "table": "photos",
+   "extends": [
+    "UserDateAudit"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "Entity",
+    "Data",
+    "NoArgsConstructor",
+    "Table"
+   ]
   },
   "Post": {
    "file": "src/main/java/com/sopromadze/blogapi/model/Post.java",
@@ -2563,6 +2668,9 @@
        "args": "name = \"user_id\""
       }
      ],
+     "join_column": {
+      "name": "user_id"
+     },
      "relation": {
       "kind": "ManyToOne",
       "target": "User",
@@ -2585,6 +2693,9 @@
        "args": "name = \"category_id\""
       }
      ],
+     "join_column": {
+      "name": "category_id"
+     },
      "relation": {
       "kind": "ManyToOne",
       "target": "Category",
@@ -2640,7 +2751,18 @@
      }
     }
    ],
-   "table": "posts"
+   "table": "posts",
+   "extends": [
+    "UserDateAudit"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "Entity",
+    "Data",
+    "Table",
+    "JsonIdentityInfo"
+   ]
   },
   "Todo": {
    "file": "src/main/java/com/sopromadze/blogapi/model/Todo.java",
@@ -2720,6 +2842,9 @@
        "args": "name = \"user_id\""
       }
      ],
+     "join_column": {
+      "name": "user_id"
+     },
      "relation": {
       "kind": "ManyToOne",
       "target": "User",
@@ -2727,11 +2852,21 @@
      }
     }
    ],
-   "table": "todos"
+   "table": "todos",
+   "extends": [
+    "UserDateAudit"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "Entity",
+    "Data",
+    "Table"
+   ]
   },
   "DateAudit": {
    "file": "src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
-   "kind": "dto",
+   "kind": "mapped_superclass",
    "fields": [
     {
      "name": "createdAt",
@@ -2774,11 +2909,21 @@
      }
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "MappedSuperclass",
+    "Data",
+    "EntityListeners",
+    "JsonIgnoreProperties"
+   ]
   },
   "UserDateAudit": {
    "file": "src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
-   "kind": "dto",
+   "kind": "mapped_superclass",
    "fields": [
     {
      "name": "createdBy",
@@ -2812,7 +2957,17 @@
      ]
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [
+    "DateAudit"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "MappedSuperclass",
+    "Data",
+    "JsonIgnoreProperties"
+   ]
   },
   "Role": {
    "file": "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
@@ -2859,10 +3014,21 @@
      ],
      "column": {
       "name": "name"
-     }
+     },
+     "jpa": [
+      "Enumerated"
+     ]
     }
    ],
-   "table": "roles"
+   "table": "roles",
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Data",
+    "NoArgsConstructor",
+    "Table"
+   ]
   },
   "Address": {
    "file": "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
@@ -2967,6 +3133,9 @@
        "args": "name = \"geo_id\""
       }
      ],
+     "join_column": {
+      "name": "geo_id"
+     },
      "relation": {
       "kind": "OneToOne",
       "target": "Geo",
@@ -2994,7 +3163,18 @@
      }
     }
    ],
-   "table": "address"
+   "table": "address",
+   "extends": [
+    "UserDateAudit"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "Entity",
+    "Data",
+    "NoArgsConstructor",
+    "Table"
+   ]
   },
   "Company": {
    "file": "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
@@ -3086,7 +3266,18 @@
      }
     }
    ],
-   "table": "company"
+   "table": "company",
+   "extends": [
+    "UserDateAudit"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "Entity",
+    "Data",
+    "NoArgsConstructor",
+    "Table"
+   ]
   },
   "User": {
    "file": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
@@ -3287,6 +3478,9 @@
        "args": "name = \"address_id\""
       }
      ],
+     "join_column": {
+      "name": "address_id"
+     },
      "relation": {
       "kind": "OneToOne",
       "target": "Address",
@@ -3470,6 +3664,9 @@
        "args": "name = \"company_id\""
       }
      ],
+     "join_column": {
+      "name": "company_id"
+     },
      "relation": {
       "kind": "OneToOne",
       "target": "Company",
@@ -3480,7 +3677,18 @@
      }
     }
    ],
-   "table": "users"
+   "table": "users",
+   "extends": [
+    "DateAudit"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "Entity",
+    "Data",
+    "NoArgsConstructor",
+    "Table"
+   ]
   },
   "AlbumResponse": {
    "file": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
@@ -3519,7 +3727,16 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [
+    "UserDateAuditPayload"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "Data",
+    "JsonInclude"
+   ]
   },
   "ApiResponse": {
    "file": "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
@@ -3565,7 +3782,41 @@
      ]
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "JsonPropertyOrder"
+   ]
+  },
+  "DateAuditPayload": {
+   "file": "src/main/java/com/sopromadze/blogapi/payload/DateAuditPayload.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "createdAt",
+     "type": "Instant",
+     "line": 7,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "updatedAt",
+     "type": "Instant",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
   },
   "PagedResponse": {
    "file": "src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
@@ -3620,7 +3871,14 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [
+    "T"
+   ],
+   "generic": true,
+   "class_annotations": [
+    "Data"
+   ]
   },
   "PhotoResponse": {
    "file": "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java",
@@ -3667,7 +3925,12 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data"
+   ]
   },
   "UserDateAuditPayload": {
    "file": "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
@@ -3690,7 +3953,15 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [
+    "DateAuditPayload"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "EqualsAndHashCode",
+    "Data"
+   ]
   },
   "AlbumRequest": {
    "file": "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
@@ -3729,7 +4000,14 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [
+    "UserDateAuditPayload"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Data"
+   ]
   },
   "UserPrincipal": {
    "file": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
@@ -3802,13 +4080,30 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [
+    "UserDetails"
+   ],
+   "generic": false,
+   "class_annotations": []
   },
   "AppConstants": {
    "file": "src/main/java/com/sopromadze/blogapi/utils/AppConstants.java",
    "kind": "dto",
    "fields": [],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
+  }
+ },
+ "enums": {
+  "RoleName": {
+   "file": "src/main/java/com/sopromadze/blogapi/model/role/RoleName.java",
+   "constants": [
+    "ROLE_ADMIN",
+    "ROLE_USER"
+   ]
   }
  },
  "repositories": {

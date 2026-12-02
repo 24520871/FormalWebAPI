@@ -1,5 +1,5 @@
 {
- "facts_version": "facts/v2",
+ "facts_version": "facts/v3",
  "sample_id": "http-patch-spring",
  "app": "http-patch-spring",
  "controller_file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
@@ -8,7 +8,7 @@
   "base": "raw/http-patch-spring/source",
   "index_root": "."
  },
- "generated_at": "2026-12-02T03:52:16+00:00",
+ "generated_at": "2026-12-02T07:37:46+00:00",
  "endpoints": [
   {
    "id": "POST /contacts",
@@ -2033,7 +2033,16 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "EqualsAndHashCode"
+   ]
   },
   "Email": {
    "file": "java/com/cassiomolin/patch/domain/Email.java",
@@ -2056,7 +2065,15 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   },
   "Phone": {
    "file": "java/com/cassiomolin/patch/domain/Phone.java",
@@ -2079,7 +2096,15 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   },
   "Work": {
    "file": "java/com/cassiomolin/patch/domain/Work.java",
@@ -2102,13 +2127,24 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   },
   "PatchMediaType": {
    "file": "java/com/cassiomolin/patch/web/PatchMediaType.java",
    "kind": "dto",
    "fields": [],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
   },
   "ContactResourceInput": {
    "file": "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
@@ -2187,7 +2223,15 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   },
   "EmailResourceInput": {
    "file": "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java",
@@ -2210,7 +2254,15 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   },
   "PhoneResourceInput": {
    "file": "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java",
@@ -2233,7 +2285,15 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   },
   "WorkResourceInput": {
    "file": "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java",
@@ -2256,7 +2316,15 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   },
   "ContactResourceOutput": {
    "file": "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
@@ -2351,7 +2419,15 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   },
   "EmailResourceOutput": {
    "file": "java/com/cassiomolin/patch/web/resource/output/EmailResourceOutput.java",
@@ -2374,7 +2450,15 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   },
   "PhoneResourceOutput": {
    "file": "java/com/cassiomolin/patch/web/resource/output/PhoneResourceOutput.java",
@@ -2397,7 +2481,15 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   },
   "WorkResourceOutput": {
    "file": "java/com/cassiomolin/patch/web/resource/output/WorkResourceOutput.java",
@@ -2420,9 +2512,18 @@
      "annotations": []
     }
    ],
-   "table": null
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Data",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
   }
  },
+ "enums": {},
  "repositories": {},
  "in_memory_stores": [
   {

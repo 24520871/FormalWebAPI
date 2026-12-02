@@ -35,7 +35,7 @@ import jslice as J                     # noqa: E402
 from jslice import F                   # noqa: E402
 import scan_sources                    # noqa: E402  (controller mapping scanner, dataset_selection)
 
-FACTS_VERSION = "facts/v2"
+FACTS_VERSION = "facts/v3"
 DS = ROOT / "dataset_selection"
 
 # ---------------------------------------------------------------- small helpers
@@ -156,11 +156,12 @@ class Decl:
 
 
 REPO_BASE = re.compile(r'^(JpaRepository|CrudRepository|PagingAndSortingRepository|ListCrudRepository|ListPagingAndSortingRepository|MongoRepository|ReactiveCrudRepository|ReactiveMongoRepository|R2dbcRepository|Repository|JpaSpecificationExecutor|QuerydslPredicateExecutor|RevisionRepository)$')
-KIND_RANK = {"enum": 0, "embeddable": 1, "entity": 1, "document": 1, "dto": 2, "exception": 2, "repository": 3,
+KIND_RANK = {"enum": 0, "embeddable": 1, "mapped_superclass": 1, "entity": 1, "document": 1, "dto": 2, "exception": 2, "repository": 3,
              "security_component": 4, "security_config": 4, "component": 5, "service": 6,
              "exception_handler": 7, "controller": 8, "other": 9}
 # Which pipeline stage consumes a node kind (see docs/translation-design.md).
-STAGE = {"enum": "P2_types", "embeddable": "P2_types", "entity": "P2_types", "document": "P2_types", "dto": "P2_types",
+STAGE = {"enum": "P2_types", "embeddable": "P2_types", "mapped_superclass": "P2_types", "entity": "P2_types",
+         "document": "P2_types", "dto": "P2_types",
          "exception": "P3_context", "exception_handler": "P3_context", "security_config": "P3_context",
          "security_component": "P3_context", "repository": "P4_translate", "component": "P4_translate",
          "service": "P4_translate", "controller": "P4_translate", "other": "P4_translate"}
@@ -185,6 +186,8 @@ def classify(f: F, d: Decl) -> str:
         return "document"
     if d.has('Embeddable'):
         return "embeddable"
+    if d.has('MappedSuperclass'):
+        return "mapped_superclass"
     if (d.kw == 'interface' and any(REPO_BASE.match(s) for s in sup)) or d.has('Repository'):
         return "repository"
     if any(re.search(r'(Exception|Error|Throwable)$', s) for s in sup):
@@ -219,6 +222,12 @@ def field_info(name, typ, anns, mods, init, line):
     if 'Column' in a:
         col = a['Column']
         info["column"] = {k: kv(col, k) for k in ('name', 'unique', 'nullable', 'length') if kv(col, k) is not None}
+    if 'JoinColumn' in a:
+        jc = a['JoinColumn']
+        info["join_column"] = {k: kv(jc, k) for k in ('name', 'referencedColumnName', 'nullable', 'unique') if kv(jc, k) is not None}
+    for k in ('Embedded', 'EmbeddedId', 'Transient', 'Enumerated', 'ElementCollection', 'Version'):
+        if k in a:
+            info.setdefault("jpa", []).append(k)
     cons = {k: (a[k] or True) for k in ('NotNull', 'NotBlank', 'NotEmpty', 'Size', 'Min', 'Max', 'Email', 'Pattern', 'Positive', 'PositiveOrZero', 'Past', 'Future', 'Valid') if k in a}
     if cons:
         info["constraints"] = cons
@@ -233,6 +242,64 @@ def field_info(name, typ, anns, mods, init, line):
     if init is not None:
         info["init"] = re.sub(r'\s+', ' ', init.strip())[:120]
     return info
+
+
+def enum_of(f: F, d: Decl) -> list[str]:
+    """Constant names of a Java enum / Kotlin enum class (text up to the first top-level ';')."""
+    if not d.ok:
+        return []
+    body = f.clean[d.body_start + 1:max(d.body_start + 1, d.body_end - 1)]
+    depth, cut = 0, len(body)
+    for i, ch in enumerate(body):
+        if ch in '({[':
+            depth += 1
+        elif ch in ')}]':
+            depth -= 1
+        elif ch == ';' and depth == 0:
+            cut = i
+            break
+    out = []
+    for part in split_top(body[:cut]):
+        part = re.sub(r'@\w+(\([^)]*\))?', '', part).strip()
+        m = re.match(r'([A-Za-z_]\w*)', part)
+        if m:
+            out.append(m.group(1))
+    return out
+
+
+DATA_KINDS = ("entity", "document", "embeddable", "mapped_superclass", "dto")
+
+
+def data_closure(nodes: dict, edges: set, ctx) -> list[str]:
+    """Add the types that data classes are made of, at any depth: field types that are enums, embeddables,
+    mapped superclasses or DTOs, and superclasses. Referenced *entities* are not added (P2 represents them
+    as foreign-key ids). Returns the added files."""
+    added, todo = [], sorted(nodes)
+    while todo:
+        rp = todo.pop()
+        f = F.get(rp)
+        d = Decl(f)
+        if classify(f, d) not in DATA_KINDS:
+            continue
+        sup = {s for s, _ in d.supers}
+        names = set(sup)
+        for fl in fields_of(f, d):
+            if not fl["static"]:
+                names |= set(re.findall(r'[A-Za-z_]\w*', fl["type"]))
+        for t in sorted(names):
+            if t not in ctx[0]:
+                continue
+            c = J.pick(ctx[0][t], rp, f.imports)
+            if not c or c == rp:
+                continue
+            ck = classify(F.get(c), Decl(F.get(c)))
+            if ck in ("enum", "embeddable", "mapped_superclass", "dto") or (ck in ("entity", "document") and t in sup):
+                edges.add((rp, c, "uses_type"))
+                if c not in nodes:
+                    nodes[c] = None
+                    added.append(c)
+                    todo.append(c)
+    return sorted(added)
 
 
 def fields_of(f: F, d: Decl) -> list[dict]:
@@ -651,7 +718,7 @@ def build(args) -> dict:
                 csv_rows.append(row)
             source_mode = "raw+manifest"
     F.cache.clear()
-    ctx = J.build_index(index_root)
+    ctx = J.build_index(index_root, include_enums=True)
     all_files = sorted({rp for rps in ctx[0].values() for rp in rps})
 
     # endpoints: (rp, start, end, mapping, csv row)
@@ -730,17 +797,27 @@ def build(args) -> dict:
                             if ep["id"] not in o["endpoints"]:
                                 o["endpoints"].append(ep["id"])
 
+    # data types the data classes are built from (enums, embeddables, superclasses, nested DTOs), any depth
+    closure_added = data_closure(nodes, edges, ctx)
+
     # classify nodes
-    entities, repos, stores, exceptions = {}, {}, [], {}
+    entities, repos, stores, exceptions, enums = {}, {}, [], {}, {}
     for rp in sorted(nodes):
         f = F.get(rp)
         d = Decl(f)
         kind = classify(f, d)
         nodes[rp] = {"kind": kind, "type": d.name if d.ok else None, "stage": STAGE[kind]}
-        if kind in ("entity", "document", "embeddable", "dto"):
+        if rp in closure_added:
+            nodes[rp]["added_by"] = "data_closure"
+        if kind in DATA_KINDS:
             entities[d.name] = {"file": rp, "kind": kind, "fields": [x for x in fields_of(f, d) if not x["static"]],
                                 "table": kv((d.ann('Table') or d.ann('Document') or {"args": ""})["args"], 'name')
-                                or (d.ann('Document') or {}).get("args", "").strip('"') or None}
+                                or (d.ann('Document') or {}).get("args", "").strip('"') or None,
+                                "extends": [s for s, _ in d.supers],
+                                "generic": bool(re.search(r'\b' + re.escape(d.name) + r'\s*<', f.clean)),
+                                "class_annotations": [a["name"] for a in d.annotations]}
+        elif kind == "enum":
+            enums[d.name] = {"file": rp, "constants": enum_of(f, d)}
         elif kind == "repository":
             repos[d.name] = {"file": rp, **repository_of(f, d)}
         elif kind == "exception":
@@ -806,6 +883,7 @@ def build(args) -> dict:
                                key=lambda d: (d["from"]["file"], d["from"]["lines"], d["to"]["file"], d["to"]["lines"])),
         "units": units,
         "entities": entities,
+        "enums": enums,
         "repositories": repos,
         "in_memory_stores": stores,
         "exceptions": exceptions,

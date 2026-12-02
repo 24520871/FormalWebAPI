@@ -154,15 +154,50 @@ python pipeline/scripts/facts.py --raw spring-rest-example
 python pipeline/scripts/facts.py --module blogapi:AlbumController [--emb <EMB>]
 ```
 
-### P2. Sinh `Types.lean` (code; model làm dự phòng)
-Từ `facts.json`:
-- entity → `structure Row`, theo bảng quy tắc kiểu: `Long → Nat`, `String → String`, nullable → `Option`,
-  quan hệ → id khóa ngoại;
-- `State` = các bảng + bộ đếm id + oracle + phiên đăng nhập.
+### P2. Sinh `Types.lean` (code) — đã cài
+`pipeline/scripts/gen_types.py` đọc `raw/<sample>/facts.json` và sinh `WebApiBench/<ApiId>/Types.lean`
+(namespace `WebApiBench.<ApiId>`), kèm bảng ánh xạ tên Java → Lean ở `raw/<sample>/types.json`.
 
-File chỉ chứa **dữ liệu, không có hàm hành vi**, nên cho cả session A và B import mà không rò rỉ.
-Entity tham chiếu vòng (ví dụ 8 entity của blogapi) biểu diễn bằng id khóa ngoại thay vì lồng structure.
-Nếu không sinh được bằng code thì để model sinh trong một session riêng, có ghi log.
+File chỉ chứa **dữ liệu, không có hàm hành vi**, nên session A và B cùng import được mà không rò rỉ:
+`inductive` cho enum, `structure` cho entity/embeddable/DTO, instance khóa (`AutoId`/`HasKey`) và `State`.
+
+Quy tắc (ghi thành `ASSUMPTIONS` ở đầu file sinh ra):
+- **Kiểu:**
+  - số nguyên → `Int`; khóa và khóa ngoại → `Nat` (hoặc `String`); Boolean → `Bool`; String/UUID → `String`;
+  - số thập phân → `Int` (không mô hình hóa chính xác); ngày/giờ → `Nat` (epoch ms);
+  - `List/Set<X>` → `List X`; `Map<K,V>` → `List (K × V)`;
+  - enum của mẫu → `inductive`; kiểu không có trong mẫu → `JVal`.
+- **Nullable:** kiểu tham chiếu Java là `Option`, trừ khi có `@Id`, `@NotNull`/`@NotBlank`/`@NotEmpty`,
+  `nullable=false` hoặc `optional=false`. Kiểu nguyên thủy không `Option`. Kotlin theo dấu `?`.
+  Collection không bao giờ `Option` (null coi như rỗng).
+- **Quan hệ:**
+  - `@ManyToOne`/`@OneToOne` phía sở hữu → khóa ngoại `<field>Id`. Nếu `@JoinColumn(referencedColumnName)`
+    trỏ tới cột khác thì dùng đúng cột đó, ví dụ `projectCode : String -- foreign key -> Project.code`
+    ở spring-rest-example.
+  - `@ManyToMany` → `<field>Ids : List Nat`.
+  - Phía `mappedBy` bị bỏ (suy ra được từ khóa ngoại). Nhờ vậy 8 entity tham chiếu vòng của blogapi
+    không cần structure lồng nhau.
+- **Thừa kế:** trường của `@MappedSuperclass` và lớp cha DTO được gộp vào lớp con.
+- **Khóa:** `@Id` + `@GeneratedValue` → `AutoId` (0 = chưa gán); row của kho in-memory dùng trường `id`.
+- **Vòng/tự tham chiếu** giữa structure (ví dụ `CacheNode` chứa `List CacheNode`): trường gây vòng thành `JVal`.
+- **Không sinh** (có ghi lý do): `@MappedSuperclass`, lớp generic, lớp không có trường.
+- **Tên** không phải ASCII (ví dụ `Satskjøring`) được chuyển thành ASCII (`Satskjoring`); tên trùng `Common`
+  thêm hậu tố `Row`.
+- `State` = một `Table` cho mỗi entity + các kho in-memory + `sessions : Sessions` + `oracle : Oracle`.
+
+P1 được bổ sung cho P2:
+- hằng số enum (`enums`); `extends`; `@JoinColumn`;
+- **bao đóng kiểu dữ liệu**: kéo vào mẫu, ở mọi độ sâu, các enum/embeddable/DTO/lớp cha mà trường của data
+  class dùng tới (entity khác thì không, vì đã thành khóa ngoại);
+- chỉ mục `include_enums`, vì chỉ mục gốc của `jslice` không index `enum` Java.
+
+Đã thử trên 9 mẫu (3 mẫu trong `raw/` và 6 module thử: Kotlin, JAX-RS, Dropwizard, microcks…): cả 9
+`Types.lean` đều build qua.
+
+Chạy:
+```
+python pipeline/scripts/gen_types.py --raw blogapi-AlbumController --build
+```
 
 ### P3. Hành vi ẩn (Model 1, session B; JSON có schema)
 Model nhận facts cùng code và cấu hình liên quan, rồi liệt kê những hành vi **không thấy trong thân hàm
@@ -293,7 +328,7 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | P1 trích facts + nhãn đọc/ghi + cạnh mức phương thức | code | ✅ `3c70a99`, `610771e` |
 | P0 đóng gói mẫu (`package.py`), mẫu thử `raw/blogapi-AlbumController` | code | ✅ |
 | Hạ tầng `Common/` (mục 5.2) | Claude | ✅ |
-| P2 `Types.lean` | code | ⬜ |
+| P2 `Types.lean` (`gen_types.py`), 3 mẫu thử trong `WebApiBench/` | code | ✅ |
 | P5 router, P6 kiểm máy | code | ⬜ |
 | Prompt P3 (`hidden_behavior.md`), P4 (`impl_translator/v2`) + `--dry-run` | prompt + code | ⬜ |
 | P7 metadata, nối vào `convert.py` (cờ `--offline`) | code | ⬜ |
@@ -302,7 +337,7 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | Kiểm thử đối chiếu (`traces.json`), test mutant | để sau tuần này | ⏸ |
 | Hỗ trợ stack ngoài Java/Kotlin: P1 cắm được, backend `llm` (mục 10) | LLM + code | ⏸ để sau |
 
-Thứ tự dự kiến: P2 → P5/P6 → prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
+Thứ tự dự kiến: P5/P6 → prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
 
 So sánh v2 với mốc v1 trên cùng 3 mẫu theo: tỷ lệ build qua, số vòng sửa, token, và kết quả người đọc.
 
@@ -321,7 +356,10 @@ So sánh v2 với mốc v1 trên cùng 3 mẫu theo: tỷ lệ build qua, số v
   - `lower_types`: lớp tên viết thường (`subProblem`) bị bỏ sót.
   - `skip_signature`: tên của chính phương thức trong chữ ký bị coi là lời gọi, kéo theo mọi overload cùng
     tên. Ở `http-patch-spring`, slice của PUT từng lẫn `add` của POST.
+  - `include_enums` (chỉ mục kiểu): `enum` Java không được index, nên slice không bao giờ chứa enum Java.
 - Slice đi theo kiểu dữ liệu tối đa 2 mức, nên có thể sót entity ở xa (ví dụ `Category`, `Tag` của blogapi).
+  Với P2, việc này được bù bằng bao đóng kiểu dữ liệu: enum/DTO được kéo vào ở mọi độ sâu, còn entity ở xa
+  chỉ cần xuất hiện dưới dạng khóa ngoại.
 
 ## 10. Thiếu sót: kiến trúc hiện chỉ hỗ trợ Java/Kotlin (để sau, chưa chốt)
 

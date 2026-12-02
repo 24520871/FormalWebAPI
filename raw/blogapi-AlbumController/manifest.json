@@ -120,7 +120,7 @@
      72
     ]
    },
-   "slice_loc_upstream": 974,
+   "slice_loc_upstream": 979,
    "selection": {
     "app": "blogapi",
     "method": "PUT",
@@ -161,7 +161,7 @@
      78
     ]
    },
-   "slice_loc_upstream": 907,
+   "slice_loc_upstream": 912,
    "selection": {
     "app": "blogapi",
     "method": "DELETE",
@@ -315,7 +315,7 @@
   {
    "path": "source/src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
    "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/audit/DateAudit.java",
-   "role": "dto",
+   "role": "mapped_superclass",
    "sha256_lf": "ff3d850452b94e3db32b7cac95b53627f35ec84a179e513722f7c9c74d48f038",
    "git_blob": "c9f8abe7e0f9dc292b5d87174f0560c9a4c66e8f",
    "loc": 27
@@ -323,7 +323,7 @@
   {
    "path": "source/src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
    "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/audit/UserDateAudit.java",
-   "role": "dto",
+   "role": "mapped_superclass",
    "sha256_lf": "eefb0c8eb4e802ea8c601713082e611be63e1b1a2fa9b3772916bdd1c7c37165",
    "git_blob": "10644bd55dfac8564a79ec6164196a9197c8f063",
    "loc": 23
@@ -335,6 +335,14 @@
    "sha256_lf": "04b554c86fde474ba5e72fda0b2ea26d4a8cda0e4c9a181f909eb735dc8f54d4",
    "git_blob": "00231ca9d379abd11a5b60fe57767121a72cf1fb",
    "loc": 28
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/model/role/RoleName.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/model/role/RoleName.java",
+   "role": "enum",
+   "sha256_lf": "aceb4f69cbe4c821b40adcf1d8553fee31a62e2e9e8e8bebb83441b34f584d0c",
+   "git_blob": "f2064b2ffd7b6e37bf4bf24cbef040b192b3c061",
+   "loc": 5
   },
   {
    "path": "source/src/main/java/com/sopromadze/blogapi/model/user/Address.java",
@@ -375,6 +383,14 @@
    "sha256_lf": "9c81a06b627f794645152b4ebcc0b1d9e78b37f58467ab92b6f0ce530e2003e3",
    "git_blob": "4dfa14abf2fab37c6e690ac50d7db94b8b934e32",
    "loc": 33
+  },
+  {
+   "path": "source/src/main/java/com/sopromadze/blogapi/payload/DateAuditPayload.java",
+   "from": "jdk_8_maven/cs/rest/original/blogapi/src/main/java/com/sopromadze/blogapi/payload/DateAuditPayload.java",
+   "role": "dto",
+   "sha256_lf": "bbdc0f4e1c593c18087a80df4695ae7ef49851863a22888cd7bf1317e72db3e9",
+   "git_blob": "7ec74a5a95df99ed2a308cd3af13431e809eed76",
+   "loc": 18
   },
   {
    "path": "source/src/main/java/com/sopromadze/blogapi/payload/PagedResponse.java",
@@ -489,8 +505,8 @@
    "loc": 16
   }
  ],
- "total_loc": 1550,
- "generated_at": "2026-12-02T06:57:49+00:00",
+ "total_loc": 1573,
+ "generated_at": "2026-12-02T07:37:47+00:00",
  "warnings": [
   "copyleft license (AGPL): redistribution of this sample must keep the license"
  ]
