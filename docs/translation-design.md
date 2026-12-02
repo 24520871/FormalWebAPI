@@ -360,9 +360,48 @@ python pipeline/scripts/check.py --raw blogapi-AlbumController [--timeout 600]
 
 Kiểm thử đối chiếu với `traces.json` thật để sau (cần lấy test từ EMB; `raw_slices` không có `src/test`).
 
-### P7. Metadata (code)
-Dòng metadata ghi thêm: số đơn vị, đơn vị hỏng, nhãn lỗi (mục 6), danh sách `ASSUMPTION`,
-token từng bước, `impl_translator/v2`, `facts_version`, và kết quả của P6.
+### P7. Metadata và nối pipeline (code) — đã cài
+**`pipeline/scripts/metadata.py`** dựng một dòng `metadata/dataset.jsonl` (`metadata/v2`) cho mỗi mẫu, chỉ từ
+artifact (không gọi model). Dòng gồm:
+- **nguồn**: dataset, repo, commit, app/controller, ngôn ngữ/framework, license, số endpoint/file/dòng;
+- **phiên bản**: facts/types/router/check và 4 prompt;
+- **model**: model 1/2 đã **yêu cầu** và đã **thực sự trả lời**; temperature; số vòng sửa tối đa; harness;
+- **P3**: hợp lệ hay không, số vòng sửa, token, số `assumptions`;
+- **P4**: số đơn vị ok/bỏ qua/hỏng/bị chặn, tổng số vòng sửa, **nhãn lỗi đã sửa được** và **nhãn lỗi cuối
+  của đơn vị hỏng** (mục 6), token, số `ASSUMPTION`/`NOTE`, handler còn placeholder;
+- **P6**: ok, stub, axiom, problem, smoke;
+- **Spec**: build, số vòng sửa; verdict của Model 2; Theorem build;
+- **token**: theo từng bước và tổng;
+- **trường cho người review**: `review_status: pending`, `conflict`, `false_theorem` (CLAUDE.md §3);
+- `machine_status`: `complete` chỉ khi P3 hợp lệ, mọi đơn vị P4 qua, không còn placeholder, P6 ok,
+  Spec và Theorem build qua.
+
+`python pipeline/scripts/metadata.py --raw <sample> --preview` chỉ in dòng ra, không ghi vào dataset.
+
+**`convert.py` (pipeline v2, mặc định):**
+- Thứ tự: P1 → P2 → P5 (chỉ chạy lại khi thiếu output, hoặc khi có `--refresh`) → P3 (bỏ qua nếu đã có
+  `hidden.json` hợp lệ, trừ khi `--redo`) → P4 (+P6) → **session A** Spec → **Model 2** kiểm spec →
+  Theorem → dòng P7.
+- **Session A** dùng `spec_writer/v2` và cũng chỉ viết phần thân. Phần đầu do pipeline sinh: import `Common`
+  và `Types` của mẫu, nên `Theorem.lean` = `Spec (WebApiBench.<ApiId>.Impl.step)` type-check được.
+  - Đầu vào: OpenAPI, mô tả, code, `Types.lean`, API của `Common`, và `suggested_properties` của các luồng
+    chạm tới module. Đây là gợi ý cho Spec nên **chỉ** đưa vào session A.
+  - Spec có vòng sửa theo `lake build` và theo quét cấu trúc cấm.
+- **Model 2** đọc Spec, OpenAPI, code và `Types.lean`; không đọc Impl. Báo cáo được ghi vào `raw/<sample>/spec_check.md`.
+- **Cách ly 2 chiều**: prompt của session A và Model 2 không được chứa dòng nào của `Impl/*.lean` hay
+  `hidden.json` (đầu ra của session B). P3/P4 thì không được chứa Spec hay gợi ý cho Spec.
+- Spec/Theorem không build được thì được chuyển sang `pipeline/logs/`, như ở v1.
+- `--offline`: chạy các bước code, chạy dry-run các bước model kèm kiểm cách ly, chạy P6, và ghi dòng
+  metadata xem trước vào `pipeline/logs/<sample>/row.preview.json`, **không** ghi vào dataset.
+- `--pipeline v1`: đường cũ (dịch một lần, `State` chung), giữ nguyên để chạy mốc.
+
+**Test** `pipeline/tests/test_convert_v2.py` chạy **toàn tuyến** với model giả:
+- dòng metadata `complete`;
+- Spec qua sau 1 vòng sửa (`sorry` bị từ chối);
+- Model 2 được gọi đúng bằng `model2`;
+- không dòng Impl hay `hidden.json` nào lọt vào session A/Model 2, và Spec không lọt vào P3/P4.
+
+Tổng cộng 27 test của pipeline đều qua.
 
 ## 5. Quy ước biểu diễn Lean
 
@@ -463,13 +502,20 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | P6 kiểm máy (`check.py`), có kiểm âm tính | code | ✅ |
 | P3: prompt `hidden_behavior/v1`, `hidden.py` (ráp prompt, cách ly, bộ kiểm, vòng sửa, `--dry-run`), test | prompt + code | ✅ (chưa gọi model) |
 | P4: prompt `impl_translator/v2`, `translate.py` (kế hoạch đơn vị, kiểm từng đơn vị, vòng sửa, `Handlers.lean`, `--dry-run`), test | prompt + code | ✅ (chưa gọi model) |
-| P7 metadata, nối vào `convert.py` (cờ `--offline`) | code | ⬜ |
+| P7 metadata (`metadata.py`), pipeline v2 trong `convert.py` (`--offline`, `--pipeline v1`), Spec v2, test toàn tuyến | code | ✅ |
 | Chạy mốc v1 trên 3 mẫu; chạy thật P3–P4; so sánh v2 với mốc | cần 9router | ⏸ |
 | Đợt thử 30 module | cần 9router | ⏸ |
 | Kiểm thử đối chiếu (`traces.json`), test mutant | để sau tuần này | ⏸ |
 | Hỗ trợ stack ngoài Java/Kotlin: P1 cắm được, backend `llm` (mục 10) | LLM + code | ⏸ để sau |
 
-Thứ tự dự kiến: P7 + nối các bước vào `convert.py`.
+Mọi bước làm được mà không cần model đã xong. Bước tiếp theo cần 9router:
+1. chạy mốc v1 trên 3 mẫu: `convert.py --pipeline v1`;
+2. chạy v2 trên 3 mẫu: `convert.py --api <sample>`;
+3. người review (và LLM kiểm tra) đọc kết quả;
+4. so sánh v2 với mốc;
+5. mở rộng lên đợt thử 30 module.
+
+Còn thiếu trong code: chia đơn vị theo phương thức khi vượt ngân sách; đóng gói hàng loạt 30 module.
 
 So sánh v2 với mốc v1 trên cùng 3 mẫu theo: tỷ lệ build qua, số vòng sửa, token, và kết quả người đọc.
 
