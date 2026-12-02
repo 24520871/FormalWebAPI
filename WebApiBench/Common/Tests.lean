@@ -31,6 +31,11 @@ example : Route.matchPath "/api/project/{code}" "/api/project/ABC123" = some [("
 example : Route.matchPath "/api/project/{code}" "/api/problem/X" = none := by decide
 example : Route.segments "/a//b/" = ["a", "b"] := by decide
 example : Route.paramName? "{id:[0-9]+}" = some "id" := by decide
+example : parseNat? "042" = some 42 := by decide
+example : parseNat? "4x" = none := by decide
+example : parseNat? "" = none := by decide
+example : parseInt? "-7" = some (-7) := by decide
+example : PathParams.getNat? [("id", "12")] "id" = some 12 := by decide
 
 #eval do
   check "match template" <| Route.matchPath "/api/project/{code}" "/api/project/ABC123" == some [("code", "ABC123")]

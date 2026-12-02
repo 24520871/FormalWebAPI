@@ -14,6 +14,23 @@ abbrev PathParams := List (String × String)
 
 def PathParams.get? (ps : PathParams) (k : String) : Option String := (ps.find? (·.1 == k)).map (·.2)
 
+/-- Decimal digits to a natural number; `none` if empty or any character is not a digit.
+    Kernel-reducible (unlike `String.toNat?`), so `decide` can evaluate handlers that parse ids. -/
+def parseNat? (s : String) : Option Nat :=
+  match s.data with
+  | [] => none
+  | cs => cs.foldl (fun acc c => acc.bind fun n =>
+      if '0' ≤ c ∧ c ≤ '9' then some (n * 10 + (c.toNat - '0'.toNat)) else none) (some 0)
+
+/-- Optional leading `-` followed by decimal digits. Kernel-reducible. -/
+def parseInt? (s : String) : Option Int :=
+  match s.data with
+  | '-' :: cs => (parseNat? (String.mk cs)).map (fun n => -(n : Int))
+  | _ => (parseNat? s).map (fun n => (n : Int))
+
+/-- Path parameter as a natural number (e.g. an id): `none` if missing or not a number. -/
+def PathParams.getNat? (ps : PathParams) (k : String) : Option Nat := (ps.get? k).bind parseNat?
+
 /-- One route of an API whose state has type `σ`. `consumes` lists the accepted request media types
     (Spring `consumes`, JAX-RS `@Consumes`); empty = any. -/
 structure Route (σ : Type) where

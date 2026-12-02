@@ -254,7 +254,48 @@ python pipeline/scripts/hidden.py --raw blogapi-AlbumController     # cần 9rou
 - Mỗi đơn vị có vòng sửa riêng (tối đa N vòng, lấy từ config). Đơn vị hỏng sau N vòng thì đánh dấu
   thất bại và không dịch các đơn vị phụ thuộc vào nó.
 - Ngữ cảnh vượt ngân sách token thì chia theo phương thức (`method_edges`). Nếu vẫn vượt thì đánh dấu
-  `budget_exceeded`, không cắt ngầm.
+  `budget_exceeded`, không cắt ngầm. **Hiện mới đánh dấu, chưa chia theo phương thức.**
+
+**Đã chuẩn bị** (chưa gọi model vì chưa dùng 9router):
+- **Prompt** `pipeline/prompts/impl_translator_v2.md` (`impl_translator/v2`; bản v1 giữ nguyên cho lần chạy mốc):
+  - model **chỉ viết phần thân**; pipeline tự thêm phần đầu (import Common, Types và các đơn vị phụ thuộc;
+    namespace `WebApiBench.<ApiId>.Impl`), nên model không tự import được gì khác;
+  - quy tắc đặt tên `<JavaClass>.<method>`; handler đúng tên và chữ ký trong hợp đồng;
+  - 12 quy tắc mô hình hóa: luồng State, `inductive` kết quả cộng `toResponse`, exception thành
+    `Except <Class>Error`, thứ tự kiểm theo P3, auth qua `authenticate`, đọc body `JVal`, oracle, `null`,
+    totality, ưu tiên hàm rút gọn được trong kernel, `ASSUMPTION`/`NOTE`;
+  - ví dụ few-shot về API hư cấu, đã kiểm biên dịch được với `Common` thật và có `decide` cho 4 nhánh status.
+- **`pipeline/scripts/translate.py`:**
+  - **Kế hoạch đơn vị:** chỉ đơn vị P4. **Bỏ qua** repository không có query riêng (CRUD chuẩn là
+    `Common.Table`) và interface **có lớp triển khai trong mẫu**. Interface không có lớp triển khai, ví dụ
+    `@Mapper` của MapStruct (code sinh lúc compile), **vẫn được dịch**. Import = các đơn vị đã dịch
+    tới được qua phụ thuộc, kể cả qua interface bị bỏ qua.
+  - **Prompt mỗi đơn vị:** code đơn vị, `Types.lean`, API của `Common` (chữ ký kèm docstring, tên đầy đủ),
+    chữ ký của các đơn vị phụ thuộc đã dịch, `hidden.json`, hợp đồng handler. Kiểm cách ly như P3.
+  - **Kiểm từng đơn vị:** `lake build` module; quét cấu trúc cấm của P6; với đơn vị có handler, kiểm
+    **chữ ký từng handler đúng hợp đồng** (`example : State → Request → PathParams → State × Response := …`).
+    Lỗi kèm nhãn mục 6 và **số dòng tính theo phần thân** được gửi lại để sửa.
+  - **Thất bại:** file của đơn vị được chuyển sang `pipeline/logs/` (giữ `lake build` xanh); các đơn vị phụ
+    thuộc bị `blocked`.
+  - **`Handlers.lean`** được sinh lại: import các đơn vị đã dịch; handler nào chưa có thì giữ **placeholder 501**
+    có đánh dấu, để Router vẫn build. Cuối cùng chạy P6 cho cả mẫu và ghi `raw/<sample>/translation.json`
+    (mỗi đơn vị: trạng thái, số vòng, nhãn từng vòng, token, model đã trả lời, số `ASSUMPTION`/`NOTE`).
+  - **`--dry-run`:** 19 đơn vị cần dịch trên 3 mẫu. Mỗi đơn vị khoảng 7–11k token đầu vào; tổng vòng đầu
+    khoảng 33k (http-patch-spring), 68k (blogapi), 69k (spring-rest-example).
+- **Bổ sung `Common`:** `parseNat?`, `parseInt?`, `PathParams.getNat?` rút gọn được trong kernel
+  (`String.toNat?` thì không), có test `decide`.
+- **Test** `pipeline/tests/test_translate.py` (7 test):
+  - kế hoạch đơn vị, cách ly, chữ ký `Common`;
+  - chạy thật với `lake` bằng **model giả** trả phần thân tổng hợp: một đơn vị qua sau 2 vòng sửa
+    (`syntax` → `return_type_mismatch` → đúng), P6 OK;
+  - nhánh thất bại: đơn vị lỗi mãi thì bị cách ly, controller bị `blocked`, 7 handler giữ placeholder 501.
+  - Test khôi phục mọi file đã chạm. Trong CI (không có `lake`) phần chạy thật được bỏ qua.
+
+Chạy:
+```
+python pipeline/scripts/translate.py --raw blogapi-AlbumController --dry-run
+python pipeline/scripts/translate.py --raw blogapi-AlbumController   # cần hidden.json (P3), 9router + NINEROUTER_API_KEY
+```
 
 ### P5. Sinh router (code) — đã cài
 `pipeline/scripts/gen_router.py` đọc `facts.json` và sinh, trong namespace `WebApiBench.<ApiId>.Impl`:
@@ -421,14 +462,14 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | P5 router (`gen_router.py`), stub handler cho 3 mẫu | code | ✅ |
 | P6 kiểm máy (`check.py`), có kiểm âm tính | code | ✅ |
 | P3: prompt `hidden_behavior/v1`, `hidden.py` (ráp prompt, cách ly, bộ kiểm, vòng sửa, `--dry-run`), test | prompt + code | ✅ (chưa gọi model) |
-| P4: prompt `impl_translator/v2` + điều phối theo đơn vị + `--dry-run` | prompt + code | ⬜ |
+| P4: prompt `impl_translator/v2`, `translate.py` (kế hoạch đơn vị, kiểm từng đơn vị, vòng sửa, `Handlers.lean`, `--dry-run`), test | prompt + code | ✅ (chưa gọi model) |
 | P7 metadata, nối vào `convert.py` (cờ `--offline`) | code | ⬜ |
 | Chạy mốc v1 trên 3 mẫu; chạy thật P3–P4; so sánh v2 với mốc | cần 9router | ⏸ |
 | Đợt thử 30 module | cần 9router | ⏸ |
 | Kiểm thử đối chiếu (`traces.json`), test mutant | để sau tuần này | ⏸ |
 | Hỗ trợ stack ngoài Java/Kotlin: P1 cắm được, backend `llm` (mục 10) | LLM + code | ⏸ để sau |
 
-Thứ tự dự kiến: prompt P4 + `--dry-run` → P7 + `convert.py`.
+Thứ tự dự kiến: P7 + nối các bước vào `convert.py`.
 
 So sánh v2 với mốc v1 trên cùng 3 mẫu theo: tỷ lệ build qua, số vòng sửa, token, và kết quả người đọc.
 
