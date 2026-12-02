@@ -213,6 +213,8 @@ Khi chưa có handler thật thì dùng stub trả 501, đánh dấu rõ là stu
 7. Exception Java (NPE, `orElseThrow`…) → nhánh lỗi trong `inductive`, không `panic!`.
 8. Thời gian, ngẫu nhiên, UUID → oracle trong State (`Common/Oracle.lean`), ghi `ASSUMPTION`.
 9. Chỉ dùng Lean core, không Mathlib.
+10. Ưu tiên hàm rút gọn được trong kernel (đệ quy cấu trúc, hàm của `Common`), tránh `String.splitOn`,
+    `startsWith`, `toLower`… trong logic quyết định status. Lý do ở mục 5.2.
 
 Ví dụ minh họa kiểu trả về (viết tay, **không thuộc dataset**):
 ```lean
@@ -222,17 +224,34 @@ inductive GetProjectResult where
   | notFound
 ```
 
-### 5.2 Hạ tầng chung `WebApiBench/Common/` (Claude viết, kiểm bằng `lake build`)
+### 5.2 Hạ tầng chung `WebApiBench/Common/` — đã cài (Claude viết, kiểm bằng `lake build`)
+
+`Spec.lean`, `Impl.lean` và `Types.lean` chỉ cần `import WebApiBench.Common`.
 
 | File | Nội dung |
 |---|---|
-| `Request.lean`, `Response.lean` | method, path, query, header, token, body (**D4**: `Lean.Json` hay `String`) |
-| `Route.lean` (mới) | khớp path template `/api/project/{code}` → giá trị path param |
-| `Table.lean` (mới) | `Table α` = danh sách row + id kế tiếp; `findById`, `findBy p`, `existsBy`, `save` (thêm hoặc ghi đè), `deleteById`, `count` — tương ứng `JpaRepository` |
-| `Auth.lean` (mới) | `Principal { id, roles }`, phiên `token → Principal`, `hasRole` — để diễn đạt 401/403/BOLA |
-| `Status.lean` (mới) | hằng số status code đặt tên |
-| `Oracle.lean` (mới) | thời gian, số ngẫu nhiên, UUID đưa vào State |
-| `State.lean` | bỏ `State` chung; mỗi mẫu có `State` riêng trong `Types.lean` |
+| `Json.lean` | `JVal`: null/bool/num/str/arr/obj, trong đó object là danh sách cặp khóa/giá trị. `DecidableEq` viết tay (Lean 4.15 không tự sinh được cho kiểu lồng). Có `field?`, `fieldStr?`, `fieldInt?`, `setField`, `removeField` |
+| `Request.lean`, `Response.lean` | `Method`; `Request` gồm method, path (không có query), query, headers, token, `body : Option JVal`; `Response` gồm status, `body : Option JVal`, headers; `Response.empty`, `Response.json` |
+| `Status.lean` | hằng số status code đặt tên; `isSuccess`, `isClientError`… |
+| `Route.lean` | `matchPath` khớp template `/api/project/{code}` (bỏ qua `{x:regex}`); `Route σ`; `Route.dispatch routes`: route khớp đầu tiên xử lý; path khớp nhưng sai method → 405; không khớp → 404; state giữ nguyên. **`step` của mọi Impl có dạng này** (P5 sinh bảng route) |
+| `Table.lean` | `Table α` = các row + `nextId`; `HasKey`, `AutoId`; `findByKey?`, `findBy`, `findFirstBy?`, `existsBy`, `countBy`, `upsert`, `update`, `insertAuto`, `save` (kiểu JPA: key 0 thì thêm mới với id sinh ra), `deleteBy`, `deleteByKey`, `modifyBy`, `clear`. Không gắn riêng với ORM nào |
+| `Auth.lean` | `Principal {id, name, roles}`, `hasRole` (khớp cả dạng có tiền tố `ROLE_`), `Sessions` (login/logout), `authenticate` |
+| `Oracle.lean` | `now`, dãy `randoms`, dãy `uuids`; `nextRandom`, `nextBelow`, `nextUuid`, `tick` |
+| `JsonParse.lean` | chuyển `JVal` ↔ `Lean.Json`, `parse`, `render`; công cụ để replay trace, không dùng trong Spec/Impl |
+| `State.lean` | **giữ nguyên, chỉ dùng cho v1**: prompt v1 của lần chạy mốc còn tham chiếu. v2 dùng `State` riêng của từng mẫu trong `Types.lean` |
+| `Tests.lean` | `decide`/`example` và `#eval check` cho từng module, kèm một API đồ chơi chạy qua `dispatch`. Check sai thì `lake build` hỏng |
+
+**D4 đã cài theo hướng kiểu JSON riêng (`JVal`)**, không dùng `Lean.Json` cũng không dùng `String`. Lý do:
+- `Lean.Json` lưu object bằng cây đỏ-đen, nên hai object bằng nhau chưa chắc `=`, và kiểu này không có
+  `DecidableEq`.
+- `String` buộc Spec/Impl phải tự parse.
+- Hạn chế của `JVal`: số thập phân biểu diễn bằng mantissa/exponent, chưa chuẩn hóa (`25e-1` khác `250e-2`).
+
+**Ràng buộc "rút gọn được trong kernel".** Các hàm của `Common` mà Spec/Impl dùng được viết để `decide`/`rfl`
+tính được trong kernel: tách path trên `List Char` bằng đệ quy cấu trúc, so role chỉ dùng `==` và `++`.
+`String.splitOn`, `startsWith`, `drop`, `toLower` không rút gọn được trong kernel. Nếu dùng chúng thì định lý
+về `step` trên path cụ thể chỉ chứng minh được bằng `native_decide`, tức phải thêm axiom.
+`Request.header?`/`Response.header?` (dùng `toLower`) và `Route.parseQuery` hiện chưa thỏa ràng buộc này.
 
 ### 5.3 Vì sao cần `Types.lean` dùng chung
 Session A và B không thấy nhau. Nếu mỗi bên tự định nghĩa `State` hay `Request`, định lý
@@ -263,7 +282,7 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | D1 | Đơn vị mẫu | **1 module = 1 controller** (208 module), không phải 1 endpoint. Định lý `Spec step` khi đó có tính chất nhiều bước (POST rồi GET, DELETE rồi 404, BOLA) |
 | D2 | Ai sinh `Types.lean` | **Code** từ facts (tái lập được); model chỉ làm dự phòng |
 | D3 | Đơn vị dịch | **1 lớp** theo `units`; vượt ngân sách mới chia theo phương thức |
-| D4 | Body của Request/Response | `Lean.Json` (khỏi tự parse chuỗi) hay giữ `String` + DTO đã decode trong `Types.lean` — **chưa chốt** |
+| D4 | Body của Request/Response | **Đã cài: kiểu `JVal` riêng** (mục 5.2), không dùng `Lean.Json` hay `String`; có thể xem lại |
 | D5 | Auth | `Common/Auth.lean` dùng chung cho Spec và Impl |
 | D6 | Mẫu thử | `spring-rest-example` (JPA, không auth), `http-patch-spring` (in-memory, PATCH), `blogapi-AlbumController` (auth + sở hữu); sau đó mở rộng lên 30 module |
 
@@ -273,7 +292,7 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 |---|---|---|
 | P1 trích facts + nhãn đọc/ghi + cạnh mức phương thức | code | ✅ `3c70a99`, `610771e` |
 | P0 đóng gói mẫu (`package.py`), mẫu thử `raw/blogapi-AlbumController` | code | ✅ |
-| Hạ tầng `Common/` (mục 5.2) | Claude | ⬜ cần chốt D4 |
+| Hạ tầng `Common/` (mục 5.2) | Claude | ✅ |
 | P2 `Types.lean` | code | ⬜ |
 | P5 router, P6 kiểm máy | code | ⬜ |
 | Prompt P3 (`hidden_behavior.md`), P4 (`impl_translator/v2`) + `--dry-run` | prompt + code | ⬜ |
@@ -283,7 +302,7 @@ review (đợt thử 30 module) và kiểm thử đối chiếu là bắt buộc
 | Kiểm thử đối chiếu (`traces.json`), test mutant | để sau tuần này | ⏸ |
 | Hỗ trợ stack ngoài Java/Kotlin: P1 cắm được, backend `llm` (mục 10) | LLM + code | ⏸ để sau |
 
-Thứ tự dự kiến: hạ tầng `Common/` → P2 → P5/P6 → prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
+Thứ tự dự kiến: P2 → P5/P6 → prompt P3/P4 + `--dry-run` → P7 + `convert.py`.
 
 So sánh v2 với mốc v1 trên cùng 3 mẫu theo: tỷ lệ build qua, số vòng sửa, token, và kết quả người đọc.
 
@@ -359,7 +378,7 @@ Express, ASP.NET… Thiết kế hiện tại chưa đáp ứng được mục t
 
 ## 12. Câu hỏi mở
 
-- D4: `Lean.Json` hay `String`?
+- D4 đã cài theo hướng `JVal`. Có cần chuẩn hóa số thập phân không? Có cần làm `header?` rút gọn được trong kernel không?
 - Đa dạng loại API (mục 10): stack nào ưu tiên sau Java/Kotlin, lấy từ nguồn nào? Khi nào chuyển P1 sang
   bộ trích xuất cắm được (backend `llm`)?
 - Kotlin (94 endpoint): slicer regex hiện xử lý được ở mức cơ bản. Có cần Tree-sitter không?
