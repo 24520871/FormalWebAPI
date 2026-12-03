@@ -31,7 +31,7 @@ PROPERTY = "VampiFormal.Properties.PasswordOwnerOnly"
 HANDLER = "VampiFormal.V2.handleUpdatePassword"
 
 
-def command_log(command: list[str], workspace: Path, log: Path, timeout: float = 30) -> tuple[int, str]:
+def command_log(command: list[str], workspace: Path, log: Path, timeout: float = 600) -> tuple[int, str]:
     """Bound evaluator subprocesses, including their descendants, and retain diagnostics."""
     try:
         process = subprocess.Popen(command, cwd=workspace, stdout=subprocess.PIPE,

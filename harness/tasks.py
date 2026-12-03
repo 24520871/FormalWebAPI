@@ -66,6 +66,14 @@ def export_inputs(task: dict, base: Path, workspace: Path) -> dict[str, str]:
     for name in ("lean-toolchain", "lake-manifest.json"):
         shutil.copyfile(ROOT / name, workspace / name)
         hashes[name] = digest((workspace / name).read_bytes())
+    if task["task_type"] == "T5_api_evolution":
+        # Make the supplied V1 contract importable by the candidate. This is
+        # a copy of public task input, not a reference proof or V2 property.
+        relative = "formal_ground_truth/VampiFormal/Evolution/EmailV1Contract.lean"
+        path = workspace / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(inside(base, task["inputs"]["original_spec"]).read_bytes())
+        hashes[relative] = digest(path.read_bytes())
     # Deliberately omit root .lake caches and the aggregate VampiFormal module.
     (workspace / "lakefile.lean").write_text(
         'import Lake\nopen Lake DSL\npackage «webapi-lean-bench»\n'

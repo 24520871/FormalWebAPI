@@ -4,7 +4,7 @@ from pathlib import Path
 from .interfaces import Budget, Endpoint, Settings
 
 
-def load_settings(path: Path) -> Settings:
+def load_settings(path: Path, *, allow_model_auto: bool = False) -> Settings:
     import yaml
 
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -18,6 +18,8 @@ def load_settings(path: Path) -> Settings:
     if not isinstance(data.get("budget", {}), dict):
         raise ValueError("budget must be a mapping")
     endpoint = dict(data["endpoint"])
+    if allow_model_auto and not endpoint.get("model"):
+        endpoint["model"] = "auto"
     api_key = endpoint.pop("api_key", None)
     if "api_key" in data["endpoint"] and (
         not isinstance(api_key, str) or not api_key.strip() or "\x00" in api_key

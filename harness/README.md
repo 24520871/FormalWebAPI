@@ -4,6 +4,45 @@ Interface ban đầu để chạy task Web API → Lean bằng DeepSeek Harness 
 Runner không phụ thuộc nơi host model: 9router, server tự host và Modal cùng đi
 qua endpoint **OpenAI Chat Completions**. Model phải hỗ trợ tool calling.
 
+## ReAct thử nghiệm (tách khỏi SDK/RQ1)
+
+`python -m harness run` và `python -m harness.rq1` **vẫn dùng SDK như cũ**.
+Lệnh `agent` mới gọi trực tiếp OpenAI-compatible `/v1/chat/completions` và điều
+phối JSON `Think → Action → Observation`. Nó dùng input public được export
+riêng theo task; không tự chấm điểm chứng minh và **không** thay thế RQ1.
+Sau khi agent dừng, chấm các task VAmPI T1–T5 bằng
+`python -m harness.evaluate --run <run-dir>`; chi tiết từng gate và review
+ở [EVALUATION.md](EVALUATION.md).
+
+```bash
+cp harness/config.example.yaml harness/config.yaml
+# Chỉnh endpoint.base_url và endpoint.model trong config.yaml.
+# Riêng lệnh agent: có thể bỏ model nếu /v1/models trả đúng một model.
+export WEBAPI_MODEL_API_KEY='your-rotated-key'
+python -m harness agent \
+  --config harness/config.yaml \
+  --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
+  --max-steps 15
+```
+
+Tùy chọn `--request '...'`, `--skill-mode static --skill path/to/SKILL.md`,
+`--model MODEL_ID`, `--output-dir path`. Lệnh shell **luôn yêu cầu xác nhận
+[y/N]** trên terminal; không có terminal thì bị từ chối. `MAX_STEPS` mặc định
+15; mỗi lệnh có timeout 60 giây và toàn trajectory bị giới hạn bởi
+`budget.wall_seconds`. Các lần sửa JSON tối đa 2 lần/bước; mỗi call dùng
+temperature 0.1 và max_tokens 8192. Có thể set `endpoint.model: auto` cho
+`agent` nếu `/v1/models` chỉ công bố một model; SDK `run` vẫn cần ID tường minh.
+
+Kết quả lưu tại `results/raw_outputs/react/run-*/` (Git ignored):
+`workspace/`, `manifest.json` (controller version/model/settings), `summary.json`
+(`solved: null`) và `react-events.jsonl`. Các lượt ReAct **không** dùng làm
+Pass@k RQ1 hay so sánh trực tiếp với lượt SDK. Không chạy agent trên repo gốc:
+quy tắc đường dẫn chỉ áp dụng cho tool file; shell vẫn chạy trên host và có thể
+đọc ngoài workspace. Xác nhận lệnh **không phải sandbox**. Cần container riêng
+cho agent và evaluator trước khi chấm benchmark chính thức. Nếu
+`/home/seno/apik/chat.py` từng chứa key thực mặc định, hãy thu hồi/đổi key;
+ReAct không import file đó hoặc đọc key từ nó.
+
 SDK và bundled runtime được khóa ở **0.2.2rc2**. Không cần cài Node hoặc `dsh`
 global. Phiên bản này đang là prerelease; nâng SDK/runtime phải chạy lại smoke test.
 
@@ -174,7 +213,7 @@ generation và LLM retry bị tắt để tránh các lần gọi model phụ kh
 |---|---|
 | `none` | Không inject skill; CLI từ chối `--skill` |
 | `static` | Inject các file instruction cố định, giữ thứ tự và snapshot/hash |
-| `skillnet` | Python adapter `SkillNetSkills(route)`; chưa nối SDK SkillNet/routing thực tế |
+| `skillnet` | `harness/skillnet_adapter.py`: `search` (catalog công khai, đóng băng vào cache) hoặc `route` (corpus + index local); ghi trace vào manifest và `skillnet_routing.jsonl` |
 
 ```bash
 python -m harness run \
@@ -216,7 +255,30 @@ prepared = prepare(Path("benchmarks/vampi/benchmark_tasks/T3_proof_generation/ta
 result = DeepSeekRunner().run(prepared, settings)
 ```
 
-CLI `--skill-mode skillnet` từ chối chạy thay vì giả lập bằng static retrieval.
+Cài: `pip install -r harness/requirements-skillnet.txt`. Có hai phương thức chọn skill
+(`--skillnet-method`, mặc định `search`):
+
+**search** (catalog công khai, không cần khóa API): `SkillNetClient.search` rồi `download`.
+Kết quả tìm và skill đã tải được đóng băng trong `--skillnet-cache`, nên chạy lại sẽ
+phát lại đúng lựa chọn cũ, không gọi mạng. Skill chứa từ khóa cấm (tên benchmark,
+tên định lý đáp án) bị loại và ghi vào trace (`rejected`).
+
+```bash
+python -m harness run --task <task.json> --skill-mode skillnet \
+  --skillnet-cache <cache_dir> --skillnet-k 3 --dry-run
+```
+
+**route** (corpus local, cần khóa LLM/embedding/explorer theo README SkillNet):
+
+```bash
+skillnet analyze <corpus_dir> --output-dir <index_dir>   # một lần, rồi đóng băng
+python -m harness run --task <task.json> --skill-mode skillnet --skillnet-method route \
+  --skillnet-corpus <corpus_dir> --skillnet-index <index_dir> --skillnet-k 3 --dry-run
+```
+
+Không có fallback sang static retrieval: lỗi routing thì dừng. Mỗi lượt ghi trace
+vào manifest (`skill_routing`) và `skillnet_routing.jsonl`. Cả hai phương thức mới
+được kiểm thử với client giả; chưa chạy `download`/`route` thật.
 Protocol thích nghi v1→v2, cập nhật skill và tính budget cho routing/adaptation
 chưa được triển khai trong bản interface này.
 

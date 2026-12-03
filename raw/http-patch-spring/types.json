@@ -1,0 +1,315 @@
+{
+ "lean_api_id": "HttpPatchSpring",
+ "module": "WebApiBench.HttpPatchSpring.Types",
+ "structures": {
+  "Email": {
+   "lean": "Email",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/domain/Email.java",
+   "fields": {
+    "email": {
+     "lean": "email",
+     "type": "(Option String)"
+    },
+    "type": {
+     "lean": "type",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "Phone": {
+   "lean": "Phone",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/domain/Phone.java",
+   "fields": {
+    "phone": {
+     "lean": "phone",
+     "type": "(Option String)"
+    },
+    "type": {
+     "lean": "type",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "Work": {
+   "lean": "Work",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/domain/Work.java",
+   "fields": {
+    "title": {
+     "lean": "title",
+     "type": "(Option String)"
+    },
+    "company": {
+     "lean": "company",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "Contact": {
+   "lean": "Contact",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/domain/Contact.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "String"
+    },
+    "birthday": {
+     "lean": "birthday",
+     "type": "(Option Nat)"
+    },
+    "work": {
+     "lean": "work",
+     "type": "(Option Work)"
+    },
+    "phones": {
+     "lean": "phones",
+     "type": "(List Phone)"
+    },
+    "emails": {
+     "lean": "emails",
+     "type": "(List Email)"
+    },
+    "groups": {
+     "lean": "groups",
+     "type": "(List String)"
+    },
+    "favorite": {
+     "lean": "favorite",
+     "type": "(Option Bool)"
+    },
+    "notes": {
+     "lean": "notes",
+     "type": "(Option String)"
+    },
+    "createdDateTime": {
+     "lean": "createdDateTime",
+     "type": "(Option Nat)"
+    },
+    "lastModifiedDateTime": {
+     "lean": "lastModifiedDateTime",
+     "type": "(Option Nat)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "EmailResourceInput": {
+   "lean": "EmailResourceInput",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java",
+   "fields": {
+    "email": {
+     "lean": "email",
+     "type": "(Option String)"
+    },
+    "type": {
+     "lean": "type",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "PhoneResourceInput": {
+   "lean": "PhoneResourceInput",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java",
+   "fields": {
+    "phone": {
+     "lean": "phone",
+     "type": "(Option String)"
+    },
+    "type": {
+     "lean": "type",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "WorkResourceInput": {
+   "lean": "WorkResourceInput",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java",
+   "fields": {
+    "title": {
+     "lean": "title",
+     "type": "(Option String)"
+    },
+    "company": {
+     "lean": "company",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "ContactResourceInput": {
+   "lean": "ContactResourceInput",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+   "fields": {
+    "name": {
+     "lean": "name",
+     "type": "String"
+    },
+    "birthday": {
+     "lean": "birthday",
+     "type": "(Option Nat)"
+    },
+    "work": {
+     "lean": "work",
+     "type": "(Option WorkResourceInput)"
+    },
+    "phones": {
+     "lean": "phones",
+     "type": "(List PhoneResourceInput)"
+    },
+    "emails": {
+     "lean": "emails",
+     "type": "(List EmailResourceInput)"
+    },
+    "groups": {
+     "lean": "groups",
+     "type": "(List String)"
+    },
+    "favorite": {
+     "lean": "favorite",
+     "type": "(Option Bool)"
+    },
+    "notes": {
+     "lean": "notes",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "EmailResourceOutput": {
+   "lean": "EmailResourceOutput",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/web/resource/output/EmailResourceOutput.java",
+   "fields": {
+    "email": {
+     "lean": "email",
+     "type": "(Option String)"
+    },
+    "type": {
+     "lean": "type",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "PhoneResourceOutput": {
+   "lean": "PhoneResourceOutput",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/web/resource/output/PhoneResourceOutput.java",
+   "fields": {
+    "phone": {
+     "lean": "phone",
+     "type": "(Option String)"
+    },
+    "type": {
+     "lean": "type",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "WorkResourceOutput": {
+   "lean": "WorkResourceOutput",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/web/resource/output/WorkResourceOutput.java",
+   "fields": {
+    "title": {
+     "lean": "title",
+     "type": "(Option String)"
+    },
+    "company": {
+     "lean": "company",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "ContactResourceOutput": {
+   "lean": "ContactResourceOutput",
+   "kind": "dto",
+   "file": "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "(Option Int)"
+    },
+    "name": {
+     "lean": "name",
+     "type": "(Option String)"
+    },
+    "birthday": {
+     "lean": "birthday",
+     "type": "(Option Nat)"
+    },
+    "work": {
+     "lean": "work",
+     "type": "(Option WorkResourceOutput)"
+    },
+    "phones": {
+     "lean": "phones",
+     "type": "(List PhoneResourceOutput)"
+    },
+    "emails": {
+     "lean": "emails",
+     "type": "(List EmailResourceOutput)"
+    },
+    "groups": {
+     "lean": "groups",
+     "type": "(List String)"
+    },
+    "favorite": {
+     "lean": "favorite",
+     "type": "(Option Bool)"
+    },
+    "notes": {
+     "lean": "notes",
+     "type": "(Option String)"
+    },
+    "createdDateTime": {
+     "lean": "createdDateTime",
+     "type": "(Option Nat)"
+    },
+    "lastModifiedDateTime": {
+     "lean": "lastModifiedDateTime",
+     "type": "(Option Nat)"
+    }
+   }
+  }
+ },
+ "enums": {},
+ "state": {
+  "contacts": {
+   "kind": "store_table",
+   "store": "DefaultContactService.CONTACTS",
+   "row": "Contact"
+  },
+  "idGenerator": {
+   "kind": "counter",
+   "store": "DefaultContactService.ID_GENERATOR"
+  },
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {
+  "PatchMediaType": "no instance fields"
+ },
+ "assumptions": [
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+  "dates and times are Nat (epoch milliseconds)",
+  "rows of in-memory store `CONTACTS` are keyed by their `id` field (AutoId, 0 = not assigned)"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "fb2ade70d961a8ca43fd12ce8d8055ce4d3b46be18acdd42e12b3ef5c6a61b6d"
+}
