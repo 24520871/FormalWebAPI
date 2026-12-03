@@ -1,5 +1,13 @@
 # Chạy LLM trong Docker Sandbox (Kali Linux)
 
+`sandbox/wheelhouse/` và `sandbox/templates/` là artifact local, không lưu trong
+Git. Khi cần chuẩn bị wheel để cài offline, chạy từ root repository bằng Python
+đúng phiên bản và nền tảng của sandbox đích:
+
+```bash
+python -m pip download -r sandbox/requirements-harness.txt -d sandbox/wheelhouse
+```
+
 Hướng dẫn này chạy **harness ReAct** trong Docker Sandboxes (`sbx`), không chạy
 `chat.py`. LLM ở endpoint HTTPS; chỉ client, công cụ và mã Lean chạy trong
 sandbox. Để chạy benchmark qua DeepSeek SDK (`python -m harness run`), xem
