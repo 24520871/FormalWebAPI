@@ -168,7 +168,7 @@ generation và LLM retry bị tắt để tránh các lần gọi model phụ kh
 |---|---|
 | `none` | Không inject skill; CLI từ chối `--skill` |
 | `static` | Inject các file instruction cố định, giữ thứ tự và snapshot/hash |
-| `skillnet` | `SkillNetRouter` (`harness/skillnet_adapter.py`) gọi `SkillNetClient.route` trên corpus + index đã đóng băng; ghi trace/usage/hash index vào manifest và `skillnet_routing.jsonl` |
+| `skillnet` | `harness/skillnet_adapter.py`: `search` (catalog công khai, đóng băng vào cache) hoặc `route` (corpus + index local); ghi trace vào manifest và `skillnet_routing.jsonl` |
 
 ```bash
 python -m harness run \
@@ -210,16 +210,30 @@ prepared = prepare(Path("benchmarks/vampi/benchmark_tasks/T3_proof_generation/ta
 result = DeepSeekRunner().run(prepared, settings)
 ```
 
-CLI (cần `pip install -r harness/requirements-skillnet.txt`, và các biến `API_KEY/BASE_URL`, `EMBEDDING_*`,
-`SKILLNET_EXPLORER_*` theo README của SkillNet; adapter chưa được chạy với SDK thật):
+Cài: `pip install -r harness/requirements-skillnet.txt`. Có hai phương thức chọn skill
+(`--skillnet-method`, mặc định `search`):
+
+**search** (catalog công khai, không cần khóa API): `SkillNetClient.search` rồi `download`.
+Kết quả tìm và skill đã tải được đóng băng trong `--skillnet-cache`, nên chạy lại sẽ
+phát lại đúng lựa chọn cũ, không gọi mạng. Skill chứa từ khóa cấm (tên benchmark,
+tên định lý đáp án) bị loại và ghi vào trace (`rejected`).
+
+```bash
+python -m harness run --task <task.json> --skill-mode skillnet \
+  --skillnet-cache <cache_dir> --skillnet-k 3 --dry-run
+```
+
+**route** (corpus local, cần khóa LLM/embedding/explorer theo README SkillNet):
 
 ```bash
 skillnet analyze <corpus_dir> --output-dir <index_dir>   # một lần, rồi đóng băng
-python -m harness run --task <task.json> --skill-mode skillnet   --skillnet-corpus <corpus_dir> --skillnet-index <index_dir> --skillnet-k 3 --dry-run
+python -m harness run --task <task.json> --skill-mode skillnet --skillnet-method route \
+  --skillnet-corpus <corpus_dir> --skillnet-index <index_dir> --skillnet-k 3 --dry-run
 ```
 
-Không có fallback sang static retrieval: lỗi routing thì dừng. Skill được chọn
-phải nằm trong corpus đã đóng băng.
+Không có fallback sang static retrieval: lỗi routing thì dừng. Mỗi lượt ghi trace
+vào manifest (`skill_routing`) và `skillnet_routing.jsonl`. Cả hai phương thức mới
+được kiểm thử với client giả; chưa chạy `download`/`route` thật.
 Protocol thích nghi v1→v2, cập nhật skill và tính budget cho routing/adaptation
 chưa được triển khai trong bản interface này.
 

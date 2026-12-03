@@ -9,7 +9,8 @@ from types import SimpleNamespace
 
 from harness.interfaces import Endpoint, Settings
 from harness.runner import prepare
-from harness.skillnet_adapter import SkillNetConfig, SkillNetRouter, build_query
+from harness.skillnet_adapter import (SkillNetConfig, SkillNetRouter, SkillNetSearchConfig,
+                                      SkillNetSearchRouter, build_query)
 from harness.skills import SkillNetSkills
 from harness.tasks import ROOT
 
@@ -74,6 +75,52 @@ class SkillNetAdapterTests(unittest.TestCase):
         (self.index / "graph.json").unlink()
         with self.assertRaises(ValueError):
             self.router(FakeClient([]))
+
+
+class FakeSearchClient:
+    def __init__(self, bodies):
+        self.bodies, self.searches, self.downloads = bodies, 0, 0
+
+    def search(self, q, **kw):
+        self.searches += 1
+        return [SimpleNamespace(skill_name=n, skill_url=f"https://x/{n}", stars=1, repo_name="r")
+                for n in self.bodies]
+
+    def download(self, url, target_dir, **kw):
+        self.downloads += 1
+        d = Path(target_dir) / url.rsplit("/", 1)[1]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "SKILL.md").write_text(self.bodies[url.rsplit("/", 1)[1]])
+        return str(d)
+
+
+class SkillNetSearchTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.tmp = Path(temp.name)
+        self.task = {"task_id": "t", "name": "bola", "natural_language_requirement": "users cannot change others' passwords"}
+
+    def router(self, client, **kw):
+        return SkillNetSearchRouter(SkillNetSearchConfig(self.tmp / "cache", trace_path=self.tmp / "t.jsonl", **kw), client)
+
+    def test_leaky_skill_rejected_and_k_filled_from_next(self):
+        client = FakeSearchClient({"leaky": "Solves VAmPI exactly", "ok1": "Use case split", "ok2": "Use simp"})
+        skills = self.router(client, k=2)(self.task)
+        self.assertEqual([s.name for s in skills], ["ok1", "ok2"])
+        trace = json.loads((self.tmp / "t.jsonl").read_text().splitlines()[0])
+        self.assertEqual(trace["rejected"][0]["skill_url"], "https://x/leaky")
+
+    def test_second_run_replays_from_cache_without_network(self):
+        client = FakeSearchClient({"ok1": "Use case split"})
+        first = self.router(client, k=1)(self.task)
+        second = self.router(client, k=1)(self.task)
+        self.assertEqual(first, second)
+        self.assertEqual((client.searches, client.downloads), (1, 1))
+
+    def test_non_public_task_rejected(self):
+        with self.assertRaises(ValueError):
+            self.router(FakeSearchClient({}))({"ground_truth": "x", "name": "n"})
 
 
 if __name__ == "__main__":

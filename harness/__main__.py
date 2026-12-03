@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .config import load_settings
 from .runner import DeepSeekRunner, distribution_version, prepare
-from .skillnet_adapter import SkillNetConfig, SkillNetRouter
+from .skillnet_adapter import SkillNetConfig, SkillNetRouter, SkillNetSearchConfig, SkillNetSearchRouter
 from .skills import NoSkills, SkillNetSkills, StaticSkills
 from .tasks import ROOT
 
@@ -23,7 +23,11 @@ def main() -> int:
     run.add_argument("--config", type=Path, default=ROOT / "harness/config.example.yaml")
     run.add_argument("--skill-mode", choices=("none", "static", "skillnet"), default="none")
     run.add_argument("--skill", type=Path, action="append", default=[], help="Fixed skill instruction file; repeatable")
-    run.add_argument("--skillnet-corpus", type=Path, help="Frozen skill corpus directory (skillnet mode)")
+    run.add_argument("--skillnet-method", choices=("search", "route"), default="search",
+                     help="search: public catalog, frozen in --skillnet-cache; route: local corpus + index")
+    run.add_argument("--skillnet-cache", type=Path, help="Frozen search/download cache (search method)")
+    run.add_argument("--skillnet-mode", choices=("keyword", "vector"), default="keyword")
+    run.add_argument("--skillnet-corpus", type=Path, help="Frozen skill corpus directory (route method)")
     run.add_argument("--skillnet-index", type=Path, help="Index directory from `skillnet analyze` (skillnet mode)")
     run.add_argument("--skillnet-k", type=int, default=3)
     run.add_argument("--skillnet-backend", choices=("claude", "codex", "dsh"), default=None)
@@ -75,12 +79,19 @@ def main() -> int:
             raise ValueError("--skill is only valid with --skill-mode static")
         settings = load_settings(args.config)
         if args.skill_mode == "skillnet":
-            if not (args.skillnet_corpus and args.skillnet_index):
-                raise ValueError("--skill-mode skillnet requires --skillnet-corpus and --skillnet-index")
             root = Path(settings.output_dir) if Path(settings.output_dir).is_absolute() else ROOT / settings.output_dir
-            provider = SkillNetSkills(SkillNetRouter(SkillNetConfig(
-                args.skillnet_corpus, args.skillnet_index, args.skillnet_k,
-                args.skillnet_backend, root / "skillnet_routing.jsonl")))
+            trace = root / "skillnet_routing.jsonl"
+            if args.skillnet_method == "search":
+                if not args.skillnet_cache:
+                    raise ValueError("--skillnet-method search requires --skillnet-cache")
+                router = SkillNetSearchRouter(SkillNetSearchConfig(
+                    args.skillnet_cache, args.skillnet_k, args.skillnet_mode, trace_path=trace))
+            else:
+                if not (args.skillnet_corpus and args.skillnet_index):
+                    raise ValueError("--skillnet-method route requires --skillnet-corpus and --skillnet-index")
+                router = SkillNetRouter(SkillNetConfig(
+                    args.skillnet_corpus, args.skillnet_index, args.skillnet_k, args.skillnet_backend, trace))
+            provider = SkillNetSkills(router)
         elif args.skill_mode == "static":
             provider = StaticSkills(args.skill)
         else:
