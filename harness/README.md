@@ -89,6 +89,50 @@ auth, có thể dùng giá trị không bí mật, ví dụ `local-unused`; khô
 Không tự thêm `/v1` trong runner: `base_url` phải đúng prefix của deployment.
 Không fallback sang model khác hoặc tự đổi endpoint.
 
+### UIT Hacking: Qwen và output stream dạng văn bản
+
+Copy `harness/config.uithacking.example.yaml` sang `harness/config.yaml` để dùng
+`https://llm.uithacking.club/v1`, model `qwen3.5-9b`, reasoning `medium` và
+giới hạn output 8192 token.
+Đặt `UITHACKING_API_KEY` trong file `.env` đã được Git ignore rồi nạp vào shell:
+
+```bash
+source .venv/bin/activate
+set -a
+source .env
+set +a
+
+python -m harness chat --config harness/config.yaml --prompt 'What is 17 * 23?'
+```
+
+Lệnh chat gửi `stream: true`, đọc các frame SSE và nối `choices[0].delta.content`
+thành văn bản. Nó không in JSON cho từng token. `delta.reasoning` và
+`delta.reasoning_content` được ghép riêng, không trộn vào câu trả lời.
+Để nhận **một JSON hoàn chỉnh** với `choices[0].message.content` là một chuỗi:
+
+```bash
+python -m harness chat --prompt 'What is 17 * 23?' --json
+```
+
+`--json` giữ reasoning ở `message.reasoning_content`, finish reason, usage nếu
+server gửi, và các tool-call argument fragments. Nếu stream bị ngắt hoặc JSON
+không hợp lệ, client báo lỗi thay vì coi response thiếu là hoàn chỉnh.
+
+Reasoning cũng dùng output budget. API có thể dùng hết 2048 token để suy luận
+và trả `finish_reason: length` với `content` rỗng. Ở chế độ văn bản, lệnh báo lỗi
+rõ trường hợp này. Có thể thay budget cho riêng request, không sửa config:
+
+```bash
+python -m harness chat --prompt 'What is 17 * 23?' --max-tokens 16384
+# Hoặc chọn effort thấp hơn nếu serving engine hỗ trợ:
+python -m harness chat --prompt 'What is 17 * 23?' --reasoning-effort low
+```
+
+Các lệnh `harness run` và `harness.rq1` cũng dùng `endpoint.reasoning_effort`;
+SDK giữ native streaming/tool loop. `response.md` là final text do SDK ghép,
+còn `events.jsonl` vẫn là log event có cấu trúc. `harness chat` là kiểm tra API
+trực tiếp, chưa phải chạy agent trong Docker Sandboxes.
+
 ### Modal: model `formal`
 
 Có sẵn cấu hình cho deployment Modal phục vụ model `formal`:
@@ -113,8 +157,9 @@ trường như trên trong mỗi shell mới. File mẫu chỉ chứa URL/model 
 token; token thật nằm trong `.env` đã được Git ignore.
 
 `max_output_tokens` được đặt là 2048 như request mẫu. Harness dùng native tool
-loop của SDK; các tham số `temperature`, `top_p`, `stream` và `reasoning_effort`
-trong lệnh curl không được tự động áp dụng từ cấu hình này. Giới hạn context
+loop của SDK; các tham số `temperature`, `top_p` và `stream` trong lệnh curl
+không được tự động áp dụng từ cấu hình này. Có thể khai báo `reasoning_effort`
+trong `endpoint` nếu deployment hỗ trợ. Giới hạn context
 32768 là budget của harness, cần đối chiếu với deployment trước thực nghiệm.
 
 SDK dùng profile `sdk-minimal`, chèn plugin chính thức `dsh-llm-pi-ai`, tạo route

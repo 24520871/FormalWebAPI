@@ -39,6 +39,7 @@ def main(directory: Path) -> int:
                 cwd=str(directory / "workspace"), runtime_cwd=str(directory / "workspace"),
                 profile="sdk-minimal", provider="webapi-model", model=endpoint["model"],
                 max_tokens=budget["max_output_tokens"],
+                reasoning_effort=endpoint.get("reasoning_effort"),
                 patches=(str(directory / "runtime.patch.yaml"),),
                 initialize_timeout_seconds=min(30.0, budget["wall_seconds"]),
             ) as harness:

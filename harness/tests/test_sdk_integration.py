@@ -66,7 +66,7 @@ class SDKIntegrationTests(unittest.TestCase):
         thread.start()
         try:
             with tempfile.TemporaryDirectory() as directory:
-                settings = Settings(Endpoint("arbitrary-qwen-model-id", f"http://127.0.0.1:{server.server_port}/v1"),
+                settings = Settings(Endpoint("arbitrary-qwen-model-id", f"http://127.0.0.1:{server.server_port}/v1", reasoning_effort="medium"),
                                     Budget(wall_seconds=30, max_output_tokens=128), directory)
                 task = next((ROOT / "benchmarks/vampi/benchmark_tasks").glob("T3*/*.json"))
                 run = prepare(task, settings, NoSkills())
@@ -85,6 +85,7 @@ class SDKIntegrationTests(unittest.TestCase):
                     self.assertEqual(body["model"], "arbitrary-qwen-model-id")
                     cap = body.get("max_tokens", body.get("max_completion_tokens"))
                     self.assertEqual(cap, 128)
+                    self.assertEqual(body.get("reasoning_effort"), "medium")
                 for file in [run.directory / "manifest.json", run.directory / "events.jsonl", run.directory / "worker.log", run.directory / "response.md"]:
                     self.assertNotIn("local-fake-key", file.read_text())
         finally:

@@ -1,0 +1,13 @@
+# Load UITHACKING_API_KEY from the ignored root .env before running the harness.
+endpoint:
+  model: qwen3.5-9b
+  base_url: https://llm.uithacking.club/v1
+  api_key_env: UITHACKING_API_KEY
+  context_window: 32768  # Harness budget; not a claim about the server's maximum.
+  reasoning_effort: medium
+
+budget:
+  wall_seconds: 120
+  max_output_tokens: 8192
+
+output_dir: results/raw_outputs/harness

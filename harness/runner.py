@@ -51,6 +51,10 @@ def prepare(task_path: Path, settings: Settings, skills: SkillProvider) -> Prepa
         path.write_text(skill["content"], encoding="utf-8")
         skill_manifest.append({"name": skill["name"], "source": skill["source"],
                                "snapshot": relative, "sha256": digest(path.read_bytes())})
+    model = {"id": settings.endpoint.model, "contextWindow": settings.endpoint.context_window}
+    if settings.endpoint.reasoning_effort is not None:
+        effort = settings.endpoint.reasoning_effort
+        model["reasoningEfforts"] = {effort: effort}
     patch = [
         {"id": "sandbox-policy", "config": {"mode": "workspace-write", "workspaceRoot": str(workspace)}},
         # The native DeepSeek route speaks Messages, not OpenAI Chat Completions.
@@ -61,8 +65,7 @@ def prepare(task_path: Path, settings: Settings, skills: SkillProvider) -> Prepa
                 "api": "openai-completions", "baseURL": settings.endpoint.base_url,
                 "apiKeyEnv": settings.endpoint.api_key_env,
                 "defaultContextWindow": settings.endpoint.context_window,
-                "models": [{"id": settings.endpoint.model,
-                            "contextWindow": settings.endpoint.context_window}],
+                "models": [model],
                 "retryPolicy": {"mode": "normal", "maxRetries": 0},
             }}}}]},
         # Keep auxiliary model work out of this initial interface experiment.

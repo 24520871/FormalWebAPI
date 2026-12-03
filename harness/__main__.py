@@ -4,8 +4,10 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import shutil
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 from .config import load_settings
@@ -25,6 +27,13 @@ def main() -> int:
     run.add_argument("--attempts", type=int, default=1)
     run.add_argument("--dry-run", action="store_true", help="Export inputs and prompt, with no SDK/model calls")
     commands.add_parser("doctor", help="Report installed tools; no model calls")
+    chat = commands.add_parser("chat", help="Read a streaming LLM response as plain text or one assembled JSON")
+    chat.add_argument("--config", type=Path, default=ROOT / "harness/config.yaml")
+    chat.add_argument("--prompt", required=True)
+    chat.add_argument("--json", action="store_true", help="Print one Chat Completions JSON with assembled message.content")
+    chat.add_argument("--max-tokens", type=int, help="Override the output cap for this request")
+    chat.add_argument("--reasoning-effort", choices=("none", "minimal", "low", "medium", "high", "xhigh", "max"),
+                      help="Override the configured reasoning effort for this request")
     aggregate = commands.add_parser("aggregate", help="Summarize execution status, not scientific solve rates")
     aggregate.add_argument("directory", type=Path)
     args = parser.parse_args()
@@ -47,6 +56,27 @@ def main() -> int:
                        "trajectories": len(group), "execution_status": dict(Counter(row["status"] for row in group)),
                        "solved": None} for key, group in sorted(groups.items())]
             print(json.dumps(report, ensure_ascii=False, indent=2))
+            return 0
+        if args.command == "chat":
+            from .chat import chat_completion
+            settings = load_settings(args.config)
+            if args.max_tokens is not None:
+                settings = replace(settings, budget=replace(settings.budget, max_output_tokens=args.max_tokens))
+            if args.reasoning_effort is not None:
+                settings = replace(settings, endpoint=replace(settings.endpoint, reasoning_effort=args.reasoning_effort))
+            emit = None if args.json else lambda text: print(text, end="", flush=True)
+            result = chat_completion(settings, args.prompt, emit)
+            if args.json:
+                key = os.environ.get(settings.endpoint.api_key_env, "")
+                output = json.dumps(result, ensure_ascii=False, indent=2)
+                print(output.replace(key, "[REDACTED]") if key else output)
+            else:
+                choice = result["choices"][0]
+                if choice["finish_reason"] == "length":
+                    raise ValueError("LLM reached max_tokens before completing its answer; increase --max-tokens or reduce --reasoning-effort")
+                if not choice["message"]["content"]:
+                    raise ValueError("LLM returned no answer content; use --json to inspect reasoning, tool calls and finish_reason")
+                print()
             return 0
         if args.attempts < 1:
             raise ValueError("--attempts must be positive")
