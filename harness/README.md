@@ -129,7 +129,7 @@ generation và LLM retry bị tắt để tránh các lần gọi model phụ kh
 |---|---|
 | `none` | Không inject skill; CLI từ chối `--skill` |
 | `static` | Inject các file instruction cố định, giữ thứ tự và snapshot/hash |
-| `skillnet` | Python adapter `SkillNetSkills(route)`; chưa nối SDK SkillNet/routing thực tế |
+| `skillnet` | `SkillNetRouter` (`harness/skillnet_adapter.py`) gọi `SkillNetClient.route` trên corpus + index đã đóng băng; ghi trace/usage/hash index vào manifest và `skillnet_routing.jsonl` |
 
 ```bash
 python -m harness run \
@@ -171,7 +171,16 @@ prepared = prepare(Path("benchmarks/vampi/benchmark_tasks/T3_proof_generation/ta
 result = DeepSeekRunner().run(prepared, settings)
 ```
 
-CLI `--skill-mode skillnet` từ chối chạy thay vì giả lập bằng static retrieval.
+CLI (cần `pip install -r harness/requirements-skillnet.txt`, và các biến `API_KEY/BASE_URL`, `EMBEDDING_*`,
+`SKILLNET_EXPLORER_*` theo README của SkillNet; adapter chưa được chạy với SDK thật):
+
+```bash
+skillnet analyze <corpus_dir> --output-dir <index_dir>   # một lần, rồi đóng băng
+python -m harness run --task <task.json> --skill-mode skillnet   --skillnet-corpus <corpus_dir> --skillnet-index <index_dir> --skillnet-k 3 --dry-run
+```
+
+Không có fallback sang static retrieval: lỗi routing thì dừng. Skill được chọn
+phải nằm trong corpus đã đóng băng.
 Protocol thích nghi v1→v2, cập nhật skill và tính budget cho routing/adaptation
 chưa được triển khai trong bản interface này.
 

@@ -39,3 +39,8 @@ class SkillNetSkills:
 
     def select(self, task: dict) -> list[Skill]:
         return self.route(task)
+
+    @property
+    def trace(self) -> dict | None:
+        """Routing trace of the latest select(), if the router records one."""
+        return getattr(self.route, "last_trace", None)
