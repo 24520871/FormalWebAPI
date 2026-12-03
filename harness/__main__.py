@@ -10,7 +10,8 @@ from pathlib import Path
 
 from .config import load_settings
 from .runner import DeepSeekRunner, distribution_version, prepare
-from .skills import NoSkills, StaticSkills
+from .skillnet_adapter import SkillNetConfig, SkillNetRouter
+from .skills import NoSkills, SkillNetSkills, StaticSkills
 from .tasks import ROOT
 
 
@@ -22,6 +23,10 @@ def main() -> int:
     run.add_argument("--config", type=Path, default=ROOT / "harness/config.example.yaml")
     run.add_argument("--skill-mode", choices=("none", "static", "skillnet"), default="none")
     run.add_argument("--skill", type=Path, action="append", default=[], help="Fixed skill instruction file; repeatable")
+    run.add_argument("--skillnet-corpus", type=Path, help="Frozen skill corpus directory (skillnet mode)")
+    run.add_argument("--skillnet-index", type=Path, help="Index directory from `skillnet analyze` (skillnet mode)")
+    run.add_argument("--skillnet-k", type=int, default=3)
+    run.add_argument("--skillnet-backend", choices=("claude", "codex", "dsh"), default=None)
     run.add_argument("--attempts", type=int, default=1)
     run.add_argument("--dry-run", action="store_true", help="Export inputs and prompt, with no SDK/model calls")
     agent = commands.add_parser("agent", help="Experimental JSON ReAct loop (not the SDK benchmark)")
@@ -66,12 +71,20 @@ def main() -> int:
             return run_react(args)
         if args.attempts < 1:
             raise ValueError("--attempts must be positive")
-        if args.skill_mode == "skillnet":
-            raise ValueError("SkillNet routing is an adapter interface for now; supply a real SkillNetSkills router through the Python API")
-        if args.skill_mode == "none" and args.skill:
-            raise ValueError("No-skill mode cannot receive --skill")
+        if args.skill_mode != "static" and args.skill:
+            raise ValueError("--skill is only valid with --skill-mode static")
         settings = load_settings(args.config)
-        provider = StaticSkills(args.skill) if args.skill_mode == "static" else NoSkills()
+        if args.skill_mode == "skillnet":
+            if not (args.skillnet_corpus and args.skillnet_index):
+                raise ValueError("--skill-mode skillnet requires --skillnet-corpus and --skillnet-index")
+            root = Path(settings.output_dir) if Path(settings.output_dir).is_absolute() else ROOT / settings.output_dir
+            provider = SkillNetSkills(SkillNetRouter(SkillNetConfig(
+                args.skillnet_corpus, args.skillnet_index, args.skillnet_k,
+                args.skillnet_backend, root / "skillnet_routing.jsonl")))
+        elif args.skill_mode == "static":
+            provider = StaticSkills(args.skill)
+        else:
+            provider = NoSkills()
         failed = False
         for _ in range(args.attempts):
             prepared = prepare(args.task, settings, provider)

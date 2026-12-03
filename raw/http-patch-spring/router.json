@@ -1,0 +1,207 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "HttpPatchSpring",
+ "namespace": "WebApiBench.HttpPatchSpring.Impl",
+ "handlers_module": "WebApiBench.HttpPatchSpring.Impl.Handlers",
+ "router_module": "WebApiBench.HttpPatchSpring.Impl.Router",
+ "signature": "WebApiBench.HttpPatchSpring.State → Request → PathParams → WebApiBench.HttpPatchSpring.State × Response",
+ "handlers": [
+  {
+   "endpoint": "POST /contacts",
+   "lean": "updateContact",
+   "java_method": "updateContact",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/contacts",
+   "consumes": [
+    "application/json"
+   ],
+   "code_path": "/contacts",
+   "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "lines": [
+    34,
+    46
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "GET /contacts",
+   "lean": "findContacts",
+   "java_method": "findContacts",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/contacts",
+   "consumes": [],
+   "code_path": "/contacts",
+   "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "lines": [
+    48,
+    55
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "GET /contacts/{id}",
+   "lean": "findContact",
+   "java_method": "findContact",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/contacts/{id}",
+   "consumes": [],
+   "code_path": "/contacts/{id}",
+   "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "lines": [
+    57,
+    64
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "PUT /contacts/{id}",
+   "lean": "updateContact_put",
+   "java_method": "updateContact",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/contacts/{id}",
+   "consumes": [
+    "application/json"
+   ],
+   "code_path": "/contacts/{id}",
+   "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "lines": [
+    66,
+    75
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "PATCH /contacts/{id}",
+   "lean": "updateContact_patch",
+   "java_method": "updateContact",
+   "verbs": [
+    "PATCH"
+   ],
+   "path": "/contacts/{id}",
+   "consumes": [
+    "application/json-patch+json"
+   ],
+   "code_path": "/contacts/{id}",
+   "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "lines": [
+    77,
+    89
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "PATCH /contacts/{id}",
+   "lean": "updateContact_patch2",
+   "java_method": "updateContact",
+   "verbs": [
+    "PATCH"
+   ],
+   "path": "/contacts/{id}",
+   "consumes": [
+    "application/merge-patch+json"
+   ],
+   "code_path": "/contacts/{id}",
+   "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "lines": [
+    91,
+    103
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "DELETE /contacts/{id}",
+   "lean": "deleteContact",
+   "java_method": "deleteContact",
+   "verbs": [
+    "DELETE"
+   ],
+   "path": "/contacts/{id}",
+   "consumes": [],
+   "code_path": "/contacts/{id}",
+   "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+   "lines": [
+    105,
+    112
+   ],
+   "params": [
+    "id"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "verb": "POST",
+   "path": "/contacts",
+   "consumes": [
+    "application/json"
+   ],
+   "handler": "updateContact",
+   "endpoint": "POST /contacts"
+  },
+  {
+   "verb": "GET",
+   "path": "/contacts",
+   "consumes": [],
+   "handler": "findContacts",
+   "endpoint": "GET /contacts"
+  },
+  {
+   "verb": "PUT",
+   "path": "/contacts/{id}",
+   "consumes": [
+    "application/json"
+   ],
+   "handler": "updateContact_put",
+   "endpoint": "PUT /contacts/{id}"
+  },
+  {
+   "verb": "PATCH",
+   "path": "/contacts/{id}",
+   "consumes": [
+    "application/json-patch+json"
+   ],
+   "handler": "updateContact_patch",
+   "endpoint": "PATCH /contacts/{id}"
+  },
+  {
+   "verb": "PATCH",
+   "path": "/contacts/{id}",
+   "consumes": [
+    "application/merge-patch+json"
+   ],
+   "handler": "updateContact_patch2",
+   "endpoint": "PATCH /contacts/{id}"
+  },
+  {
+   "verb": "GET",
+   "path": "/contacts/{id}",
+   "consumes": [],
+   "handler": "findContact",
+   "endpoint": "GET /contacts/{id}"
+  },
+  {
+   "verb": "DELETE",
+   "path": "/contacts/{id}",
+   "consumes": [],
+   "handler": "deleteContact",
+   "endpoint": "DELETE /contacts/{id}"
+  }
+ ],
+ "warnings": []
+}
