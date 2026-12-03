@@ -12,7 +12,7 @@ endpoint:
 
 budget:
   wall_seconds: 120
-  max_output_tokens: 4096  # Per LLM request, not total trajectory tokens.
+  max_output_tokens: 16384  # Per LLM request, not total trajectory tokens.
 
 # Relative paths resolve from the repository root, not from the caller's cwd.
 output_dir: results/raw_outputs/harness
