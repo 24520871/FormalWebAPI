@@ -47,6 +47,10 @@ def main() -> int:
                        help="Continue in the same run for this many blocks of max-steps")
     agent.add_argument("--max-model-retries", type=int, default=0,
                        help="Extra attempts per step for empty or invalid model responses")
+    agent.add_argument("--max-transport-retries", type=int, default=2,
+                       help="Extra model calls per step on connection errors or HTTP 502–504 (default: 2)")
+    agent.add_argument("--reasoning-effort", choices=("none", "minimal", "low", "medium", "high", "xhigh", "max"),
+                       help="Override endpoint reasoning effort for ReAct; server support varies")
     agent.add_argument("--output-dir", help="Separate artifacts; defaults to results/raw_outputs/react")
     commands.add_parser("doctor", help="Report installed tools; no model calls")
     chat = commands.add_parser("chat", help="Read a streaming LLM response as plain text or one assembled JSON")

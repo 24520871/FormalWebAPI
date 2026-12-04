@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import socket
 import subprocess
 import tempfile
 import urllib.error
@@ -15,16 +16,22 @@ class EmptyContentError(RuntimeError):
     """The provider returned no actionable text; retrying may help, but is bounded."""
 
 
+class TransientModelError(RuntimeError):
+    """The model request could not reach a healthy upstream; no tool action ran."""
+
+
 class ChatClient:
     def __init__(self, base_url: str, model: str, api_key: str, *,
                  temperature: float = 0.1, max_tokens: int = 8192,
-                 timeout: float = 120):
+                 timeout: float = 120, reasoning_effort: str | None = None):
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.api_key = api_key
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.timeout = timeout
+        self.reasoning_effort = reasoning_effort
+        self.last_completion: dict = {}
 
     def _request(self, method: str, suffix: str, payload: dict | None = None) -> dict:
         url = self.base_url + suffix
@@ -40,11 +47,20 @@ class ChatClient:
             # Some Cloudflare deployments challenge urllib even with identical
             # headers. curl is opt-in only for a Cloudflare 403 response.
             if error.code == 403 and error.headers.get("Server", "").lower().startswith("cloudflare") and shutil.which("curl"):
+                error.close()
                 return self._curl(method, url, body)
-            detail = error.read(500).decode("utf-8", errors="replace")
-            raise RuntimeError(f"HTTP {error.code}: {detail.replace(self.api_key, '[REDACTED]')}") from None
+            with error:
+                detail = error.read(500).decode("utf-8", errors="replace")
+            kind = TransientModelError if error.code in {502, 503, 504} else RuntimeError
+            raise kind(f"HTTP {error.code}: {detail.replace(self.api_key, '[REDACTED]')}") from None
+        except urllib.error.URLError as error:
+            reason = error.reason
+            kind = (TransientModelError if isinstance(
+                reason, (TimeoutError, ConnectionError, socket.gaierror)) else RuntimeError)
+            raise kind(str(error).replace(self.api_key, "[REDACTED]")) from None
         except (OSError, ValueError) as error:
-            raise RuntimeError(str(error).replace(self.api_key, "[REDACTED]")) from None
+            kind = TransientModelError if isinstance(error, (TimeoutError, ConnectionError)) else RuntimeError
+            raise kind(str(error).replace(self.api_key, "[REDACTED]")) from None
 
     def _curl(self, method: str, url: str, body: bytes | None) -> dict:
         # Credentials go through stdin rather than argv. Payload in a private
@@ -69,10 +85,13 @@ class ChatClient:
             result = subprocess.run(["curl", "--config", "-"], input=config,
                                     capture_output=True, text=True, timeout=self.timeout + 2)
             if result.returncode:
-                raise RuntimeError(f"curl failed ({result.returncode}): "
-                                   + result.stderr[:500].replace(self.api_key, "[REDACTED]"))
+                kind = TransientModelError if result.returncode in {6, 7, 28} else RuntimeError
+                raise kind(f"curl failed ({result.returncode}): "
+                           + result.stderr[:500].replace(self.api_key, "[REDACTED]"))
             return json.loads(result.stdout)
-        except (OSError, subprocess.TimeoutExpired, ValueError) as error:
+        except subprocess.TimeoutExpired:
+            raise TransientModelError("curl timed out while contacting the model") from None
+        except (OSError, ValueError) as error:
             raise RuntimeError(str(error).replace(self.api_key, "[REDACTED]")) from None
         finally:
             if path:
@@ -89,20 +108,28 @@ class ChatClient:
         return self.model
 
     def complete(self, messages: list[dict]) -> str:
-        response = self._request("POST", "/chat/completions", {
+        payload = {
             "model": self.resolve_model(), "messages": messages, "temperature": self.temperature,
             "max_tokens": self.max_tokens, "stream": False,
-        })
+        }
+        if self.reasoning_effort is not None:
+            payload["reasoning_effort"] = self.reasoning_effort
+        response = self._request("POST", "/chat/completions", payload)
         try:
             choice = response["choices"][0]
             content = choice["message"]["content"]
         except (KeyError, IndexError, TypeError) as error:
             raise RuntimeError("Malformed chat completion response") from error
+        usage = response.get("usage") or {}
+        if not isinstance(usage, dict):
+            usage = {}
+        self.last_completion = {
+            "finish_reason": choice.get("finish_reason"),
+            "prompt_tokens": usage.get("prompt_tokens") if type(usage.get("prompt_tokens")) is int else None,
+            "completion_tokens": usage.get("completion_tokens") if type(usage.get("completion_tokens")) is int else None,
+        }
         if not isinstance(content, str) or not content.strip():
             reason = choice.get("finish_reason")
-            usage = response.get("usage") or {}
-            if not isinstance(usage, dict):
-                usage = {}
             prompt_tokens = usage.get("prompt_tokens")
             completion_tokens = usage.get("completion_tokens")
             raise EmptyContentError(

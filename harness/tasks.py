@@ -44,6 +44,8 @@ def export_inputs(task: dict, base: Path, workspace: Path) -> dict[str, str]:
         if relative in hashes:
             continue
         source = inside(base, relative)
+        if task["task_type"] == "T1_formalization" and source.suffix == ".lean":
+            raise ValueError(f"T1 cannot import pre-existing Lean models: {relative}")
         if source.suffix == ".lean" and (
             source.name in {"Proofs.lean", "Fixtures.lean", "Validation.lean", "VampiFormal.lean"}
         ):
@@ -75,11 +77,13 @@ def export_inputs(task: dict, base: Path, workspace: Path) -> dict[str, str]:
         path.write_bytes(inside(base, task["inputs"]["original_spec"]).read_bytes())
         hashes[relative] = digest(path.read_bytes())
     # Deliberately omit root .lake caches and the aggregate VampiFormal module.
-    (workspace / "lakefile.lean").write_text(
-        'import Lake\nopen Lake DSL\npackage «webapi-lean-bench»\n'
-        '@[default_target]\nlean_lib VampiFormal where\n'
-        '  srcDir := "formal_ground_truth"\n'
-        '  globs := #[.submodules `VampiFormal]\n', encoding="utf-8")
+    lakefile = ('import Lake\nopen Lake DSL\npackage «webapi-lean-bench»\n'
+                if task["task_type"] == "T1_formalization" else
+                'import Lake\nopen Lake DSL\npackage «webapi-lean-bench»\n'
+                '@[default_target]\nlean_lib VampiFormal where\n'
+                '  srcDir := "formal_ground_truth"\n'
+                '  globs := #[.submodules `VampiFormal]\n')
+    (workspace / "lakefile.lean").write_text(lakefile, encoding="utf-8")
     hashes["lakefile.lean"] = digest((workspace / "lakefile.lean").read_bytes())
     return hashes
 

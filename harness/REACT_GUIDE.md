@@ -45,8 +45,9 @@ budget:
 model, với lệnh `agent` có thể xóa dòng `model` hoặc truyền `--model auto`:
 agent sẽ gọi `/v1/models` và chỉ tự chọn khi server trả **đúng một** model.
 Nếu nhiều model, hãy chỉ định ID cụ thể. Lệnh SDK `run` vẫn yêu cầu ID
-model tường minh. `budget.max_output_tokens` trong YAML dành cho runner SDK;
-ReAct hiện dùng `8192` token output **mỗi lần gọi** và temperature `0.1`.
+model tường minh. `budget.max_output_tokens` trong YAML là trần output
+**mỗi request** của runner SDK và ReAct (temperature ReAct là `0.1`).
+Nó không nâng context thực hoặc giới hạn phía server.
 `budget.wall_seconds` áp dụng cho toàn trajectory ReAct.
 
 Cấp key bằng biến môi trường **trong terminal đang chạy agent**:
@@ -81,14 +82,23 @@ python -m harness agent \
   --max-steps 40 --max-rounds 3 --max-model-retries 2
 ```
 
-Ví dụ này cho tối đa **120 bước** và tối đa **5 lần gọi model cho mỗi bước**
-(3 lần thường + 2 retry); toàn lượt vẫn chịu `budget.wall_seconds`. Khi hết
+Ví dụ này cho tối đa **120 bước** và tối đa **5 lần thử quyết định mỗi bước**
+(3 lần thường + 2 lần sửa response); mỗi lần thử còn có tối đa 2 retry
+vận chuyển nếu upstream tạm lỗi. Toàn lượt vẫn chịu `budget.wall_seconds`. Khi hết
 một khối 40 bước, agent tiếp tục với cùng lịch sử và file đã viết, không tạo
 run mới. Response rỗng được nhắc trả JSON ngắn; không thể nối lại phần
 reasoning ẩn bị cắt. Lỗi auth/network/context vượt giới hạn không được retry
 vô hạn. Mặc định là `--max-rounds 1 --max-model-retries 0` để không tự tăng
 số lần gọi trên các cấu hình cũ. Nếu process đã kết thúc hoặc máy tắt,
 không có resume từ file: chạy lại CLI tạo run mới.
+
+Lỗi kết nối tạm thời hoặc HTTP 502/503/504 từ upstream được thử lại tối đa
+**2 lần thêm trong cùng bước** (mặc định `--max-transport-retries 2`, cho
+phép 0–5). Chỉ lặp request model, **không chạy lại action tool** đã thực
+hiện; các lần retry có dòng `model_retry` trong `react-events.jsonl`.
+Giới hạn thời gian `budget.wall_seconds` vẫn áp dụng. HTTP 401/403, context
+overflow, JSON sai và output rỗng không thuộc retry vận chuyển này; hết
+lượt retry sẽ dừng `failed` và giữ nguyên workspace/log để điều tra.
 
 Ví dụ bổ sung yêu cầu tiếng Việt và skill tĩnh:
 
@@ -108,7 +118,71 @@ chạy một lệnh kiểm tra thành công trước khi `finish`. Mỗi lệnh 
 CLI từ chối `finish` nếu thiếu `Candidate.lean` (T4 còn cần
 `Counterexample.json`, T5 còn cần `UpdatedOpenAPI.yaml`). Agent được yêu cầu
 tiếp tục tạo file thay vì báo `completed` chỉ vì đã đọc/giải thích task.
-Đây chỉ là kiểm tra **có file**, không thay thế bộ chấm độc lập.
+Với T2–T5, đây chỉ là kiểm tra **có file**, không thay thế bộ chấm độc lập.
+Với T1, `finish` còn chạy preflight **công khai** (cần bạn xác nhận):
+biên dịch đúng `Candidate.lean` và thử các tình huống lấy từ yêu cầu công khai
+(body sai trước auth → 400, thiếu auth → 401, auth hợp lệ cập nhật token
+subject thay vì URL → 204 và không đổi người khác). Stub trả `{}` hay
+`test -s Candidate.lean` giả làm kiểm tra sẽ bị từ chối, lỗi công khai được
+đưa lại cho model sửa trong cùng giới hạn bước. Mọi task ReAct sau `finish`
+đều báo `submitted`, `solved: null` — **không** báo bài đã được chấm đúng.
+`python -m harness.evaluate --run <run-dir>` vẫn phải chấm trace Python
+độc lập sau khi agent dừng. Không đưa trace ẩn, mô hình Lean tham khảo hoặc
+kết quả chấm độc lập vào prompt sửa lỗi; public smoke có thể bị model khớp
+cứng, nên vẫn cần review ngữ nghĩa.
+
+T1 (`T1_vampi_001`) hiện chỉ xuất OpenAPI, nguồn Python, provenance và schema
+(cùng dependency nguồn Python); **không xuất mô hình Lean đáp án**. Bài nộp
+định nghĩa `handle : String → String`: JSON input gồm `username`, `body`,
+`authorization` (ký hiệu token hoặc null), `users`, `vulnerable`; JSON output
+gồm `status`, `body`, `users` sau request. Evaluator replay 8 ca quan sát
+từ handler Python và so JSON/state, không import Lean model/fixture cho T1.
+Tool `write_file`/`edit_file` của T1 chỉ nhận `Candidate.lean` ở gốc workspace;
+ghi `handle_lean.py` dưới `data/` sẽ bị từ chối (lệnh shell vẫn cần người
+duyệt riêng). Nếu model trả action JSON sai, `react-events.jsonl` ghi
+`invalid_model_output` với độ dài, `finish_reason` và số token nếu provider
+trả về; không ghi nguyên nội dung lỗi hay secret. `start_line` phải là số
+nguyên dương, không phải chuỗi.
+T1 còn rút gọn lịch sử action khi prompt dài, giữ lại đoạn nguồn công khai
+đã đọc và trạng thái workspace; đọc lại cùng khoảng ba lần (kể cả xen kẽ
+các action khác) sẽ dừng `stalled` thay vì tốn token vô hạn. Đây chỉ là
+giảm tải phía client, **không tăng context thực của model/server**.
+Sinh lại oracle (chỉ chạy ở host/evaluator, không phải trong agent):
+
+```bash
+python benchmarks/vampi/tools/verify_vampi.py \
+  --email-traces benchmarks/vampi/verification/traces/T1_email.json
+```
+
+Cần dependency Python trong
+`benchmarks/vampi/tools/verification-requirements.txt`.
+T1 vẫn cần review: 8 trace không chứng minh tương đương mọi input, và chưa
+kiểm chứng hiệu năng Regex DoS.
+
+Với endpoint có context thực nhỏ, ReAct T1 chỉ giữ tối đa 1100 ký tự của
+observation mới nhất trong hội thoại, các observation cũ rút còn 180 ký tự.
+Log `react-events.jsonl` vẫn lưu observation đầy đủ; model có thể dùng
+`read_file` với `start_line`/`end_line` để đọc đúng đoạn cần thiết. Đây là
+giới hạn lịch sử hội thoại, **không tăng** context window của server. Nếu
+provider hỗ trợ, truyền `--reasoning-effort none` cho ReAct (hoặc đặt
+`endpoint.reasoning_effort: none` trong config local). Không đặt `api_key`
+trong tài liệu hoặc CLI. ReAct đọc `budget.max_output_tokens` từ config,
+nhưng server/gateway có thể áp giới hạn thấp hơn mức client yêu cầu.
+`read_file` T1 trả tối đa 850 ký tự mỗi lần kèm `next_line` và `total_lines`:
+đọc tiếp từ `next_line`, không yêu cầu toàn bộ file lặp lại. Mọi đường dẫn
+tool là **tương đối** với workspace (`task.json`, `.`, `data/...`), không
+dùng đường dẫn tuyệt đối hay `/workspace/...`. Ba lần gọi liên tiếp cùng
+`read_file`/`list_dir` sẽ dừng với `stalled`, thay vì lặp vô hạn. Nếu run
+đã thoát, không có resume từ history.
+`run_command` vẫn đặt `HOME` trong workspace nhưng truyền `ELAN_HOME` của
+runner và `ELAN_TOOLCHAIN` từ `lean-toolchain` trong workspace, để
+`lake env lean Candidate.lean` dùng bản Lean 4.15 đã cài thay vì thử tải
+từ `release.lean-lang.org`. Không dùng `cd /testbed`.
+
+**Cảnh báo pilot:** sandbox hiện tại vẫn mount toàn repo. Việc loại đáp án
+khỏi workspace và evaluator T1 không ngăn agent đọc repo gốc bằng shell.
+Không dùng số liệu T1 để chấm kín cho tới khi sandbox agent chỉ nhận
+workspace export (không mount repo/traces/evaluator).
 
 **Mọi `run_command` đều hỏi `[y/N]`, mặc định từ chối.** Xem kỹ nội dung lệnh
 trước khi trả lời `y`. Nếu chạy không có terminal tương tác, hành động shell

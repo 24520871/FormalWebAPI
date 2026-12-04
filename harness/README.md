@@ -30,7 +30,8 @@ Tùy chọn `--request '...'`, `--skill-mode static --skill path/to/SKILL.md`,
 [y/N]** trên terminal; không có terminal thì bị từ chối. `MAX_STEPS` mặc định
 15; mỗi lệnh có timeout 60 giây và toàn trajectory bị giới hạn bởi
 `budget.wall_seconds`. Các lần sửa JSON tối đa 2 lần/bước; mỗi call dùng
-temperature 0.1 và max_tokens 8192. Có thể set `endpoint.model: auto` cho
+temperature 0.1 và `max_tokens` lấy từ `budget.max_output_tokens` trong
+config. Có thể set `endpoint.model: auto` cho
 `agent` nếu `/v1/models` chỉ công bố một model; SDK `run` vẫn cần ID tường minh.
 
 Kết quả lưu tại `results/raw_outputs/react/run-*/` (Git ignored):

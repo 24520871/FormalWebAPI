@@ -31,6 +31,12 @@ class ChatHTTPTests(unittest.TestCase):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 received.append((self.path, body, self.headers.get("Authorization")))
                 count = len(received)
+                if body.get("model") == "fail-then-ok" and count == 1:
+                    self.send_error(502)
+                    return
+                if body.get("model") == "auth-rejected":
+                    self.send_error(401)
+                    return
                 if count == 1:
                     decision = {"thought": "Inspect", "action": "list_dir", "args": {"path": "."}}
                 else:
@@ -64,6 +70,33 @@ class ChatHTTPTests(unittest.TestCase):
         self.assertEqual(payload["max_tokens"], 8192)
         self.assertEqual(payload["temperature"], 0.1)
         self.assertEqual(auth, "Bearer fake-private-key")
+        self.assertEqual(client.last_completion["finish_reason"], None)
+
+    def test_react_reasoning_effort_is_forwarded_only_when_selected(self):
+        client = ChatClient(self.base, "mock-one", "fake-private-key", reasoning_effort="none")
+        client.complete([{"role": "user", "content": "Hello"}])
+        self.assertEqual(self.requests[0][1]["reasoning_effort"], "none")
+        ChatClient(self.base, "mock-one", "fake-private-key").complete(
+            [{"role": "user", "content": "Hello"}])
+        self.assertNotIn("reasoning_effort", self.requests[1][1])
+
+    def test_http_502_is_transient_but_401_is_not(self):
+        from harness.llm_client import TransientModelError
+        messages = [{"role": "user", "content": "Hello"}]
+        with self.assertRaises(TransientModelError):
+            ChatClient(self.base, "fail-then-ok", "fake-private-key").complete(messages)
+        self.assertIn("finish", ChatClient(self.base, "fail-then-ok", "fake-private-key")
+                      .complete(messages))
+        with self.assertRaises(RuntimeError) as error:
+            ChatClient(self.base, "auth-rejected", "fake-private-key").complete(messages)
+        self.assertNotIsInstance(error.exception, TransientModelError)
+
+    def test_react_import_does_not_import_private_evaluator(self):
+        result = subprocess.run(
+            [sys.executable, "-c",
+             "import sys, harness.react; assert 'harness.evaluate' not in sys.modules"],
+            cwd=ROOT, capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_empty_content_reports_token_usage_without_response_body(self):
         client = ChatClient(self.base, "mock-one", "fake-private-key")
@@ -80,7 +113,8 @@ class ChatHTTPTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             config = Path(directory) / "config.yaml"
             config.write_text(f"endpoint:\n  base_url: {self.base}\n"
-                              "  api_key_env: FAKE_TEST_KEY\nbudget:\n  wall_seconds: 30\n")
+                              "  api_key_env: FAKE_TEST_KEY\nbudget:\n  wall_seconds: 30\n"
+                              "  max_output_tokens: 2048\n")
             output = Path(directory) / "runs"
             task = ROOT / "benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json"
             env = dict(os.environ, FAKE_TEST_KEY="fake-private-key")
@@ -98,6 +132,7 @@ class ChatHTTPTests(unittest.TestCase):
             self.assertEqual(summary["status"], "max_steps")
             self.assertIsNone(summary["solved"])
             self.assertEqual(manifest["controller"]["model"], "mock-one")
+            self.assertEqual(manifest["controller"]["max_tokens"], 2048)
             self.assertEqual(manifest["controller"]["required_outputs"], ["Candidate.lean"])
             self.assertFalse(list((run / "workspace").rglob("Proofs.lean")))
             self.assertNotIn("fake-private-key", result.stdout)

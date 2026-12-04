@@ -28,18 +28,13 @@
     "openapi_spec": "data/processed/vampi/endpoints/user_update_email/spec.yaml",
     "source_code": "data/processed/vampi/endpoints/user_update_email/handler.py",
     "provenance": "data/processed/vampi/endpoints/user_update_email/provenance.json",
-    "database_schema": "data/processed/vampi/schema/schema.json",
-    "common_context": "formal_ground_truth/VampiFormal/Common/State.lean"
+    "database_schema": "data/processed/vampi/schema/schema.json"
   },
   "natural_language_requirement": "Formalize validation before authentication, vulnerable regex, subject-based update and HTTP 204. Do not invent URL-target BOLA.",
   "expected_output": {
-    "kind": "lean_model",
+    "kind": "json_transition_model",
     "declarations": [
-      "VampiFormal.V1.handleUpdateEmail"
+      "handle"
     ]
-  },
-  "ground_truth": {
-    "model": "formal_ground_truth/VampiFormal/V1_Vulnerable/Users.lean",
-    "declaration": "VampiFormal.V1.handleUpdateEmail"
   }
 }
