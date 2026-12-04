@@ -25,8 +25,8 @@ def interactive_confirm(question: str) -> bool:
 
 
 def main(args) -> int:
-    if args.max_steps < 1:
-        raise ValueError("--max-steps must be positive")
+    if args.max_steps < 1 or args.max_rounds < 1 or args.max_model_retries < 0:
+        raise ValueError("Steps and rounds must be positive; model retries cannot be negative")
     if args.skill_mode == "none" and args.skill:
         raise ValueError("No-skill mode cannot receive --skill")
     settings = load_settings(args.config, allow_model_auto=True)
@@ -42,12 +42,20 @@ def main(args) -> int:
                        output_dir=args.output_dir or "results/raw_outputs/react")
     provider = StaticSkills(args.skill) if args.skill_mode == "static" else NoSkills()
     run = prepare(args.task, settings, provider)
-    run.manifest["controller"] = {"name": "react", "version": 1, "max_steps": args.max_steps,
+    task = json.loads((run.workspace / "task.json").read_text(encoding="utf-8"))
+    required_outputs = ["Candidate.lean"]
+    if task["task_type"] == "T4_patch_generation":
+        required_outputs.append("Counterexample.json")
+    elif task["task_type"] == "T5_api_evolution":
+        required_outputs.append("UpdatedOpenAPI.yaml")
+    run.manifest["controller"] = {"name": "react", "version": 3, "max_steps": args.max_steps,
+                                    "max_rounds": args.max_rounds,
+                                    "max_model_retries": args.max_model_retries,
+                                    "required_outputs": required_outputs,
                                    "confirm_all_commands": True,
                                    "temperature": client.temperature, "max_tokens": client.max_tokens,
                                    "model": model, "isolation": "none (host shell; not a sandbox)"}
     write_json(run.directory / "manifest.json", run.manifest)
-    task = json.loads((run.workspace / "task.json").read_text(encoding="utf-8"))
     skills = "\n\n".join((run.directory / skill["snapshot"]).read_text(encoding="utf-8")
                          for skill in run.manifest["skills"])
     request = (args.request or "Hoàn thành task Web API → Lean trong task.json, nộp Candidate.lean.") + \
@@ -69,7 +77,10 @@ def main(args) -> int:
 
         try:
             result = run_agent(client, tools, request, max_steps=args.max_steps,
-                               log=log, wall_seconds=settings.budget.wall_seconds)
+                               log=log, wall_seconds=settings.budget.wall_seconds,
+                               max_rounds=args.max_rounds,
+                               max_model_retries=args.max_model_retries,
+                               required_outputs=tuple(required_outputs))
         except Exception as error:
             result = {"status": "failed", "steps": [],
                       "answer": f"{type(error).__name__}: {error}".replace(key, "[REDACTED]")}

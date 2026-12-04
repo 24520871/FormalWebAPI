@@ -11,6 +11,10 @@ import urllib.request
 from pathlib import Path
 
 
+class EmptyContentError(RuntimeError):
+    """The provider returned no actionable text; retrying may help, but is bounded."""
+
+
 class ChatClient:
     def __init__(self, base_url: str, model: str, api_key: str, *,
                  temperature: float = 0.1, max_tokens: int = 8192,
@@ -90,9 +94,21 @@ class ChatClient:
             "max_tokens": self.max_tokens, "stream": False,
         })
         try:
-            content = response["choices"][0]["message"]["content"]
+            choice = response["choices"][0]
+            content = choice["message"]["content"]
         except (KeyError, IndexError, TypeError) as error:
             raise RuntimeError("Malformed chat completion response") from error
         if not isinstance(content, str) or not content.strip():
-            raise RuntimeError("Model returned no content (possibly exhausted reasoning tokens)")
+            reason = choice.get("finish_reason")
+            usage = response.get("usage") or {}
+            if not isinstance(usage, dict):
+                usage = {}
+            prompt_tokens = usage.get("prompt_tokens")
+            completion_tokens = usage.get("completion_tokens")
+            raise EmptyContentError(
+                "Model returned no content"
+                + (f" (finish_reason={reason})" if isinstance(reason, str) else "")
+                + (f" (prompt_tokens={prompt_tokens})" if type(prompt_tokens) is int else "")
+                + (f" (completion_tokens={completion_tokens})" if type(completion_tokens) is int else "")
+            )
         return content

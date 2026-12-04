@@ -25,13 +25,13 @@ from .tasks import ROOT, digest, export_inputs, load_task
 
 TASK = ROOT / "benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json"
 SKILL = ROOT / "skills/webapi-lean-method/SKILL.md"
-AUDITOR = ROOT / "benchmarks/vampi/harness/evaluators/CandidateAudit.lean"
+AUDITOR = ROOT / "benchmarks/vampi/verification/evaluators/CandidateAudit.lean"
 TARGET = "VampiFormal.Properties.patchedPasswordOwnerOnly"
 PROPERTY = "VampiFormal.Properties.PasswordOwnerOnly"
 HANDLER = "VampiFormal.V2.handleUpdatePassword"
 
 
-def command_log(command: list[str], workspace: Path, log: Path, timeout: float = 30) -> tuple[int, str]:
+def command_log(command: list[str], workspace: Path, log: Path, timeout: float = 600) -> tuple[int, str]:
     """Bound evaluator subprocesses, including their descendants, and retain diagnostics."""
     try:
         process = subprocess.Popen(command, cwd=workspace, stdout=subprocess.PIPE,
@@ -117,6 +117,7 @@ def run_worker(directory: Path) -> int:
                 dsh_home=str(directory / "dsh-home"), cwd=str(directory / "workspace"),
                 runtime_cwd=str(directory / "workspace"), profile="sdk-minimal",
                 provider="webapi-model", model=endpoint["model"], max_tokens=budget["max_output_tokens"],
+                reasoning_effort=endpoint.get("reasoning_effort"),
                 patches=(str(directory / "runtime.patch.yaml"),),
                 initialize_timeout_seconds=min(30.0, budget["wall_seconds"]),
             ) as harness:

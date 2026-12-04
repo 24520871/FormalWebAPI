@@ -62,6 +62,15 @@ class ConfigTests(unittest.TestCase):
                     self.load()
                 self.assertNotIn("WEBAPI_MODEL_API_KEY", os.environ)
 
+    def test_reasoning_effort_is_loaded_and_invalid_values_are_rejected(self):
+        self.data["endpoint"]["reasoning_effort"] = "medium"
+        self.assertEqual(self.load().endpoint.reasoning_effort, "medium")
+        for value in ("", "unknown", 123, False):
+            with self.subTest(value=value):
+                self.data["endpoint"]["reasoning_effort"] = value
+                with self.assertRaisesRegex(ValueError, "reasoning_effort"):
+                    self.load()
+
     def test_invalid_config_does_not_load_key(self):
         self.data["endpoint"].update(api_key="fake-secret", api_key_env="not-an-env-name")
         with patch.dict(os.environ, {}, clear=True):

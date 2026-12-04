@@ -16,6 +16,7 @@ class Endpoint:
     base_url: str
     api_key_env: str = "WEBAPI_MODEL_API_KEY"
     context_window: int = 32768
+    reasoning_effort: str | None = None
 
     def __post_init__(self):
         url = urlsplit(self.base_url)
@@ -27,6 +28,10 @@ class Endpoint:
             raise ValueError("Provide a model ID and a valid API-key environment variable name")
         if type(self.context_window) is not int or self.context_window <= 0:
             raise ValueError("endpoint.context_window must be a positive integer")
+        if self.reasoning_effort is not None and self.reasoning_effort not in (
+            "none", "minimal", "low", "medium", "high", "xhigh", "max",
+        ):
+            raise ValueError("endpoint.reasoning_effort must be a supported effort string")
 
 
 @dataclass(frozen=True)

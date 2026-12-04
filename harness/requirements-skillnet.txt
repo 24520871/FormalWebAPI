@@ -1,0 +1,3 @@
+# Only for --skill-mode skillnet. none/static do not need it.
+-r requirements.txt
+skillnet-ai==0.1.5

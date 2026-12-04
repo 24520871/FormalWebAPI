@@ -60,6 +60,27 @@ python -m harness doctor
 Lean 4.15.0/Lake cần có trong PATH khi muốn agent tự build/check code. Dry-run và
 smoke test SDK không cần Lean hoặc model thật.
 
+Có thể cài toolchain được khóa trong `lean-toolchain` vào riêng dự án bằng
+[elan chính thức](https://github.com/leanprover/elan):
+
+```bash
+bash harness/setup-lean.sh
+source harness/env.sh
+lake --version
+lake build
+python -m harness doctor
+```
+
+Compiler và elan nằm trong `.tools/` (Git ignore). Script không sửa shell profile;
+chạy `source harness/env.sh` trong mỗi Bash shell mới. PATH và `ELAN_HOME` được
+worker/agent kế thừa, kể cả khi compiler chạy trong workspace của trajectory.
+Cài toolchain chỉ cung cấp compiler; workspace của harness chưa phải sandbox OS.
+
+Để dựng executor Docker + gVisor có khóa phiên bản, xem
+[sandbox/README.md](../sandbox/README.md). Bộ này có setup host, image, offline
+smoke test và lệnh compile public task/candidate trong container riêng. CLI harness
+hiện chưa tự chuyển sang executor đó.
+
 ## Chuẩn bị một trajectory, không gọi model
 
 ```bash
@@ -107,6 +128,79 @@ auth, có thể dùng giá trị không bí mật, ví dụ `local-unused`; khô
 Không tự thêm `/v1` trong runner: `base_url` phải đúng prefix của deployment.
 Không fallback sang model khác hoặc tự đổi endpoint.
 
+### UIT Hacking: Qwen và output stream dạng văn bản
+
+Copy `harness/config.uithacking.example.yaml` sang `harness/config.yaml` để dùng
+`https://llm.uithacking.club/v1`, model `qwen3.5-9b`, reasoning `medium` và
+giới hạn output 8192 token.
+Đặt `UITHACKING_API_KEY` trong file `.env` đã được Git ignore rồi nạp vào shell:
+
+```bash
+source .venv/bin/activate
+set -a
+source .env
+set +a
+
+python -m harness chat --config harness/config.yaml --prompt 'What is 17 * 23?'
+```
+
+Lệnh chat gửi `stream: true`, đọc các frame SSE và nối `choices[0].delta.content`
+thành văn bản. Nó không in JSON cho từng token. `delta.reasoning` và
+`delta.reasoning_content` được ghép riêng, không trộn vào câu trả lời.
+Để nhận **một JSON hoàn chỉnh** với `choices[0].message.content` là một chuỗi:
+
+```bash
+python -m harness chat --prompt 'What is 17 * 23?' --json
+```
+
+`--json` giữ reasoning ở `message.reasoning_content`, finish reason, usage nếu
+server gửi, và các tool-call argument fragments. Nếu stream bị ngắt hoặc JSON
+không hợp lệ, client báo lỗi thay vì coi response thiếu là hoàn chỉnh.
+
+Reasoning cũng dùng output budget. API có thể dùng hết 2048 token để suy luận
+và trả `finish_reason: length` với `content` rỗng. Ở chế độ văn bản, lệnh báo lỗi
+rõ trường hợp này. Có thể thay budget cho riêng request, không sửa config:
+
+```bash
+python -m harness chat --prompt 'What is 17 * 23?' --max-tokens 16384
+# Hoặc chọn effort thấp hơn nếu serving engine hỗ trợ:
+python -m harness chat --prompt 'What is 17 * 23?' --reasoning-effort low
+```
+
+Các lệnh `harness run` và `harness.rq1` cũng dùng `endpoint.reasoning_effort`;
+SDK giữ native streaming/tool loop. `response.md` là final text do SDK ghép,
+còn `events.jsonl` vẫn là log event có cấu trúc. `harness chat` là kiểm tra API
+trực tiếp, chưa phải chạy agent trong Docker Sandboxes.
+
+### Modal: model `formal`
+
+Có sẵn cấu hình cho deployment Modal phục vụ model `formal`:
+
+```bash
+source .venv/bin/activate
+source harness/env.sh  # Sau khi chạy bash harness/setup-lean.sh.
+cp harness/config.modal.example.yaml harness/config.yaml
+# Đặt WEBAPI_MODEL_API_KEY trong .env tại root repository.
+set -a
+source .env
+set +a
+python -m harness doctor
+python -m harness run \
+  --config harness/config.yaml \
+  --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
+  --dry-run
+```
+
+Bỏ `--dry-run` để chạy agent thật. Loader không tự đọc `.env`; cần nạp biến môi
+trường như trên trong mỗi shell mới. File mẫu chỉ chứa URL/model và tên biến
+token; token thật nằm trong `.env` đã được Git ignore.
+
+`max_output_tokens` được đặt là 2048 như request mẫu. Harness dùng native tool
+loop của SDK; các tham số `temperature`, `top_p` và `stream` trong lệnh curl
+không được tự động áp dụng từ cấu hình này. Có thể khai báo `reasoning_effort`
+trong `endpoint` nếu deployment hỗ trợ. Giới hạn context
+32768 là budget của harness, cần đối chiếu với deployment trước thực nghiệm.
+
 SDK dùng profile `sdk-minimal`, chèn plugin chính thức `dsh-llm-pi-ai`, tạo route
 `webapi-model` với protocol `openai-completions`. Route DeepSeek gốc bị tắt vì
 transport của nó dùng Messages. Profile tối thiểu không mount skill discovery;
@@ -119,7 +213,7 @@ generation và LLM retry bị tắt để tránh các lần gọi model phụ kh
 |---|---|
 | `none` | Không inject skill; CLI từ chối `--skill` |
 | `static` | Inject các file instruction cố định, giữ thứ tự và snapshot/hash |
-| `skillnet` | Python adapter `SkillNetSkills(route)`; chưa nối SDK SkillNet/routing thực tế |
+| `skillnet` | `harness/skillnet_adapter.py`: `search` (catalog công khai, đóng băng vào cache) hoặc `route` (corpus + index local); ghi trace vào manifest và `skillnet_routing.jsonl` |
 
 ```bash
 python -m harness run \
@@ -161,7 +255,30 @@ prepared = prepare(Path("benchmarks/vampi/benchmark_tasks/T3_proof_generation/ta
 result = DeepSeekRunner().run(prepared, settings)
 ```
 
-CLI `--skill-mode skillnet` từ chối chạy thay vì giả lập bằng static retrieval.
+Cài: `pip install -r harness/requirements-skillnet.txt`. Có hai phương thức chọn skill
+(`--skillnet-method`, mặc định `search`):
+
+**search** (catalog công khai, không cần khóa API): `SkillNetClient.search` rồi `download`.
+Kết quả tìm và skill đã tải được đóng băng trong `--skillnet-cache`, nên chạy lại sẽ
+phát lại đúng lựa chọn cũ, không gọi mạng. Skill chứa từ khóa cấm (tên benchmark,
+tên định lý đáp án) bị loại và ghi vào trace (`rejected`).
+
+```bash
+python -m harness run --task <task.json> --skill-mode skillnet \
+  --skillnet-cache <cache_dir> --skillnet-k 3 --dry-run
+```
+
+**route** (corpus local, cần khóa LLM/embedding/explorer theo README SkillNet):
+
+```bash
+skillnet analyze <corpus_dir> --output-dir <index_dir>   # một lần, rồi đóng băng
+python -m harness run --task <task.json> --skill-mode skillnet --skillnet-method route \
+  --skillnet-corpus <corpus_dir> --skillnet-index <index_dir> --skillnet-k 3 --dry-run
+```
+
+Không có fallback sang static retrieval: lỗi routing thì dừng. Mỗi lượt ghi trace
+vào manifest (`skill_routing`) và `skillnet_routing.jsonl`. Cả hai phương thức mới
+được kiểm thử với client giả; chưa chạy `download`/`route` thật.
 Protocol thích nghi v1→v2, cập nhật skill và tính budget cho routing/adaptation
 chưa được triển khai trong bản interface này.
 

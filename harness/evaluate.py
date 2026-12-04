@@ -22,7 +22,7 @@ from .tasks import ROOT, digest, export_inputs, load_task
 
 TASKS = {json.loads(p.read_text())["task_id"]: p
          for p in (ROOT / "benchmarks/vampi/benchmark_tasks").glob("T*/*.json")}
-AUDITOR = ROOT / "benchmarks/vampi/harness/evaluators/CandidateAudit.lean"
+AUDITOR = ROOT / "benchmarks/vampi/verification/evaluators/CandidateAudit.lean"
 BASE = ROOT / "benchmarks/vampi"
 MODEL_TYPE = ("VampiFormal.Common.UpdateRequest → VampiFormal.Common.State → "
               "VampiFormal.Common.ApiResponse × VampiFormal.Common.State")

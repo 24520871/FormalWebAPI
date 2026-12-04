@@ -95,7 +95,7 @@ Lean có thể chấp nhận file chứa `sorry` kèm cảnh báo. Vì vậy exi
 chưa đủ; cần kiểm tra statement và dependency axioms. `#print axioms` cung cấp
 diagnostic về dependency bắc cầu:
 [Lean reference: Axioms](https://lean-lang.org/doc/reference/latest/Axioms/).
-Repo có [proof auditor](../benchmarks/vampi/harness/evaluators/README.md) chặt
+Repo có [proof auditor](../benchmarks/vampi/verification/evaluators/README.md) chặt
 hơn compiler đơn thuần, nhưng nó chưa kiểm tra statement đúng yêu cầu task và
 chưa được nối vào vòng repair của harness. Không coi việc gọi auditor là đã
 hoàn tất evaluator ngữ nghĩa hoặc isolation.
