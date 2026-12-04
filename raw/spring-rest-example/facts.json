@@ -1,0 +1,2946 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "spring-rest-example",
+ "app": "spring-rest-example",
+ "controller_file": "java/com/sw/project/controller/ProblemController.java",
+ "source": {
+  "mode": "raw",
+  "base": "raw/spring-rest-example/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-02T08:05:00+00:00",
+ "endpoints": [
+  {
+   "id": "GET /api/problem/{code}",
+   "handler": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "getProblemByCode",
+    "lines": [
+     45,
+     60
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/sw/project/controller/ProblemController.java:45-60",
+     "java/com/sw/project/repository/ProblemRepository.java:16-17",
+     "java/com/sw/project/domain/Problem.java",
+     "java/com/sw/project/domain/Project.java",
+     "java/com/sw/project/domain/subProblem.java",
+     "java/com/sw/project/exception/DataFormatException.java",
+     "java/com/sw/project/exception/ElementNullException.java"
+    ],
+    "loc": 213,
+    "capped": false
+   },
+   "hard_reasons": [
+    "SQL/ORM phức tạp (join/subquery/aggregate/native) [nativeQuery = true]",
+    "dùng ngẫu nhiên [Random rnd = new Random();]"
+   ],
+   "mapping": {
+    "verb": "GET",
+    "path": "/api/problem/{code}",
+    "params": [
+     {
+      "name": "code",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "Valid",
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json"
+    ],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "state_access": [
+    {
+     "target": "ProblemRepository",
+     "kind": "repository",
+     "entity": "Problem",
+     "methods": {
+      "findByProblemWithCode": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  },
+  {
+   "id": "POST /api/problem/{code}",
+   "handler": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "saveProblem",
+    "lines": [
+     63,
+     88
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/sw/project/controller/ProblemController.java:63-88,117-122",
+     "java/com/sw/project/repository/ProjectRepository.java:13-14",
+     "java/com/sw/project/service/ProblemService.java:11-11",
+     "java/com/sw/project/service/ProblemServiceImpl.java:29-37",
+     "java/com/sw/project/service/ProjectService.java:11-11",
+     "java/com/sw/project/service/ProjectServiceImpl.java:34-38",
+     "java/com/sw/project/domain/Problem.java",
+     "java/com/sw/project/domain/Project.java",
+     "java/com/sw/project/domain/subProblem.java",
+     "java/com/sw/project/exception/DataFormatException.java",
+     "java/com/sw/project/exception/ResourceNotFoundException.java",
+     "java/com/sw/project/repository/ProblemRepository.java"
+    ],
+    "loc": 263,
+    "capped": false
+   },
+   "hard_reasons": [
+    "SQL/ORM phức tạp (join/subquery/aggregate/native) [nativeQuery = true]",
+    "dùng ngẫu nhiên [Random rnd = new Random();]"
+   ],
+   "mapping": {
+    "verb": "POST",
+    "path": "/api/problem/{code}",
+    "params": [
+     {
+      "name": "problem",
+      "type": "Problem",
+      "source": "RequestBody",
+      "annotations": [
+       "Valid",
+       "RequestBody"
+      ]
+     },
+     {
+      "name": "code",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [
+     "application/json"
+    ],
+    "produces": [],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "state_access": [
+    {
+     "target": "ProblemRepository",
+     "kind": "repository",
+     "entity": "Problem",
+     "methods": {
+      "saveAndFlush": "write"
+     },
+     "mode": "write"
+    },
+    {
+     "target": "ProjectRepository",
+     "kind": "repository",
+     "entity": "Project",
+     "methods": {
+      "getProject": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "DELETE /api/problem/{code}",
+   "handler": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "deleteProblem",
+    "lines": [
+     90,
+     102
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/sw/project/controller/ProblemController.java:90-102",
+     "java/com/sw/project/repository/ProblemRepository.java:24-27",
+     "java/com/sw/project/service/ProblemService.java:14-14",
+     "java/com/sw/project/service/ProblemServiceImpl.java:39-50",
+     "java/com/sw/project/exception/DataFormatException.java"
+    ],
+    "loc": 41,
+    "capped": false
+   },
+   "hard_reasons": [
+    "SQL/ORM phức tạp (join/subquery/aggregate/native) [nativeQuery = true]"
+   ],
+   "mapping": {
+    "verb": "DELETE",
+    "path": "/api/problem/{code}",
+    "params": [
+     {
+      "name": "code",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "Valid",
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "state_access": [
+    {
+     "target": "ProblemRepository",
+     "kind": "repository",
+     "entity": "Problem",
+     "methods": {
+      "deleteAllProblemByCodeInQuery": "write"
+     },
+     "mode": "write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "DELETE /api/problem/{code}/all",
+   "handler": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "deleteAllProblem",
+    "lines": [
+     104,
+     115
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/sw/project/controller/ProblemController.java:104-115",
+     "java/com/sw/project/repository/ProblemRepository.java:24-27,29-32",
+     "java/com/sw/project/service/ProblemService.java:18-18",
+     "java/com/sw/project/service/ProblemServiceImpl.java:63-76",
+     "java/com/sw/project/exception/DataFormatException.java",
+     "java/com/sw/project/exception/ResourceNotFoundException.java"
+    ],
+    "loc": 63,
+    "capped": false
+   },
+   "hard_reasons": [
+    "SQL/ORM phức tạp (join/subquery/aggregate/native) [(SELECT]"
+   ],
+   "mapping": {
+    "verb": "DELETE",
+    "path": "/api/problem/{code}/all",
+    "params": [
+     {
+      "name": "code",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "Valid",
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "state_access": [
+    {
+     "target": "ProblemRepository",
+     "kind": "repository",
+     "entity": "Problem",
+     "methods": {
+      "deleteAllProblemByCodeInQuery": "write",
+      "deleteAllSubProblemByCodeInQuery": "write"
+     },
+     "mode": "write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "GET /api/project/{code}",
+   "handler": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "getProject",
+    "lines": [
+     41,
+     56
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/sw/project/controller/ProjectController.java:41-56",
+     "java/com/sw/project/repository/ProjectRepository.java:13-14",
+     "java/com/sw/project/service/ProjectService.java:11-11",
+     "java/com/sw/project/service/ProjectServiceImpl.java:34-38",
+     "java/com/sw/project/domain/Problem.java",
+     "java/com/sw/project/domain/Project.java",
+     "java/com/sw/project/exception/DataFormatException.java",
+     "java/com/sw/project/exception/ResourceNotFoundException.java"
+    ],
+    "loc": 171,
+    "capped": false
+   },
+   "hard_reasons": [
+    "SQL/ORM phức tạp (join/subquery/aggregate/native) [nativeQuery = true]",
+    "dùng ngẫu nhiên [Random rnd = new Random();]"
+   ],
+   "mapping": {
+    "verb": "GET",
+    "path": "/api/project/{code}",
+    "params": [
+     {
+      "name": "code",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "Valid",
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json",
+     "application/xml"
+    ],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "state_access": [
+    {
+     "target": "ProjectRepository",
+     "kind": "repository",
+     "entity": "Project",
+     "methods": {
+      "getProject": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  },
+  {
+   "id": "POST /api/project",
+   "handler": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "createProject",
+    "lines": [
+     58,
+     81
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/sw/project/controller/ProjectController.java:58-81,119-124",
+     "java/com/sw/project/service/ProjectService.java:9-9",
+     "java/com/sw/project/service/ProjectServiceImpl.java:20-32",
+     "java/com/sw/project/domain/Problem.java",
+     "java/com/sw/project/domain/Project.java",
+     "java/com/sw/project/exception/DataFormatException.java",
+     "java/com/sw/project/repository/ProjectRepository.java"
+    ],
+    "loc": 184,
+    "capped": false
+   },
+   "hard_reasons": [
+    "SQL/ORM phức tạp (join/subquery/aggregate/native) [nativeQuery = true]",
+    "dùng ngẫu nhiên [Random rnd = new Random();]"
+   ],
+   "mapping": {
+    "verb": "POST",
+    "path": "/api/project",
+    "params": [
+     {
+      "name": "project",
+      "type": "Project",
+      "source": "RequestBody",
+      "annotations": [
+       "Valid",
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [
+     "application/json"
+    ],
+    "produces": [
+     "application/json"
+    ],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "state_access": [
+    {
+     "target": "ProjectRepository",
+     "kind": "repository",
+     "entity": "Project",
+     "methods": {
+      "saveAndFlush": "write"
+     },
+     "mode": "write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "DELETE /api/project/{code}",
+   "handler": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "deleteProject",
+    "lines": [
+     83,
+     96
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/sw/project/controller/ProjectController.java:83-96",
+     "java/com/sw/project/repository/ProjectRepository.java:19-20",
+     "java/com/sw/project/service/ProjectService.java:12-12",
+     "java/com/sw/project/service/ProjectServiceImpl.java:41-52",
+     "java/com/sw/project/exception/DataFormatException.java"
+    ],
+    "loc": 43,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "DELETE",
+    "path": "/api/project/{code}",
+    "params": [
+     {
+      "name": "code",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "Valid",
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "state_access": [
+    {
+     "target": "ProjectRepository",
+     "kind": "repository",
+     "entity": "Project",
+     "methods": {
+      "deleteByCode": "write"
+     },
+     "mode": "write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "PUT /api/project/{code}",
+   "handler": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "updateProject",
+    "lines": [
+     98,
+     117
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/sw/project/controller/ProjectController.java:98-117",
+     "java/com/sw/project/service/ProjectService.java:10-11",
+     "java/com/sw/project/service/ProjectServiceImpl.java:34-38,54-61",
+     "java/com/sw/project/domain/Problem.java",
+     "java/com/sw/project/domain/Project.java",
+     "java/com/sw/project/exception/DataFormatException.java",
+     "java/com/sw/project/exception/ResourceNotFoundException.java",
+     "java/com/sw/project/repository/ProjectRepository.java"
+    ],
+    "loc": 196,
+    "capped": false
+   },
+   "hard_reasons": [
+    "SQL/ORM phức tạp (join/subquery/aggregate/native) [nativeQuery = true]",
+    "dùng ngẫu nhiên [Random rnd = new Random();]"
+   ],
+   "mapping": {
+    "verb": "PUT",
+    "path": "/api/project/{code}",
+    "params": [
+     {
+      "name": "code",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "Valid",
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "project",
+      "type": "Project",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [
+     "application/json"
+    ],
+    "produces": [
+     "application/json"
+    ],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "state_access": [
+    {
+     "target": "ProjectRepository",
+     "kind": "repository",
+     "entity": "Project",
+     "methods": {
+      "getProject": "read",
+      "saveAndFlush": "write"
+     },
+     "mode": "read_write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "POST /api/subproblem",
+   "handler": {
+    "file": "java/com/sw/project/controller/subProblemController.java",
+    "method": "saveSubProblem",
+    "lines": [
+     32,
+     54
+    ]
+   },
+   "slice": {
+    "files": [
+     "java/com/sw/project/controller/subProblemController.java:32-54",
+     "java/com/sw/project/repository/ProblemRepository.java:19-20",
+     "java/com/sw/project/service/ProblemService.java:9-9",
+     "java/com/sw/project/service/ProblemServiceImpl.java:21-26",
+     "java/com/sw/project/service/subProblemService.java:9-9",
+     "java/com/sw/project/service/subProblemServiceImpl.java:18-28",
+     "java/com/sw/project/domain/Problem.java",
+     "java/com/sw/project/domain/Project.java",
+     "java/com/sw/project/domain/subProblem.java",
+     "java/com/sw/project/domain/subProblemBody.java",
+     "java/com/sw/project/exception/DataFormatException.java",
+     "java/com/sw/project/exception/ResourceNotFoundException.java",
+     "java/com/sw/project/repository/subProblemRepository.java"
+    ],
+    "loc": 263,
+    "capped": false
+   },
+   "hard_reasons": [
+    "SQL/ORM phức tạp (join/subquery/aggregate/native) [nativeQuery = true]",
+    "dùng ngẫu nhiên [Random rnd = new Random();]"
+   ],
+   "mapping": {
+    "verb": "POST",
+    "path": "/api/subproblem",
+    "params": [
+     {
+      "name": "problemBody",
+      "type": "subProblemBody",
+      "source": "RequestBody",
+      "annotations": [
+       "Valid",
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json"
+    ],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "state_access": [
+    {
+     "target": "ProblemRepository",
+     "kind": "repository",
+     "entity": "Problem",
+     "methods": {
+      "getProblem": "read"
+     },
+     "mode": "read"
+    },
+    {
+     "target": "subProblemRepository",
+     "kind": "repository",
+     "entity": "subProblem",
+     "methods": {
+      "saveAndFlush": "write"
+     },
+     "mode": "write"
+    }
+   ],
+   "writes_state": true
+  }
+ ],
+ "nodes": [
+  {
+   "file": "java/com/sw/project/controller/ProblemController.java",
+   "kind": "controller",
+   "type": "ProblemController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/controller/ProblemController.java",
+     "method": "getProblemByCode",
+     "lines": [
+      45,
+      60
+     ]
+    },
+    {
+     "file": "java/com/sw/project/controller/ProblemController.java",
+     "method": "saveProblem",
+     "lines": [
+      63,
+      88
+     ]
+    },
+    {
+     "file": "java/com/sw/project/controller/ProblemController.java",
+     "method": "deleteProblem",
+     "lines": [
+      90,
+      102
+     ]
+    },
+    {
+     "file": "java/com/sw/project/controller/ProblemController.java",
+     "method": "deleteAllProblem",
+     "lines": [
+      104,
+      115
+     ]
+    },
+    {
+     "file": "java/com/sw/project/controller/ProblemController.java",
+     "method": "getJson",
+     "lines": [
+      117,
+      122
+     ]
+    }
+   ]
+  },
+  {
+   "file": "java/com/sw/project/controller/ProjectController.java",
+   "kind": "controller",
+   "type": "ProjectController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/controller/ProjectController.java",
+     "method": "getProject",
+     "lines": [
+      41,
+      56
+     ]
+    },
+    {
+     "file": "java/com/sw/project/controller/ProjectController.java",
+     "method": "createProject",
+     "lines": [
+      58,
+      81
+     ]
+    },
+    {
+     "file": "java/com/sw/project/controller/ProjectController.java",
+     "method": "deleteProject",
+     "lines": [
+      83,
+      96
+     ]
+    },
+    {
+     "file": "java/com/sw/project/controller/ProjectController.java",
+     "method": "updateProject",
+     "lines": [
+      98,
+      117
+     ]
+    },
+    {
+     "file": "java/com/sw/project/controller/ProjectController.java",
+     "method": "getJson",
+     "lines": [
+      119,
+      124
+     ]
+    }
+   ]
+  },
+  {
+   "file": "java/com/sw/project/controller/subProblemController.java",
+   "kind": "controller",
+   "type": "subProblemController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/controller/subProblemController.java",
+     "method": "saveSubProblem",
+     "lines": [
+      32,
+      54
+     ]
+    }
+   ]
+  },
+  {
+   "file": "java/com/sw/project/domain/Problem.java",
+   "kind": "entity",
+   "type": "Problem",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "java/com/sw/project/domain/Project.java",
+   "kind": "entity",
+   "type": "Project",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "java/com/sw/project/domain/subProblem.java",
+   "kind": "entity",
+   "type": "subProblem",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "java/com/sw/project/domain/subProblemBody.java",
+   "kind": "dto",
+   "type": "subProblemBody",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "java/com/sw/project/exception/DataFormatException.java",
+   "kind": "exception",
+   "type": "DataFormatException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "java/com/sw/project/exception/ElementNullException.java",
+   "kind": "exception",
+   "type": "ElementNullException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "java/com/sw/project/exception/ResourceNotFoundException.java",
+   "kind": "exception",
+   "type": "ResourceNotFoundException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "java/com/sw/project/repository/ProblemRepository.java",
+   "kind": "repository",
+   "type": "ProblemRepository",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/repository/ProblemRepository.java",
+     "method": "findByProblemWithCode",
+     "lines": [
+      16,
+      17
+     ]
+    },
+    {
+     "file": "java/com/sw/project/repository/ProblemRepository.java",
+     "method": "getProblem",
+     "lines": [
+      19,
+      20
+     ]
+    },
+    {
+     "file": "java/com/sw/project/repository/ProblemRepository.java",
+     "method": "deleteAllProblemByCodeInQuery",
+     "lines": [
+      24,
+      27
+     ]
+    },
+    {
+     "file": "java/com/sw/project/repository/ProblemRepository.java",
+     "method": "deleteAllSubProblemByCodeInQuery",
+     "lines": [
+      29,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "file": "java/com/sw/project/repository/ProjectRepository.java",
+   "kind": "repository",
+   "type": "ProjectRepository",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/repository/ProjectRepository.java",
+     "method": "getProject",
+     "lines": [
+      13,
+      14
+     ]
+    },
+    {
+     "file": "java/com/sw/project/repository/ProjectRepository.java",
+     "method": "deleteByCode",
+     "lines": [
+      19,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "file": "java/com/sw/project/repository/subProblemRepository.java",
+   "kind": "repository",
+   "type": "subProblemRepository",
+   "stage": "P4_translate",
+   "whole_file": true
+  },
+  {
+   "file": "java/com/sw/project/service/ProblemService.java",
+   "kind": "service",
+   "type": "ProblemService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/service/ProblemService.java",
+     "method": "getProblemById",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProblemService.java",
+     "method": "saveProblem",
+     "lines": [
+      11,
+      11
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProblemService.java",
+     "method": "deleteAllProblemWithCode",
+     "lines": [
+      14,
+      14
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProblemService.java",
+     "method": "deleteAllProblemAndSubWithCode",
+     "lines": [
+      18,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+   "kind": "service",
+   "type": "ProblemServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+     "method": "getProblemById",
+     "lines": [
+      21,
+      26
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+     "method": "saveProblem",
+     "lines": [
+      29,
+      37
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+     "method": "deleteAllProblemWithCode",
+     "lines": [
+      39,
+      50
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+     "method": "deleteAllProblemAndSubWithCode",
+     "lines": [
+      63,
+      76
+     ]
+    }
+   ]
+  },
+  {
+   "file": "java/com/sw/project/service/ProjectService.java",
+   "kind": "service",
+   "type": "ProjectService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/service/ProjectService.java",
+     "method": "saveProject",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProjectService.java",
+     "method": "updateProject",
+     "lines": [
+      10,
+      10
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProjectService.java",
+     "method": "findProjectByCode",
+     "lines": [
+      11,
+      11
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProjectService.java",
+     "method": "deleteProject",
+     "lines": [
+      12,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+   "kind": "service",
+   "type": "ProjectServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+     "method": "saveProject",
+     "lines": [
+      20,
+      32
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+     "method": "findProjectByCode",
+     "lines": [
+      34,
+      38
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+     "method": "deleteProject",
+     "lines": [
+      41,
+      52
+     ]
+    },
+    {
+     "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+     "method": "updateProject",
+     "lines": [
+      54,
+      61
+     ]
+    }
+   ]
+  },
+  {
+   "file": "java/com/sw/project/service/subProblemService.java",
+   "kind": "service",
+   "type": "subProblemService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/service/subProblemService.java",
+     "method": "saveSubProblem",
+     "lines": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "file": "java/com/sw/project/service/subProblemServiceImpl.java",
+   "kind": "service",
+   "type": "subProblemServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "java/com/sw/project/service/subProblemServiceImpl.java",
+     "method": "saveSubProblem",
+     "lines": [
+      18,
+      28
+     ]
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/domain/Problem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/domain/Problem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/domain/Project.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/domain/Project.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/exception/DataFormatException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/exception/ElementNullException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/exception/ResourceNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/repository/ProblemRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findByProblemWithCode": "read"
+    },
+    "mode": "read"
+   }
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/service/ProblemService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/service/ProblemServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/service/ProjectService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProblemController.java",
+   "to": "java/com/sw/project/service/ProjectServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProjectController.java",
+   "to": "java/com/sw/project/domain/Project.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProjectController.java",
+   "to": "java/com/sw/project/domain/Project.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProjectController.java",
+   "to": "java/com/sw/project/exception/DataFormatException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProjectController.java",
+   "to": "java/com/sw/project/exception/ResourceNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProjectController.java",
+   "to": "java/com/sw/project/service/ProjectService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/ProjectController.java",
+   "to": "java/com/sw/project/service/ProjectServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/domain/Problem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/domain/Problem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/domain/subProblem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/domain/subProblem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/domain/subProblemBody.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/domain/subProblemBody.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/exception/DataFormatException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/exception/ResourceNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/service/ProblemService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/service/ProblemServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/service/subProblemService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/controller/subProblemController.java",
+   "to": "java/com/sw/project/service/subProblemServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/domain/Problem.java",
+   "to": "java/com/sw/project/domain/Project.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/domain/Problem.java",
+   "to": "java/com/sw/project/domain/subProblem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/domain/Project.java",
+   "to": "java/com/sw/project/domain/Problem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/domain/subProblem.java",
+   "to": "java/com/sw/project/domain/Problem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/repository/ProblemRepository.java",
+   "to": "java/com/sw/project/domain/Problem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/repository/ProjectRepository.java",
+   "to": "java/com/sw/project/domain/Project.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/repository/subProblemRepository.java",
+   "to": "java/com/sw/project/domain/subProblem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/service/ProblemService.java",
+   "to": "java/com/sw/project/domain/Problem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/service/ProblemServiceImpl.java",
+   "to": "java/com/sw/project/domain/Problem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "java/com/sw/project/service/ProblemServiceImpl.java",
+   "to": "java/com/sw/project/domain/Problem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/service/ProblemServiceImpl.java",
+   "to": "java/com/sw/project/repository/ProblemRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "deleteAllProblemByCodeInQuery": "write",
+     "deleteAllSubProblemByCodeInQuery": "write",
+     "getProblem": "read",
+     "saveAndFlush": "write"
+    },
+    "mode": "read_write"
+   }
+  },
+  {
+   "from": "java/com/sw/project/service/ProjectService.java",
+   "to": "java/com/sw/project/domain/Project.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/service/ProjectServiceImpl.java",
+   "to": "java/com/sw/project/domain/Project.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/service/ProjectServiceImpl.java",
+   "to": "java/com/sw/project/repository/ProjectRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "deleteByCode": "write",
+     "getProject": "read",
+     "saveAndFlush": "write"
+    },
+    "mode": "read_write"
+   }
+  },
+  {
+   "from": "java/com/sw/project/service/subProblemService.java",
+   "to": "java/com/sw/project/domain/subProblem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/service/subProblemServiceImpl.java",
+   "to": "java/com/sw/project/domain/subProblem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "java/com/sw/project/service/subProblemServiceImpl.java",
+   "to": "java/com/sw/project/repository/subProblemRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "saveAndFlush": "write"
+    },
+    "mode": "write"
+   }
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "getProblemByCode",
+    "lines": [
+     45,
+     60
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/repository/ProblemRepository.java",
+    "method": "findByProblemWithCode",
+    "lines": [
+     16,
+     17
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "saveProblem",
+    "lines": [
+     63,
+     88
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "getJson",
+    "lines": [
+     117,
+     122
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "saveProblem",
+    "lines": [
+     63,
+     88
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/Problem.java",
+    "method": "getTitle",
+    "lines": [
+     45,
+     47
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "saveProblem",
+    "lines": [
+     63,
+     88
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/Problem.java",
+    "method": "setProject",
+    "lines": [
+     57,
+     59
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "saveProblem",
+    "lines": [
+     63,
+     88
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/Project.java",
+    "method": "addProblem",
+    "lines": [
+     67,
+     69
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "saveProblem",
+    "lines": [
+     63,
+     88
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProblemService.java",
+    "method": "saveProblem",
+    "lines": [
+     11,
+     11
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "saveProblem",
+    "lines": [
+     63,
+     88
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+    "method": "saveProblem",
+    "lines": [
+     29,
+     37
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "saveProblem",
+    "lines": [
+     63,
+     88
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectService.java",
+    "method": "findProjectByCode",
+    "lines": [
+     11,
+     11
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "saveProblem",
+    "lines": [
+     63,
+     88
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+    "method": "findProjectByCode",
+    "lines": [
+     34,
+     38
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "deleteProblem",
+    "lines": [
+     90,
+     102
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProblemService.java",
+    "method": "deleteAllProblemWithCode",
+    "lines": [
+     14,
+     14
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "deleteProblem",
+    "lines": [
+     90,
+     102
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+    "method": "deleteAllProblemWithCode",
+    "lines": [
+     39,
+     50
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "deleteAllProblem",
+    "lines": [
+     104,
+     115
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProblemService.java",
+    "method": "deleteAllProblemAndSubWithCode",
+    "lines": [
+     18,
+     18
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProblemController.java",
+    "method": "deleteAllProblem",
+    "lines": [
+     104,
+     115
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+    "method": "deleteAllProblemAndSubWithCode",
+    "lines": [
+     63,
+     76
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "getProject",
+    "lines": [
+     41,
+     56
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectService.java",
+    "method": "findProjectByCode",
+    "lines": [
+     11,
+     11
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "getProject",
+    "lines": [
+     41,
+     56
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+    "method": "findProjectByCode",
+    "lines": [
+     34,
+     38
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "createProject",
+    "lines": [
+     58,
+     81
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "getJson",
+    "lines": [
+     119,
+     124
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "createProject",
+    "lines": [
+     58,
+     81
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/Project.java",
+    "method": "getTitle",
+    "lines": [
+     51,
+     53
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "createProject",
+    "lines": [
+     58,
+     81
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectService.java",
+    "method": "saveProject",
+    "lines": [
+     9,
+     9
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "createProject",
+    "lines": [
+     58,
+     81
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+    "method": "saveProject",
+    "lines": [
+     20,
+     32
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "deleteProject",
+    "lines": [
+     83,
+     96
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectService.java",
+    "method": "deleteProject",
+    "lines": [
+     12,
+     12
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "deleteProject",
+    "lines": [
+     83,
+     96
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+    "method": "deleteProject",
+    "lines": [
+     41,
+     52
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "updateProject",
+    "lines": [
+     98,
+     117
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/Project.java",
+    "method": "getTitle",
+    "lines": [
+     51,
+     53
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "updateProject",
+    "lines": [
+     98,
+     117
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/Project.java",
+    "method": "setTitle",
+    "lines": [
+     54,
+     56
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "updateProject",
+    "lines": [
+     98,
+     117
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectService.java",
+    "method": "updateProject",
+    "lines": [
+     10,
+     10
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "updateProject",
+    "lines": [
+     98,
+     117
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectService.java",
+    "method": "findProjectByCode",
+    "lines": [
+     11,
+     11
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "updateProject",
+    "lines": [
+     98,
+     117
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+    "method": "findProjectByCode",
+    "lines": [
+     34,
+     38
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/ProjectController.java",
+    "method": "updateProject",
+    "lines": [
+     98,
+     117
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+    "method": "updateProject",
+    "lines": [
+     54,
+     61
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/subProblemController.java",
+    "method": "saveSubProblem",
+    "lines": [
+     32,
+     54
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/Problem.java",
+    "method": "addSubProblem",
+    "lines": [
+     61,
+     63
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/subProblemController.java",
+    "method": "saveSubProblem",
+    "lines": [
+     32,
+     54
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/subProblem.java",
+    "method": "getIdx",
+    "lines": [
+     45,
+     47
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/subProblemController.java",
+    "method": "saveSubProblem",
+    "lines": [
+     32,
+     54
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/subProblemBody.java",
+    "method": "getPro_idx",
+    "lines": [
+     16,
+     18
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/subProblemController.java",
+    "method": "saveSubProblem",
+    "lines": [
+     32,
+     54
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/subProblemBody.java",
+    "method": "getContent",
+    "lines": [
+     22,
+     24
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/subProblemController.java",
+    "method": "saveSubProblem",
+    "lines": [
+     32,
+     54
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProblemService.java",
+    "method": "getProblemById",
+    "lines": [
+     9,
+     9
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/subProblemController.java",
+    "method": "saveSubProblem",
+    "lines": [
+     32,
+     54
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+    "method": "getProblemById",
+    "lines": [
+     21,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/subProblemController.java",
+    "method": "saveSubProblem",
+    "lines": [
+     32,
+     54
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/subProblemService.java",
+    "method": "saveSubProblem",
+    "lines": [
+     9,
+     9
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/controller/subProblemController.java",
+    "method": "saveSubProblem",
+    "lines": [
+     32,
+     54
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/service/subProblemServiceImpl.java",
+    "method": "saveSubProblem",
+    "lines": [
+     18,
+     28
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+    "method": "getProblemById",
+    "lines": [
+     21,
+     26
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/repository/ProblemRepository.java",
+    "method": "getProblem",
+    "lines": [
+     19,
+     20
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+    "method": "saveProblem",
+    "lines": [
+     29,
+     37
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/domain/Problem.java",
+    "method": "getTitle",
+    "lines": [
+     45,
+     47
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+    "method": "deleteAllProblemWithCode",
+    "lines": [
+     39,
+     50
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/repository/ProblemRepository.java",
+    "method": "deleteAllProblemByCodeInQuery",
+    "lines": [
+     24,
+     27
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+    "method": "deleteAllProblemAndSubWithCode",
+    "lines": [
+     63,
+     76
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/repository/ProblemRepository.java",
+    "method": "deleteAllProblemByCodeInQuery",
+    "lines": [
+     24,
+     27
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+    "method": "deleteAllProblemAndSubWithCode",
+    "lines": [
+     63,
+     76
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/repository/ProblemRepository.java",
+    "method": "deleteAllSubProblemByCodeInQuery",
+    "lines": [
+     29,
+     32
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+    "method": "findProjectByCode",
+    "lines": [
+     34,
+     38
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/repository/ProjectRepository.java",
+    "method": "getProject",
+    "lines": [
+     13,
+     14
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+    "method": "deleteProject",
+    "lines": [
+     41,
+     52
+    ]
+   },
+   "to": {
+    "file": "java/com/sw/project/repository/ProjectRepository.java",
+    "method": "deleteByCode",
+    "lines": [
+     19,
+     20
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "java/com/sw/project/domain/Problem.java",
+    "java/com/sw/project/domain/Project.java",
+    "java/com/sw/project/domain/subProblem.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": true,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "java/com/sw/project/domain/subProblemBody.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u03",
+   "files": [
+    "java/com/sw/project/exception/DataFormatException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "java/com/sw/project/exception/ElementNullException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u05",
+   "files": [
+    "java/com/sw/project/exception/ResourceNotFoundException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u06",
+   "files": [
+    "java/com/sw/project/repository/ProblemRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u07",
+   "files": [
+    "java/com/sw/project/repository/ProjectRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u08",
+   "files": [
+    "java/com/sw/project/repository/subProblemRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u09",
+   "files": [
+    "java/com/sw/project/service/ProblemService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u10",
+   "files": [
+    "java/com/sw/project/service/ProblemServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u06"
+   ]
+  },
+  {
+   "id": "u11",
+   "files": [
+    "java/com/sw/project/service/ProjectService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u12",
+   "files": [
+    "java/com/sw/project/service/ProjectServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u07"
+   ]
+  },
+  {
+   "id": "u13",
+   "files": [
+    "java/com/sw/project/service/subProblemService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u14",
+   "files": [
+    "java/com/sw/project/service/subProblemServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u08"
+   ]
+  },
+  {
+   "id": "u15",
+   "files": [
+    "java/com/sw/project/controller/ProblemController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u09",
+    "u10",
+    "u11",
+    "u12"
+   ]
+  },
+  {
+   "id": "u16",
+   "files": [
+    "java/com/sw/project/controller/ProjectController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u03",
+    "u05",
+    "u11",
+    "u12"
+   ]
+  },
+  {
+   "id": "u17",
+   "files": [
+    "java/com/sw/project/controller/subProblemController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u02",
+    "u03",
+    "u05",
+    "u09",
+    "u10",
+    "u13",
+    "u14"
+   ]
+  }
+ ],
+ "entities": {
+  "Problem": {
+   "file": "java/com/sw/project/domain/Problem.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "idx",
+     "type": "Long",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"idx\""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY",
+     "column": {
+      "name": "idx"
+     }
+    },
+    {
+     "name": "title",
+     "type": "String",
+     "line": 22,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"title\""
+      }
+     ],
+     "column": {
+      "name": "title"
+     }
+    },
+    {
+     "name": "project",
+     "type": "Project",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "cascade = CascadeType.REMOVE"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"code\", referencedColumnName = \"code\", nullable = false"
+      }
+     ],
+     "join_column": {
+      "name": "code",
+      "referencedColumnName": "code",
+      "nullable": "false"
+     },
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "Project",
+      "cascade": [
+       "REMOVE"
+      ]
+     }
+    },
+    {
+     "name": "subProblems",
+     "type": "Set<subProblem>",
+     "line": 29,
+     "static": false,
+     "final": true,
+     "annotations": [
+      {
+       "name": "OneToMany",
+       "args": "mappedBy = \"problem\", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true"
+      }
+     ],
+     "relation": {
+      "kind": "OneToMany",
+      "target": "subProblem",
+      "mappedBy": "problem",
+      "cascade": [
+       "ALL"
+      ],
+      "orphanRemoval": "true",
+      "fetch": "FetchType.LAZY"
+     },
+     "init": "new HashSet<>()"
+    }
+   ],
+   "table": "Problem",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
+  },
+  "Project": {
+   "file": "java/com/sw/project/domain/Project.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "idx",
+     "type": "Long",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"idx\""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY",
+     "column": {
+      "name": "idx"
+     }
+    },
+    {
+     "name": "code",
+     "type": "String",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Size",
+       "args": "max=6"
+      },
+      {
+       "name": "Column",
+       "args": "name = \"code\", unique=true, nullable=false"
+      }
+     ],
+     "column": {
+      "name": "code",
+      "unique": "true",
+      "nullable": "false"
+     },
+     "constraints": {
+      "Size": "max=6"
+     }
+    },
+    {
+     "name": "title",
+     "type": "String",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotNull",
+       "args": ""
+      },
+      {
+       "name": "Size",
+       "args": "max = 200"
+      },
+      {
+       "name": "Column",
+       "args": "name = \"title\",nullable=false"
+      }
+     ],
+     "column": {
+      "name": "title",
+      "nullable": "false"
+     },
+     "constraints": {
+      "NotNull": true,
+      "Size": "max = 200"
+     }
+    },
+    {
+     "name": "problems",
+     "type": "Set<Problem>",
+     "line": 34,
+     "static": false,
+     "final": true,
+     "annotations": [
+      {
+       "name": "OneToMany",
+       "args": "mappedBy = \"project\", cascade = CascadeType.REMOVE, fetch = FetchType.LAZY, orphanRemoval = true"
+      }
+     ],
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Problem",
+      "mappedBy": "project",
+      "cascade": [
+       "REMOVE"
+      ],
+      "orphanRemoval": "true",
+      "fetch": "FetchType.LAZY"
+     },
+     "init": "new HashSet<>()"
+    }
+   ],
+   "table": "Project",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
+  },
+  "subProblem": {
+   "file": "java/com/sw/project/domain/subProblem.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "idx",
+     "type": "Long",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name=\"idx\""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY",
+     "column": {
+      "name": "idx"
+     }
+    },
+    {
+     "name": "problem",
+     "type": "Problem",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "cascade = CascadeType.REMOVE"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"pro_idx\", referencedColumnName = \"idx\", nullable = false"
+      }
+     ],
+     "join_column": {
+      "name": "pro_idx",
+      "referencedColumnName": "idx",
+      "nullable": "false"
+     },
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "Problem",
+      "cascade": [
+       "REMOVE"
+      ]
+     }
+    },
+    {
+     "name": "content",
+     "type": "String",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotNull",
+       "args": ""
+      },
+      {
+       "name": "Size",
+       "args": "max=200"
+      },
+      {
+       "name": "Column",
+       "args": "name=\"content\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "content",
+      "nullable": "false"
+     },
+     "constraints": {
+      "NotNull": true,
+      "Size": "max=200"
+     }
+    },
+    {
+     "name": "count",
+     "type": "long",
+     "line": 34,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name=\"count\""
+      }
+     ],
+     "column": {
+      "name": "count"
+     },
+     "init": "0"
+    }
+   ],
+   "table": "subproblem",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
+  },
+  "subProblemBody": {
+   "file": "java/com/sw/project/domain/subProblemBody.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "pro_idx",
+     "type": "Long",
+     "line": 6,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "content",
+     "type": "String",
+     "line": 7,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
+  }
+ },
+ "enums": {},
+ "repositories": {
+  "ProblemRepository": {
+   "file": "java/com/sw/project/repository/ProblemRepository.java",
+   "entity": "Problem",
+   "id_type": "Long",
+   "bases": [
+    "JpaRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "deleteAllProblemByCodeInQuery",
+     "line": 24,
+     "signature": "@Modifying @Transactional @Query(value = \"DELETE FROM problem WHERE code=?1\", nativeQuery = true) void deleteAllProblemByCodeInQuery(@Param(\"code\") String code);",
+     "query": {
+      "value": "DELETE FROM problem WHERE code=?1",
+      "native": true
+     },
+     "modifying": true
+    },
+    {
+     "name": "deleteAllSubProblemByCodeInQuery",
+     "line": 29,
+     "signature": "@Modifying @Transactional @Query(value = \"DELETE FROM subproblem WHERE pro_idx = (SELECT idx FROM problem WHERE code=?1)\", nativeQuery = true) void deleteAllSubProblemByCodeInQuery(@Param(\"code\") String code);",
+     "query": {
+      "value": "DELETE FROM subproblem WHERE pro_idx = (SELECT idx FROM problem WHERE code=?1)",
+      "native": true
+     },
+     "modifying": true
+    },
+    {
+     "name": "findByIdx",
+     "line": 22,
+     "signature": "Problem findByIdx(Long idx);",
+     "derived": {
+      "op": "find",
+      "all": false,
+      "props": [
+       "Idx"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    },
+    {
+     "name": "findByProblemWithCode",
+     "line": 16,
+     "signature": "@Query(value = \"SELECT * FROM problem WHERE code=?1\", nativeQuery = true) Collection<Problem> findByProblemWithCode(@Param(\"code\") String code);",
+     "query": {
+      "value": "SELECT * FROM problem WHERE code=?1",
+      "native": true
+     }
+    },
+    {
+     "name": "getProblem",
+     "line": 19,
+     "signature": "@Query(value = \"SELECT * FROM problem WHERE idx=?1\", nativeQuery = true) Problem getProblem(Long idx);",
+     "query": {
+      "value": "SELECT * FROM problem WHERE idx=?1",
+      "native": true
+     }
+    }
+   ]
+  },
+  "ProjectRepository": {
+   "file": "java/com/sw/project/repository/ProjectRepository.java",
+   "entity": "Project",
+   "id_type": "Long",
+   "bases": [
+    "JpaRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "deleteByCode",
+     "line": 19,
+     "signature": "@Transactional void deleteByCode(String code);",
+     "derived": {
+      "op": "delete",
+      "all": false,
+      "props": [
+       "Code"
+      ],
+      "connectives": [],
+      "order_by": null
+     },
+     "modifying": true
+    },
+    {
+     "name": "getKeyByCode",
+     "line": 16,
+     "signature": "@Query(value = \"SELECT idx FROM project WHERE code=?1\", nativeQuery = true) Long getKeyByCode(String code);",
+     "query": {
+      "value": "SELECT idx FROM project WHERE code=?1",
+      "native": true
+     }
+    },
+    {
+     "name": "getProject",
+     "line": 13,
+     "signature": "@Query(value = \"SELECT * FROM project WHERE code=?1\", nativeQuery = true) Project getProject(String code);",
+     "query": {
+      "value": "SELECT * FROM project WHERE code=?1",
+      "native": true
+     }
+    }
+   ]
+  },
+  "subProblemRepository": {
+   "file": "java/com/sw/project/repository/subProblemRepository.java",
+   "entity": "subProblem",
+   "id_type": "Long",
+   "bases": [
+    "JpaRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "getSubProblem",
+     "line": 12,
+     "signature": "@Query(value = \"SELECT * FROM subproblem WHERE code=?1\", nativeQuery = true) subProblem getSubProblem(int idx);",
+     "query": {
+      "value": "SELECT * FROM subproblem WHERE code=?1",
+      "native": true
+     }
+    }
+   ]
+  }
+ },
+ "in_memory_stores": [],
+ "exceptions": {
+  "DataFormatException": {
+   "file": "java/com/sw/project/exception/DataFormatException.java",
+   "name": "DataFormatException",
+   "extends": [
+    "RuntimeException"
+   ],
+   "response_status": [
+    400
+   ]
+  },
+  "ElementNullException": {
+   "file": "java/com/sw/project/exception/ElementNullException.java",
+   "name": "ElementNullException",
+   "extends": [
+    "RuntimeException"
+   ],
+   "response_status": [
+    501
+   ]
+  },
+  "ResourceNotFoundException": {
+   "file": "java/com/sw/project/exception/ResourceNotFoundException.java",
+   "name": "ResourceNotFoundException",
+   "extends": [
+    "RuntimeException"
+   ],
+   "response_status": [
+    404
+   ]
+  },
+  "InternerServerError": {
+   "file": "java/com/sw/project/exception/InternerServerError.java",
+   "name": "InternerServerError",
+   "extends": [
+    "RuntimeException"
+   ],
+   "response_status": [
+    500
+   ],
+   "in_slice": false
+  },
+  "NotDefineException": {
+   "file": "java/com/sw/project/exception/NotDefineException.java",
+   "name": "NotDefineException",
+   "extends": [
+    "RuntimeException"
+   ],
+   "response_status": [
+    404
+   ],
+   "in_slice": false
+  }
+ },
+ "exception_handlers": [
+  {
+   "file": "java/com/sw/project/exception/CustmizeExceptionHandler.java",
+   "class": "CustmizeExceptionHandler",
+   "handlers": [
+    {
+     "method": "Exception",
+     "exceptions": [
+      "NotDefineException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 18,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleResourceNotFoundException",
+     "exceptions": [
+      "ResourceNotFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 26,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleElementNullException",
+     "exceptions": [
+      "ElementNullException"
+     ],
+     "statuses": [
+      501
+     ],
+     "line": 34,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handlDataFormatException",
+     "exceptions": [
+      "DataFormatException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 42,
+     "via": "ExceptionHandler"
+    }
+   ]
+  }
+ ],
+ "security_configs": [],
+ "oracles": [
+  {
+   "kind": "random",
+   "file": "java/com/sw/project/domain/Project.java",
+   "line": 89,
+   "text": "Random rnd = new Random();",
+   "endpoints": [
+    "GET /api/problem/{code}",
+    "POST /api/problem/{code}",
+    "GET /api/project/{code}",
+    "POST /api/project",
+    "PUT /api/project/{code}",
+    "POST /api/subproblem"
+   ]
+  }
+ ],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": []
+}

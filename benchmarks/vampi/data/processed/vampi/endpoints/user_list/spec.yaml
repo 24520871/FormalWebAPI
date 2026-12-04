@@ -1,0 +1,41 @@
+openapi: 3.0.1
+info:
+  title: VAmPI
+  description: OpenAPI v3 specs for VAmPI
+  version: '0.1'
+servers:
+- url: http://localhost:5000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      x-bearerInfoFunc: models.user_model.User.decode_auth_token
+paths:
+  /users/v1:
+    get:
+      tags:
+      - users
+      summary: Retrieves all users
+      description: Displays all users with basic information
+      operationId: api_views.users.get_all_users
+      responses:
+        '200':
+          description: See basic info about all users
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  users:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        email:
+                          type: string
+                          example: mail1@mail.com
+                        username:
+                          type: string
+                          example: name1

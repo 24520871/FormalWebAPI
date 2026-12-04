@@ -1,0 +1,17 @@
+﻿app,license,license_verified,license_evidence,loc,endpoints,auth,type,source_dir,status,reason,endpoints_translatable_yes,workflows_translatable_yes
+tiltaksgjennomforing,MIT,yes,jdk_17_maven/cs/rest/tiltaksgjennomforing/LICENSE.md,27316,79,yes,REST,jdk_17_maven/cs/rest/tiltaksgjennomforing,giữ,đạt tất cả tiêu chí,4,0
+blogapi,AGPL,yes,jdk_8_maven/cs/rest/original/blogapi/LICENSE,4787,52,yes,REST,jdk_8_maven/cs/rest/original/blogapi,cân nhắc,license copyleft AGPL,42,13
+familie-ba-sak,MIT,yes,jdk_17_maven/cs/rest/familie-ba-sak/LICENSE,143556,183,yes,REST,jdk_17_maven/cs/rest/familie-ba-sak,chỉ lấy module,LOC 143556 > 40000: chỉ lấy module,16,1
+pay-publicapi,MIT,yes,jdk_11_maven/cs/rest/pay-publicapi/LICENSE,34576,16,yes,REST,jdk_11_maven/cs/rest/pay-publicapi,giữ,đạt tất cả tiêu chí,12,3
+ocvn,MIT,yes,jdk_8_maven/cs/rest-gui/ocvn/LICENSE,45521,258,yes,REST,jdk_8_maven/cs/rest-gui/ocvn,chỉ lấy module,LOC 45521 > 40000: chỉ lấy module,69,0
+proxyprint,Apache-2.0,yes,jdk_8_maven/cs/rest/original/proxyprint/LICENSE,8338,115,yes,REST,jdk_8_maven/cs/rest/original/proxyprint,giữ,đạt tất cả tiêu chí,40,0
+quartz-manager,Apache-2.0,yes,jdk_11_maven/cs/rest-gui/quartz-manager/LICENSE,5068,11,yes,REST,jdk_11_maven/cs/rest-gui/quartz-manager,giữ,đạt tất cả tiêu chí,4,0
+market,MIT,yes,jdk_11_maven/cs/rest-gui/market/LICENSE,9861,13,yes,REST,jdk_11_maven/cs/rest-gui/market,giữ,đạt tất cả tiêu chí,1,0
+microcks,Apache-2.0,yes,jdk_21_maven/cs/rest-gui/microcks/LICENSE,66186,88,yes,REST,jdk_21_maven/cs/rest-gui/microcks,chỉ lấy module,LOC 66186 > 40000: chỉ lấy module,35,4
+webgoat,GPL,yes,jdk_21_maven/cs/rest-gui/webgoat/LICENSE.txt,27638,204,yes,REST,jdk_21_maven/cs/rest-gui/webgoat,cân nhắc,license copyleft GPL,107,0
+commafeed,Apache-2.0,yes,jdk_25_maven/cs/rest/commafeed/LICENSE,21287,44,yes,REST,jdk_25_maven/cs/rest/commafeed,giữ,đạt tất cả tiêu chí,1,0
+komga,MIT,yes,jdk_17_gradle/cs/rest/komga/LICENSE,62303,174,yes,REST,jdk_17_gradle/cs/rest/komga,chỉ lấy module,LOC 62303 > 40000: chỉ lấy module,78,1
+testing-system,MIT,yes,jdk_21_maven/cs/rest/testing-system/LICENSE,3692,11,yes,REST,jdk_21_maven/cs/rest/testing-system,giữ,đạt tất cả tiêu chí,8,0
+traccar,Apache-2.0,yes,jdk_21_gradle/cs/rest/traccar/LICENSE.txt,141962,117,yes,REST,jdk_21_gradle/cs/rest/traccar,chỉ lấy module,LOC 141962 > 40000: chỉ lấy module,9,0
+flight-search-api,MIT,yes,jdk_21_maven/cs/rest/flight-search-api/LICENSE.md,14440,40,yes,REST,jdk_21_maven/cs/rest/flight-search-api,giữ,đạt tất cả tiêu chí,15,3
+gravitee,Apache-2.0,yes,jdk_21_maven/cs/rest/gravitee/LICENSE.txt,886852,1007,yes,REST,jdk_21_maven/cs/rest/gravitee,chỉ lấy module,LOC 886852 > 40000: chỉ lấy module,76,0

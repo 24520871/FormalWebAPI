@@ -1,0 +1,3 @@
+# SDK pins the bundled dsh runtime to this same version; no system Node required.
+deepseek-harness-sdk==0.2.2rc2
+PyYAML==6.0.3

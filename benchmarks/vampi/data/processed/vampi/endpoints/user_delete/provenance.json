@@ -1,0 +1,27 @@
+{
+  "endpoint": "user_delete",
+  "upstream_commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+  "method": "DELETE",
+  "path": "/users/v1/{username}",
+  "source": "data/raw/vampi/VAmPI/api_views/users.py",
+  "function": "delete_user",
+  "source_lines": [
+    206,
+    222
+  ],
+  "operation_id": "api_views.users.delete_user",
+  "configuration": {
+    "vulnerable": 1,
+    "tokentimetolive": 60
+  },
+  "owasp_2023": [],
+  "dependencies": [
+    "data/raw/vampi/VAmPI/api_views/users.py",
+    "data/raw/vampi/VAmPI/api_views/json_schemas.py",
+    "data/raw/vampi/VAmPI/models/user_model.py",
+    "data/raw/vampi/VAmPI/models/books_model.py",
+    "data/raw/vampi/VAmPI/config.py",
+    "data/raw/vampi/VAmPI/app.py"
+  ],
+  "extraction_contract": "Exact function source plus original imports; dependency slice, not standalone Flask application."
+}

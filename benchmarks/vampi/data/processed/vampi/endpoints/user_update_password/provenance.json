@@ -1,0 +1,29 @@
+{
+  "endpoint": "user_update_password",
+  "upstream_commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+  "method": "PUT",
+  "path": "/users/v1/{username}/password",
+  "source": "data/raw/vampi/VAmPI/api_views/users.py",
+  "function": "update_password",
+  "source_lines": [
+    179,
+    203
+  ],
+  "operation_id": "api_views.users.update_password",
+  "configuration": {
+    "vulnerable": 1,
+    "tokentimetolive": 60
+  },
+  "owasp_2023": [
+    "API1:2023"
+  ],
+  "dependencies": [
+    "data/raw/vampi/VAmPI/api_views/users.py",
+    "data/raw/vampi/VAmPI/api_views/json_schemas.py",
+    "data/raw/vampi/VAmPI/models/user_model.py",
+    "data/raw/vampi/VAmPI/models/books_model.py",
+    "data/raw/vampi/VAmPI/config.py",
+    "data/raw/vampi/VAmPI/app.py"
+  ],
+  "extraction_contract": "Exact function source plus original imports; dependency slice, not standalone Flask application."
+}

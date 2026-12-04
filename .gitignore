@@ -1,15 +1,30 @@
 # secrets
 .env
 .env.*
+!.env.example
 pipeline/config.yaml
+harness/config.yaml
 *.key
+*.pem
+*.p12
 
 # Lean
 .lake/
+.tools/
 build/
+*.olean
+*.ilean
+
+# Local indexes and caches
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # pipeline logs / 9router data
 pipeline/logs/
+pipeline/out/
+raw/*/check.json
 9router/
 *.9router.log
 
@@ -17,6 +32,26 @@ pipeline/logs/
 __pycache__/
 *.pyc
 .venv/
+venv/
+*.pyo
+*.egg-info/
+dist/
+*.whl
+
+# Downloaded sandbox dependencies and images
+/sandbox/wheelhouse/
+/sandbox/templates/
+
+# Editor / operating-system temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Per-benchmark scratch outputs (reports remain versioned)
+**/results/logs/
+**/results/raw_outputs/
 
 # private (anti-leak)
 private/

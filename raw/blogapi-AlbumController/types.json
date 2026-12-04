@@ -1,0 +1,732 @@
+{
+ "lean_api_id": "BlogapiAlbumController",
+ "module": "WebApiBench.BlogapiAlbumController.Types",
+ "structures": {
+  "Address": {
+   "lean": "Address",
+   "kind": "entity",
+   "file": "src/main/java/com/sopromadze/blogapi/model/user/Address.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "Nat"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "Nat"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option Int)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option Int)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "street": {
+     "lean": "street",
+     "type": "(Option String)"
+    },
+    "suite": {
+     "lean": "suite",
+     "type": "(Option String)"
+    },
+    "city": {
+     "lean": "city",
+     "type": "(Option String)"
+    },
+    "zipcode": {
+     "lean": "zipcode",
+     "type": "(Option String)"
+    },
+    "geo": {
+     "lean": "geoId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> Geo"
+    },
+    "user": {
+     "omitted": "inverse side of OneToOne (mappedBy=address); derived from the foreign key in User"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "Album": {
+   "lean": "Album",
+   "kind": "entity",
+   "file": "src/main/java/com/sopromadze/blogapi/model/Album.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "Nat"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "Nat"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option Int)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option Int)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "title": {
+     "lean": "title",
+     "type": "String"
+    },
+    "user": {
+     "lean": "userId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> User.id"
+    },
+    "photo": {
+     "omitted": "inverse side of OneToMany (mappedBy=album); derived from the foreign key in Photo"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "Photo": {
+   "lean": "Photo",
+   "kind": "entity",
+   "file": "src/main/java/com/sopromadze/blogapi/model/Photo.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "Nat"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "Nat"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option Int)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option Int)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "title": {
+     "lean": "title",
+     "type": "String"
+    },
+    "url": {
+     "lean": "url",
+     "type": "String"
+    },
+    "thumbnailUrl": {
+     "lean": "thumbnailUrl",
+     "type": "String"
+    },
+    "album": {
+     "lean": "albumId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> Album.id"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "User": {
+   "lean": "User",
+   "kind": "entity",
+   "file": "src/main/java/com/sopromadze/blogapi/model/user/User.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "Nat"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "Nat"
+    },
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "firstName": {
+     "lean": "firstName",
+     "type": "String"
+    },
+    "lastName": {
+     "lean": "lastName",
+     "type": "String"
+    },
+    "username": {
+     "lean": "username",
+     "type": "String"
+    },
+    "password": {
+     "lean": "password",
+     "type": "String"
+    },
+    "email": {
+     "lean": "email",
+     "type": "String"
+    },
+    "address": {
+     "lean": "addressId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> Address.id"
+    },
+    "phone": {
+     "lean": "phone",
+     "type": "(Option String)"
+    },
+    "website": {
+     "lean": "website",
+     "type": "(Option String)"
+    },
+    "roles": {
+     "lean": "roleIds",
+     "type": "(List Nat)",
+     "note": "ManyToMany -> Role.id (join table)"
+    },
+    "todos": {
+     "omitted": "inverse side of OneToMany (mappedBy=user); derived from the foreign key in Todo"
+    },
+    "albums": {
+     "omitted": "inverse side of OneToMany (mappedBy=user); derived from the foreign key in Album"
+    },
+    "posts": {
+     "omitted": "inverse side of OneToMany (mappedBy=user); derived from the foreign key in Post"
+    },
+    "comments": {
+     "omitted": "inverse side of OneToMany (mappedBy=user); derived from the foreign key in Comment"
+    },
+    "company": {
+     "lean": "companyId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> Company.id"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "AlbumRequest": {
+   "lean": "AlbumRequest",
+   "kind": "dto",
+   "file": "src/main/java/com/sopromadze/blogapi/payload/request/AlbumRequest.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option Int)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option Int)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "(Option Int)"
+    },
+    "title": {
+     "lean": "title",
+     "type": "(Option String)"
+    },
+    "user": {
+     "lean": "user",
+     "type": "(Option User)"
+    },
+    "photo": {
+     "lean": "photo",
+     "type": "(List Photo)"
+    }
+   }
+  },
+  "AlbumResponse": {
+   "lean": "AlbumResponse",
+   "kind": "dto",
+   "file": "src/main/java/com/sopromadze/blogapi/payload/AlbumResponse.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option Int)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option Int)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "(Option Int)"
+    },
+    "title": {
+     "lean": "title",
+     "type": "(Option String)"
+    },
+    "user": {
+     "lean": "user",
+     "type": "(Option User)"
+    },
+    "photo": {
+     "lean": "photo",
+     "type": "(List Photo)"
+    }
+   }
+  },
+  "ApiResponse": {
+   "lean": "ApiResponse",
+   "kind": "dto",
+   "file": "src/main/java/com/sopromadze/blogapi/payload/ApiResponse.java",
+   "fields": {
+    "success": {
+     "lean": "success",
+     "type": "(Option Bool)"
+    },
+    "message": {
+     "lean": "message",
+     "type": "(Option String)"
+    },
+    "status": {
+     "lean": "status",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "Comment": {
+   "lean": "Comment",
+   "kind": "entity",
+   "file": "src/main/java/com/sopromadze/blogapi/model/Comment.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "Nat"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "Nat"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option Int)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option Int)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "String"
+    },
+    "email": {
+     "lean": "email",
+     "type": "String"
+    },
+    "body": {
+     "lean": "body",
+     "type": "String"
+    },
+    "post": {
+     "lean": "postId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> Post.id"
+    },
+    "user": {
+     "lean": "userId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> User.id"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "Company": {
+   "lean": "Company",
+   "kind": "entity",
+   "file": "src/main/java/com/sopromadze/blogapi/model/user/Company.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "Nat"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "Nat"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option Int)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option Int)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "(Option String)"
+    },
+    "catchPhrase": {
+     "lean": "catchPhrase",
+     "type": "(Option String)"
+    },
+    "bs": {
+     "lean": "bs",
+     "type": "(Option String)"
+    },
+    "user": {
+     "omitted": "inverse side of OneToOne (mappedBy=company); derived from the foreign key in User"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "DateAuditPayload": {
+   "lean": "DateAuditPayload",
+   "kind": "dto",
+   "file": "src/main/java/com/sopromadze/blogapi/payload/DateAuditPayload.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    }
+   }
+  },
+  "PhotoResponse": {
+   "lean": "PhotoResponse",
+   "kind": "dto",
+   "file": "src/main/java/com/sopromadze/blogapi/payload/PhotoResponse.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "(Option Int)"
+    },
+    "title": {
+     "lean": "title",
+     "type": "(Option String)"
+    },
+    "url": {
+     "lean": "url",
+     "type": "(Option String)"
+    },
+    "thumbnailUrl": {
+     "lean": "thumbnailUrl",
+     "type": "(Option String)"
+    },
+    "albumId": {
+     "lean": "albumId",
+     "type": "(Option Int)"
+    }
+   }
+  },
+  "Post": {
+   "lean": "Post",
+   "kind": "entity",
+   "file": "src/main/java/com/sopromadze/blogapi/model/Post.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "Nat"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "Nat"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option Int)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option Int)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "title": {
+     "lean": "title",
+     "type": "(Option String)"
+    },
+    "body": {
+     "lean": "body",
+     "type": "(Option String)"
+    },
+    "user": {
+     "lean": "userId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> User.id"
+    },
+    "category": {
+     "lean": "categoryId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> Category"
+    },
+    "comments": {
+     "omitted": "inverse side of OneToMany (mappedBy=post); derived from the foreign key in Comment"
+    },
+    "tags": {
+     "lean": "tagIds",
+     "type": "(List Nat)",
+     "note": "ManyToMany -> Tag (join table)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "Role": {
+   "lean": "Role",
+   "kind": "entity",
+   "file": "src/main/java/com/sopromadze/blogapi/model/role/Role.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "(Option RoleName)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "Todo": {
+   "lean": "Todo",
+   "kind": "entity",
+   "file": "src/main/java/com/sopromadze/blogapi/model/Todo.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "Nat"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "Nat"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option Int)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option Int)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "title": {
+     "lean": "title",
+     "type": "String"
+    },
+    "completed": {
+     "lean": "completed",
+     "type": "(Option Bool)"
+    },
+    "user": {
+     "lean": "userId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> User.id"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "UserDateAuditPayload": {
+   "lean": "UserDateAuditPayload",
+   "kind": "dto",
+   "file": "src/main/java/com/sopromadze/blogapi/payload/UserDateAuditPayload.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option Int)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option Int)"
+    }
+   }
+  },
+  "UserPrincipal": {
+   "lean": "UserPrincipal",
+   "kind": "dto",
+   "file": "src/main/java/com/sopromadze/blogapi/security/UserPrincipal.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "(Option Int)"
+    },
+    "firstName": {
+     "lean": "firstName",
+     "type": "(Option String)"
+    },
+    "lastName": {
+     "lean": "lastName",
+     "type": "(Option String)"
+    },
+    "username": {
+     "lean": "username",
+     "type": "(Option String)"
+    },
+    "email": {
+     "lean": "email",
+     "type": "(Option String)"
+    },
+    "password": {
+     "lean": "password",
+     "type": "(Option String)"
+    },
+    "authorities": {
+     "lean": "authorities",
+     "type": "(List JVal)"
+    }
+   }
+  }
+ },
+ "enums": {
+  "RoleName": {
+   "lean": "RoleName",
+   "constants": [
+    "ROLE_ADMIN",
+    "ROLE_USER"
+   ]
+  }
+ },
+ "state": {
+  "addressTable": {
+   "kind": "table",
+   "entity": "Address",
+   "table": "address"
+  },
+  "albumTable": {
+   "kind": "table",
+   "entity": "Album",
+   "table": "albums"
+  },
+  "commentTable": {
+   "kind": "table",
+   "entity": "Comment",
+   "table": "comments"
+  },
+  "companyTable": {
+   "kind": "table",
+   "entity": "Company",
+   "table": "company"
+  },
+  "photoTable": {
+   "kind": "table",
+   "entity": "Photo",
+   "table": "photos"
+  },
+  "postTable": {
+   "kind": "table",
+   "entity": "Post",
+   "table": "posts"
+  },
+  "roleTable": {
+   "kind": "table",
+   "entity": "Role",
+   "table": "roles"
+  },
+  "todoTable": {
+   "kind": "table",
+   "entity": "Todo",
+   "table": "todos"
+  },
+  "userTable": {
+   "kind": "table",
+   "entity": "User",
+   "table": "users"
+  },
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {
+  "AppConstants": "no instance fields",
+  "DateAudit": "@MappedSuperclass: fields inlined into subclasses",
+  "PagedResponse": "generic class: not generated (use JVal)",
+  "UserDateAudit": "@MappedSuperclass: fields inlined into subclasses"
+ },
+ "assumptions": [
+  "dates and times are Nat (epoch milliseconds)",
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+  "owning @ManyToOne/@OneToOne relations are foreign keys `<field>Id` (or `<field><Column>` when @JoinColumn(referencedColumnName) names another column); inverse sides (mappedBy) are omitted",
+  "owning @ManyToMany / unidirectional @OneToMany are id lists `<field>Ids`",
+  "types not available in the sample are JVal: GrantedAuthority, HttpStatus"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "a376ce8ef201fe6cd747bdd60bdb3803c8c226bfbdbcdd1fb6d721b67a3e1eec"
+}
