@@ -127,7 +127,16 @@ class ChatClient:
             "finish_reason": choice.get("finish_reason"),
             "prompt_tokens": usage.get("prompt_tokens") if type(usage.get("prompt_tokens")) is int else None,
             "completion_tokens": usage.get("completion_tokens") if type(usage.get("completion_tokens")) is int else None,
+            "model_reported": response.get("model") if isinstance(response.get("model"), str) else None,
+            # Store a length, not the private chain of thought.
+            "reasoning_chars": len(choice["message"].get("reasoning"))
+            if isinstance(choice["message"].get("reasoning"), str) else None,
         }
+        if (self.model == "qwen3.5-9b" and self.last_completion["model_reported"] == "qwen3.5:9b-16k"
+                and isinstance(self.last_completion["prompt_tokens"], int)
+                and self.last_completion["prompt_tokens"] >= 16383):
+            raise RuntimeError("Gateway truncated Qwen prompt at its observed 16k deployment limit; "
+                               "reduce prompt/history before retrying.")
         if not isinstance(content, str) or not content.strip():
             reason = choice.get("finish_reason")
             prompt_tokens = usage.get("prompt_tokens")

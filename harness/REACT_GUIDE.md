@@ -140,13 +140,70 @@ từ handler Python và so JSON/state, không import Lean model/fixture cho T1.
 Tool `write_file`/`edit_file` của T1 chỉ nhận `Candidate.lean` ở gốc workspace;
 ghi `handle_lean.py` dưới `data/` sẽ bị từ chối (lệnh shell vẫn cần người
 duyệt riêng). Nếu model trả action JSON sai, `react-events.jsonl` ghi
-`invalid_model_output` với độ dài, `finish_reason` và số token nếu provider
-trả về; không ghi nguyên nội dung lỗi hay secret. `start_line` phải là số
+`invalid_model_output` với độ dài, `finish_reason`, số token (nếu có) và
+metadata cấu trúc JSON (thiếu/khác khóa, action có hợp lệ không); không ghi
+nguyên nội dung lỗi, code hoặc secret. Lỗi cú pháp JSON còn ghi tên lỗi của
+parser và vị trí ký tự, **không ghi ký tự gây lỗi**. Các phản hồi sai không được đưa lại
+nguyên văn vào hội thoại để tránh làm prompt dài thêm. `start_line` phải là số
 nguyên dương, không phải chuỗi.
-T1 còn rút gọn lịch sử action khi prompt dài, giữ lại đoạn nguồn công khai
-đã đọc và trạng thái workspace; đọc lại cùng khoảng ba lần (kể cả xen kẽ
-các action khác) sẽ dừng `stalled` thay vì tốn token vô hạn. Đây chỉ là
-giảm tải phía client, **không tăng context thực của model/server**.
+T1 đưa nguyên handler Python và OpenAPI **đã xuất trong workspace** vào prompt
+đầu tiên (không đưa Lean tham khảo), để model không phải đọc từng mảnh 850 ký
+tự. Khi prompt dài, harness rút gọn lịch sử action nhưng giữ nguyên yêu cầu
+đầu tiên, phần nguồn công khai và một trích đoạn Candidate.lean hiện tại.
+T1 ưu tiên **một khối ` ```lean ` duy nhất** để ghi/sửa toàn bộ
+`Candidate.lean`, tránh phải escape mã Lean dài bên trong JSON.
+File rỗng hoặc chỉ chứa khoảng trắng bị từ chối ngay khi ghi/sửa và
+`check_candidate` không biên dịch file rỗng đã có sẵn trong workspace.
+Action JSON thiếu `path`, `content` hoặc tham số sửa file sẽ được báo rõ
+tên trường còn thiếu thay vì chỉ báo lỗi `KeyError`.
+Để tương thích prompt cũ yêu cầu mọi lượt JSON, T1 cũng nhận action
+`write_file`/`edit_file` JSON hợp lệ cho `Candidate.lean`; vẫn áp dụng
+kiểm tra file, mã bị cấm và quyền thực thi như cũ. Sau khi ghi thành công,
+hội thoại chỉ giữ bản code dạng khối Lean, không giữ JSON chứa code để
+tránh model học định dạng sai ở lượt sau. Các action không phải ghi code
+vẫn dùng JSON; task khác không nhận khối Lean. Không cần yêu cầu
+“mọi lượt đều JSON” trong `--request` khi chạy T1.
+T1 tự gọi `check_candidate` ngay sau **mỗi** lần ghi/sửa `Candidate.lean`
+thành công; người chạy vẫn phải đồng ý trước khi Lean chạy. Harness gọi
+**đúng** `lake env lean Candidate.lean` bằng argv cố định (không
+qua shell). Lệnh shell khác vẫn phải duyệt riêng. Lệnh bị từ chối không
+được tính là đã biên dịch và không đặt lại giới hạn số lượt sửa.
+Khi Lean báo lỗi, event log giữ diagnostic gốc (trong giới hạn log hiện
+có), nhưng observation gửi model ưu tiên **lỗi đầu tiên**, tối đa vài dòng
+ngữ cảnh và số lỗi tiếp theo để tránh model sửa theo lỗi dây chuyền.
+Prompt T1 hướng dẫn xây cùng một `Candidate.lean` qua các checkpoint có
+logic thật: parse/serialize JSON và giữ toàn bộ users, validation body,
+rồi auth theo token subject/cập nhật state. Mỗi bản được biên dịch; bản
+chưa đầy đủ không được `finish` hay coi là đạt T1. Public behavior check
+vẫn chạy khi `finish`.
+Kết quả compile được cache theo nội dung `Candidate.lean` trong một run:
+gọi lại khi file không đổi chỉ trả lỗi/kết quả trước đó, không biên dịch
+lần nữa. Ghi đè nội dung y hệt bị từ chối; sau ba lần vẫn yêu cầu compile
+trùng, run dừng `stalled` để tránh vòng lặp.
+Nếu model nộp lại mã từng biên dịch lỗi (kể cả khi workspace đang chứa
+bản khác), harness trả về lỗi Lean đã cache **trước khi ghi**, giữ nguyên
+file đang có. Ba lần lặp bản lỗi dừng với lý do `previously failing
+Candidate.lean`, không bị tính nhầm là ba lần người chạy từ chối duyệt.
+T1 cũng chặn lỗ trống term `_` và các thân `handle` chỉ là chuỗi rỗng/
+`"placeholder"` trước khi chạy Lean; `_` trong pattern, tên biến, comment
+và chuỗi vẫn hợp lệ. Đây không thay thế kiểm tra hành vi công khai.
+Ba lần liên tiếp gửi cùng nội dung `Candidate.lean` cũng dừng `stalled`.
+T1 từ chối `sorry`, `admit`, `axiom`/khai báo `constant` ngay trước khi
+ghi/sửa file (bỏ qua comment và chuỗi), và kiểm lại trước khi biên dịch hoặc
+finish. Ba lần nộp mã bị cấm cũng dừng `stalled`, không chạy Lean với mã đó.
+Prompt T1 cũ gọi `run_command` với **đúng** `lake env lean Candidate.lean`
+cũng được chuyển vào action biên dịch cố định này; compile lỗi vẫn mở lại
+quyền sửa file. Các lệnh shell khác không được tính là kiểm tra T1.
+Nếu đọc lại đúng khoảng đã đọc hai lần,
+harness **không mở file lại** mà trả tóm tắt các khoảng đã đọc, nhắc model
+viết `Candidate.lean`; sau tối đa hai cảnh báo như vậy mà vẫn đọc lặp, run
+dừng `stalled`. Đọc `Candidate.lean` sau khi viết/sửa vẫn được phép;
+viết/sửa **không đặt lại** cảnh báo đọc lại input. Kết quả biên dịch
+(bao gồm lỗi) được gửi về cùng observation của lượt ghi/sửa để model
+thay toàn bộ file đã sửa. Nếu không được duyệt, bản mới vẫn ở workspace
+nhưng không được đánh dấu đã kiểm tra và không thể `finish`; run dừng
+`stalled` nếu cứ lặp. Các task khác vẫn yêu cầu model tự gọi check.
+Đây chỉ là giảm tải phía client, **không tăng context thực của model/server**.
 Sinh lại oracle (chỉ chạy ở host/evaluator, không phải trong agent):
 
 ```bash
@@ -159,23 +216,32 @@ Cần dependency Python trong
 T1 vẫn cần review: 8 trace không chứng minh tương đương mọi input, và chưa
 kiểm chứng hiệu năng Regex DoS.
 
-Với endpoint có context thực nhỏ, ReAct T1 chỉ giữ tối đa 1100 ký tự của
-observation mới nhất trong hội thoại, các observation cũ rút còn 180 ký tự.
+ReAct T1 giữ tối đa 1800 ký tự của observation thông thường trong hội thoại;
+riêng kết quả `read_file` hợp lệ giữ tới 6000 ký tự để không giả vờ file bị
+cắt giữa (dòng in trên terminal vẫn rút gọn để dễ đọc). Các observation cũ
+rút còn 180 ký tự. Giới hạn rút gọn lịch sử T1 là 24000 **ký tự**, không phải
+24000 token; không suy ra context thực của gateway từ giá trị này.
 Log `react-events.jsonl` vẫn lưu observation đầy đủ; model có thể dùng
 `read_file` với `start_line`/`end_line` để đọc đúng đoạn cần thiết. Đây là
-giới hạn lịch sử hội thoại, **không tăng** context window của server. Nếu
-provider hỗ trợ, truyền `--reasoning-effort none` cho ReAct (hoặc đặt
-`endpoint.reasoning_effort: none` trong config local). Không đặt `api_key`
-trong tài liệu hoặc CLI. ReAct đọc `budget.max_output_tokens` từ config,
-nhưng server/gateway có thể áp giới hạn thấp hơn mức client yêu cầu.
-`read_file` T1 trả tối đa 850 ký tự mỗi lần kèm `next_line` và `total_lines`:
+giới hạn lịch sử hội thoại, **không tăng** context window của server.
+Gateway Qwen hiện trả `qwen3.5:9b-16k`: probe 18.000 từ bị cắt còn
+16.383 prompt token. Riêng alias `qwen3.5-9b`, harness giới hạn
+`context_window=16384`, `max_tokens<=8192` và bật `reasoning_effort=medium`
+cho T1 khi chưa đặt rõ; `--reasoning-effort none` vẫn tắt theo ý người dùng.
+Probe cho thấy `medium` trả trường `reasoning` và dùng 164 completion token
+cho câu đáp 1 ký tự (thay vì 2 với `none`), nhưng **không bảo đảm chất lượng
+formalization**. Tham số hiệu dụng được ghi trong manifest; không ghi
+nguyên nội dung reasoning. Không đặt `api_key` trong tài liệu hoặc CLI.
+`read_file` T1 trả tối đa 4000 ký tự mỗi lần kèm `next_line` và `total_lines`:
 đọc tiếp từ `next_line`, không yêu cầu toàn bộ file lặp lại. Mọi đường dẫn
 tool là **tương đối** với workspace (`task.json`, `.`, `data/...`), không
-dùng đường dẫn tuyệt đối hay `/workspace/...`. Ba lần gọi liên tiếp cùng
-`read_file`/`list_dir` sẽ dừng với `stalled`, thay vì lặp vô hạn. Nếu run
-đã thoát, không có resume từ history.
+dùng đường dẫn tuyệt đối hay `/workspace/...`. Ba lần `list_dir` liên
+tiếp giống nhau sẽ dừng với `stalled`; các task khác vẫn chặn cả
+`read_file` liên tiếp như trước. Nếu run đã thoát, không có resume từ
+history.
 `run_command` vẫn đặt `HOME` trong workspace nhưng truyền `ELAN_HOME` của
-runner và `ELAN_TOOLCHAIN` từ `lean-toolchain` trong workspace, để
+runner, thêm `$ELAN_HOME/bin` vào `PATH` nếu shell tương tác thiếu đường
+dẫn này, và đặt `ELAN_TOOLCHAIN` từ `lean-toolchain` trong workspace, để
 `lake env lean Candidate.lean` dùng bản Lean 4.15 đã cài thay vì thử tải
 từ `release.lean-lang.org`. Không dùng `cd /testbed`.
 

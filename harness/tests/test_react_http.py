@@ -109,6 +109,27 @@ class ChatHTTPTests(unittest.TestCase):
         self.assertIn("completion_tokens=99", str(error.exception))
         self.assertNotIn("fake-private-key", str(error.exception))
 
+    def test_qwen_reasoning_metadata_is_counted_without_storing_thoughts(self):
+        client = ChatClient(self.base, "qwen3.5-9b", "fake-private-key",
+                            reasoning_effort="medium")
+        client._request = lambda *args: {
+            "model": "qwen3.5:9b-16k",
+            "choices": [{"message": {"content": "2", "reasoning": "private thought"},
+                         "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 20, "completion_tokens": 164},
+        }
+        self.assertEqual(client.complete([{"role": "user", "content": "1+1"}]), "2")
+        self.assertEqual(client.last_completion["reasoning_chars"], len("private thought"))
+        self.assertEqual(client.last_completion["model_reported"], "qwen3.5:9b-16k")
+        self.assertNotIn("private thought", str(client.last_completion))
+        client._request = lambda *args: {
+            "model": "qwen3.5:9b-16k",
+            "choices": [{"message": {"content": "2"}, "finish_reason": "length"}],
+            "usage": {"prompt_tokens": 16383, "completion_tokens": 1},
+        }
+        with self.assertRaisesRegex(RuntimeError, "truncated Qwen prompt"):
+            client.complete([{"role": "user", "content": "long prompt"}])
+
     def test_cli_agent_stays_separate_from_sdk(self):
         with tempfile.TemporaryDirectory() as directory:
             config = Path(directory) / "config.yaml"

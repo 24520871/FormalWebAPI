@@ -14,6 +14,7 @@ from .guidance import TASK_GUIDANCE
 from .llm_client import ChatClient
 from .runner import prepare, write_json
 from .skills import NoSkills, StaticSkills
+from .safety import workspace_path
 from .tasks import digest
 from .tools import WorkspaceTools, clip
 
@@ -31,6 +32,36 @@ def execution_status(result_status: str) -> str:
     return result_status
 
 
+def public_t1_sources(workspace: Path, task: dict) -> str:
+    """Only the exported task's Python handler and OpenAPI, never reference Lean."""
+    sections = []
+    for label in ("source_code", "openapi_spec"):
+        name = task["inputs"][label]
+        source = workspace_path(workspace, name)
+        if not source.is_file() or source.is_symlink():
+            raise ValueError(f"Missing exported T1 input: {label}")
+        content = source.read_text(encoding="utf-8")
+        if len(content) > 10000:
+            raise ValueError(f"Exported T1 input too large for inline context: {label}")
+        sections.append(f"{label} ({name}):\n{content}")
+    return "\n\n".join(sections)
+
+
+def configure_qwen_runtime(client: ChatClient, settings, model: str,
+                           task_type: str, requested_effort: str | None):
+    """Bound this gateway deployment; do not confuse it with upstream Qwen weights."""
+    if model != "qwen3.5-9b":
+        return settings
+    # Observed gateway response model: qwen3.5:9b-16k; 18k-word probe
+    # reported prompt_tokens=16383. Upstream's native 262k is not deployed.
+    client.max_tokens = min(client.max_tokens, 8192)
+    if (task_type == "T1_formalization" and requested_effort is None
+            and settings.endpoint.reasoning_effort is None):
+        client.reasoning_effort = "medium"
+    return replace(settings, endpoint=replace(
+        settings.endpoint, context_window=min(settings.endpoint.context_window, 16384)))
+
+
 def main(args) -> int:
     if (args.max_steps < 1 or args.max_rounds < 1 or args.max_model_retries < 0
             or not 0 <= args.max_transport_retries <= 5):
@@ -41,6 +72,7 @@ def main(args) -> int:
     key = os.environ.get(settings.endpoint.api_key_env)
     if not key:
         raise ValueError(f"Set {settings.endpoint.api_key_env} before running the agent")
+    task_type_hint = json.loads(args.task.read_text(encoding="utf-8"))["task_type"]
     client = ChatClient(settings.endpoint.base_url,
                         "" if args.model == "auto" or (args.model is None and settings.endpoint.model == "auto")
                         else args.model or settings.endpoint.model,
@@ -49,8 +81,11 @@ def main(args) -> int:
                          reasoning_effort=args.reasoning_effort
                          if args.reasoning_effort is not None else settings.endpoint.reasoning_effort)
     model = client.resolve_model()
-    settings = replace(settings, endpoint=replace(settings.endpoint, model=model),
-                       output_dir=args.output_dir or "results/raw_outputs/react")
+    settings = configure_qwen_runtime(client, settings, model, task_type_hint,
+                                      args.reasoning_effort)
+    settings = replace(settings, endpoint=replace(settings.endpoint, model=model,
+                                                 reasoning_effort=client.reasoning_effort),
+                        output_dir=args.output_dir or "results/raw_outputs/react")
     provider = StaticSkills(args.skill) if args.skill_mode == "static" else NoSkills()
     run = prepare(args.task, settings, provider)
     task = json.loads((run.workspace / "task.json").read_text(encoding="utf-8"))
@@ -59,7 +94,7 @@ def main(args) -> int:
         required_outputs.append("Counterexample.json")
     elif task["task_type"] == "T5_api_evolution":
         required_outputs.append("UpdatedOpenAPI.yaml")
-    run.manifest["controller"] = {"name": "react", "version": 6, "max_steps": args.max_steps,
+    run.manifest["controller"] = {"name": "react", "version": 22, "max_steps": args.max_steps,
                                     "max_rounds": args.max_rounds,
                                     "max_model_retries": args.max_model_retries,
                                     "max_transport_retries": args.max_transport_retries,
@@ -67,8 +102,12 @@ def main(args) -> int:
                                    "confirm_all_commands": True,
                                    "temperature": client.temperature, "max_tokens": client.max_tokens,
                                    "reasoning_effort": client.reasoning_effort,
-                                    "observation_limit": 1100 if task["task_type"] == "T1_formalization" else None,
-                                    "context_limit_chars": 6500 if task["task_type"] == "T1_formalization" else None,
+                                     "observation_limit": 1800 if task["task_type"] == "T1_formalization" else None,
+                                     "context_limit_chars": 24000 if task["task_type"] == "T1_formalization" else None,
+                                      "lean_fence_write": task["task_type"] == "T1_formalization",
+                                       "lean_fence_only": task["task_type"] == "T1_formalization",
+                                       "lean_json_compat": task["task_type"] == "T1_formalization",
+                                       "auto_check_candidate": task["task_type"] == "T1_formalization",
                                    "public_finish_check": task["task_type"] == "T1_formalization",
                                    "model": model, "isolation": "none (host shell; not a sandbox)"}
     write_json(run.directory / "manifest.json", run.manifest)
@@ -79,10 +118,27 @@ def main(args) -> int:
         ("\n\nApproved skill instructions:\n" + skills if skills else "") + \
         "\n\nTask-specific output contract:\n" + TASK_GUIDANCE.get(task["task_id"], "") + \
         "\n\nOnly the exported workspace is in scope; preserve all provided input files."
+    if task["task_type"] == "T1_formalization":
+        request += ("\n\nThe complete public Python handler and OpenAPI are below. "
+                    "They are already inspected: do not reread them or task.json. "
+                     "To write or repair Candidate.lean return ONLY one standalone "
+                     "```lean fenced block containing the entire Lean file; "
+                     "prefer this over JSON code actions; JSON write_file/edit_file "
+                     "are accepted only as a compatibility fallback. If your request "
+                     "says every turn must be JSON, this T1 code protocol takes precedence. "
+                     "When repairing, replace the complete file instead of appending "
+                     "another handle or inventing undefined helpers. "
+                     "Write a real, non-placeholder file; the controller will "
+                     "automatically ask permission to compile each successful "
+                     "write/edit and return compiler feedback in the same observation. "
+                     "Do not request another check for unchanged code; repair errors "
+                     "with a complete revised file. Do not install Lean.\n\n"
+                    + public_t1_sources(run.workspace, task))
     tools = WorkspaceTools(run.workspace, confirm=interactive_confirm,
                            protected=set(run.manifest["input_sha256"]),
-                           read_char_limit=850 if task["task_type"] == "T1_formalization" else None,
-                           writable_outputs={"Candidate.lean"} if task["task_type"] == "T1_formalization" else None)
+                            read_char_limit=4000 if task["task_type"] == "T1_formalization" else None,
+                            writable_outputs={"Candidate.lean"} if task["task_type"] == "T1_formalization" else None,
+                            candidate_check=task["task_type"] == "T1_formalization")
     finish_check = None
     if task["task_type"] == "T1_formalization":
         from .public_preflight import check_t1
@@ -104,9 +160,13 @@ def main(args) -> int:
                                max_model_retries=args.max_model_retries,
                                max_transport_retries=args.max_transport_retries,
                                required_outputs=tuple(required_outputs),
-                               observation_limit=1100 if task["task_type"] == "T1_formalization" else None,
+                                observation_limit=1800 if task["task_type"] == "T1_formalization" else None,
                                finish_check=finish_check,
-                               context_limit_chars=6500 if task["task_type"] == "T1_formalization" else None)
+                                context_limit_chars=24000 if task["task_type"] == "T1_formalization" else None,
+                                 allow_lean_response=task["task_type"] == "T1_formalization",
+                                  lean_fence_only=task["task_type"] == "T1_formalization",
+                                  lean_json_compat=task["task_type"] == "T1_formalization",
+                                  auto_check_candidate=task["task_type"] == "T1_formalization")
         except Exception as error:
             result = {"status": "failed", "steps": [],
                       "answer": f"{type(error).__name__}: {error}".replace(key, "[REDACTED]")}
