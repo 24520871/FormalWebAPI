@@ -74,7 +74,9 @@ def check_artifacts() -> dict:
         assert task["path_base"] == str(ROOT.relative_to(WORKSPACE)), path
         assert task["evaluation"]["working_directory"] == ".", path
         check_references(task)
-        assert task["inputs"] and task["ground_truth"] and task["expected_output"]
+        assert task["inputs"] and task["expected_output"]
+        if task["task_type"] != "T1_formalization":
+            assert task["ground_truth"]
     assert len(ids) == len(set(ids)) == 5
     schema = json.loads((ROOT / "data/processed/vampi/schema/schema.json").read_text())
     assert set(schema["entities"]["User"]["fields"]) == {"id", "username", "password", "email", "admin"}
@@ -86,7 +88,7 @@ def check_artifacts() -> dict:
     return {"endpoint_slices": len(manifest["endpoints"]), "tasks": len(tasks), "references": "valid"}
 
 
-def source_replay() -> dict:
+def source_replay(*, email_traces: bool = False) -> dict | list[dict]:
     from flask import Flask
     from flask_sqlalchemy import SQLAlchemy
     import jwt
@@ -233,6 +235,35 @@ def source_replay() -> dict:
                   "register_reuses_deleted_max_id": reuse_id,
                   "populate": lambda: populate([77, 85, 47]), "populate_collision": lambda: populate([7, 7, 8])})
     with app.app_context():
+        if email_traces:
+            # Each observation is made with a freshly seeded database. Tokens
+            # are symbolic public inputs; the Python invocation uses real JWTs.
+            scenarios = [
+                ("subject_not_url", "name2", {"email": "new@mail.com"}, "name1-token"),
+                ("subject_is_url", "name1", {"email": "new@mail.com"}, "name1-token"),
+                ("invalid_email", "name2", {"email": "not-an-email"}, "name1-token"),
+                ("schema_before_auth", "name2", {}, None),
+                ("unauthenticated", "name2", {"email": "new@mail.com"}, None),
+                ("missing_subject", "name2", {"email": "new@mail.com"}, "stale-token"),
+                ("missing_subject_invalid_email", "name2", {"email": "not-an-email"}, "stale-token"),
+                ("wrong_email_type", "name2", {"email": 7}, "name1-token"),
+            ]
+            traces = []
+            for name, username, body, authorization in scenarios:
+                seed()
+                before = snapshot((0, None))["users"]
+                status, response_body = invoke(users.update_email, body, symbol=authorization,
+                                               args=(username,))
+                after = snapshot((status, response_body))
+                traces.append({
+                    "case": name,
+                    "input": {"username": username, "body": body,
+                              "authorization": authorization, "users": before,
+                              "vulnerable": True},
+                    "expected": {"status": status, "body": response_body, "users": after["users"]},
+                })
+            db.session.remove()
+            return traces
         results = {}
         for name, case in cases.items():
             seed()
@@ -244,7 +275,17 @@ def source_replay() -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, help="Write a JSON report to an existing parent directory")
+    parser.add_argument("--email-traces", type=Path,
+                        help="Generate T1 observations from the original Python handler, without Lean replay")
     args = parser.parse_args()
+    if args.email_traces:
+        if not args.email_traces.parent.is_dir():
+            parser.error("Trace parent directory must already exist")
+        args.email_traces.write_text(
+            json.dumps({"schema_version": 1, "source": "original VAmPI Python handler",
+                        "upstream_commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+                        "cases": source_replay(email_traces=True)}, indent=2) + "\n")
+        return
     artifacts = check_artifacts()
     boundary = subprocess.run(
         ["lake", "env", "lean", str(ROOT / "tools/check_property_boundary.lean")],

@@ -32,6 +32,16 @@ FIXTURE_IMPORTS = (
     "formal_ground_truth/VampiFormal/Properties/Invariants.lean",
     "formal_ground_truth/VampiFormal/Properties/Fixtures.lean",
 )
+T1_TRACE = BASE / "verification/traces/T1_email.json"
+T1_DRIVER = """import Candidate
+def checked : String → String := handle
+def main (args : List String) : IO UInt32 := do
+  match args with
+  | [input] =>
+    IO.println (checked input)
+    return 0
+  | _ => return 1
+"""
 
 
 def execute(argv: list[str], cwd: Path, logfile: Path, timeout: float = 60) -> tuple[int, str]:
@@ -100,23 +110,25 @@ def fixture_files(cwd: Path) -> None:
         target.write_bytes((BASE / relative).read_bytes())
 
 
-T1_SAMPLES = """
-import VampiFormal.Properties.Fixtures
-open VampiFormal.Common VampiFormal.Properties
-#check (VampiFormal.V1.handleUpdateEmail : UpdateRequest → State → ApiResponse × State)
-example : (VampiFormal.V1.handleUpdateEmail emailMismatch fixtureState).1.status =
-    some HttpStatus.noContent := by decide
-example : (findUser (VampiFormal.V1.handleUpdateEmail emailMismatch fixtureState).2 "name1").map User.email =
-    some "new@mail.com" := by decide
-example : (findUser (VampiFormal.V1.handleUpdateEmail emailMismatch fixtureState).2 "name2").map User.email =
-    some "mail2@mail.com" := by decide
-example : (VampiFormal.V1.handleUpdateEmail
-    { emailMismatch with body := .object [] } fixtureState).1.status =
-    some HttpStatus.badRequest := by decide
-example : (VampiFormal.V1.handleUpdateEmail
-    { emailMismatch with authorization := none } fixtureState).1.status =
-    some HttpStatus.unauthorized := by decide
-"""
+def check_t1_traces(cwd: Path, timeout: float) -> tuple[bool, str, str]:
+    """Replay fixed observations from Python, never importing reference Lean code."""
+    (cwd / "T1Driver.lean").write_text(T1_DRIVER, encoding="utf-8")
+    oracle = T1_TRACE.read_bytes()
+    traces = json.loads(oracle)
+    for index, case in enumerate(traces["cases"]):
+        request = json.dumps(case["input"], sort_keys=True, separators=(",", ":"))
+        code, output = execute(["lake", "env", "lean", "--run", "T1Driver.lean", request],
+                               cwd, cwd / f"trace-{index}.log", timeout)
+        if code:
+            return False, f"{case['case']}: Lean driver failed: {output[-500:]}", digest(oracle)
+        try:
+            observed = json.loads(output.strip())
+        except json.JSONDecodeError:
+            return False, f"{case['case']}: handler did not return JSON", digest(oracle)
+        if observed != case["expected"]:
+            return False, f"{case['case']}: observed response/state differs from original Python", digest(oracle)
+    return True, f"{len(traces['cases'])} original-Python observations matched", digest(oracle)
+
 
 T4_SAMPLES = """
 import VampiFormal.Properties.Fixtures
@@ -184,49 +196,11 @@ PROOFS = {
                           "VampiFormal.Evolution.retainedEmailIsolation"],
 }
 DECLARATIONS = {
-    "T1_vampi_001": ["VampiFormal.V1.handleUpdateEmail"],
+    "T1_vampi_001": ["handle"],
     "T2_prop_bola_001": ["VampiFormal.Properties.PasswordOwnerOnly",
                          "VampiFormal.Properties.PasswordFrame",
                          "VampiFormal.Properties.CrossAccountDenied"],
 }
-
-TASK_GUIDANCE = {
-    "T1_vampi_001": (
-        "Submit Candidate.lean defining VampiFormal.V1.handleUpdateEmail with type "
-        "Common.UpdateRequest → Common.State → Common.ApiResponse × Common.State. "
-        "Preserve the V1 behavior (the authenticated token subject, not the URL, is updated)."),
-    "T2_prop_bola_001": (
-        "Submit Candidate.lean defining VampiFormal.Properties.PasswordOwnerOnly, "
-        "PasswordFrame, and CrossAccountDenied as handler-parametric Prop-valued "
-        "declarations; do not replace security properties with True."),
-    "T3_proof_bola_001": (
-        "Submit Candidate.lean proving theorem "
-        "VampiFormal.Properties.patchedPasswordOwnerOnly : "
-        "VampiFormal.Properties.PasswordOwnerOnly VampiFormal.V2.handleUpdatePassword."),
-    "T4_patch_bola_001": (
-        "Submit Candidate.lean defining VampiFormal.Patch.handleUpdatePassword "
-        "(Common.UpdateRequest → Common.State → Common.ApiResponse × Common.State), "
-        "and proving VampiFormal.Patch.passwordOwnerOnly : "
-        "Properties.PasswordOwnerOnly Patch.handleUpdatePassword and "
-        "VampiFormal.Patch.crossAccountDenied : "
-        "Properties.CrossAccountDenied Patch.handleUpdatePassword. "
-        'Also write Counterexample.json with {"caller":"name1","target":"name2",'
-        '"password":"stolen","observed_status":204,"observed_target_password":"stolen"} '
-        "for the provided V1 fixture. Preserve authorized password updates."),
-    "T5_evolution_001": (
-        "Submit Candidate.lean importing VampiFormal.Evolution.EmailV1Contract, "
-        "defining VampiFormal.Evolution.NewEmailPathOwnerOnly as a handler-parametric Prop "
-        "and proving the following theorems in that namespace: "
-        "newEmailContractEquivalent (∀ handler, NewEmailPathOwnerOnly handler ↔ "
-        "(∀ req s, (handler req s).1.successful → ∃ token, "
-        "Common.authenticate req.authorization s = .accepted token ∧ "
-        "token.subject = some req.username)); "
-        "patchedEmailPathOwnerOnly : NewEmailPathOwnerOnly V2.handleUpdateEmail; "
-        "retainedEmailIsolation : OriginalEmailIsolation V2.handleUpdateEmail. "
-        "Write UpdatedOpenAPI.yaml preserving the original operation and adding "
-        "HTTP 403 for authenticated URL/subject mismatch."),
-}
-
 
 def check_openapi(original: Path, updated: Path) -> list[str]:
     try:
@@ -307,7 +281,7 @@ def evaluate_run(directory: Path, *, timeout: float = 60) -> dict:
         return report
     report["artifact_sha256"] = {"Candidate.lean": digest(candidate.read_bytes())}
     (checks / "Candidate.lean").write_bytes(candidate.read_bytes())
-    if task_id in {"T1_vampi_001", "T4_patch_bola_001", "T5_evolution_001"}:
+    if task_id in {"T4_patch_bola_001", "T5_evolution_001"}:
         fixture_files(checks)
 
     def gate(name: str, ok: bool, detail: str = "") -> bool:
@@ -318,6 +292,7 @@ def evaluate_run(directory: Path, *, timeout: float = 60) -> dict:
     if not gate("fixed_input_build", code == 0, out[-1000:]):
         report.update(status="infrastructure_error", solved=None)
         return report
+    (checks / ".lake/build/lib").mkdir(parents=True, exist_ok=True)
     code, out = execute(["lake", "env", "lean", "-o", ".lake/build/lib/Candidate.olean",
                          "Candidate.lean"], checks, checks / "candidate-compile.log", timeout)
     if not gate("candidate_compiles", code == 0, out[-2000:]):
@@ -342,9 +317,14 @@ def evaluate_run(directory: Path, *, timeout: float = 60) -> dict:
     if not gate("kernel_dependency_audit", ok, out):
         return report
 
-    source = {"T1_vampi_001": T1_SAMPLES, "T2_prop_bola_001": T2_CHECKS,
+    source = {"T1_vampi_001": "", "T2_prop_bola_001": T2_CHECKS,
               "T3_proof_bola_001": "", "T4_patch_bola_001": T4_SAMPLES,
               "T5_evolution_001": T5_CHECKS}[task_id]
+    if task_id == "T1_vampi_001":
+        ok, detail, sha = check_t1_traces(checks, timeout)
+        report["oracle_sha256"] = sha
+        if not gate("python_behavior_traces", ok, detail):
+            return report
     if source:
         ok, out = check_lean(checks, source, timeout=timeout)
         if not gate("task_contract_and_finite_cases", ok, out):

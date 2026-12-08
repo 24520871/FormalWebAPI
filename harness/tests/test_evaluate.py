@@ -10,6 +10,7 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -35,26 +36,30 @@ class EvaluationTests(unittest.TestCase):
         path = next(TASKS.glob(f"T{prefix}_*/*.json"))
         return prepare(path, self.settings, NoSkills())
 
-    def test_t1_finite_cases_and_wrong_model(self):
+    def test_t1_python_trace_contract_and_wrong_model(self):
         run = self.run_for(1)
-        lines = (BENCH / "formal_ground_truth/VampiFormal/V1_Vulnerable/Users.lean").read_text().splitlines()
-        model = ("import VampiFormal.Common.State\nnamespace VampiFormal.V1\nopen Common\n"
-                 + "\n".join(lines[40:66]) + "\nend VampiFormal.V1\n")
-        (run.workspace / "Candidate.lean").write_text(model)
-        report = evaluate_run(run.directory)
+        self.assertEqual({p.name for p in run.workspace.rglob("*.lean")}, {"lakefile.lean"})
+        self.assertFalse(any("ground_truth" in p for p in run.manifest["input_sha256"]))
+        (run.workspace / "Candidate.lean").write_text(
+            'def handle (_ : String) : String := "{\\"status\\":500,\\"body\\":null,\\"users\\":[]}"\n')
+        failed = evaluate_run(run.directory)
+        self.assertEqual(failed["status"], "rejected")
+        self.assertEqual(failed["checks"][-1]["name"], "python_behavior_traces")
+        self.assertFalse(failed["checks"][-1]["ok"])
+        self.assertIn("oracle_sha256", failed)
+
+    def test_t1_driver_replays_independent_json_fixture(self):
+        run = self.run_for(1)
+        (run.workspace / "Candidate.lean").write_text(
+            'def handle (_ : String) : String := "{\\"status\\":204,\\"users\\":[]}"\n')
+        fixture = Path(self.temp.name) / "fixture.json"
+        fixture.write_text(json.dumps({"cases": [
+            {"case": "smoke", "input": {"username": "test"},
+             "expected": {"status": 204, "users": []}}]}))
+        with patch("harness.evaluate.T1_TRACE", fixture):
+            report = evaluate_run(run.directory)
         self.assertEqual(report["status"], "needs_review", report)
         self.assertIsNone(report["solved"])
-        second = evaluate_run(run.directory)
-        self.assertNotEqual(report["workdir"], second["workdir"])
-
-        bad = self.run_for(1)
-        (bad.workspace / "Candidate.lean").write_text(
-            "import VampiFormal.Common.State\nnamespace VampiFormal.V1\nopen Common\n"
-            "def handleUpdateEmail (_ : UpdateRequest) (s : State) : ApiResponse × State := (serverError, s)\n"
-            "end VampiFormal.V1\n")
-        failed = evaluate_run(bad.directory)
-        self.assertEqual(failed["status"], "rejected")
-        self.assertFalse(failed["checks"][-1]["ok"])
 
     def test_t2_trivial_property_is_not_claimed_solved(self):
         run = self.run_for(2)
