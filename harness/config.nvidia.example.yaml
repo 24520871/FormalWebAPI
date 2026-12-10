@@ -1,0 +1,11 @@
+# Host-only NVIDIA endpoint; supply NVIDIA_API_KEY through the environment.
+endpoint:
+  model: mistralai/mistral-large-4-1t-a52b
+  base_url: https://integrate.api.nvidia.com/v1
+  api_key_env: NVIDIA_API_KEY
+  # Conservative local reservation limit, not a provider context-length claim.
+  context_window: 32768
+budget:
+  wall_seconds: 120.0
+  max_output_tokens: 8192
+output_dir: results/raw_outputs/srcfa

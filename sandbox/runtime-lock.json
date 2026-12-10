@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "template": "sha256:62fad8eb54954345f0ba2b3e5910efb8d520bb736453f4908b7810b471575db9",
+  "lean_toolchain": "leanprover/lean4:v4.15.0",
+  "lean_directory": "/home/agent/.elan/toolchains/leanprover--lean4---v4.15.0"
+}

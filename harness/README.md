@@ -1,5 +1,105 @@
 # DeepSeek Harness — benchmark interface
 
+## SDK ReAct + sandbox cho T1–T5
+
+`verify` chạy DeepSeek Harness SDK/ReAct trên host có mạng. Mỗi attempt tự tạo
+**hai sandbox mới, riêng biệt**, dùng image đã pin trong
+`sandbox/runtime-lock.json`: một cho agent và một cho evaluator. Cả hai bị deny
+outbound TCP/UDP ngay lúc tạo, không mount host, không shared skills và không MCP.
+Host giữ API key và gọi LLM; mọi action và lệnh Lean chạy trong guest.
+
+Controller v3 dùng **native tool calling của SDK**: `list_dir`, `read_file`,
+`write_file`, `edit_file`, `run_command`, `submit`. Runtime plugin nối các tool
+qua Unix socket riêng vào executor sandbox; không mở tool shell/file của host.
+`verify` không parse `final_response` thành JSON `{thought, action, args}` nữa.
+Các run controller v2 bị `invalid_decision` là lỗi giao thức cũ, không trộn với
+run v3 khi so sánh kết quả. Manifest ghi protocol và hash plugin/tool schemas.
+
+```bash
+source .venv/bin/activate
+set -a
+source .env
+set +a
+python -m harness verify --all-tasks --config harness/config.yaml
+```
+
+Chạy một task bằng `--task <task.json>` thay cho `--all-tasks`. Không truyền tên
+sandbox có sẵn: runner quản lý toàn bộ vòng đời và không tái sử dụng môi trường
+của attempt trước. Mỗi task có SDK session, workspace và budget riêng. Provisioning
+được trừ vào deadline; cleanup được thực hiện sau thành công, lỗi, timeout hoặc
+Ctrl-C, trước khi chuyển sang task tiếp theo.
+
+### Theo dõi bằng TUI
+
+`verify` tự mở dashboard khi chạy trong terminal tương tác. Có thể chỉ định:
+
+```bash
+python -m harness verify --all-tasks --config harness/config.yaml --tui on
+```
+
+Dashboard hiển thị task/model, step, thời gian/budget, trạng thái hai sandbox,
+action và arguments, observation/stdout/stderr, từng lệnh evaluator, kết quả chấm
+và token usage nếu SDK báo về. Action hiển thị **trước** khi thực thi. `r` ẩn/hiện
+reasoning, Up/Down/PgUp/PgDn cuộn reasoning, `g` theo phần mới nhất; `q` hoặc
+Ctrl-C yêu cầu dừng qua luồng cleanup hiện có.
+
+Reasoning là block thực sự được API/SDK trả về; model update là phần text công khai
+đi kèm native tool call, không bắt model sinh một trường `thought` riêng. TUI tách
+số lượt model và số tool call vì một response có thể gọi nhiều tool.
+SDK 0.2.2rc2 phát reasoning trong event assistant/message,
+có thể chỉ đến sau khi response hoàn tất, nên đây không phải token stream trực
+tiếp từ HTTP. Khi provider không trả reasoning, màn hình báo rõ thay vì suy diễn.
+
+`--tui off` tắt màn hình live; không có TTY thì auto/on fallback sang progress log
+trên stderr, giữ stdout cho JSON kết quả. Feed đã che known key và lọc terminal
+escape được lưu trong `progress.jsonl`; raw SDK events vẫn ở `events.jsonl`.
+
+Bên trong guest, trusted RPC cấu hình bwrap và cgroup; code của agent chạy dưới
+UID 65534, không capabilities, không tăng quyền và không namespace mạng ra ngoài.
+Input và toolchain được mount read-only, kể cả đối với shell. Chỉ workspace tmpfs
+và `/tmp` được ghi. Mặc định mỗi sandbox có 2 CPU/2048 MiB RAM; mỗi workspace có
+256 MiB, `/tmp` 64 MiB, mỗi file 8 MiB và mỗi lệnh tối đa 128 PID. Cgroup bị kill
+sau mỗi lệnh, gồm cả tiến trình tự tách session. Các giới hạn có thể điều chỉnh
+qua `--cpus`, `--memory-mib`, `--workspace-mib`, `--tmp-mib`, `--pids`.
+
+Agent gọi `submit` sẽ kích hoạt evaluator trên public input sạch trong sandbox
+riêng. Bài bị từ chối nhận diagnostics để sửa trong cùng SDK session. Lỗi hạ tầng
+dừng run. Chỉ T3 có thể nhận `verified` theo các gate hiện có; T1/T2/T4/T5 qua gate
+nhận `needs_review`. Việc bảo vệ OS không thay thế việc kiểm tra độ tin cậy của
+Lean frontend đối với metaprogramming độc hại; đây chưa phải chứng nhận chống
+mọi hình thức gian lận proof.
+
+`--max-steps × --max-rounds` giới hạn tổng model steps và tool calls.
+`--max-continuations` (mặc định 2) cho phép mở thêm SDK turn trong cùng session
+nếu model dừng trước khi submit được chấp nhận. Diagnostics của tool/evaluator
+được trả trực tiếp qua native tool results, không dùng retry parse JSON.
+Sau khi submit được chấp nhận, bridge khóa mọi tool tiếp theo để bài nộp không
+bị thay đổi sau khi chấm. Một final response hoặc code block riêng không được
+tính là bài nộp.
+
+Artifacts ở `results/raw_outputs/verification/run-*/`, gồm
+`independent-evaluation.json`, `evaluation-history.jsonl`, log SDK/ReAct và
+`sandbox-lifecycle.json`. File lifecycle lưu image, giới hạn, ID của hai sandbox
+và kết quả cleanup. `summary.json` là trạng thái thực thi, không tự coi completed
+là solved. Sandbox bị xóa sau khi thu artifacts; dữ liệu trên host được giữ lại.
+Nếu host bị SIGKILL/mất điện, dùng `sandbox-cleanup --run <run-directory>` để dọn
+những sandbox còn được ghi trong lifecycle.
+
+```bash
+# Unit tests, không gọi model:
+python -m unittest harness.tests.test_sandbox_security.SandboxSecurityTests harness.tests.test_verification.VerificationTests -v
+# SDK thật với endpoint giả + Lean/evaluator trong sandbox tự hủy:
+RUN_DSH_INTEGRATION=1 python -m unittest harness.tests.test_native_tools -v
+RUN_DSH_INTEGRATION=1 RUN_SBX_INTEGRATION=1 python -m unittest harness.tests.test_verification.VerificationCLIIntegrationTests harness.tests.test_verification.SandboxEvaluationIntegrationTests -v
+# Kiểm tra read-only, offline, PID/disk và tiến trình nền:
+RUN_SBX_INTEGRATION=1 python -m unittest harness.tests.test_sandbox_security.SandboxAbuseIntegrationTests -v
+```
+
+Xem `sandbox/README.MD` để chuẩn bị image. Các runner `run`/`rq1` và HTTP `agent`
+bên dưới giữ protocol cũ; dùng `verify` cho đường chạy SDK ReAct đã siết isolation.
+
+## Các runner SDK và HTTP trước đây
+
 Interface ban đầu để chạy task Web API → Lean bằng DeepSeek Harness chính thức.
 Runner không phụ thuộc nơi host model: 9router, server tự host và Modal cùng đi
 qua endpoint **OpenAI Chat Completions**. Model phải hỗ trợ tool calling.
@@ -127,6 +227,38 @@ Không cần `export` khi dùng `api_key` trong YAML. Với server không yêu c
 auth, có thể dùng giá trị không bí mật, ví dụ `local-unused`; không bỏ biến này.
 Không tự thêm `/v1` trong runner: `base_url` phải đúng prefix của deployment.
 Không fallback sang model khác hoặc tự đổi endpoint.
+
+Nếu SDK báo `TRANSPORT` do timeout khi thử các địa chỉ IPv4/IPv6, có thể tăng
+thời gian chờ mỗi lần kết nối từ mặc định của Node lên 2 giây trong YAML:
+
+```yaml
+endpoint:
+  # Các trường model/base_url/api_key_env như cấu hình hiện tại.
+  connect_attempt_timeout_ms: 2000
+```
+
+Các lệnh SDK `verify`, `run` và `harness.rq1` truyền giá trị này qua
+`NODE_OPTIONS=--network-family-autoselection-attempt-timeout=2000` cho runtime.
+Các Node options khác được giữ lại. Đây là timeout thử một địa chỉ mạng;
+`budget.wall_seconds` vẫn giới hạn tổng thời gian chạy trajectory.
+
+### Ollama local: Qwen3 4B
+
+Mẫu `harness/config.ollama.example.yaml` dùng model `qwen3:4b-q4_K_M` tại
+`http://localhost:11434/v1`. Harness gọi LLM từ host, nên dùng được Ollama
+trên localhost khi tools chạy trong sandbox.
+
+```bash
+cp harness/config.ollama.example.yaml harness/config.yaml
+.venv/bin/python -m harness chat --config harness/config.yaml --prompt 'Hello'
+.venv/bin/python -m harness verify --all-tasks --config harness/config.yaml
+```
+
+Mẫu đã đặt `api_key: local-unused` để đáp ứng yêu cầu của harness; không cần
+export key cho Ollama local. `api_key_env: OLLAMA_API_KEY` là tên biến môi trường.
+Budget là 600 giây mỗi trajectory và tối đa 8192 output token mỗi request.
+`context_window` chỉ là budget phía harness; cần cấu hình context phục vụ ở
+Ollama riêng. Mẫu không gửi `reasoning_effort`.
 
 ### UIT Hacking: Qwen và output stream dạng văn bản
 

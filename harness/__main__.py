@@ -6,6 +6,7 @@ import importlib.util
 import json
 import os
 import shutil
+import sys
 from collections import Counter
 from dataclasses import replace
 from pathlib import Path
@@ -18,8 +19,12 @@ from .tasks import ROOT
 
 
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] == "srcfa":
+        from srcfa.cli import main as srcfa_main
+        return srcfa_main(sys.argv[2:])
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("srcfa", add_help=False, help="Python-to-Lean SRCFA workflow; use srcfa --help")
     run = commands.add_parser("run", help="Prepare or execute independent agent trajectories")
     run.add_argument("--task", type=Path, required=True)
     run.add_argument("--config", type=Path, default=ROOT / "harness/config.example.yaml")
@@ -48,6 +53,30 @@ def main() -> int:
     agent.add_argument("--max-model-retries", type=int, default=0,
                        help="Extra attempts per step for empty or invalid model responses")
     agent.add_argument("--output-dir", help="Separate artifacts; defaults to results/raw_outputs/react")
+    verify = commands.add_parser("verify", help="SDK ReAct for T1–T5: host LLM, sandbox tools and Lean evaluation")
+    tasks = verify.add_mutually_exclusive_group(required=True)
+    tasks.add_argument("--task", type=Path)
+    tasks.add_argument("--all-tasks", action="store_true", help="Run the five VAmPI seed tasks in independent sessions")
+    verify.add_argument("--config", type=Path, default=ROOT / "harness/config.yaml")
+    verify.add_argument("--runtime-lock", type=Path, default=ROOT / "sandbox/runtime-lock.json",
+                        help="Pinned template/toolchain; two fresh offline sandboxes are created per attempt")
+    verify.add_argument("--cpus", type=int, default=2, help="CPU limit per sandbox")
+    verify.add_argument("--memory-mib", type=int, default=2048, help="RAM limit per sandbox")
+    verify.add_argument("--workspace-mib", type=int, default=256, help="Bounded writable tmpfs per workspace")
+    verify.add_argument("--tmp-mib", type=int, default=64, help="Bounded temporary tmpfs per command")
+    verify.add_argument("--pids", type=int, default=128, help="PID limit per untrusted command")
+    verify.add_argument("--skill-mode", choices=("none", "static"), default="none")
+    verify.add_argument("--skill", type=Path, action="append", default=[])
+    verify.add_argument("--max-steps", type=int, default=40)
+    verify.add_argument("--max-rounds", type=int, default=3)
+    verify.add_argument("--max-continuations", type=int, default=2,
+                        help="Additional SDK turns if the model stops without an accepted submission")
+    verify.add_argument("--check-timeout", type=float, default=60, help="Seconds per tool/evaluator command")
+    verify.add_argument("--output-dir", help="Run artifacts; defaults to results/raw_outputs/verification")
+    verify.add_argument("--tui", choices=("auto", "on", "off"), default="auto",
+                        help="Live dashboard on a TTY; auto/on fall back to progress logs without a terminal")
+    cleanup = commands.add_parser("sandbox-cleanup", help="Remove only disposable sandboxes recorded by an interrupted run")
+    cleanup.add_argument("--run", required=True, type=Path)
     commands.add_parser("doctor", help="Report installed tools; no model calls")
     chat = commands.add_parser("chat", help="Read a streaming LLM response as plain text or one assembled JSON")
     chat.add_argument("--config", type=Path, default=ROOT / "harness/config.yaml")
@@ -79,7 +108,6 @@ def main() -> int:
                        "solved": None} for key, group in sorted(groups.items())]
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0
-<<<<<<< HEAD
         if args.command == "chat":
             from .chat import chat_completion
             settings = load_settings(args.config)
@@ -101,11 +129,18 @@ def main() -> int:
                     raise ValueError("LLM returned no answer content; use --json to inspect reasoning, tool calls and finish_reason")
                 print()
             return 0
-=======
         if args.command == "agent":
             from .react import main as run_react
             return run_react(args)
->>>>>>> origin/feat/sandbox
+        if args.command == "verify":
+            from .verification import main as run_verification
+            return run_verification(args)
+        if args.command == "sandbox-cleanup":
+            from .sandbox_lifecycle import DisposableSandboxes
+            managed = DisposableSandboxes.restore(args.run.resolve(strict=True))
+            errors = managed.close()
+            print(json.dumps({"cleanup_complete": not errors, "errors": errors}, ensure_ascii=False))
+            return 1 if errors else 0
         if args.attempts < 1:
             raise ValueError("--attempts must be positive")
         if args.skill_mode != "static" and args.skill:
@@ -136,7 +171,7 @@ def main() -> int:
             print(json.dumps({"directory": str(prepared.directory), **summary}, ensure_ascii=False, indent=2))
             failed |= summary["status"] not in {"prepared", "completed"}
         return 1 if failed else 0
-    except (OSError, ValueError, TypeError, ImportError) as error:
+    except (OSError, ValueError, TypeError, ImportError, RuntimeError) as error:
         parser.exit(2, f"harness: {error}\n")
 
 

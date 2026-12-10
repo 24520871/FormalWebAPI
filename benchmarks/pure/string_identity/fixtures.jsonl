@@ -1,0 +1,5 @@
+{"schema_version":1,"case_id":"empty","args":[{"type":"String","value":""}]}
+{"schema_version":1,"case_id":"unicode","args":[{"type":"String","value":"Tiếng Việt 😀"}]}
+{"schema_version":1,"case_id":"controls","args":[{"type":"String","value":"\u0000\n\t"}]}
+{"schema_version":1,"case_id":"decomposed","args":[{"type":"String","value":"e\u0301"}]}
+{"schema_version":1,"case_id":"unicode-separators","args":[{"type":"String","value":"\u0085\u2028\u2029"}]}

@@ -7,16 +7,49 @@ one Lake workspace, and a dependency lockfile at the repository root. See
 
 ## Agent harness interface
 
+[SRCFA](docs/srcfa/README.md) adds the incremental Python → Lean formalization
+workflow from [the implementation plan](docs/SRCFA_IMPLEMENTATION_PLAN.md).
+It shares the existing sandbox infrastructure and Lean 4.15.0 pin. Start with
+`make srcfa-test`, `make srcfa-validate` and `make srcfa-ingest`; these require
+no model. `make srcfa-doctor` runs a real compiler probe in disposable offline
+sandboxes. The M0–M4 path includes isolated Python/Lean execution, semantic
+counterexamples, bounded LLM repair, guarded resume and frozen empirical results.
+Install `harness/requirements-srcfa.txt`.
+The default model is NVIDIA `mistralai/mistral-large-4-1t-a52b`, configured in
+`configs/srcfa/nvidia.yaml`; `make srcfa-model-smoke` checks it using the host's
+`NVIDIA_API_KEY`. The earlier OpenRouter preset remains available through
+`SRCFA_CONFIG=configs/srcfa/openrouter.yaml`. Run `make srcfa-run` for translation/repair and
+`make srcfa-integration-test` for real isolated execution tests. Proof checking
+remains a separate later phase.
+
+**SRCFA now defaults to the 14 source-executed VAmPI endpoints**, in vulnerable
+and secure modes. Run `make srcfa-vampi-setup` once to fetch hash-pinned Python
+dependencies, export `NVIDIA_API_KEY`, then run `make srcfa-run`. Select one with
+`make srcfa-run SRCFA_ENDPOINT=book_get_details`. The TUI tracks model/worker
+activity. Per-endpoint and aggregate JSON/CSV scores cover the ten evaluation
+criteria, retaining unknown proof status. See the
+[VAmPI SRCFA guide](docs/srcfa/vampi.md) and
+[evaluation skill](skills/srcfa-lean-evaluation/SKILL.md).
+This path compares original Python handler execution and DB state with generated
+Lean; it does not read a reference Lean solution. The legacy T1–T5 seed workflow
+is separate (`make vampi-seed-run`) and still requires its declared public Lean
+context files, which may be absent from this checkout.
+
 [harness/README.md](harness/README.md) documents the initial DeepSeek Harness SDK
 runner, endpoint configuration for 9router/self-hosted/Modal, task export,
 independent trajectories, deadlines, and execution logs. It is separate from the
 older dataset-generation pipeline. A completed agent trajectory is not yet an
 independently evaluated benchmark solution.
 
-[sandbox/README.md](sandbox/README.md) provides the reproducible Docker + gVisor
-setup, locked toolchain image, offline smoke tests, and isolated command executor
-for exported public benchmark inputs. The agent harness does not yet select this
-executor automatically.
+For SDK-backed ReAct across T1–T5, run `python -m harness verify --all-tasks
+--config harness/config.yaml` on the host. The host calls
+the LLM; file tools, shell commands and Lean evaluation run in two fresh,
+separate offline sandboxes that are destroyed after each attempt.
+See the SDK ReAct section of [harness/README.md](harness/README.md).
+
+[sandbox/README.MD](sandbox/README.MD) documents the pinned sandbox image,
+read-only inputs/toolchain, CPU/memory/PID/disk limits and cleanup lifecycle.
+The `verify` controller manages these sandboxes automatically.
 
 ## Self-verifiable benchmarks
 

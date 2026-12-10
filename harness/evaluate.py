@@ -1,7 +1,7 @@
 """Independent, task-specific VAmPI gates. Never treat compilation as semantic proof.
 
-Run AFTER the agent finishes. Candidate code is untrusted; these subprocesses
-must move into an OS sandbox before scoring adversarial or official experiments.
+Called after submission or by the SDK ReAct finish gate. Pass a sandbox executor
+to keep every Lean command in the guest; the standalone legacy CLI runs locally.
 """
 from __future__ import annotations
 
@@ -13,12 +13,14 @@ import os
 import secrets
 import signal
 import subprocess
+from contextvars import ContextVar
 from pathlib import Path
 
 import yaml
 
 from .runner import write_json
 from .tasks import ROOT, digest, export_inputs, load_task
+from .progress import emit
 
 TASKS = {json.loads(p.read_text())["task_id"]: p
          for p in (ROOT / "benchmarks/vampi/benchmark_tasks").glob("T*/*.json")}
@@ -34,8 +36,18 @@ FIXTURE_IMPORTS = (
 )
 
 
+_command_executor = ContextVar("verification_command_executor", default=None)
+
+
 def execute(argv: list[str], cwd: Path, logfile: Path, timeout: float = 60) -> tuple[int, str]:
     """Run one bounded Lean command and write diagnostics outside candidate input."""
+    executor = _command_executor.get()
+    emit("evaluator_command_start", check=logfile.stem, command=" ".join(argv))
+    if executor is not None:
+        code, output = executor.run(argv, cwd, timeout)
+        logfile.write_text(output, encoding="utf-8")
+        emit("evaluator_command_result", check=logfile.stem, exit_code=code, output=output[-12000:])
+        return code, output
     env = {k: v for k, v in os.environ.items()
            if k in {"PATH", "HOME", "LANG", "LC_ALL", "TERM", "ELAN_HOME"}}
     env["ELAN_TOOLCHAIN"] = (cwd / "lean-toolchain").read_text(encoding="utf-8").strip()
@@ -56,6 +68,7 @@ def execute(argv: list[str], cwd: Path, logfile: Path, timeout: float = 60) -> t
     except OSError as error:
         code, output = 127, str(error)
     logfile.write_text(output, encoding="utf-8")
+    emit("evaluator_command_result", check=logfile.stem, exit_code=code, output=output[-12000:])
     return code, output
 
 
@@ -271,7 +284,16 @@ def check_counterexample(path: Path) -> list[str]:
         return [f"Invalid counterexample JSON: {error}"]
 
 
-def evaluate_run(directory: Path, *, timeout: float = 60) -> dict:
+def evaluate_run(directory: Path, *, timeout: float = 60, executor=None) -> dict:
+    """Choose execution once for every build, compile, audit and fixture check."""
+    token = _command_executor.set(executor)
+    try:
+        return _evaluate_run(directory, timeout=timeout)
+    finally:
+        _command_executor.reset(token)
+
+
+def _evaluate_run(directory: Path, *, timeout: float = 60) -> dict:
     if not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("timeout must be finite and positive")
     directory = directory.resolve(strict=True)

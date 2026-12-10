@@ -1,0 +1,10 @@
+endpoint:
+  model: mistralai/mistral-large-4-1t-a52b
+  base_url: https://integrate.api.nvidia.com/v1
+  api_key_env: NVIDIA_API_KEY
+  # Local cap for source/dependency prompts; not a provider context claim.
+  context_window: 65536
+budget:
+  wall_seconds: 120.0
+  max_output_tokens: 8192
+output_dir: results/raw_outputs/srcfa-vampi

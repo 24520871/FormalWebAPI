@@ -1,0 +1,14 @@
+# VAmPI T1–T5 tasks through the existing SDK/native-tool controller.
+# Harness Settings schema; this is not a scalar SRCFA config.
+# Supply the credential through NVIDIA_API_KEY, never its value here.
+endpoint:
+  model: mistralai/mistral-large-4-1t-a52b
+  base_url: https://integrate.api.nvidia.com/v1
+  api_key_env: NVIDIA_API_KEY
+  context_window: 32768
+  reasoning_effort: high
+budget:
+  # Per-task trajectory deadline, including sandbox preparation.
+  wall_seconds: 1800.0
+  max_output_tokens: 8192
+output_dir: results/raw_outputs/vampi

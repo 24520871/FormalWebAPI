@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -112,6 +113,26 @@ class InterfaceTests(unittest.TestCase):
                            output_dir=self.temp.name)
         with self.assertRaisesRegex(ValueError, "must match"):
             DeepSeekRunner().run(run, changed)
+
+    def test_worker_inherits_connection_timeout_and_existing_node_options(self):
+        for timeout in (None, 2000):
+            for existing in ("", "--max-old-space-size=768"):
+                with self.subTest(timeout=timeout, existing=existing):
+                    endpoint = replace(self.settings.endpoint, connect_attempt_timeout_ms=timeout)
+                    settings = replace(self.settings, endpoint=endpoint)
+                    run = prepare(self.task("T3"), settings, NoSkills())
+                    with patch.dict(os.environ, {"WEBAPI_MODEL_API_KEY": "fake-secret", "NODE_OPTIONS": existing}), \
+                         patch("harness.runner.distribution_version", return_value="0.2.2rc2"), \
+                         patch("harness.runner.subprocess.Popen") as popen:
+                        popen.return_value.returncode = 1
+                        DeepSeekRunner().run(run, settings)
+                        self.assertEqual(os.environ["NODE_OPTIONS"], existing)
+                    child_env = popen.call_args.kwargs["env"]
+                    expected = existing
+                    if timeout is not None:
+                        expected = (existing + " --network-family-autoselection-attempt-timeout=2000").strip()
+                    self.assertEqual(child_env["NODE_OPTIONS"], expected)
+                    self.assertEqual(child_env["WEBAPI_MODEL_API_KEY"], "fake-secret")
 
 
 if __name__ == "__main__":

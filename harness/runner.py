@@ -141,12 +141,23 @@ class DeepSeekRunner:
         process = None
         try:
             with (prepared.directory / "worker.log").open("w", encoding="utf-8") as log:
+                worker_env = os.environ.copy()
+                attempt_timeout = settings.endpoint.connect_attempt_timeout_ms
+                if attempt_timeout is not None:
+                    # The bundled Node runtime inherits this through the worker.
+                    # Preserve other Node options while applying the endpoint's timeout.
+                    option = f"--network-family-autoselection-attempt-timeout={attempt_timeout}"
+                    worker_env["NODE_OPTIONS"] = (worker_env.get("NODE_OPTIONS", "") + " " + option).strip()
                 process = subprocess.Popen(
                     [sys.executable, "-m", "harness.worker", str(prepared.directory)],
                     cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                     start_new_session=(os.name == "posix"),
+                    env=worker_env,
                 )
-                process.wait(timeout=settings.budget.wall_seconds)
+                controller = prepared.manifest.get("controller", {})
+                wall_limit = min(settings.budget.wall_seconds,
+                                 controller.get("execution_wall_seconds", settings.budget.wall_seconds))
+                process.wait(timeout=max(0.01, wall_limit))
             result_file = prepared.directory / "worker-result.json"
             if process.returncode != 0 or not result_file.is_file():
                 summary.update(status="failed", error="SDK worker failed; inspect worker.log")

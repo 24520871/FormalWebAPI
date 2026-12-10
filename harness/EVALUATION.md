@@ -1,5 +1,12 @@
 # Chấm độc lập VAmPI T1–T5
 
+`python -m harness verify` tích hợp các gate bên dưới vào ReAct: mỗi lần agent
+gọi native tool `submit`, controller chạy toàn bộ lệnh Lean qua executor `sbx`, trả diagnostics
+vào cùng SDK session nếu bị từ chối. Agent và evaluator luôn dùng hai sandbox riêng,
+tạo mới cho từng attempt rồi hủy sau khi thu artifacts. Lệnh standalone `python -m harness.evaluate` bên
+dưới vẫn thực thi Lean cục bộ; không dùng lệnh đó trên host cho candidate từ
+agent nếu cần giữ mọi thực thi trong sandbox.
+
 Runner SDK (`run`, `rq1`) và ReAct (`agent`) tạo candidate; **bộ chấm là process
 riêng**, không hỏi model và không dùng câu trả lời của agent làm điểm. Chỉ chấm
 task VAmPI seed của repo, không chấm một API live. Lean được pin theo
@@ -75,10 +82,11 @@ của các ca hữu hạn và lý do chọn nhãn.
 ## Giới hạn bảo mật và giá trị chứng cứ
 
 Mỗi lần chấm export input sạch và so hash input của agent; không dùng reference
-proof trong evaluator. Tuy nhiên **chưa có OS/container sandbox**: candidate
-Lean có thể chạy macro/`#eval`/lệnh phụ trên host trong compile. Không chạy
-candidate không tin cậy trên máy giữ key hoặc proof riêng; tách agent và
-evaluator vào container trước experiment chính thức. T1/T4 kiểm thử hữu hạn,
+proof trong evaluator. Lệnh standalone `harness.evaluate` vẫn compile trên
+host; dùng `harness verify` để chạy agent và evaluator trong hai sandbox sạch,
+offline, có input/toolchain read-only và giới hạn tài nguyên. Candidate Lean
+có thể chạy macro/`#eval`: cô lập OS bảo vệ host nhưng không chứng nhận frontend
+và receipt protocol chống mọi metaprogramming gian lận. T1/T4 kiểm thử hữu hạn,
 không chứng minh tương đương mọi execution. T2 bắt buộc review điều khoản
 OpenAPI/test chức năng, không lấy compile hoặc similarity giả làm điểm.
 

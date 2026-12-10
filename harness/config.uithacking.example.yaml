@@ -2,7 +2,7 @@
 endpoint:
   model: qwen3.5-9b
   base_url: https://llm.uithacking.club/v1
-  api_key_env: UITHACKING_API_KEY
+  api_key_env: lp-jNpQmYGx8sauDG_uUGK1W_gQopGcHvM4VB2Ec6Ap4QU
   context_window: 32768  # Harness budget; not a claim about the server's maximum.
   reasoning_effort: medium
 

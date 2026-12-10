@@ -77,3 +77,12 @@ class ConfigTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.load()
             self.assertNotIn("not-an-env-name", os.environ)
+
+    def test_connection_attempt_timeout_is_loaded_and_validated(self):
+        self.data["endpoint"]["connect_attempt_timeout_ms"] = 2000
+        self.assertEqual(self.load().endpoint.connect_attempt_timeout_ms, 2000)
+        for value in (0, -1, 9, True, 2.5, "2000", 2147483648):
+            with self.subTest(value=value):
+                self.data["endpoint"]["connect_attempt_timeout_ms"] = value
+                with self.assertRaisesRegex(ValueError, "connect_attempt_timeout_ms"):
+                    self.load()

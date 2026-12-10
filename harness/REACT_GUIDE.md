@@ -1,5 +1,11 @@
 # Hướng dẫn chạy ReAct Agent
 
+**Luồng SDK + sandbox mới:** dùng `python -m harness verify --all-tasks
+--config harness/config.yaml` trên host. SDK gọi LLM từ
+host; action và evaluator chạy trong hai sandbox sạch riêng biệt, không có outbound.
+Xem đầu `README.md`. Phần bên dưới mô tả runner HTTP `agent` cũ, vẫn chạy tool
+trên host và xác nhận lệnh tương tác.
+
 Runner ReAct mới điều phối từng lượt **Think → Action → Observation** qua API
 OpenAI-compatible. Nó là bản **thử nghiệm độc lập**: `python -m harness run`
 và `python -m harness.rq1` vẫn dùng DeepSeek SDK như trước. Kết thúc một lượt

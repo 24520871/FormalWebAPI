@@ -1,0 +1,27 @@
+schema_version: 1
+output_dir: results/raw_outputs/srcfa
+runtime_lock: sandbox/runtime-lock.json
+endpoint_config: harness/config.openrouter.example.yaml
+# The supplied free model ID is a provider alias, not immutable weight provenance.
+model_revision: null
+allow_unpinned_model: true
+model_options:
+  provider: openrouter
+  reasoning_enabled: true
+  temperature: 0.2
+seed: 11
+target_assurance: empirical
+loop:
+  max_repair_rounds: 5
+  max_model_calls: 6
+  max_total_input_tokens: 98304
+  max_total_output_tokens: 24576
+  max_no_progress_rounds: 2
+  wall_timeout_s: 1800.0
+verifier:
+  build_timeout_s: 120.0
+  case_timeout_s: 5.0
+  fixed_dev_cases: 32
+  adaptive_case_budget: 32
+  max_counterexamples_per_feedback: 8
+  shrink_executions: 16

@@ -1,0 +1,13 @@
+# Local Ollama, called from the host by the harness.
+endpoint:
+  model: qwen3:4b-q4_K_M
+  base_url: http://localhost:11434/v1
+  api_key_env: OLLAMA_API_KEY
+  api_key: local-unused  # Placeholder required by the harness; not a secret.
+  context_window: 32768  # Harness budget; configure the serving context in Ollama separately.
+
+budget:
+  wall_seconds: 600
+  max_output_tokens: 8192
+
+output_dir: results/raw_outputs/harness

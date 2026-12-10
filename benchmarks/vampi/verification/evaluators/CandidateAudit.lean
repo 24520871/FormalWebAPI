@@ -102,10 +102,15 @@ def audit (fileName : String) (targets : List Name)
     throw (IO.userError "Candidate failed Lean elaboration/kernel checking")
   let env := state.commandState.env
   let mut declarations := 0
+  let mut declarationNames : Array Name := #[]
+  let mut unsafeDeclarations : Array Name := #[]
   let mut proofs : Array Name := #[]
   for (name, info) in env.constants.toList do
     unless initialEnv.contains name do
       declarations := declarations + 1
+      declarationNames := declarationNames.push name
+      if info.isUnsafe then
+        unsafeDeclarations := unsafeDeclarations.push name
       match info with
       | .axiomInfo _ => throw (IO.userError s!"Candidate introduced an axiom: {name}")
       | .thmInfo _ => proofs := proofs.push name
@@ -142,6 +147,8 @@ def audit (fileName : String) (targets : List Name)
       throw (IO.userError s!"Theorem type does not match the fixed task contract: {target}")
   return Json.mkObj [
     ("result", toJson "PASS"), ("declarations", toJson declarations),
+    ("declaration_names", toJson (declarationNames.map Name.toString)),
+    ("unsafe_declarations", toJson (unsafeDeclarations.map Name.toString)),
     ("proofs", toJson (proofs.map Name.toString)),
     ("allowed_axioms", toJson (allowedAxioms.map Name.toString)),
     ("contracts_checked", toJson (contracts.map fun (target, _, _) => target.toString))]

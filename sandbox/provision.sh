@@ -11,6 +11,8 @@ sudo apt-get install -y \
     git \
     curl \
     build-essential \
+    bubblewrap \
+    sudo \
     ca-certificates
 
 echo "[2/4] Installing Elan..."
@@ -32,9 +34,9 @@ TOOLCHAIN="$(tr -d '\r\n' < /tmp/lean-toolchain)"
 elan toolchain install "$TOOLCHAIN"
 elan default "$TOOLCHAIN"
 
-echo "[4/4] Creating Python environment..."
-
-python3 -m venv "$HOME/formalwebapi-venv"
+echo "[4/4] Checking isolation prerequisites..."
+bwrap --version
+test -f /sys/fs/cgroup/cgroup.controllers
 
 echo "========== Verification =========="
 

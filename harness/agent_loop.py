@@ -8,6 +8,7 @@ from typing import Callable
 
 from .llm_client import EmptyContentError
 from .tools import WorkspaceTools, clip
+from .progress import emit
 
 ACTIONS = {"list_dir", "read_file", "write_file", "edit_file",
            "run_command", "ask_user", "finish"}
@@ -39,7 +40,8 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                log: Callable[[dict], None] | None = None,
                wall_seconds: float | None = None, max_rounds: int = 1,
                max_model_retries: int = 0,
-               required_outputs: tuple[str, ...] = ()) -> dict:
+               required_outputs: tuple[str, ...] = (),
+               finish_check: Callable[[], dict] | None = None) -> dict:
     if max_steps < 1 or max_rounds < 1 or max_model_retries < 0:
         raise ValueError("max_steps and max_rounds must be positive; retries cannot be negative")
     total_steps = max_steps * max_rounds
@@ -62,8 +64,10 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                     return {"status": "timed_out", "steps": history, "answer": "Trajectory deadline exceeded."}
                 client.timeout = min(client.timeout, remaining)
             try:
+                emit("llm_request", step=step, total_steps=total_steps, retry=repair)
                 raw = client.complete(messages)
             except EmptyContentError as error:
+                emit("retry", error=str(error), step=step)
                 messages.append({"role": "user", "content":
                                  f"{error}. Respond with one short JSON action, "
                                  "with no markdown or reasoning outside the JSON."})
@@ -71,6 +75,7 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                     return {"status": "empty_response", "steps": history, "answer": str(error)}
                 continue
             except RuntimeError as error:
+                emit("error", error=str(error), step=step)
                 # Authentication, context overflow and transport errors need
                 # intervention; repeating the same request can loop forever.
                 return {"status": "failed", "steps": history, "answer": str(error)}
@@ -78,6 +83,7 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                 item = decision(raw)
                 break
             except (ValueError, json.JSONDecodeError, TypeError) as error:
+                emit("retry", error="Invalid decision JSON/schema: " + str(error), step=step)
                 messages.extend([
                     {"role": "assistant", "content": clip(raw, 2000)},
                     {"role": "user", "content": "Invalid decision JSON/schema: "
@@ -87,9 +93,12 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                     return {"status": "invalid_decision", "steps": history,
                             "answer": f"Model did not return valid JSON after {repair} repairs."}
         action, args = item["action"], item["args"]
+        emit("action_start", step=step, action=action, args=args, thought=item["thought"])
         messages.append({"role": "assistant", "content": json.dumps(item, ensure_ascii=False)})
         if action == "finish":
             answer = args.get("answer")
+            if hasattr(tools, "sync"):
+                tools.sync()
             missing = [name for name in required_outputs
                        if not (tools.root / name).is_file()
                        or (tools.root / name).is_symlink()
@@ -102,7 +111,25 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
             elif edited and not checked:
                 observation = {"ok": False, "error": "Run a successful check after the last edit before finishing"}
             else:
+                evaluation = finish_check() if finish_check else None
+                if evaluation and evaluation["status"] not in {"verified", "needs_review"}:
+                    observation = {"ok": False, "evaluation": evaluation,
+                                   "error": "Evaluator rejected the submission. Inspect its diagnostics and repair the outputs."}
+                    emit("action_result", step=step, action=action, observation=observation)
+                    if evaluation["status"] == "infrastructure_error":
+                        return {"status": "infrastructure_error", "steps": history,
+                                "answer": "Sandbox evaluator infrastructure failed.", "evaluation": evaluation}
+                    messages.append({"role": "user", "content": "[Evaluator observation] " + clip(
+                        json.dumps(observation, ensure_ascii=False), 12000)})
+                    history.append({"step": step, "action": action, "ok": False})
+                    if log:
+                        log({"step": step, "thought": clip(item["thought"], 200),
+                             "action": action, "observation": observation})
+                    continue
                 result = {"status": "completed", "steps": history, "answer": answer}
+                if evaluation is not None:
+                    result["evaluation"] = evaluation
+                emit("action_result", step=step, action=action, observation={"ok": True})
                 if log:
                     log({"step": step, "thought": clip(item["thought"], 200),
                          "action": action, "observation": {"ok": True}})
@@ -116,6 +143,7 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
             if action == "run_command" and observation.get("ok"):
                 checked = True
         observation = json.loads(json.dumps(observation, ensure_ascii=False))
+        emit("action_result", step=step, action=action, observation=observation)
         note = f"[Observation | step {step}/{total_steps} | action={action}] " + clip(
             json.dumps(observation, ensure_ascii=False))
         messages.append({"role": "user", "content": note})

@@ -1,0 +1,11 @@
+# Host-only OpenRouter endpoint. Supply the key via OPENROUTER_API_KEY.
+# SRCFA adds reasoning.enabled and disables provider fallbacks in its adapter.
+endpoint:
+  model: nvidia/nemotron-3-ultra-550b-a55b:free
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  context_window: 32768
+budget:
+  wall_seconds: 120.0
+  max_output_tokens: 4096
+output_dir: results/raw_outputs/srcfa

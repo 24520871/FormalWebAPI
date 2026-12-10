@@ -1,0 +1,22 @@
+schema_version: 1
+id: pure.threshold.v1
+source:
+  language: python
+  entrypoint: at_least_zero
+  files: [source.py]
+interface:
+  lean_name: atLeastZero
+  input_types: [Int]
+  output_type: Bool
+  domain:
+    kind: typed_unbounded
+    arguments: [python_exact_int]
+  semantics: pure_total_function
+  codec: typed_json_v1
+validation:
+  required_observables: [return_value]
+  require_all_declared_obligations: true
+  mandatory_branch_coverage: 1.0
+  target_assurance: empirical
+  max_input_bytes: 16384
+  max_output_bytes: 16384

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "directory": ".tools/vampi-wheels",
+  "python": "3.13",
+  "packages": [
+    {
+      "filename": "Flask-2.2.2-py3-none-any.whl",
+      "name": "Flask",
+      "version": "2.2.2",
+      "sha256": "b9c46cc36662a7949f34b52d8ec7bb59c0d74ba08ba6cb9ce9adc1d8676d9526"
+    },
+    {
+      "filename": "Flask_SQLAlchemy-3.0.3-py3-none-any.whl",
+      "name": "Flask-SQLAlchemy",
+      "version": "3.0.3",
+      "sha256": "add5750b2f9cd10512995261ee2aa23fab85bd5626061aa3c564b33bb4aa780a"
+    },
+    {
+      "filename": "PyJWT-2.6.0-py3-none-any.whl",
+      "name": "PyJWT",
+      "version": "2.6.0",
+      "sha256": "d83c3d892a77bbb74d3e1a2cfa90afaadb60945205d1095d9221f04466f64c14"
+    },
+    {
+      "filename": "SQLAlchemy-2.0.36-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "name": "SQLAlchemy",
+      "version": "2.0.36",
+      "sha256": "9e46ed38affdfc95d2c958de328d037d87801cfcbea6d421000859e9789e61c2"
+    },
+    {
+      "filename": "Werkzeug-2.2.3-py3-none-any.whl",
+      "name": "Werkzeug",
+      "version": "2.2.3",
+      "sha256": "56433961bc1f12533306c624f3be5e744389ac61d722175d543e1751285da612"
+    },
+    {
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "name": "attrs",
+      "version": "26.1.0",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+    },
+    {
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "name": "click",
+      "version": "8.5.1",
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "filename": "greenlet-3.2.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "name": "greenlet",
+      "version": "3.2.5",
+      "sha256": "752c896a8c976548faafe8a306d446c6a4c68d4fd24699b84d4393bd9ac69a8e"
+    },
+    {
+      "filename": "itsdangerous-2.2.0-py3-none-any.whl",
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef"
+    },
+    {
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    {
+      "filename": "jsonschema-4.17.3-py3-none-any.whl",
+      "name": "jsonschema",
+      "version": "4.17.3",
+      "sha256": "a870ad254da1a8ca84b6a2905cac29d265f805acc57af304784962a2aa6508f6"
+    },
+    {
+      "filename": "markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "name": "MarkupSafe",
+      "version": "3.0.3",
+      "sha256": "ccfcd093f13f0f0b7fdd0f198b90053bf7b2f02a3927a30e63f3ccc9df56b676"
+    },
+    {
+      "filename": "pyrsistent-0.20.0-py3-none-any.whl",
+      "name": "pyrsistent",
+      "version": "0.20.0",
+      "sha256": "c55acc4733aad6560a7f5f818466631f07efc001fd023f34a6c203f8b6df0f0b"
+    },
+    {
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    }
+  ],
+  "compatibility_note": "Python 3.13.5 sandbox: SQLAlchemy 2.0.36 replaces incompatible upstream 2.0.2; MarkupSafe 3.0.3 replaces 2.1.2. Other direct upstream pins retained. Exact transitive versions and wheel hashes recorded. Wheels loaded read-only; optional native speedups fall back to pure Python."
+}

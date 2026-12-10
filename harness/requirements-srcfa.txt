@@ -1,0 +1,3 @@
+# Optional SRCFA host contracts; guest runtime remains the existing pinned image.
+-r requirements.txt
+pydantic==2.14.4

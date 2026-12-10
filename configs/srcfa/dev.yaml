@@ -1,0 +1,23 @@
+schema_version: 1
+output_dir: results/raw_outputs/srcfa
+runtime_lock: sandbox/runtime-lock.json
+# Keep the provider disabled until an explicit endpoint and model revision exist.
+# endpoint_config points at the existing harness endpoint/budget YAML, host only.
+endpoint_config: null
+model_revision: null
+seed: 11
+target_assurance: empirical
+loop:
+  max_repair_rounds: 5
+  max_model_calls: 6
+  max_total_input_tokens: 98304
+  max_total_output_tokens: 24576
+  max_no_progress_rounds: 2
+  wall_timeout_s: 1800.0
+verifier:
+  build_timeout_s: 120.0
+  case_timeout_s: 5.0
+  fixed_dev_cases: 32
+  adaptive_case_budget: 32
+  max_counterexamples_per_feedback: 8
+  shrink_executions: 16

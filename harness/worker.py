@@ -16,6 +16,9 @@ def main(directory: Path) -> int:
     from deepseek_harness import DeepSeekHarness
 
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("controller", {}).get("name") == "react-sdk-native":
+        from .verification import run_worker
+        return run_worker(directory)
     if "rq1" in manifest:
         from .rq1 import run_worker
         return run_worker(directory)
