@@ -88,11 +88,14 @@ class ChatClient:
         self.model = ids[0]
         return self.model
 
-    def complete(self, messages: list[dict]) -> str:
+    def complete(self, messages: list[dict], *, json_mode: bool = True) -> str:
         response = self._request("POST", "/chat/completions", {
             "model": self.resolve_model(), "messages": messages, "temperature": self.temperature,
             "max_tokens": self.max_tokens, "stream": False,
+            **({"response_format": {"type": "json_object"}} if json_mode else {}),
         })
+        self.last_meta = {"finish_reason": (response.get("choices") or [{}])[0].get("finish_reason"),
+                          "usage": response.get("usage")}
         try:
             choice = response["choices"][0]
             content = choice["message"]["content"]

@@ -10,14 +10,14 @@ from .llm_client import EmptyContentError
 from .tools import WorkspaceTools, clip
 
 ACTIONS = {"list_dir", "read_file", "write_file", "edit_file",
-           "run_command", "ask_user", "finish"}
+           "run_command", "check", "ask_user", "finish"}
 SYSTEM_PROMPT = """You are a Web API → Lean agent. Respond with EXACTLY one JSON object per turn:
-{"thought":"Brief rationale based on observed facts","action":"list_dir | read_file | write_file | edit_file | run_command | ask_user | finish","args":{}}
+{"thought":"Brief rationale based on observed facts","action":"list_dir | read_file | write_file | edit_file | run_command | check | ask_user | finish","args":{}}
 No markdown and no text outside JSON. Do not invent paths, functions, or command results: inspect with list_dir/read_file first.
 Keep the task's public inputs unchanged. Do not use sorry, admit, new axioms, or reference proofs.
-After writing or editing code, run an appropriate syntax/test command successfully before finish.
+After writing or editing Candidate.lean, call check {} and fix every error before finish.
 Tools: list_dir {path}, read_file {path,start_line,end_line}, write_file {path,content},
-edit_file {path,old_text,new_text}, run_command {command}, ask_user {question}, finish {answer}.
+edit_file {path,old_text,new_text}, check {} (builds the inputs and compiles Candidate.lean; needs no approval), run_command {command}, ask_user {question}, finish {answer}.
 Write answers and questions in the user's language. If an action fails, inspect the observation and recover.
 Do not claim proof success merely because an agent run ended; independent evaluation determines correctness."""
 
@@ -85,7 +85,7 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                 ])
                 if repair == 2 + max_model_retries:
                     return {"status": "invalid_decision", "steps": history,
-                            "answer": f"Model did not return valid JSON after {repair} repairs."}
+                            "answer": f"Model did not return valid JSON after {repair} repairs. Last error: {str(error)[:300]}. Meta: {getattr(client, 'last_meta', None)}. Last raw output ({len(raw)} chars): {clip(raw, 1500)}"}
         action, args = item["action"], item["args"]
         messages.append({"role": "assistant", "content": json.dumps(item, ensure_ascii=False)})
         if action == "finish":
@@ -108,12 +108,12 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                          "action": action, "observation": {"ok": True}})
                 return result
         else:
-            if action == "run_command" and deadline is not None:
+            if action in {"run_command", "check"} and deadline is not None:
                 tools.command_timeout = min(tools.command_timeout, max(0.01, deadline - time.monotonic()))
             observation = tools.execute(action, args)
             if observation.get("ok") and action in {"write_file", "edit_file"}:
                 edited, checked = True, False
-            if action == "run_command" and observation.get("ok"):
+            if action in {"run_command", "check"} and observation.get("ok"):
                 checked = True
         observation = json.loads(json.dumps(observation, ensure_ascii=False))
         note = f"[Observation | step {step}/{total_steps} | action={action}] " + clip(

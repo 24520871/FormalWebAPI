@@ -32,7 +32,7 @@ class EvaluationTests(unittest.TestCase):
                                  output_dir=self.temp.name)
 
     def run_for(self, prefix):
-        path = next(TASKS.glob(f"T{prefix}_*/*.json"))
+        path = next(TASKS.glob(f"T{prefix}_*/*_001.json"))
         return prepare(path, self.settings, NoSkills())
 
     def test_t1_finite_cases_and_wrong_model(self):

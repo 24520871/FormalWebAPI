@@ -20,7 +20,7 @@ import yaml
 from .runner import write_json
 from .tasks import ROOT, digest, export_inputs, load_task
 
-TASKS = {json.loads(p.read_text())["task_id"]: p
+TASKS = {json.loads(p.read_text(encoding="utf-8"))["task_id"]: p
          for p in (ROOT / "benchmarks/vampi/benchmark_tasks").glob("T*/*.json")}
 AUDITOR = ROOT / "benchmarks/vampi/verification/evaluators/CandidateAudit.lean"
 BASE = ROOT / "benchmarks/vampi"
@@ -271,6 +271,19 @@ def check_counterexample(path: Path) -> list[str]:
         return [f"Invalid counterexample JSON: {error}"]
 
 
+# Generated one-handler translation tasks (T1_translate_<endpoint>): same gates as T1 minus the
+# endpoint-specific fixtures. They compile, expose the declared handler and pass the axiom audit; a
+# reviewer (or the Lean equivalence check) decides semantic faithfulness.
+for _id, _path in TASKS.items():
+    if _id.startswith("T1_translate_"):
+        _out = json.loads(_path.read_text(encoding="utf-8"))["expected_output"]
+        DECLARATIONS[_id] = _out["declarations"]
+        TASK_GUIDANCE[_id] = (
+            f"Submit Candidate.lean defining {_out['declarations'][0]} with type {_out['signature']}. "
+            "Translate the Python handler faithfully, including bugs; do not add theorems or properties. "
+            "Use the provided Common types and helpers instead of inventing new ones.")
+
+
 def evaluate_run(directory: Path, *, timeout: float = 60) -> dict:
     if not math.isfinite(timeout) or timeout <= 0:
         raise ValueError("timeout must be finite and positive")
@@ -344,7 +357,7 @@ def evaluate_run(directory: Path, *, timeout: float = 60) -> dict:
 
     source = {"T1_vampi_001": T1_SAMPLES, "T2_prop_bola_001": T2_CHECKS,
               "T3_proof_bola_001": "", "T4_patch_bola_001": T4_SAMPLES,
-              "T5_evolution_001": T5_CHECKS}[task_id]
+              "T5_evolution_001": T5_CHECKS}.get(task_id, "")
     if source:
         ok, out = check_lean(checks, source, timeout=timeout)
         if not gate("task_contract_and_finite_cases", ok, out):

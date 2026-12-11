@@ -36,7 +36,7 @@ def main(args) -> int:
     client = ChatClient(settings.endpoint.base_url,
                         "" if args.model == "auto" or (args.model is None and settings.endpoint.model == "auto")
                         else args.model or settings.endpoint.model,
-                        key, max_tokens=8192, timeout=settings.budget.wall_seconds)
+                        key, max_tokens=settings.budget.max_output_tokens, timeout=settings.budget.wall_seconds)
     model = client.resolve_model()
     settings = replace(settings, endpoint=replace(settings.endpoint, model=model),
                        output_dir=args.output_dir or "results/raw_outputs/react")

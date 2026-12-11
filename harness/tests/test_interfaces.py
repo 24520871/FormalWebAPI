@@ -26,7 +26,7 @@ class InterfaceTests(unittest.TestCase):
                                  output_dir=self.temp.name)
 
     def task(self, prefix):
-        return next(TASKS.glob(f"{prefix}*/*.json"))
+        return next(TASKS.glob(f"{prefix}*/*_001.json"))
 
     def test_all_seed_tasks_export_without_solutions(self):
         for task in TASKS.glob("*/*.json"):
