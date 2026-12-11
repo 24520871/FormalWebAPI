@@ -1,9 +1,0 @@
-# Source controller replay: upstream pins, plus compatible Werkzeug for Flask 2.2.
-flask==2.2.2
-werkzeug==2.2.3
-flask-sqlalchemy==3.0.3
-sqlalchemy==2.0.2
-jsonschema==4.17.3
-PyJWT==2.6.0
-markupsafe==2.1.2
-pyyaml==6.0.3
