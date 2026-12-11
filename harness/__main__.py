@@ -79,7 +79,6 @@ def main() -> int:
                        "solved": None} for key, group in sorted(groups.items())]
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0
-<<<<<<< HEAD
         if args.command == "chat":
             from .chat import chat_completion
             settings = load_settings(args.config)
@@ -101,11 +100,9 @@ def main() -> int:
                     raise ValueError("LLM returned no answer content; use --json to inspect reasoning, tool calls and finish_reason")
                 print()
             return 0
-=======
         if args.command == "agent":
             from .react import main as run_react
             return run_react(args)
->>>>>>> origin/feat/sandbox
         if args.attempts < 1:
             raise ValueError("--attempts must be positive")
         if args.skill_mode != "static" and args.skill:

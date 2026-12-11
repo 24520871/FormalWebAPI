@@ -34,6 +34,27 @@ class WorkspaceTools:
             raise ValueError("provided task input is read-only")
         return target
 
+    def _check(self) -> dict:
+        """Fixed, non-interactive check: build the exported inputs, then compile Candidate.lean.
+
+        Unlike run_command this runs exactly two fixed argv lists (no shell, no model-supplied text), so it
+        needs no confirmation. Credentials are removed from the environment."""
+        if not (self.root / "Candidate.lean").is_file():
+            return {"ok": False, "error": "Candidate.lean does not exist yet; write it first"}
+        env = {key: value for key, value in os.environ.items()
+               if not any(word in key.upper() for word in ("KEY", "TOKEN", "SECRET", "PASSWORD"))}
+        output = ""
+        for argv in (["lake", "build"], ["lake", "env", "lean", "Candidate.lean"]):
+            try:
+                done = subprocess.run(argv, cwd=self.root, env=env, capture_output=True, text=True,
+                                      encoding="utf-8", errors="replace", timeout=max(self.command_timeout, 600))
+            except (OSError, subprocess.TimeoutExpired) as error:
+                return {"ok": False, "exit_code": None, "output": clip(f"{' '.join(argv)}: {error}")}
+            output = (done.stdout + done.stderr).strip()
+            if done.returncode != 0:
+                return {"ok": False, "exit_code": done.returncode, "output": clip(f"$ {' '.join(argv)}\n{output}")}
+        return {"ok": True, "exit_code": 0, "output": clip(output) or "Candidate.lean compiles"}
+
     def execute(self, action: str, args: dict) -> dict:
         if not isinstance(args, dict):
             return {"ok": False, "error": "args must be a JSON object"}
@@ -99,6 +120,8 @@ class WorkspaceTools:
                             "stderr": clip(stderr + "\nCommand timed out")}
                 return {"ok": process.returncode == 0, "exit_code": process.returncode,
                         "stdout": clip(stdout), "stderr": clip(stderr)}
+            if action == "check":
+                return self._check()
             if action == "ask_user":
                 question = args["question"]
                 if not isinstance(question, str) or not question.strip():
