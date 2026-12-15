@@ -1,7 +1,8 @@
 """Differential test: the same request on the real VAmPI app and on each translated Impl.lean.
 
-Inputs come from JSONL files in the shared format (inputs.py): by default the hand-written baseline and
-the Hypothesis fuzz cases. A case passes when HTTP status, body and the database afterwards are equal in
+Inputs come from JSONL files in the shared format (inputs.py): by default the frozen set (inputs/frozen,
+hash-checked against its MANIFEST.json). Each case's endpoint, Python view and Lean entry point come from
+routes.py (manifest.json + T1 tasks), never from a table here. A case passes when HTTP status, body and the database afterwards are equal in
 both variants. Variants change only what cannot affect the real app for that request (parity of the clock;
 whether a commit would succeed, for requests that write nothing), so a translation depending on them fails.
 """
@@ -17,6 +18,7 @@ from pathlib import Path
 import inputs
 import lean_side
 from oracle import App, decode_issued_token, observe
+from routes import endpoints, resolve
 
 ROOT = Path(__file__).resolve().parents[4]
 
@@ -33,7 +35,7 @@ def normalise_reference(case: dict, reference: dict) -> dict:
     out = {"status": status}
     if status != 500 and reference["text"]:
         text = reference["text"]
-        out["body"] = parsed(decode_issued_token(text) if case["endpoint"] == "auth_login" else text)
+        out["body"] = parsed(decode_issued_token(text) if case["function"] == "login_user" else text)
     return {"response": out, "state": reference["state"]}
 
 
@@ -85,18 +87,26 @@ def pattern(diff) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", type=Path, action="append",
-                        help="JSONL input file; repeatable (default: inputs/handwritten.jsonl and inputs/fuzz.jsonl)")
+                        help="JSONL input file; repeatable (default: every *.jsonl in inputs/frozen)")
     parser.add_argument("--impl-dir", type=Path, default=ROOT / "results/raw_outputs/vampi_translate",
                         help="directory holding <endpoint>/Impl.lean")
     parser.add_argument("--only", help="comma-separated endpoints")
     parser.add_argument("--out", type=Path, default=ROOT / "results/raw_outputs/vampi_diff/report.json")
     args = parser.parse_args()
 
-    files = args.inputs or [f for f in inputs.DEFAULT_FILES if f.is_file()]
-    cases = [c for c in inputs.load(files) if c.get("api", "vampi") == "vampi"]
+    files = args.inputs or sorted(inputs.FROZEN.glob("*.jsonl"))
+    if not files:
+        raise SystemExit(f"no frozen inputs in {inputs.FROZEN}; pass --inputs (e.g. inputs/dev/*.jsonl)")
+    hashes = {str(f): inputs.check_frozen(f) for f in files}
+    cases = []
+    for case in inputs.load(files):
+        route = resolve(case)                       # raises on an unknown route or mismatched params
+        cases.append({**case, "endpoint": route["endpoint"], "function": route["function"]})
     app = App()
-    wanted = args.only.split(",") if args.only else list(dict.fromkeys(c["endpoint"] for c in cases))
-    report, clean = {"inputs": [str(f) for f in files]}, True
+    wanted = args.only.split(",") if args.only else [e for e in endpoints() if any(c["endpoint"] == e for c in cases)]
+    report, clean = {"inputs": {f: (h or "not frozen") for f, h in hashes.items()}}, True
+    for name, digest in report["inputs"].items():
+        print(f"input {name}: {'sha256 ' + digest if digest != 'not frozen' else 'NOT FROZEN (dev use only)'}")
     with tempfile.TemporaryDirectory(prefix="vampi-diff-lean-") as workdir:
         for endpoint in wanted:
             entry = report[endpoint] = {"passed": 0, "failed": [], "not_reached": 0}
@@ -105,11 +115,12 @@ def main() -> int:
             for case in (c for c in cases if c["endpoint"] == endpoint):
                 now = int(time.time())
                 case = {**case, "authorization": inputs.header(case, now)}
-                reference = app.request(case)
+                route = endpoints()[endpoint]
+                reference = app.request(case, route)
                 if not reference["reached"]:
                     entry["not_reached"] += 1
                     continue
-                facts = observe(app, case)
+                facts = observe(app, case, route)
                 even = now // 2 * 2
                 unchanged = canonical(reference["state"]) == canonical(app_state(app, case["fixture"]))
                 second = ("odd clock, commit fails", even + 1, False) if unchanged and reference["status"] != 500 \
@@ -122,7 +133,7 @@ def main() -> int:
                 entry["error"] = "no Impl.lean" if evaluations else "no case reached the handler"
                 clean = False
             else:
-                outputs, messages = lean_side.run(implementation.resolve(), evaluations, Path(workdir),
+                outputs, messages = lean_side.run(implementation.resolve(), endpoints()[endpoint], evaluations, Path(workdir),
                                                   timeout=3600)
                 failed: dict[str, dict] = {}
                 for index, (name, variant) in enumerate(names):

@@ -2,4 +2,5 @@
 -r ../../data/raw/vampi/VAmPI/requirements.txt
 werkzeug==2.2.3
 pyyaml==6.0.5
-hypothesis==6.173.3   # pinned: the same seed gives the same inputs/fuzz.jsonl only with the same version
+hypothesis==6.173.3   # pinned: the same seed gives the same inputs only with the same version
+coverage==7.18.0      # coverage_check.py

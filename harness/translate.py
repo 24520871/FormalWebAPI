@@ -7,7 +7,9 @@ Per endpoint (a T1 task file gives the inputs and the declaration to write):
      shared Lean library (Basic/Security/State).
   2. The model writes only the body of `def <handler>`; this script adds the header (imports, namespace)
      and the closing `end`.
-  3. `lake env lean Impl.lean` (repo root) type-checks the file. rc == 0 -> done.
+  3. `lake env lean Impl.lean` (repo root) type-checks the file. Done when rc == 0, the body uses no
+     forbidden keyword (Lean itself accepts `sorry` with a warning and `axiom` silently), AND the task's
+     declaration exists with exactly the task's signature (checked in a separate file, Impl.lean unchanged).
   4. Otherwise send the errors back with the previous answer (history is NOT accumulated: system + task +
      last answer + its errors), at most --repairs times.
 
@@ -37,12 +39,14 @@ HEADER = ("import VampiFormal.Common.Basic\nimport VampiFormal.Common.Security\n
 FOOTER = "\nend VampiFormal.V1\n"
 UPDATE_SIG = "Common.UpdateRequest → Common.State → Common.ApiResponse × Common.State"  # task_vampi_001 has no `signature`
 TRANSIENT = re.compile(r"WinError 1005|WinError 10060|timed out|HTTP (?:429|5\d\d)|Connection|Remote end closed|EOF", re.I)
+FORBIDDEN = re.compile(r"(?<![\w'.])(sorry|admit|axiom|partial|unsafe|opaque)(?![\w'])")
+NOT_CODE = re.compile(r'"(?:\\.|[^"\\])*"|--[^\n]*|/-.*?-/', re.S)    # strings and comments
 
 SYSTEM = f"""You translate one raw Python (Flask) handler into an executable Lean 4 model, faithfully, including its bugs and vulnerabilities (configuration vulnerable=1, tokentimetolive=60). Do not fix the code.
 The file header and the closing `end` are generated; you write ONLY the body: no `import`, `namespace` or `end` lines. The header is:
 ```lean
 {HEADER}```
-Rules: pure, total Lean 4 (v4.15, core only, no Mathlib); no `sorry`, `admit`, `axiom`, `partial`, `unsafe`; reuse the provided types and helpers (ApiResponse, State, authenticate, errorResponse, jsonResponse, findBook, ...) instead of inventing new ones; write no properties or theorems.
+Rules: pure, total Lean 4 (v4.15, core only, no Mathlib); no `sorry`, `admit`, `axiom`, `partial`, `unsafe`, `opaque`; reuse the provided types and helpers (ApiResponse, State, authenticate, errorResponse, jsonResponse, findBook, ...) instead of inventing new ones; write no properties or theorems.
 Output only the body in one ```lean block."""
 
 
@@ -58,11 +62,28 @@ def load_tasks() -> dict[str, dict]:
     return tasks
 
 
+def interface(task: dict) -> tuple[str, str]:
+    """(fully qualified declaration, signature) that the translation must define: the entry point."""
+    return task["expected_output"]["declarations"][0], task["expected_output"].get("signature", UPDATE_SIG)
+
+
+def interface_check(impl: Path, task: dict, timeout: float) -> tuple[bool, str]:
+    """Type-check `declaration : signature` against the translated file, without changing it."""
+    declaration, signature = interface(task)
+    probe = impl.with_name("Interface.lean")
+    probe.write_text(read(impl) + f"\nnamespace VampiFormal.V1\nopen VampiFormal.Common\n"
+                     f"example : {signature} := {declaration}\nend VampiFormal.V1\n", encoding="utf-8")
+    try:
+        return lean_check(probe, timeout)
+    finally:
+        probe.unlink(missing_ok=True)
+
+
 def build_prompt(task: dict) -> str:
     inputs = task["inputs"]
     provenance = json.loads(read(BASE / inputs["provenance"]))
-    name = task["expected_output"]["declarations"][0].rsplit(".", 1)[1]
-    signature = task["expected_output"].get("signature", UPDATE_SIG)
+    declaration, signature = interface(task)
+    name = declaration.rsplit(".", 1)[1]
     parts = [f"# Write `def {name} : {signature}`  (endpoint {task['endpoint']})",
              f"# Handler (handler.py)\n```python\n{read(BASE / inputs['source_code'])}\n```",
              "# Source it depends on\n" + "\n".join(
@@ -98,6 +119,11 @@ def lean_check(path: Path, timeout: float) -> tuple[bool, str]:
     return done.returncode == 0, (done.stdout + done.stderr).strip()
 
 
+def forbidden_words(body: str) -> list[str]:
+    """Forbidden keywords used in the code of a Lean body (strings and comments do not count)."""
+    return sorted(set(FORBIDDEN.findall(NOT_CODE.sub(" ", body))))
+
+
 def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: float) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     system = {"role": "system", "content": SYSTEM}
@@ -120,10 +146,23 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
         blocks = re.findall(r"```lean\n(.*?)```", reply, re.S)
         if blocks:
             (out / "Impl.lean").write_text(HEADER + blocks[-1] + FOOTER, encoding="utf-8")
-            ok, errors = lean_check(out / "Impl.lean", timeout)
-            row.update(lake_ok=ok, errors=errors[:3000])
-            feedback = (f"lake errors (line numbers are of the full file; your body starts at line {offset + 1}):\n"
-                        + errors[:4000] + "\nReturn the full corrected body in one ```lean block, without the header.")
+            lake_ok, errors = lean_check(out / "Impl.lean", timeout)
+            banned = forbidden_words(blocks[-1])
+            interface_ok, interface_errors = interface_check(out / "Impl.lean", task, timeout) if lake_ok else (False, "")
+            ok = lake_ok and not banned and interface_ok
+            row.update(lake_ok=lake_ok, forbidden=banned, interface_ok=interface_ok, errors=errors[:3000],
+                       interface_errors=interface_errors[:2000])
+            feedback = ""
+            if not lake_ok:
+                feedback += (f"lake errors (line numbers are of the full file; your body starts at line {offset + 1}):\n"
+                             + errors[:4000] + "\n")
+            if banned:
+                feedback += f"Forbidden keyword(s) in your body: {', '.join(banned)}. Write complete definitions without them.\n"
+            if lake_ok and not interface_ok:
+                declaration, signature = interface(task)
+                feedback += (f"The file compiles, but `{declaration}` must exist with exactly the type `{signature}`:\n"
+                             + interface_errors[-2000:] + "\n")
+            feedback += "Return the full corrected body in one ```lean block, without the header."
         else:
             feedback = "No ```lean block found. Return the body in one ```lean block."
             row["error"] = "no lean block"

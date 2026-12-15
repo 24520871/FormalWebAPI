@@ -1,4 +1,7 @@
-"""Generate VAmPI fuzz cases with Hypothesis, seeded, into inputs/fuzz.jsonl (the shared input format).
+"""Generate VAmPI fuzz cases with Hypothesis, seeded, into inputs/dev/fuzz.jsonl (the shared input format).
+
+DEV SET: written after the author had read the model translations, so it is biased toward their bugs.
+Use it to develop the verifier only; never to score a translation (scored inputs live in inputs/frozen).
 
 Each case is a random database (users, books, including books of deleted users) plus a random request:
 names and titles taken from that database or odd strings (quotes, SQL, unicode), tokens valid / expired /
@@ -14,7 +17,8 @@ import json
 
 from hypothesis import HealthCheck, Phase, given, seed, settings, strategies as st
 
-from inputs import HERE, jwt_auth, write
+from inputs import DEV, jwt_auth, write
+from routes import endpoints, path_params
 
 TEXT = st.text(st.characters(codec="utf-8"), max_size=10)
 ASCII = st.text(st.characters(min_codepoint=32, max_codepoint=126), max_size=10)
@@ -82,29 +86,18 @@ def bodies(fields: dict, extra: dict | None = None):
     return weighted((6, present), (3, partial), (1, ANY_JSON))
 
 
-ENDPOINTS = {
-    "home": ("GET", "/", None), "user_list": ("GET", "/users/v1", None),
-    "user_debug": ("GET", "/users/v1/_debug", None), "book_list": ("GET", "/books/v1", None),
-    "database_populate": ("GET", "/createdb", None),
-    "auth_register": ("POST", "/users/v1/register", None), "auth_login": ("POST", "/users/v1/login", None),
-    "user_me": ("GET", "/me", None), "user_get_details": ("GET", "/users/v1/{}", "username"),
-    "user_delete": ("DELETE", "/users/v1/{}", "username"),
-    "user_update_email": ("PUT", "/users/v1/{}/email", "username"),
-    "user_update_password": ("PUT", "/users/v1/{}/password", "username"),
-    "book_create": ("POST", "/books/v1", None), "book_get_details": ("GET", "/books/v1/{}", "title"),
-}
 NEEDS_AUTH = {"user_me", "user_delete", "user_update_email", "user_update_password", "book_create", "book_get_details"}
 
 
 @st.composite
 def cases(draw, endpoint: str):
-    method, path, param = ENDPOINTS[endpoint]
+    route = endpoints()[endpoint]
     fixture = draw(fixtures())
-    case = {"api": "vampi", "endpoint": endpoint, "method": method, "path": path, "fixture": fixture}
-    if param == "username":
-        case["params"] = [draw(known(fixture, "users", "username", NAMES + ["ghost"]))]
-    elif param == "title":
-        case["params"] = [draw(known(fixture, "books", "book_title", TITLES))]
+    case = {"endpoint": endpoint, "method": route["method"], "path": route["path"], "params": {},
+            "fixture": fixture}
+    for param in path_params(route["path"]):
+        case["params"][param] = draw(known(fixture, "users", "username", NAMES + ["ghost"]) if param == "username"
+                                     else known(fixture, "books", "book_title", TITLES))
     if endpoint in NEEDS_AUTH:
         case["auth"] = draw(auths(fixture))
     users = [u["username"] for u in fixture["users"]] or NAMES
@@ -146,10 +139,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--per-endpoint", type=int, default=100)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--out", default=str(HERE / "inputs/fuzz.jsonl"))
+    parser.add_argument("--out", default=str(DEV / "fuzz.jsonl"))
     args = parser.parse_args()
     generated = []
-    for endpoint in ENDPOINTS:
+    for endpoint in endpoints():
         batch = collect(endpoint, args.per_endpoint, args.seed)
         print(f"{endpoint:22} {len(batch)} distinct cases")
         generated += batch
