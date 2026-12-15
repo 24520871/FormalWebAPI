@@ -12,18 +12,19 @@ from .safety import workspace_path
 from .tools import WorkspaceTools, clip, forbidden_lean_construct
 
 ACTIONS = {"list_dir", "read_file", "write_file", "edit_file",
-           "run_command", "check_candidate", "ask_user", "finish"}
+           "run_command", "check_candidate", "check", "ask_user", "finish"}
 LEAN_ERROR_LINE = re.compile(r"^.+?:\d+:\d+: error:|^error:", re.I)
 SYSTEM_PROMPT = """You are a Web API → Lean agent. Respond with EXACTLY one JSON object per turn:
-{"thought":"Brief rationale based on observed facts","action":"list_dir | read_file | write_file | edit_file | run_command | check_candidate | ask_user | finish","args":{}}
+{"thought":"Brief rationale based on observed facts","action":"list_dir | read_file | write_file | edit_file | run_command | check_candidate | check | ask_user | finish","args":{}}
 No markdown and no text outside JSON. Do not invent paths, functions, or command results: inspect with list_dir/read_file first.
 All tool paths are relative to the exported workspace: use "task.json" or "."; never use absolute paths or "/workspace".
 If read_file returns next_line, continue from that line with start_line; do not reread the same range.
 Keep the task's public inputs unchanged. Do not use sorry, admit, new axioms, or reference proofs.
-After writing or editing code, run an appropriate syntax/test command successfully before finish.
+After writing or editing Candidate.lean, compile and fix every error before finish.
 Tools: list_dir {path}, read_file {path,start_line,end_line}, write_file {path,content},
 edit_file {path,old_text,new_text}, run_command {command}, check_candidate {}, ask_user {question}, finish {answer}.
 run_command already starts inside the workspace. Compile with "lake env lean Candidate.lean"; do not cd to /testbed.
+For non-T1 tasks, check {} builds inputs and compiles Candidate.lean after user approval.
 Write answers and questions in the user's language. If an action fails, inspect the observation and recover.
 Do not claim proof success merely because an agent run ended; independent evaluation determines correctness."""
 
@@ -305,7 +306,7 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                                  + ". " + repair_hint})
                 if repair == 2 + max_model_retries:
                     return {"status": "invalid_decision", "steps": history,
-                            "answer": f"Model did not return valid JSON after {repair} repairs."}
+                            "answer": f"Model did not return valid JSON after {repair} repairs. Last error: {str(error)[:300]}. Meta: {getattr(client, 'last_meta', None)}. Last raw output ({len(raw)} chars): {clip(raw, 1500)}"}
         action, args = item["action"], item["args"]
         # Never teach the next turn to stuff Lean source into escaped JSON.
         assistant_index = len(messages)
@@ -450,7 +451,7 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                              "action": action, "observation": observation})
                     return result
         elif not blocked_read and not blocked_write:
-            if action in {"run_command", "check_candidate"} and deadline is not None:
+            if action in {"run_command", "check_candidate", "check"} and deadline is not None:
                 tools.command_timeout = min(tools.command_timeout, max(0.01, deadline - time.monotonic()))
             observation = tools.execute(action, args)
             if (context_limit_chars is not None and action == "read_file"
@@ -483,7 +484,7 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
             is_t1_compile = (action == "check_candidate" or
                              (allow_lean_response and action == "run_command" and
                               args.get("command") == "lake env lean Candidate.lean"))
-            if action in {"run_command", "check_candidate"} and "exit_code" in observation:
+            if action in {"run_command", "check_candidate", "check"} and "exit_code" in observation:
                 # Refusal is not a check. Failed compilation still gives
                 # actionable feedback and permits another edit.
                 if is_t1_compile or not allow_lean_response:

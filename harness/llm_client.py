@@ -32,6 +32,7 @@ class ChatClient:
         self.timeout = timeout
         self.reasoning_effort = reasoning_effort
         self.last_completion: dict = {}
+        self.last_meta: dict = {}
 
     def _request(self, method: str, suffix: str, payload: dict | None = None) -> dict:
         url = self.base_url + suffix
@@ -107,13 +108,17 @@ class ChatClient:
         self.model = ids[0]
         return self.model
 
-    def complete(self, messages: list[dict]) -> str:
+    def complete(self, messages: list[dict], *, json_mode: bool = False) -> str:
+        self.last_completion = {}
+        self.last_meta = {}
         payload = {
             "model": self.resolve_model(), "messages": messages, "temperature": self.temperature,
             "max_tokens": self.max_tokens, "stream": False,
         }
         if self.reasoning_effort is not None:
             payload["reasoning_effort"] = self.reasoning_effort
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
         response = self._request("POST", "/chat/completions", payload)
         try:
             choice = response["choices"][0]
@@ -123,6 +128,11 @@ class ChatClient:
         usage = response.get("usage") or {}
         if not isinstance(usage, dict):
             usage = {}
+        self.last_meta = {
+            "finish_reason": choice.get("finish_reason"),
+            "usage": {name: usage.get(name) for name in ("prompt_tokens", "completion_tokens")
+                      if type(usage.get(name)) is int},
+        }
         self.last_completion = {
             "finish_reason": choice.get("finish_reason"),
             "prompt_tokens": usage.get("prompt_tokens") if type(usage.get("prompt_tokens")) is int else None,

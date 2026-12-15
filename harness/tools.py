@@ -130,6 +130,26 @@ class WorkspaceTools:
             raise ValueError("provided task input is read-only")
         return target
 
+    def _check(self) -> dict:
+        """Fixed check for non-T1 tasks; require approval before running model-written Lean."""
+        if not (self.root / "Candidate.lean").is_file():
+            return {"ok": False, "error": "Candidate.lean does not exist yet; write it first"}
+        if not self.confirm("Run Lean compiler for Candidate.lean in workspace? [y/N] "):
+            return {"ok": False, "error": "User declined Lean compilation (or no interactive approval available)"}
+        env = {key: value for key, value in os.environ.items()
+               if not any(word in key.upper() for word in ("KEY", "TOKEN", "SECRET", "PASSWORD"))}
+        output = ""
+        for argv in (["lake", "build"], ["lake", "env", "lean", "Candidate.lean"]):
+            try:
+                done = subprocess.run(argv, cwd=self.root, env=env, capture_output=True, text=True,
+                                      encoding="utf-8", errors="replace", timeout=self.command_timeout)
+            except (OSError, subprocess.TimeoutExpired) as error:
+                return {"ok": False, "exit_code": None, "output": clip(f"{' '.join(argv)}: {error}")}
+            output = (done.stdout + done.stderr).strip()
+            if done.returncode != 0:
+                return {"ok": False, "exit_code": done.returncode, "output": clip(f"$ {' '.join(argv)}\n{output}")}
+        return {"ok": True, "exit_code": 0, "output": clip(output) or "Candidate.lean compiles"}
+
     def execute(self, action: str, args: dict) -> dict:
         if not isinstance(args, dict):
             return {"ok": False, "error": "args must be a JSON object"}
@@ -309,6 +329,12 @@ class WorkspaceTools:
                         result["error"] = "Lean compiled, but Candidate.lean contains forbidden sorry."
                     self._candidate_checks[candidate_hash] = result
                 return result
+            if action == "check":
+                if args:
+                    raise ValueError("check takes no arguments")
+                if self.candidate_check:
+                    return self.execute("check_candidate", {})
+                return self._check()
             if action == "ask_user":
                 question = args["question"]
                 if not isinstance(question, str) or not question.strip():
