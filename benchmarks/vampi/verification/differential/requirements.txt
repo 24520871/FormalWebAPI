@@ -1,0 +1,5 @@
+# Verifier environment (Python 3.11): the real VAmPI app at its pinned versions, plus the fuzz generator.
+-r ../../data/raw/vampi/VAmPI/requirements.txt
+werkzeug==2.2.3
+pyyaml==6.0.5
+hypothesis==6.173.3   # pinned: the same seed gives the same inputs/fuzz.jsonl only with the same version
