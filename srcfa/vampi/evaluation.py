@@ -247,6 +247,19 @@ def report(endpoint,identity,build,corpus,evidence,config,adaptive):
             "abstraction_scope":"parsed_request_handler_with_validated_dependencies","formal":"NOT_RUN"}
 
 
+def evaluation_complete(report):
+    """A measured result may fail tests; unexecuted or unresolved cases cannot count."""
+    if not report or report.get("build", {}).get("status") != "PASS":
+        return False
+    planned = report.get("planned", 0)
+    cases = report.get("cases", [])
+    return (report.get("adaptive_complete") is True and planned > 0
+            and report.get("executed") == planned == len(cases)
+            and report.get("not_run") == 0
+            and report.get("source_unresolved") == report.get("target_unresolved") == 0
+            and all(c.get("confirmed") is True and c.get("status") in ("MATCH", "COUNTEREXAMPLE") for c in cases))
+
+
 def select(incumbent,challenger,reports):
     new=reports[challenger]
     if new["build"]["status"]!="PASS":

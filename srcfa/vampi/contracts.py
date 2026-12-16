@@ -20,6 +20,7 @@ class DatasetOptions(Record):
     skill: str = "skills/srcfa-lean-evaluation/SKILL.md"
     manifest: str = "benchmarks/vampi/data/processed/vampi/manifest.json"
     branch_threshold: Annotated[float, Field(ge=0, le=1)] = 1.0
+    require_evaluation_before_next_endpoint: bool = False
 
     @model_validator(mode="after")
     def unique(self):

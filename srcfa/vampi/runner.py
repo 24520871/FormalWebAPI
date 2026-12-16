@@ -16,14 +16,14 @@ from harness.progress import ProgressWriter,emit
 
 from ..agents.provider import Message,ProviderError,build_provider
 from ..budget import Budget,BudgetExhausted
-from ..config import ROOT
+from ..config import ROOT, OpenAICompatibleOptions
 from ..serialization import canonical_bytes,parse_json,digest,safe_read
 from ..storage.artifacts import ArtifactStore,write_once
 from ..storage.audit import append_event
 from .backend import Backend,wheel_files
 from .contracts import CRITERIA,Proposal,metric
 from .dataset import ABSTRACTIONS,load_endpoints,corpus,case_key
-from .evaluation import Evaluator,select
+from .evaluation import Evaluator,select,evaluation_complete
 from .templates import implementation
 
 
@@ -49,6 +49,8 @@ def messages(endpoint,config,body,base,feedback):
         "returning SrcfaVampi.Observation. The trusted wrapper fixes imports, namespace and the function step. "
         "Preserve source behavior and vulnerabilities in both req.vulnerable modes. Use the provided Common helpers. "
         "Auth, schemaError and emailMatches are measured dependency preprocessing, not expected handler outputs. "
+        "The environment is Lean 4.15 core/Std only, without Mathlib: use Nat rather than ℕ, "
+        "and do not assume List.maximum exists. Preserve newlines or semicolons between let bindings. "
         "Maintain exact JSON types, database rows, errors, response body and Content-Type. Return only JSON: "
         '{"schema_version":1,"kind":"implementation","base_candidate_id":<exact requested id or null>,"lean_body":"<term>","diagnosis":"..."}. '
         "No markdown, declarations, imports, comments, tactics/by, IO, unsafe code or arbitrary commands. "
@@ -63,6 +65,19 @@ def feedback_for(report,config):
             "counterexamples":[{"input":e["input"],"expected":e["reference"]["outcome"],
                                 "actual":e["actual"],"difference":e.get("difference")}
                                 for e in report["cases"] if e["status"]=="COUNTEREXAMPLE"][:config.verifier.max_counterexamples_per_feedback]}
+
+
+def input_reservation(request, settings, config):
+    byte_bound = len(canonical_bytes([m.model_dump() for m in request])) + 1024
+    if isinstance(config.model_options, OpenAICompatibleOptions):
+        # Bytes are an upper bound, not a tokenizer. Reserve every remaining
+        # context token when that bound is too large. The configured service
+        # enforces actual tokenized context; returned usage is checked below.
+        available = settings.endpoint.context_window - settings.budget.max_output_tokens
+        if available <= 0:
+            raise BudgetExhausted("response cap leaves no input context")
+        return min(byte_bound, available)
+    return byte_bound
 
 
 def publish(store,values):
@@ -131,10 +146,13 @@ def run_endpoint(endpoint,config,settings,parent,ui,*,provider=None,backend_clas
                 for round_index in range(config.loop.max_repair_rounds+1):
                     base=incumbent or last
                     feedback=feedback_for(reports[base],config) if base in reports else None
+                    if last and last!=base and last in reports:
+                        feedback["last_rejected_candidate"]={"candidate_id":last,"lean_body":bodies[last],
+                                                              "verification":feedback_for(reports[last],config)}
                     if protocol_feedback:
                         feedback={"last_proposal_error":protocol_feedback,"verification":feedback}
                     request=messages(endpoint,config,bodies.get(base),base,feedback)
-                    input_cap=len(canonical_bytes([m.model_dump() for m in request]))+1024
+                    input_cap=input_reservation(request,settings,config)
                     output_cap=settings.budget.max_output_tokens
                     bounded=feedback.get('verification',feedback) if isinstance(feedback,dict) else None
                     while (input_cap+output_cap>settings.endpoint.context_window and isinstance(bounded,dict)
@@ -142,7 +160,7 @@ def run_endpoint(endpoint,config,settings,parent,ui,*,provider=None,backend_clas
                         bounded['counterexamples'].pop()
                         bounded['counterexamples_omitted']=bounded.get('counterexamples_omitted',0)+1
                         request=messages(endpoint,config,bodies.get(base),base,feedback)
-                        input_cap=len(canonical_bytes([m.model_dump() for m in request]))+1024
+                        input_cap=input_reservation(request,settings,config)
                     if input_cap+output_cap>settings.endpoint.context_window:
                         raise BudgetExhausted("immutable source/interface exceeds context cap")
                     ticket=budget.reserve(input_tokens=input_cap,output_tokens=output_cap,repair_round=round_index)
@@ -170,7 +188,7 @@ def run_endpoint(endpoint,config,settings,parent,ui,*,provider=None,backend_clas
                         protocol_feedback="Invalid proposal schema or wrong base_candidate_id; return exactly the requested JSON contract"
                         no_progress+=1
                         emit("srcfa_notice",message="Invalid proposal; return the strict schema and correct parent")
-                        if no_progress>=config.loop.max_no_progress_rounds:
+                        if config.loop.stop_on_no_progress and no_progress>=config.loop.max_no_progress_rounds:
                             terminal,reason="NO_PROGRESS","INVALID_PROPOSALS"
                             break
                         continue
@@ -179,7 +197,7 @@ def run_endpoint(endpoint,config,settings,parent,ui,*,provider=None,backend_clas
                         protocol_feedback="Duplicate body; address compiler diagnostics/counterexamples with a changed pure term"
                         no_progress+=1
                         emit("srcfa_notice",message="Duplicate candidate; no new evidence")
-                        if no_progress>=config.loop.max_no_progress_rounds:
+                        if config.loop.stop_on_no_progress and no_progress>=config.loop.max_no_progress_rounds:
                             terminal,reason="NO_PROGRESS","DUPLICATE_PROPOSALS"
                             break
                         continue
@@ -216,7 +234,12 @@ def run_endpoint(endpoint,config,settings,parent,ui,*,provider=None,backend_clas
                     semantic_ready=(incumbent and reports[incumbent]['build']['status']=='PASS'
                                     and reports[incumbent]['matched']==reports[incumbent]['planned']
                                     and not reports[incumbent]['not_run'])
-                    if semantic_ready and not adaptive_complete:
+                    measured_ready=(incumbent and reports[incumbent]['build']['status']=='PASS'
+                                    and reports[incumbent]['executed']==reports[incumbent]['planned']
+                                    and not reports[incumbent]['not_run']
+                                    and not reports[incumbent]['source_unresolved']
+                                    and not reports[incumbent]['target_unresolved'])
+                    if (semantic_ready or config.vampi.require_evaluation_before_next_endpoint and measured_ready) and not adaptive_complete:
                         emit("srcfa_stage",stage="ADAPTIVE_SEARCH")
                         extra=corpus(endpoint,config,adaptive=True,excluded={case_key(c) for c in cases})
                         cases.extend(extra)
@@ -236,9 +259,11 @@ def run_endpoint(endpoint,config,settings,parent,ui,*,provider=None,backend_clas
                         terminal,reason='INCOMPLETE_VALIDATION','UNCOVERED_SOURCE_BRANCHES'
                         break
                     no_progress=0 if incumbent!=previous else no_progress+1
-                    if no_progress>=config.loop.max_no_progress_rounds:
+                    if config.loop.stop_on_no_progress and no_progress>=config.loop.max_no_progress_rounds:
                         terminal,reason="NO_PROGRESS","NON_REGRESSING_SEARCH_STALLED"
                         break
+                if terminal=="BUDGET_EXHAUSTED" and reason is None:
+                    reason="REPAIR_LIMIT_REACHED"
                 if accepted:
                     if budget.snapshot()["remaining_wall_s"]<=0:
                         raise BudgetExhausted("verification deadline reached before freeze")
@@ -284,6 +309,7 @@ def run_endpoint(endpoint,config,settings,parent,ui,*,provider=None,backend_clas
             values=[e for e in report["cases"] if e["input"]["case_id"] in fixed_ids]
             return {"matched":sum(e["status"]=="MATCH" for e in values),"planned":len(fixed),"executed":len(values)}
         result={"schema_version":1,"task_id":endpoint.name,"status":terminal,"reason":reason,"diagnostic":diagnostic,
+                "evaluation_complete":evaluation_complete(selected),
                 "directory":str(store.run),"candidate_id":incumbent or last,"initial_candidate_id":initial,
                 "initial_status":"INVALID_PROPOSAL" if initial_attempt_failed else initial_report["status"] if initial_report else "NOT_RUN",
                 "assurance":"EMPIRICAL" if accepted else "NONE","formal":"NOT_RUN","criteria":criteria,
@@ -358,11 +384,21 @@ def run_dataset(config,*,ui=None,provider_factory=None,backend_class=Backend):
     write_once(parent.run,"manifest.json",canonical_bytes({"schema_version":1,"dataset":"vampi","tasks":[e.name for e in endpoints],
                "config":config.model_dump(mode="json"),"code_digest":code_identity(),"abstractions":ABSTRACTIONS}))
     rows=[]
+    blocked_endpoint=None
     for endpoint in endpoints:
         row=run_endpoint(endpoint,config,settings,parent.run,ui,
                          provider=provider_factory(endpoint) if provider_factory else None,backend_class=backend_class)
         rows.append(row)
+        checkpoint=f"checkpoints/{len(rows):06d}/"
+        write_once(parent.run,checkpoint+"scores.json",canonical_bytes(aggregate(rows,len(endpoints))))
+        write_once(parent.run,checkpoint+"tasks.json",canonical_bytes(rows))
+        write_once(parent.run,checkpoint+"criteria.json",canonical_bytes({"task_id":row["task_id"],"criteria":row["criteria"]}))
         if row["status"]=="INTERRUPTED" or row["cleanup_complete"] is False:
+            break
+        if config.vampi.require_evaluation_before_next_endpoint and (
+                not row["evaluation_complete"] or set(row["criteria"])!=set(CRITERIA)):
+            blocked_endpoint={"task_id":row["task_id"],"reason":"ENDPOINT_EVALUATION_INCOMPLETE",
+                              "endpoint_status":row["status"],"endpoint_reason":row.get("reason"),"directory":row["directory"]}
             break
     scores=aggregate(rows,len(endpoints))
     output=io.StringIO()
@@ -371,7 +407,8 @@ def run_dataset(config,*,ui=None,provider_factory=None,backend_class=Backend):
     for row in rows:
         for name,value in row["criteria"].items():
             writer.writerow([row["task_id"],row["status"],name,value["status"],value["numerator"],value["denominator"],value["score"]])
-    publish(parent,{"scores.json":scores,"tasks.json":rows,"scores.csv":output.getvalue().encode()})
-    status=("INTERRUPTED" if any(r["status"]=="INTERRUPTED" for r in rows) else "INCOMPLETE" if len(rows)<len(endpoints)
+    status=("INTERRUPTED" if any(r["status"]=="INTERRUPTED" for r in rows) else "INCOMPLETE" if blocked_endpoint or len(rows)<len(endpoints)
             else "COMPLETED_WITH_ERRORS" if any(r["status"]=="INFRA_ERROR" for r in rows) else "COMPLETED")
-    return {"schema_version":1,"status":status,"directory":str(parent.run),"scores":scores}
+    publication_status={"schema_version":1,"status":status,"blocked_endpoint":blocked_endpoint}
+    publish(parent,{"scores.json":scores,"tasks.json":rows,"scores.csv":output.getvalue().encode(),"status.json":publication_status})
+    return {**publication_status,"directory":str(parent.run),"scores":scores}

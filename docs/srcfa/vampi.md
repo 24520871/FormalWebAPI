@@ -25,6 +25,50 @@ than one endpoint, or set vampi.endpoints in the config.
 .venv/bin/python -m srcfa run --config configs/srcfa/vampi.yaml --endpoint book_get_details --endpoint user_update_password --tui auto
 ```
 
+To use the model, URL, credential and response limit already configured in
+`harness/config.yaml`, select the OpenAI-compatible preset instead:
+
+```bash
+.venv/bin/python -m srcfa run --config configs/srcfa/vampi-harness.yaml --tui auto
+```
+
+This uses streaming Chat Completions and forwards the endpoint's
+`reasoning_effort` when set. The current preset uses temperature 1.0, top_p 0.95
+and full thinking (`enable_thinking: true`, `medium_effort: false`) for NVIDIA
+Nemotron. It also enables `force_nonempty_content` for coding-agent responses,
+as described in the [NVIDIA model card](https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard).
+For an endpoint that returns a canonical model name different from the request
+alias, set `model_options.response_model` explicitly. Other response model names
+are still rejected.
+`model_options.max_response_bytes` bounds the full SSE stream, including repeated
+metadata and reasoning, and defaults to 16 MiB for this adapter (maximum 64 MiB).
+This preset sets 64 MiB. This transport limit is separate from the response token
+cap and task deadline. The local harness configuration uses the documented
+32,768-token hosted API output ceiling and a 1,000,000-token context reservation
+ceiling; the full context has not been tested against the hosted deployment.
+The endpoint loop allows sixteen calls/fifteen repairs, with a 14,400-second task
+budget and aggregate allowance for all sixteen maximum-length responses. The per-call
+deadline comes from `harness/config.yaml` (1,800 seconds).
+This preset disables early no-progress stopping, so successive syntax/policy
+failures can consume the remaining repair budget. A rejected challenger's code
+and diagnostics accompany the next repair even when the best candidate is kept.
+
+Endpoints run sequentially. With
+`vampi.require_evaluation_before_next_endpoint: true`, the next endpoint starts
+only after the selected candidate compiles and all planned fixed/adaptive cases
+have resolved observations, including confirmed counterexamples. Failing tests
+can produce measured scores; incomplete execution cannot. Each endpoint publishes
+`final/criteria.json` with all ten criterion records before the next starts.
+Formal criteria retain their existing UNKNOWN/NOT_RUN status, and zero-evidence
+ratios remain null. Dataset `checkpoints/<number>/` captures scores and task
+records after every endpoint. Exhausting repair/time/token budget without complete
+evaluation blocks the dataset at that endpoint; `final/status.json` records why.
+The service enforces its actual tokenized context
+limit; the client reserves the remaining context budget for input and checks
+reported usage. Server context errors remain explicit failures, with no fallback.
+The preset reads credentials through the existing harness loader and does not
+copy them into the SRCFA configuration.
+
 Each endpoint has a separate six-call/five-repair budget, 1800-second deadline,
 8192-token response cap, 32 fixed cases and 32 seeded disjoint adaptive cases.
 All 14 endpoints can therefore consume up to 84 calls and 14 task deadlines.

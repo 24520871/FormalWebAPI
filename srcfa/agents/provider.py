@@ -14,7 +14,7 @@ from harness.interfaces import Endpoint
 from harness.chat import collect_completion, sse_data
 from harness.progress import emit
 
-from ..config import ModelOptions, NvidiaOptions
+from ..config import ModelOptions, NvidiaOptions, OpenAICompatibleOptions
 from ..schemas import NonnegativeInt, Record, Versioned
 from ..serialization import canonical_bytes, parse_json
 
@@ -161,6 +161,9 @@ class NvidiaProvider(OpenRouterProvider):
     def allowed_models(self):
         return (self.endpoint.model,)
 
+    def response_byte_limit(self):
+        return 1_048_576
+
     def payload(self, messages, max_output_tokens):
         options = self.options.model_dump(exclude={"provider"})
         return {"model": self.endpoint.model, "messages": [m.model_dump() for m in messages],
@@ -169,6 +172,7 @@ class NvidiaProvider(OpenRouterProvider):
     def read_response(self, response, key, deadline):
         if response.headers.get_content_type() != "text/event-stream":
             raise ProviderError("INVALID_CONTENT_TYPE")
+        byte_limit = self.response_byte_limit()
         total, done = 0, False
         chunks = reasoning_chars = content_chars = 0
         last_emit, last_phase = 0.0, ""
@@ -178,9 +182,9 @@ class NvidiaProvider(OpenRouterProvider):
             while True:
                 if time.monotonic() >= deadline:
                     raise ProviderError("TIMEOUT")
-                raw = response.readline(1_048_577 - total)
+                raw = response.readline(byte_limit + 1 - total)
                 total += len(raw)
-                if total > 1_048_576:
+                if total > byte_limit:
                     raise ProviderError("RESPONSE_TOO_LARGE")
                 if not raw:
                     break
@@ -200,7 +204,7 @@ class NvidiaProvider(OpenRouterProvider):
                         raise ProviderError("PROVIDER_ERROR")
                     if key in canonical_bytes(chunk).decode("utf-8"):
                         raise ProviderError("CREDENTIAL_ECHO_REJECTED")
-                    if chunk.get("model", self.endpoint.model) != self.endpoint.model:
+                    if chunk.get("model", self.endpoint.model) not in self.allowed_models():
                         raise ProviderError("MODEL_MISMATCH")
                     choices = chunk.get("choices", [])
                     if not isinstance(choices, list) or len(choices) > 1 or any(c.get("index", 0) != 0 for c in choices):
@@ -235,7 +239,43 @@ class NvidiaProvider(OpenRouterProvider):
         return result
 
 
-def build_provider(endpoint: Endpoint, options: ModelOptions | NvidiaOptions) -> LLMProvider:
+class OpenAICompatibleProvider(NvidiaProvider):
+    """Use the explicitly configured harness endpoint with standard chat parameters."""
+
+    def __init__(self, endpoint: Endpoint, options: OpenAICompatibleOptions):
+        self.endpoint, self.options = endpoint, options
+
+    def allowed_models(self):
+        if self.options.response_model is not None:
+            return (self.endpoint.model, self.options.response_model)
+        return (self.endpoint.model,)
+
+    def response_byte_limit(self):
+        return self.options.max_response_bytes
+
+    def payload(self, messages, max_output_tokens):
+        payload = {
+            "model": self.endpoint.model,
+            "messages": [m.model_dump() for m in messages],
+            "max_tokens": max_output_tokens,
+            "temperature": self.options.temperature,
+            "stream": True,
+            "stream_options": {"include_usage": True},
+        }
+        if self.endpoint.reasoning_effort is not None:
+            payload["reasoning_effort"] = self.endpoint.reasoning_effort
+        if self.options.top_p is not None:
+            payload["top_p"] = self.options.top_p
+        template = {name: value for name in ("enable_thinking", "medium_effort", "force_nonempty_content")
+                    if (value := getattr(self.options, name)) is not None}
+        if template:
+            payload["chat_template_kwargs"] = template
+        return payload
+
+
+def build_provider(endpoint: Endpoint, options: ModelOptions | NvidiaOptions | OpenAICompatibleOptions) -> LLMProvider:
+    if isinstance(options, OpenAICompatibleOptions):
+        return OpenAICompatibleProvider(endpoint, options)
     if isinstance(options, NvidiaOptions):
         return NvidiaProvider(endpoint, options)
     return OpenRouterProvider(endpoint, options)

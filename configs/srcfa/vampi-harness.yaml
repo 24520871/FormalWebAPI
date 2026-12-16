@@ -1,0 +1,40 @@
+# Read model, URL, credentials, context window and per-response cap from this file.
+schema_version: 1
+dataset: vampi
+endpoint_config: harness/config.yaml
+output_dir: results/raw_outputs/srcfa-vampi-harness
+runtime_lock: sandbox/runtime-lock.json
+model_revision: null
+allow_unpinned_model: true
+model_options:
+  provider: openai_compatible
+  # Includes SSE framing, per-chunk metadata, reasoning and generated code.
+  max_response_bytes: 67108864
+  temperature: 1.0
+  top_p: 0.95
+  enable_thinking: true
+  medium_effort: false
+  force_nonempty_content: true
+  stream: true
+seed: 11
+target_assurance: empirical
+vampi:
+  endpoints: []
+  modes: [0, 1]
+  branch_threshold: 1.0
+  require_evaluation_before_next_endpoint: true
+loop:
+  max_repair_rounds: 15
+  max_model_calls: 16
+  max_total_input_tokens: 16000000
+  max_total_output_tokens: 524288
+  max_no_progress_rounds: 2
+  stop_on_no_progress: false
+  wall_timeout_s: 14400.0
+verifier:
+  build_timeout_s: 120.0
+  case_timeout_s: 5.0
+  fixed_dev_cases: 32
+  adaptive_case_budget: 32
+  max_counterexamples_per_feedback: 8
+  shrink_executions: 16
