@@ -124,11 +124,14 @@ def forbidden_words(body: str) -> list[str]:
     return sorted(set(FORBIDDEN.findall(NOT_CODE.sub(" ", body))))
 
 
-def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: float) -> dict:
+def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: float,
+              context: list[dict] | None = None) -> dict:
+    """`context`: messages kept after the task in every request (harness.verify: last translation + its mismatches)."""
     out.mkdir(parents=True, exist_ok=True)
     system = {"role": "system", "content": SYSTEM}
     user = {"role": "user", "content": build_prompt(task)}
-    messages, rounds, ok = [system, user], [], False
+    base = [system, user, *(context or [])]
+    messages, rounds, ok = base, [], False
     offset = HEADER.count("\n")
     for number in range(repairs + 1):
         row = {"round": number}
@@ -140,7 +143,7 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
             rounds.append(row)
             if number == repairs or not isinstance(error, EmptyContentError):
                 break
-            messages = [system, user, {"role": "user", "content": f"{error}. Answer with the Lean body only, think less."}]
+            messages = [*base, {"role": "user", "content": f"{error}. Answer with the Lean body only, think less."}]
             continue
         row.update(seconds=round(time.monotonic() - started), meta=getattr(client, "last_meta", None))
         blocks = re.findall(r"```lean\n(.*?)```", reply, re.S)
@@ -169,7 +172,7 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
         rounds.append(row)
         if ok:
             break
-        messages = [system, user, {"role": "assistant", "content": reply}, {"role": "user", "content": feedback}]
+        messages = [*base, {"role": "assistant", "content": reply}, {"role": "user", "content": feedback}]
     usage = [(r.get("meta") or {}).get("usage") or {} for r in rounds]
     result = {"endpoint": task["endpoint"], "declaration": task["expected_output"]["declarations"][0],
               "model": client.model, "ok": ok, "rounds": len(rounds),
