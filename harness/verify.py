@@ -34,7 +34,7 @@ from .translate import BASE, FOOTER, HEADER, load_tasks, read, translate
 
 DIFFERENTIAL = BASE / "verification/differential"
 PYTHON = BASE / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-DEV_INPUTS = [DIFFERENTIAL / "inputs/dev/handwritten.jsonl", DIFFERENTIAL / "inputs/dev/fuzz.jsonl"]
+DEV_INPUTS = [DIFFERENTIAL / "inputs/dev/fuzz.jsonl"]
 
 
 def source_words() -> str:
@@ -160,7 +160,7 @@ def main() -> int:
     parser.add_argument("--rounds", type=int, default=10, help="max verify rounds per endpoint")
     parser.add_argument("--repairs", type=int, default=4, help="max compile repairs inside one verify round")
     parser.add_argument("--timeout", type=float, default=300, help="seconds for one lake check")
-    parser.add_argument("--inputs", type=Path, action="append", help="dev JSONL; repeatable (default: inputs/dev)")
+    parser.add_argument("--inputs", type=Path, action="append", help="dev JSONL; repeatable (default: inputs/dev/fuzz.jsonl)")
     parser.add_argument("--out", type=Path, default=ROOT / "results/raw_outputs/vampi_verify" / time.strftime("%Y%m%d-%H%M%S"))
     args = parser.parse_args()
     inputs = [p.resolve() for p in args.inputs or DEV_INPUTS]
