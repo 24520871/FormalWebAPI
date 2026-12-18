@@ -1,0 +1,21 @@
+# Provenance: testing-system-TestEventController
+- Dataset: WebFuzzing/Dataset (WFD, formerly EMB), https://github.com/WebFuzzing/Dataset.git, commit `88d85509568cf542f3c72dc7a51eb5cbc086b51e`
+- App: `testing-system`, source dir `jdk_21_maven/cs/rest/testing-system` -> `source/` (paths kept relative to the source dir; tests excluded)
+- Module: controller `TestEventController`, 3 endpoints (Java, Spring Boot)
+- Files: 29 copied verbatim, unmodified (1380 non-blank lines); upstream git blob id and sha256 (LF-normalised) per file in `manifest.json`
+  - component: 2
+  - controller: 1
+  - dto: 12
+  - enum: 5
+  - exception: 2
+  - exception_handler: 1
+  - other: 1
+  - repository: 1
+  - security_component: 2
+  - security_config: 1
+  - service: 1
+- Selection of files: union of the endpoints' slices computed by `pipeline/scripts/facts.py` on the full app, plus app-wide exception handlers and security configs
+- OpenAPI: `openapi/testing-system.json` -> `openapi.json`, restricted to the module's 3 operations and the components they reference
+- Original project license: MIT (upstream `jdk_21_maven/cs/rest/testing-system/LICENSE` copied to `LICENSE`)
+- No `description.md` provided.
+- Packaged by `pipeline/scripts/package.py` (package/v1) on 2026-12-18.

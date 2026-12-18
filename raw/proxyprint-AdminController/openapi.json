@@ -1,0 +1,227 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "Api Documentation",
+    "version": "1.0",
+    "title": "Api Documentation",
+    "termsOfService": "urn:tos",
+    "contact": {},
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "host": "localhost:8080",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "register-request-controller",
+      "description": "Register Request Controller"
+    },
+    {
+      "name": "notifications-controller",
+      "description": "Notifications Controller"
+    },
+    {
+      "name": "admin-controller",
+      "description": "Admin Controller"
+    },
+    {
+      "name": "endpoint-mvc-adapter",
+      "description": "Endpoint Mvc Adapter"
+    },
+    {
+      "name": "print-request-controller",
+      "description": "Print Request Controller"
+    },
+    {
+      "name": "printing-schema-controller",
+      "description": "Printing Schema Controller"
+    },
+    {
+      "name": "consumer-controller",
+      "description": "Consumer Controller"
+    },
+    {
+      "name": "manager-controller",
+      "description": "Manager Controller"
+    },
+    {
+      "name": "metrics-mvc-endpoint",
+      "description": "Metrics Mvc Endpoint"
+    },
+    {
+      "name": "print-shop-controller",
+      "description": "Print Shop Controller"
+    },
+    {
+      "name": "default-controller",
+      "description": "Default Controller"
+    },
+    {
+      "name": "employee-controller",
+      "description": "Employee Controller"
+    },
+    {
+      "name": "basic-error-controller",
+      "description": "Basic Error Controller"
+    },
+    {
+      "name": "pay-pal-controller",
+      "description": "Pay Pal Controller"
+    },
+    {
+      "name": "review-controller",
+      "description": "Review Controller"
+    },
+    {
+      "name": "environment-mvc-endpoint",
+      "description": "Environment Mvc Endpoint"
+    },
+    {
+      "name": "health-mvc-endpoint",
+      "description": "Health Mvc Endpoint"
+    },
+    {
+      "name": "price-table-controller",
+      "description": "Price Table Controller"
+    }
+  ],
+  "paths": {
+    "/admin/printshops": {
+      "get": {
+        "tags": [
+          "admin-controller"
+        ],
+        "summary": "Returns the list of all printshops.",
+        "description": "This method allows the admin entity to access all printshop's information registered in the platform.",
+        "operationId": "getPrinShopsListUsingGET",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "*/*"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "string"
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/admin/register": {
+      "post": {
+        "tags": [
+          "admin-controller"
+        ],
+        "summary": "Returns success/insuccess.",
+        "description": "This method allows the register of an admin entity.",
+        "operationId": "newAdminUsingPOST",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "admin",
+            "description": "admin",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Admin"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Admin"
+            }
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Admin": {
+      "type": "object",
+      "properties": {
+        "balance": {
+          "$ref": "#/definitions/Money"
+        },
+        "email": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "roles": {
+          "$ref": "#/definitions/Collection«GrantedAuthority»"
+        },
+        "rolesSet": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "username": {
+          "type": "string"
+        }
+      }
+    },
+    "Collection«GrantedAuthority»": {
+      "type": "object"
+    },
+    "Money": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "fractionalPart": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "integerPart": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "moneyAsDouble": {
+          "type": "number",
+          "format": "double"
+        },
+        "valid": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

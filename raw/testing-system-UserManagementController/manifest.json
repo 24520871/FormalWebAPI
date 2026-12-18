@@ -1,0 +1,268 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "testing-system-UserManagementController",
+ "lean_api_id": "TestingSystemUserManagementController",
+ "app": "testing-system",
+ "controller": "UserManagementController",
+ "language": "Java",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_21_maven/cs/rest/testing-system"
+ },
+ "license": {
+  "name": "MIT",
+  "verified": "yes",
+  "file": "jdk_21_maven/cs/rest/testing-system/LICENSE"
+ },
+ "openapi": {
+  "from": "openapi/testing-system.json",
+  "operations": 2,
+  "sha256_lf_upstream": "706e225b9d4f71bb9b0774aba24721e9a182532196f24ff4bea009f00a85b8ec",
+  "git_blob": "6c48c81588f0c72e8c838b5a12841620f24fa097"
+ },
+ "endpoints": [
+  {
+   "id": "GET /admin/users/{id}",
+   "method": "GET",
+   "path": "/admin/users/{id}",
+   "operation_id": "getUserById",
+   "handler": {
+    "file": "source/src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+    "method": "getUserById",
+    "lines": [
+     50,
+     54
+    ]
+   },
+   "slice_loc_upstream": 390,
+   "selection": {
+    "app": "testing-system",
+    "method": "GET",
+    "path": "/admin/users/{id}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java:50 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java:50-54 | service jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/services/UserService.java:83",
+    "decision": "giữ",
+    "reason": "yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "getUserById",
+    "handler": "getUserById",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "334",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "GET /admin/profile",
+   "method": "GET",
+   "path": "/admin/profile",
+   "operation_id": "getProfile_1",
+   "handler": {
+    "file": "source/src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+    "method": "getProfile",
+    "lines": [
+     30,
+     34
+    ]
+   },
+   "slice_loc_upstream": 428,
+   "selection": {
+    "app": "testing-system",
+    "method": "GET",
+    "path": "/admin/profile",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java:30 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "source_files": "controller jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java:30-34 | service jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/services/UserService.java:49",
+    "decision": "giữ",
+    "reason": "yêu cầu auth",
+    "operation_id": "getProfile_1",
+    "handler": "getProfile",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "354",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+   "role": "security_config",
+   "sha256_lf": "e93244476e7e16e23a7edc95eabc8da8eb5d0a9fea7c4e4cead1bca4d7c78bf5",
+   "git_blob": "02a47477d3ff32bc3b7ba332fae0368f06006fde",
+   "loc": 82
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+   "role": "controller",
+   "sha256_lf": "fbfe431320d18b0d2f730d0bb30522b8e508f18025a17154e88217b510d942b6",
+   "git_blob": "e865c3be2611b70f01ca9a7196ee17d99e6d97b2",
+   "loc": 57
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "role": "dto",
+   "sha256_lf": "b894b21f074a956edc90d598291b025f182604f911d7065703f2b9173b78dd66",
+   "git_blob": "7ed932890d6b6447a3c6e1ce71e67e89524667c7",
+   "loc": 64
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+   "role": "dto",
+   "sha256_lf": "770dad2b5231d8aba54c04ed76239f73f9eae525bad15d7a2352fe013ec5d7a6",
+   "git_blob": "39fe38349ff5442cc5fea95de3f05dc3b0ea98a3",
+   "loc": 13
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/exceptions/GlobalControllerExceptionHandler.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/exceptions/GlobalControllerExceptionHandler.java",
+   "role": "exception_handler",
+   "sha256_lf": "cb2bf913f829e2e69556c6abdf20e51882aa47b18e2d4c67938621feee26ed1c",
+   "git_blob": "3e48c6931db64d1adcd178a9794feb77eea99c9e",
+   "loc": 64
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+   "role": "exception",
+   "sha256_lf": "24b07f9b47768e711add5f90502020b3dc775c0f09a616b9ef697e8e2bb6cb2b",
+   "git_blob": "da5d5234fa1f1b383da5cbad29c2d43235861e1e",
+   "loc": 13
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+   "role": "exception",
+   "sha256_lf": "c831f51c120b1278b79892eabc3dbcaf72d9c46a87852ab037f619b2731294c1",
+   "git_blob": "4ef9c4dccfc6d998d3daadc689343ca400143138",
+   "loc": 15
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/exceptions/UnauthorizedException.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/exceptions/UnauthorizedException.java",
+   "role": "exception",
+   "sha256_lf": "0c7b02b662e8636d98a853eea161dc75a8d80672fb1b2e801fa226c09600a14f",
+   "git_blob": "7e1ecc348fee5d6b7372ad4665ad6c078df19b90",
+   "loc": 13
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "role": "dto",
+   "sha256_lf": "553376bbf53013fad0e22a642856cf4b4f1a00d3b0036cdb90bca4ca8088d768",
+   "git_blob": "59832f958d22985dfc75274d282cbefd32dbc418",
+   "loc": 45
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "role": "dto",
+   "sha256_lf": "ab46ca0df527f4e872d0e231427cd5b80126351e7c28472042b55895cc5f601a",
+   "git_blob": "f9b876a8a2955fb87ef58c410d4bf4e5080e4a98",
+   "loc": 56
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/models/User.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/models/User.java",
+   "role": "dto",
+   "sha256_lf": "57c9c20108a87f984f464e4235470107cd3dd56443a557c0b397a97c3c1efb7c",
+   "git_blob": "d3054f7419197ff0609f35dee8a7d2415f399ff1",
+   "loc": 171
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "role": "enum",
+   "sha256_lf": "e0adaae2b1ac54a663c9b1f5d048d74ae81e5b3efbbe8209288e4f6ef9242410",
+   "git_blob": "91fb4f8dd4de1f56662503f968f11ca43d64d305",
+   "loc": 17
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+   "role": "enum",
+   "sha256_lf": "b3a45bca322cf174cbbdba8f3b847527c15399379bf6f9aa11adbc72fd8be791",
+   "git_blob": "0d80723fcf7d052fb273b31c35e86860aec38a9d",
+   "loc": 26
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "role": "enum",
+   "sha256_lf": "3a8f4967503daba351ec57c70d54f792da3d11d36a8aead60a9fa0f25bcb2a29",
+   "git_blob": "af8491e4cdb5ff3bbeff68eae3a8abfed6063a43",
+   "loc": 7
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/models/enums/UserRoleDeserializer.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/models/enums/UserRoleDeserializer.java",
+   "role": "dto",
+   "sha256_lf": "f8015ab7606ca26f3904b633ecc5a0bac2fdc3ced87ef6b51672dafe9ecdfd10",
+   "git_blob": "7ecebb26734a68ffe8737d9226236a9bf26cbe1c",
+   "loc": 18
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java",
+   "role": "enum",
+   "sha256_lf": "8ae3112caa71af2d2df11cd62c244f791e4de0edea33939750b5e661bdf644d0",
+   "git_blob": "a69877a2df59365c46b7bd640f9e514a040694ff",
+   "loc": 6
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/repositories/UserRepository.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/repositories/UserRepository.java",
+   "role": "repository",
+   "sha256_lf": "3641d1e7953310dbda2c8c7f0ca1d666594bb9315e8d375a3aa9072a5e4b42b9",
+   "git_blob": "3e9b980bb8dca2eb5bfc7ae6e1b2fcb11e770e48",
+   "loc": 23
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/services/UserService.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/services/UserService.java",
+   "role": "security_component",
+   "sha256_lf": "772a89280bb1a50b2b35c1096da232c3fce3988b46c7c89650f1e0887f85c730",
+   "git_blob": "197ff8c92a56e5980880ab4041ef0eb662ed6fdd",
+   "loc": 95
+  },
+  {
+   "path": "source/src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+   "from": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+   "role": "component",
+   "sha256_lf": "cc082c32f30e0db4773180ee456c35c900e127c96a1aa54be97bdfc45cd4468d",
+   "git_blob": "9f72656b0ae87da33efb84ff9e2a31ce37e3cd41",
+   "loc": 156
+  }
+ ],
+ "total_loc": 941,
+ "generated_at": "2026-12-18T08:04:20+00:00",
+ "warnings": []
+}

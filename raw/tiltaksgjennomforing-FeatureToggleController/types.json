@@ -1,0 +1,18 @@
+{
+ "lean_api_id": "TiltaksgjennomforingFeatureToggleController",
+ "module": "WebApiBench.TiltaksgjennomforingFeatureToggleController.Types",
+ "structures": {},
+ "enums": {},
+ "state": {
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {},
+ "assumptions": [],
+ "types_version": "types/v1",
+ "facts_sha256": "0121bfaa7194fc02f6bc3e7dfc15a195d2e5acd329d17e16c1d81d4ddeebb729"
+}

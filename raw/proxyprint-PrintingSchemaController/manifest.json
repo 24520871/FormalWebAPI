@@ -1,0 +1,294 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "proxyprint-PrintingSchemaController",
+ "lean_api_id": "ProxyprintPrintingSchemaController",
+ "app": "proxyprint",
+ "controller": "PrintingSchemaController",
+ "language": "Java",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_8_maven/cs/rest/original/proxyprint"
+ },
+ "license": {
+  "name": "Apache-2.0",
+  "verified": "yes",
+  "file": "jdk_8_maven/cs/rest/original/proxyprint/LICENSE"
+ },
+ "openapi": {
+  "from": "openapi/proxyprint.json",
+  "operations": 4,
+  "sha256_lf_upstream": "c616e09081795114abd1fb260459bb16427b7936a2ff4e96927490fbbf3a596b",
+  "git_blob": "a122987a8646ad538eeb1481efee798747d65a78"
+ },
+ "endpoints": [
+  {
+   "id": "GET /consumer/{consumerID}/printingschemas",
+   "method": "GET",
+   "path": "/consumer/{consumerID}/printingschemas",
+   "operation_id": "getConsumerPrintingSchemasUsingGET",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java",
+    "method": "getConsumerPrintingSchemas",
+    "lines": [
+     43,
+     55
+    ]
+   },
+   "slice_loc_upstream": 367,
+   "selection": {
+    "app": "proxyprint",
+    "method": "GET",
+    "path": "/consumer/{consumerID}/printingschemas",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java:43 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java:43-55",
+    "decision": "giữ",
+    "reason": "yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "getConsumerPrintingSchemasUsingGET",
+    "handler": "getConsumerPrintingSchemas",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "367",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "POST /consumer/{consumerID}/printingschemas",
+   "method": "POST",
+   "path": "/consumer/{consumerID}/printingschemas",
+   "operation_id": "addNewConsumerPrintingSchemaUsingPOST",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java",
+    "method": "addNewConsumerPrintingSchema",
+    "lines": [
+     67,
+     82
+    ]
+   },
+   "slice_loc_upstream": 903,
+   "selection": {
+    "app": "proxyprint",
+    "method": "POST",
+    "path": "/consumer/{consumerID}/printingschemas",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java:67 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java:67-82",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "addNewConsumerPrintingSchemaUsingPOST",
+    "handler": "addNewConsumerPrintingSchema",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "903",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "PUT /consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "method": "PUT",
+   "path": "/consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "operation_id": "editConsumerPrintingSchemaUsingPUT",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java",
+    "method": "editConsumerPrintingSchema",
+    "lines": [
+     118,
+     136
+    ]
+   },
+   "slice_loc_upstream": 371,
+   "selection": {
+    "app": "proxyprint",
+    "method": "PUT",
+    "path": "/consumer/{consumerID}/printingschemas/{printingSchemaID}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java:118 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java:118-136",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "editConsumerPrintingSchemaUsingPUT",
+    "handler": "editConsumerPrintingSchema",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "371",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "DELETE /consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "method": "DELETE",
+   "path": "/consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "operation_id": "deleteConsumerPrintingSchemaUsingDELETE",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java",
+    "method": "deleteConsumerPrintingSchema",
+    "lines": [
+     94,
+     106
+    ]
+   },
+   "slice_loc_upstream": 367,
+   "selection": {
+    "app": "proxyprint",
+    "method": "DELETE",
+    "path": "/consumer/{consumerID}/printingschemas/{printingSchemaID}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java:94 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java:94-106",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "deleteConsumerPrintingSchemaUsingDELETE",
+    "handler": "deleteConsumerPrintingSchema",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "367",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "role": "security_config",
+   "sha256_lf": "68c4d38129065d2f7c08a2be65cff38c44384babac943f999aebcded62639ef7",
+   "git_blob": "2b6e8738d29c055c69996f5e2a1bf3ff32c69dc2",
+   "loc": 58
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java",
+   "role": "controller",
+   "sha256_lf": "8f6da4a8839736e05cfcf525b788950efdf49fd3b9c6ab70ca01196eb788b2fd",
+   "git_blob": "c0d9fecaa891d2d76cfb8befa16e04047bcd6662",
+   "loc": 128
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "role": "embeddable",
+   "sha256_lf": "5a193f53d0778c4e30887f6739c4f45a2f277c0ffd24db8463fb216de8da00a6",
+   "git_blob": "e57626ce814a340c74951546819d736e32a198b0",
+   "loc": 98
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/User.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/User.java",
+   "role": "entity",
+   "sha256_lf": "70d1aaf996f3556957230fcd7d089f5096460accba0d6981aedc793bbda2ee75",
+   "git_blob": "5f74af235a8aee24a10fce07e1280c1e80b5190f",
+   "loc": 93
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "role": "entity",
+   "sha256_lf": "d2015bcb3362fc12a027fb4f47dc15a5d8677467cb1da9c42020daa7ac3c8859",
+   "git_blob": "78bd06e2b121b7e973716b57534bae023878be33",
+   "loc": 137
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+   "role": "entity",
+   "sha256_lf": "2d9b3a71b497988bb783d4dd4bce3156775885be755f4344412c89a1b5424ad9",
+   "git_blob": "04cfe49a807fb35871000b9da09ad56a12682063",
+   "loc": 198
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "role": "entity",
+   "sha256_lf": "52fecaf352611f783fecb4ca3adfa6e3a537362794a3ede3cfe76ba8bcdfdeb7",
+   "git_blob": "97623fe7e26155e3fc6134316de7ca3a2b082c0e",
+   "loc": 187
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+   "role": "entity",
+   "sha256_lf": "f22e6711b2b9e57cb9bf683bd33bae86c97a8572b852497a2af2cad494a02359",
+   "git_blob": "d161ab5b5670c5fd6db515ad47b69146dd497fbb",
+   "loc": 75
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "role": "dto",
+   "sha256_lf": "de498b54b764bf2bd6c147ba9c8d28ff56c26929415e175278e3ba91558cde53",
+   "git_blob": "71cee333f22067b6c9e186179c4b784f7aa9349f",
+   "loc": 53
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "role": "dto",
+   "sha256_lf": "5f00991155a5f01ffd72179b6cbe462393f5bd60566590d3747c3b4aa1b429ab",
+   "git_blob": "fce774c15a18d819ec23fb7eec383f6c09fea826",
+   "loc": 39
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "role": "dto",
+   "sha256_lf": "f7cf60937858e46a09584cc6f9ba9a27939d1f895bf1c1a20a87285fa2f0081a",
+   "git_blob": "549144e1e6ce2a6691339e3f01b03e62026274f3",
+   "loc": 42
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "role": "dto",
+   "sha256_lf": "0decb637bc8a8b5bf30456f05c3be1bf683cf9b7e21e06017b8cb6780ad23e0e",
+   "git_blob": "033bcc2f38606f696aaf73d7edd34ab10f4d7ce2",
+   "loc": 73
+  }
+ ],
+ "total_loc": 1181,
+ "generated_at": "2026-12-18T07:58:05+00:00",
+ "warnings": []
+}

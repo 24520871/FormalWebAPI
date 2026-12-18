@@ -145,8 +145,8 @@ output_dir: results/raw_outputs/react
 Đặt `model` thành **ID thực tế** do `/v1/models` công bố. Chỉ dùng `auto`
 cho lượt thử khi endpoint công bố đúng **một** model; ReAct sẽ báo lỗi nếu
 có nhiều model. `base_url` là prefix `/v1`, không thêm `/chat/completions`.
-`budget.max_output_tokens` dành cho runner SDK; ReAct hiện dùng
-`max_tokens=8192` mỗi lần gọi.
+`budget.max_output_tokens` là trần output mỗi lần gọi của cả runner SDK
+và ReAct; không tăng context thực của server.
 
 Mở shell sandbox từ **host Kali**:
 
@@ -188,12 +188,18 @@ Mỗi lượt tạo `results/raw_outputs/react/run-<id>/` (Git ignored):
 
 CLI không chấp nhận `finish` nếu thiếu `Candidate.lean` (T4/T5 còn có file
 bổ sung). Nó sẽ yêu cầu agent làm tiếp trong cùng lượt, nhưng **chỉ kiểm tra
-sự hiện diện**, không xác nhận bài giải đúng; vẫn phải chạy evaluator.
+sự hiện diện** với T2–T5; không xác nhận bài giải đúng. Vẫn phải chạy evaluator.
+Riêng T1, `finish` còn yêu cầu bạn chấp thuận preflight công khai: biên dịch
+Candidate và thử ba hành vi cơ bản. Stub trả `{}` sẽ bị từ chối và model có
+thể sửa trong cùng run. `submitted` luôn có `solved: null`; vẫn phải chạy
+evaluator độc lập để so trace Python. Không dùng các run pilot này để chấm
+kín vì sandbox hiện vẫn mount toàn repository.
 
 `max_steps`, `invalid_decision` hoặc `failed` **không** phải giải được bài.
 `solved: null` nghĩa là chưa chấm. Nếu model dùng hết output token cho
-reasoning hoặc không trả JSON action hợp lệ, **đừng tăng reasoning gần bằng
-8192**; giảm reasoning và xem lỗi response/provider trước khi chạy lại.
+reasoning hoặc không trả JSON action hợp lệ, **đừng đặt reasoning sát
+trần output thực của server**; giảm reasoning và xem lỗi response/provider
+trước khi chạy lại.
 Mỗi lượt mới tiêu thụ thêm token API.
 
 ## 5. Chấm độc lập sau khi có bài nộp

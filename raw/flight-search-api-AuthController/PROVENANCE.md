@@ -1,0 +1,21 @@
+# Provenance: flight-search-api-AuthController
+- Dataset: WebFuzzing/Dataset (WFD, formerly EMB), https://github.com/WebFuzzing/Dataset.git, commit `88d85509568cf542f3c72dc7a51eb5cbc086b51e`
+- App: `flight-search-api`, source dir `jdk_21_maven/cs/rest/flight-search-api` -> `source/` (paths kept relative to the source dir; tests excluded)
+- Module: controller `AuthController`, 4 endpoints (Java, Spring Boot)
+- Files: 41 copied verbatim, unmodified (1897 non-blank lines); upstream git blob id and sha256 (LF-normalised) per file in `manifest.json`
+  - component: 3
+  - controller: 1
+  - document: 2
+  - dto: 10
+  - enum: 5
+  - exception: 4
+  - exception_handler: 1
+  - repository: 2
+  - security_component: 2
+  - security_config: 1
+  - service: 10
+- Selection of files: union of the endpoints' slices computed by `pipeline/scripts/facts.py` on the full app, plus app-wide exception handlers and security configs
+- OpenAPI: `openapi/flight-search-api.json` -> `openapi.json`, restricted to the module's 4 operations and the components they reference
+- Original project license: MIT (upstream `jdk_21_maven/cs/rest/flight-search-api/LICENSE.md` copied to `LICENSE`)
+- No `description.md` provided.
+- Packaged by `pipeline/scripts/package.py` (package/v1) on 2026-12-18.

@@ -1,0 +1,37 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "ProxyprintRegisterRequestController",
+ "namespace": "WebApiBench.ProxyprintRegisterRequestController.Impl",
+ "handlers_module": "WebApiBench.ProxyprintRegisterRequestController.Impl.Handlers",
+ "router_module": "WebApiBench.ProxyprintRegisterRequestController.Impl.Router",
+ "signature": "WebApiBench.ProxyprintRegisterRequestController.State → Request → PathParams → WebApiBench.ProxyprintRegisterRequestController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "POST /request/register",
+   "lean": "registerRequest",
+   "java_method": "registerRequest",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/request/register",
+   "consumes": [],
+   "code_path": "/request/register",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java",
+   "lines": [
+    56,
+    60
+   ],
+   "params": []
+  }
+ ],
+ "routes": [
+  {
+   "verb": "POST",
+   "path": "/request/register",
+   "consumes": [],
+   "handler": "registerRequest",
+   "endpoint": "POST /request/register"
+  }
+ ],
+ "warnings": []
+}

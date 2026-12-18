@@ -1,0 +1,146 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "QUARTZ MANAGER DEMO API",
+    "description": "Quartz Manager- DEMO - REST API",
+    "license": {
+      "name": "Apache License 2.0",
+      "url": "https://github.com/fabioformosa/quartz-manager/blob/master/LICENSE"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/quartz-manager/scheduler/stop": {
+      "get": {
+        "tags": [
+          "scheduler-controller"
+        ],
+        "summary": "Stop the scheduler",
+        "operationId": "stop",
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Got stopped successfully"
+          }
+        },
+        "security": [
+          {
+            "quartz-manager-auth": []
+          }
+        ]
+      }
+    },
+    "/quartz-manager/scheduler/run": {
+      "get": {
+        "tags": [
+          "scheduler-controller"
+        ],
+        "summary": "Start the scheduler",
+        "operationId": "run",
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Got started successfully"
+          }
+        },
+        "security": [
+          {
+            "quartz-manager-auth": []
+          }
+        ]
+      }
+    },
+    "/quartz-manager/scheduler/resume": {
+      "get": {
+        "tags": [
+          "scheduler-controller"
+        ],
+        "summary": "Get resumed the scheduler",
+        "operationId": "resume",
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Got resumed successfully"
+          }
+        },
+        "security": [
+          {
+            "quartz-manager-auth": []
+          }
+        ]
+      }
+    },
+    "/quartz-manager/scheduler/pause": {
+      "get": {
+        "tags": [
+          "scheduler-controller"
+        ],
+        "summary": "Get paused the scheduler",
+        "operationId": "pause",
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExceptionResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Got paused successfully"
+          }
+        },
+        "security": [
+          {
+            "quartz-manager-auth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "quartz-manager-auth": {
+        "type": "http",
+        "description": "A JWT Token in required to access this API. You can obtain a JWT Token by providing the username and password in the login API",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

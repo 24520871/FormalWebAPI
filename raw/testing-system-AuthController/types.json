@@ -1,0 +1,162 @@
+{
+ "lean_api_id": "TestingSystemAuthController",
+ "module": "WebApiBench.TestingSystemAuthController.Types",
+ "structures": {
+  "Permission": {
+   "lean": "Permission",
+   "kind": "dto",
+   "file": "src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "(Option PermissionType)"
+    },
+    "description": {
+     "lean": "description",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "Role": {
+   "lean": "Role",
+   "kind": "dto",
+   "file": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "(Option UserRole)"
+    },
+    "permissions": {
+     "lean": "permissions",
+     "type": "(List Permission)"
+    }
+   }
+  },
+  "User": {
+   "lean": "User",
+   "kind": "dto",
+   "file": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "email": {
+     "lean": "email",
+     "type": "(Option String)"
+    },
+    "password": {
+     "lean": "password",
+     "type": "(Option String)"
+    },
+    "roleId": {
+     "lean": "roleId",
+     "type": "(Option Int)"
+    },
+    "fname": {
+     "lean": "fname",
+     "type": "(Option String)"
+    },
+    "lname": {
+     "lean": "lname",
+     "type": "(Option String)"
+    },
+    "gender": {
+     "lean": "gender",
+     "type": "(Option UserGender)"
+    },
+    "status": {
+     "lean": "status",
+     "type": "(Option UserStatus)"
+    },
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "role": {
+     "lean": "role",
+     "type": "(Option Role)"
+    },
+    "permissionNames": {
+     "lean": "permissionNames",
+     "type": "(List PermissionType)"
+    }
+   }
+  }
+ },
+ "enums": {
+  "PermissionType": {
+   "lean": "PermissionType",
+   "constants": [
+    "VIEW_PROFILE",
+    "MANAGE_PROFILE",
+    "VIEW_ASSIGNED_TEST",
+    "VIEW_ASSIGNED_TEST_RESULTS",
+    "VIEW_ASSIGNED_TEST_TAKERS",
+    "VIEW_ALL_TEST_TAKERS",
+    "MANAGE_TEST_TAKERS",
+    "MANAGE_ALL_USERS",
+    "VIEW_ALL_TESTS",
+    "MANAGE_OWN_TESTS",
+    "MANAGE_ALL_TESTS",
+    "VIEW_ALL_TEST_RESULTS",
+    "MANAGE_TEST_EVENTS",
+    "MONITOR_TESTS"
+   ]
+  },
+  "UserGender": {
+   "lean": "UserGender",
+   "constants": [
+    "MALE",
+    "FEMALE"
+   ]
+  },
+  "UserRole": {
+   "lean": "UserRole",
+   "constants": [
+    "TEST_TAKER",
+    "ADMIN"
+   ]
+  },
+  "UserStatus": {
+   "lean": "UserStatus",
+   "constants": [
+    "PENDING",
+    "ACTIVE",
+    "BLOCKED"
+   ]
+  }
+ },
+ "state": {
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {
+  "AuthResponseDTO": "no instance fields",
+  "UserLoginRequestDTO": "no instance fields",
+  "UserResponseDTO": "no instance fields",
+  "UserRoleDeserializer": "no instance fields",
+  "WrapResponseWithContentKey": "generic class: not generated (use JVal)"
+ },
+ "assumptions": [
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+  "dates and times are Nat (epoch milliseconds)"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "b03377b402d4d74b9b6ee32b13fa6225c405d44d0ee6a186b9f7d180154bb329"
+}

@@ -1,0 +1,541 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "pay-publicapi-PaymentsResource",
+ "lean_api_id": "PayPublicapiPaymentsResource",
+ "app": "pay-publicapi",
+ "controller": "PaymentsResource",
+ "language": "Java",
+ "framework": "Dropwizard (JAX-RS/Jersey)",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_11_maven/cs/rest/pay-publicapi"
+ },
+ "license": {
+  "name": "MIT",
+  "verified": "yes",
+  "file": "jdk_11_maven/cs/rest/pay-publicapi/LICENSE"
+ },
+ "openapi": {
+  "from": "openapi/pay-publicapi.json",
+  "operations": 3,
+  "sha256_lf_upstream": "acb5c513e5d9b903621f43e5297086346267e52ed04827f7ca647566720795fc",
+  "git_blob": "fd8830b6a5a7dcf375e4269af0e38eacd1658cf9"
+ },
+ "endpoints": [
+  {
+   "id": "POST /v1/payments/{paymentId}/cancel",
+   "method": "POST",
+   "path": "/v1/payments/{paymentId}/cancel",
+   "operation_id": "Cancel a payment",
+   "handler": {
+    "file": "source/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+    "method": "cancelPayment",
+    "lines": [
+     332,
+     365
+    ]
+   },
+   "slice_loc_upstream": 405,
+   "selection": {
+    "app": "pay-publicapi",
+    "method": "POST",
+    "path": "/v1/payments/{paymentId}/cancel",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:332 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "yes",
+    "source_files": "controller jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:332-365 | service jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/service/CancelPaymentService.java:22",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: yes)",
+    "operation_id": "Cancel a payment",
+    "handler": "cancelPayment",
+    "language": "Java",
+    "framework": "Dropwizard (JAX-RS/Jersey)",
+    "slice_loc": "394",
+    "auth_location": "annotation+code",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/RateLimiterKeyTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/AuthorisationIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/PaymentRefundsResourceIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/PaymentResourceITestBase.java [path]",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "POST /v1/payments/{paymentId}/capture",
+   "method": "POST",
+   "path": "/v1/payments/{paymentId}/capture",
+   "operation_id": "Capture a payment",
+   "handler": {
+    "file": "source/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+    "method": "capturePayment",
+    "lines": [
+     367,
+     406
+    ]
+   },
+   "slice_loc_upstream": 405,
+   "selection": {
+    "app": "pay-publicapi",
+    "method": "POST",
+    "path": "/v1/payments/{paymentId}/capture",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:367 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "yes",
+    "source_files": "controller jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:367-406 | service jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/service/CapturePaymentService.java:21",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: yes)",
+    "operation_id": "Capture a payment",
+    "handler": "capturePayment",
+    "language": "Java",
+    "framework": "Dropwizard (JAX-RS/Jersey)",
+    "slice_loc": "394",
+    "auth_location": "annotation+code",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/RateLimiterKeyTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/AuthorisationIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/PaymentRefundsResourceIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/PaymentResourceITestBase.java [path]",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "GET /v1/payments/{paymentId}/events",
+   "method": "GET",
+   "path": "/v1/payments/{paymentId}/events",
+   "operation_id": "Get events for a payment",
+   "handler": {
+    "file": "source/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+    "method": "getPaymentEvents",
+    "lines": [
+     136,
+     173
+    ]
+   },
+   "slice_loc_upstream": 503,
+   "selection": {
+    "app": "pay-publicapi",
+    "method": "GET",
+    "path": "/v1/payments/{paymentId}/events",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:136 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "yes",
+    "source_files": "controller jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:136-173",
+    "decision": "giữ",
+    "reason": "yêu cầu auth; truy cập resource theo id (ownership: yes)",
+    "operation_id": "Get events for a payment",
+    "handler": "getPaymentEvents",
+    "language": "Java",
+    "framework": "Dropwizard (JAX-RS/Jersey)",
+    "slice_loc": "492",
+    "auth_location": "annotation+code",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/AuthorizationValidationFilterTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/RateLimiterKeyTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/AuthorisationIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/CachingAuthenticatorIT.java [path]",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/app/config/PublicApiConfig.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/app/config/PublicApiConfig.java",
+   "role": "component",
+   "sha256_lf": "bcdb416f92fb955d8de0e8e636b4e54bb472578030a61b535807032d23d5e0ae",
+   "git_blob": "cd8b17b29709fb730d5d9dfab7ae07be351c4262",
+   "loc": 69
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/auth/Account.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/auth/Account.java",
+   "role": "dto",
+   "sha256_lf": "03c771ed404583337131d79c71b7312534c77304e6b7a970ffe2f16965efee8a",
+   "git_blob": "29a988c6f6254b57cdb18e1e68922da71e51f561",
+   "loc": 26
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/CancelChargeException.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/CancelChargeException.java",
+   "role": "exception",
+   "sha256_lf": "b8eebe751307f9229d1b96217a0d0422b9fed9a6010d1671493a341b60c45356",
+   "git_blob": "0169affbff72791fb7436d170c9a4b99609f0756",
+   "loc": 7
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/CaptureChargeException.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/CaptureChargeException.java",
+   "role": "exception",
+   "sha256_lf": "3610dd4ec7e27b2f173cf3b913e25af33ec435bb64745b2fbf461d022f3014e4",
+   "git_blob": "5e2762b08d97c9f3c66f27ae90fca5753f932767",
+   "loc": 7
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/ConnectorResponseErrorException.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/ConnectorResponseErrorException.java",
+   "role": "exception",
+   "sha256_lf": "bafcf8a3b732c25ffbacb302a60319bf83091f1f16b8cd556ef60b62b0b41776",
+   "git_blob": "cd06afec935adab072363a15c8514a91bddc4bad",
+   "loc": 104
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/AgreementValidationExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/AgreementValidationExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "4f415a78c4727f0c32644e4864cb88133ee29e6c97d493dea51d76ceb0125a3e",
+   "git_blob": "469aac81d7155548ba23303b79f9b5e5d72c74c8",
+   "loc": 18
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/AuthorisationRequestExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/AuthorisationRequestExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "11abf63807e72bd1673cd344d2d4213b3768ea3e9927cf180514ca1356206114",
+   "git_blob": "ce433e317a9c431d8a41537d1d1c3d97190b5325",
+   "loc": 64
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/BadRefundsRequestExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/BadRefundsRequestExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "0b4118b95f6141e31133a445f0ce6073b2032e569b433f9acf5c260f7fe0bb63",
+   "git_blob": "15d7980e82ea1986ad6967a9738248c0622b5b26",
+   "loc": 19
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/BadRequestExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/BadRequestExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "d5ecc2ea8c93648e05f1bb885110aaaf199b931ff633c24bcc3550b0f3c13fc8",
+   "git_blob": "c24ecf774f0b00a7c428503dd63ff4fc0b608650",
+   "loc": 19
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/CancelAgreementExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/CancelAgreementExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "033f086bfe41afeb969aeb2b763e01068e9947feb8e09a771a6b1fd8be7cba81",
+   "git_blob": "c2efac869c7a93cc226637039173da4d524ac040",
+   "loc": 40
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/CancelChargeExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/CancelChargeExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "9e25b663b09096545ac8abc2dcac606baf9a6baa8b785d58fd0b5688ea3207d4",
+   "git_blob": "23cc1f7a2afe15681576740cbf4366950e610057",
+   "loc": 45
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/CaptureChargeExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/CaptureChargeExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "4ae2985f06bf77dafec61d18a34592a2efe4b1b07e35a871f88a77ec21f97392",
+   "git_blob": "8393158a7d4b2a5a75597089dea31fbad464b5d4",
+   "loc": 45
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/CreateAgreementExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/CreateAgreementExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "e222ab4d32706878102e357305ae2c339c77c264cd436e1e722edeebf1d847b0",
+   "git_blob": "e2a7568afacb1d0794bfb75af1424466bd31e98d",
+   "loc": 32
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/CreateChargeExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/CreateChargeExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "26d82e2a173699a1f4061b20a79fbd643f18ddd87a5123fcfa40f755dc7503bc",
+   "git_blob": "f20bf47e3383422df7efe9cc154a1e669fcc227f",
+   "loc": 115
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/CreateRefundExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/CreateRefundExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "8ce264a6b80f2be7a84793110a45be9a0a847f85fd82fd661a1474c5ea2d93c7",
+   "git_blob": "2d6a650428cb51c29681014b6dca7cbb31408224",
+   "loc": 74
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/DisputeValidationExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/DisputeValidationExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "798fe8c7fcade094c9c5e64df3fa5a58f603cca55d02bc65b3600ef20fd5102e",
+   "git_blob": "36896b91acab37c468357f026cff4ccd79294b6e",
+   "loc": 18
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/GetAgreementExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/GetAgreementExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "8ac7a93e5887a326598bff2de21425a44c7ea386d39dc8c33e63d453604c868e",
+   "git_blob": "5daeff018810697f541d22eab00f3403b045fc22",
+   "loc": 32
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/GetChargeExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/GetChargeExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "ff00555e74a68c02639eca3ef3ec983e7efc9edc43b4396fd016167dda483a7b",
+   "git_blob": "63c661a78c315984505a53919afeb4accb1ea540",
+   "loc": 32
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/GetEventsExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/GetEventsExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "930bac5dd309fb0702e529e2a00351a0bc99fde2dc1e181da92df2a596ea4789",
+   "git_blob": "2f5ce40f742bc1c510559a75911ffc05d86e2e42",
+   "loc": 32
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/GetRefundExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/GetRefundExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "ea9d8f02e4e2588002d6a9cada05ea8c86ec67875f460fb8cf8a57ca8764157a",
+   "git_blob": "8ffadae43cc1d81d9d2ed6066b6a426e80194386",
+   "loc": 32
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/GetRefundsExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/GetRefundsExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "5c6fa4c7bfff9e58e46cd92e428aac51bffc6c3ea6cb2201000bb745bafc0e85",
+   "git_blob": "58a2e9642a33468e499f3253368fbb195e6e2947",
+   "loc": 32
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/InternalServerExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/InternalServerExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "978451ff4df24416c81b6848db4adfca5912991a47adc373be10fcd0f6155a9f",
+   "git_blob": "ae8a3210dd6c7670d4b5c79bc1b160f3c9d36b68",
+   "loc": 21
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/PaymentValidationExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/PaymentValidationExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "519a310a4bed13df933323ef5bcd3d906740d0855e261c6dbc6a27e3589d3d3c",
+   "git_blob": "9dc292bac4b3e9f441b1b20c26847b442c59ae9e",
+   "loc": 18
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/RefundsValidationExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/RefundsValidationExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "2a478289634af27955f8ad47d54e6bfcb92d87db82cd848e923362e910e30d25",
+   "git_blob": "c7326786c6160db3897eaaa78af651099072e3c1",
+   "loc": 18
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/SearchAgreementsExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/SearchAgreementsExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "6f7f1a054fc80e22ae689742037cf90fd57ddfc4f51a8f37fb408ef93d5544f7",
+   "git_blob": "f9674a6b0518744fae64af816358d837f1ec482e",
+   "loc": 32
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/SearchChargesExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/SearchChargesExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "c7972407847a3f122e94cc9c8e8a5dfa65685fb40d326f91c4367733bb0451c0",
+   "git_blob": "fc9579e31b729be0433c81f06c544aa923f04097",
+   "loc": 33
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/SearchDisputesExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/SearchDisputesExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "98a5d35de8356e62f37c3fe5a3903084430cf417e0808f2f3e555f5abfc12c31",
+   "git_blob": "7ed4bd75f0b110cf56fceb7f4baf5ab04cb1392d",
+   "loc": 30
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/SearchRefundsExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/SearchRefundsExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "59bf57d97ad75892bcd9a15cb19d33529362095c35317ee6f829ee84229dab63",
+   "git_blob": "211b9de187e6cf86223525515406cadc854b2920",
+   "loc": 30
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/exception/mapper/ViolationExceptionMapper.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/exception/mapper/ViolationExceptionMapper.java",
+   "role": "exception_handler",
+   "sha256_lf": "2028357a659e907b2de1b4729e9624e87547dc6079b472e50bd447626c7a11bf",
+   "git_blob": "90c894b9e3d3fafdcf6f72f9dfb20f7f3e9bb161",
+   "loc": 68
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/PaymentEvent.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/PaymentEvent.java",
+   "role": "dto",
+   "sha256_lf": "e35bc245887f2514227be5ba4a570ce192eb51fe68d1fd5e4b59454298a06cc1",
+   "git_blob": "4b54791b618a69b18d898ac5700e428615dfecf0",
+   "loc": 24
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+   "role": "dto",
+   "sha256_lf": "ef3c3f5c3d01b61657a27a9dd99f5feee60b8070d3c6c8cdaf887901e02179e6",
+   "git_blob": "553b25b41c73a9ac92ff11a938244631d3cb9000",
+   "loc": 58
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/PaymentEvents.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/PaymentEvents.java",
+   "role": "dto",
+   "sha256_lf": "c131cd2bac56b741c3deaea9ba157e1c85ab92e0f2a5249d9b3757e488e5800d",
+   "git_blob": "c77382134910544908062c41a11c8918a5d9c6ef",
+   "loc": 24
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "role": "dto",
+   "sha256_lf": "bb4f01b38e2bdf4513e073a9848bbc8da972a115b7df38caf522074bee52efe9",
+   "git_blob": "9ba89d8706b269b39b44e29d98d296c4f2f1adf9",
+   "loc": 57
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/PaymentState.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/PaymentState.java",
+   "role": "dto",
+   "sha256_lf": "357a270fe3a54f57822eacdad2a835775d314d9e0950873952ef9962985496b1",
+   "git_blob": "94ee25ad96550d313dfa5135b44030a738ed6d8f",
+   "loc": 100
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/RequestError.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/RequestError.java",
+   "role": "dto",
+   "sha256_lf": "605fbe1bb20f395076f4663410526d69899bcbadedaafddfe307dd7348207f15",
+   "git_blob": "510f48ba5ee61a6b77ec3e8a3f530a841651d679",
+   "loc": 147
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+   "role": "enum",
+   "sha256_lf": "48fef9ffb32a04b560ac34d1b36b9864ca07ac828fe2603045552bccfa9066c0",
+   "git_blob": "c0b9f309cba2157aef876ca315b16431b2a7a1fc",
+   "loc": 12
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/TransactionEvent.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/TransactionEvent.java",
+   "role": "dto",
+   "sha256_lf": "0bf962fc40976bb15cce689a9f7fa9b3739c978036a03d4625334f4b52902b9b",
+   "git_blob": "3b13b27ee23dfd88603b2c5c25cecebeef997d26",
+   "loc": 14
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/TransactionEvents.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/TransactionEvents.java",
+   "role": "dto",
+   "sha256_lf": "706b26d7754c1e75600fead307b730ec741ab49a0f46bdee109f28d8f52350b4",
+   "git_blob": "8e39ad94117df548e882015f13bdf77783acad9a",
+   "loc": 18
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "role": "dto",
+   "sha256_lf": "b393882df9c305226c8f76cb961bf2878a1757d163c41ba3ae073cd6699655f6",
+   "git_blob": "f20c985cb6b8d66f92f505fb8e943a4566826086",
+   "loc": 56
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/links/PaymentEventLink.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/links/PaymentEventLink.java",
+   "role": "dto",
+   "sha256_lf": "5c13b05e98704df53002e781e0aaf3807e7de6cf05a2eb82d9b4e24a1a2f33b2",
+   "git_blob": "484a619eb732968925d6558f433619354f3795fc",
+   "loc": 23
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/model/links/PaymentLinksForEvents.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/model/links/PaymentLinksForEvents.java",
+   "role": "dto",
+   "sha256_lf": "b79532e3154f430f43f15e1ba63d2f1f45c152fa60d8b2619daa82117bbea508",
+   "git_blob": "f67395aceb76b52238f855956c63e1dab61c7f61",
+   "loc": 17
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java",
+   "role": "dto",
+   "sha256_lf": "280dcb915c80bf77c1e819793ba46cb23c049fb3c49fe87e03771dd0244980de",
+   "git_blob": "d6945e362ba756c79d64ccc28c5869b8133451cc",
+   "loc": 28
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+   "role": "dto",
+   "sha256_lf": "a55c38bc03815d8dfd63f06f4b73ed0c06aff2a9c761ee05968da9aafa2c6985",
+   "git_blob": "29d178fa4d44ba63dc1fd84d67626887a4289131",
+   "loc": 32
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "role": "controller",
+   "sha256_lf": "b2b0fdccad5f893feed0b028c109f4f78fac6ab5bb8a0cbfe61798d4106b37c7",
+   "git_blob": "4d51854ef1b1c4b859f44a7568b677ff0d9f25bd",
+   "loc": 374
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java",
+   "role": "dto",
+   "sha256_lf": "6b3b8ac9526945ca774436e1e9aff705b3811f863a581bff936fbb403c223606",
+   "git_blob": "993a2d163258f856593dcded24936f5b6c9a20a0",
+   "loc": 51
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/service/CancelPaymentService.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/service/CancelPaymentService.java",
+   "role": "service",
+   "sha256_lf": "8551f0803aaea37c0c1464254eea9575d95699028da59e180f193f09518d8ef9",
+   "git_blob": "39227ef197973fc8114d205328acccab7ba03288",
+   "loc": 27
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/service/CapturePaymentService.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/service/CapturePaymentService.java",
+   "role": "service",
+   "sha256_lf": "7ad391f2c2b3d86402b7af902f756782a216a96e6e62f9ab68088b5e026e3470",
+   "git_blob": "0a9abd3d1c2fedbd29eeb2b64245a6c37dd0365b",
+   "loc": 21
+  },
+  {
+   "path": "source/src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+   "from": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+   "role": "dto",
+   "sha256_lf": "7bcb469a7c13fb075933dc681d3187d93e00c76c12a7e1d840283d76b8b914fe",
+   "git_blob": "c6d774016f3d80b34ec1c93926fa07ab13e5f7d2",
+   "loc": 67
+  }
+ ],
+ "total_loc": 2262,
+ "generated_at": "2026-12-18T08:04:21+00:00",
+ "warnings": []
+}

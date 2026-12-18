@@ -1,0 +1,15 @@
+# Copy to harness/config.qwen4.yaml (ignored by Git). Replace the two
+# provider-specific values below before making any request. Never put a key here.
+endpoint:
+  model: replace-with-exact-served-model-id
+  base_url: https://replace-with-provider.invalid/v1
+  api_key_env: QWEN4_API_KEY
+  context_window: 32768  # Initial harness budget, NOT the provider's advertised limit.
+  # Qwen4: off/low/high/xhigh. Omit until the provider confirms support.
+  # reasoning_effort: low
+
+budget:
+  wall_seconds: 600
+  max_output_tokens: 8192  # Initial request cap; verify on the actual provider.
+
+output_dir: results/raw_outputs/react

@@ -1,0 +1,61 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "TiltaksgjennomforingFeatureToggleController",
+ "namespace": "WebApiBench.TiltaksgjennomforingFeatureToggleController.Impl",
+ "handlers_module": "WebApiBench.TiltaksgjennomforingFeatureToggleController.Impl.Handlers",
+ "router_module": "WebApiBench.TiltaksgjennomforingFeatureToggleController.Impl.Router",
+ "signature": "WebApiBench.TiltaksgjennomforingFeatureToggleController.State → Request → PathParams → WebApiBench.TiltaksgjennomforingFeatureToggleController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /feature",
+   "lean": "feature",
+   "java_method": "feature",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/feature",
+   "consumes": [],
+   "code_path": "/feature",
+   "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+   "lines": [
+    24,
+    27
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "GET /feature/variant",
+   "lean": "variant",
+   "java_method": "variant",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/feature/variant",
+   "consumes": [],
+   "code_path": "/feature/variant",
+   "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+   "lines": [
+    29,
+    32
+   ],
+   "params": []
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/feature",
+   "consumes": [],
+   "handler": "feature",
+   "endpoint": "GET /feature"
+  },
+  {
+   "verb": "GET",
+   "path": "/feature/variant",
+   "consumes": [],
+   "handler": "variant",
+   "endpoint": "GET /feature/variant"
+  }
+ ],
+ "warnings": []
+}

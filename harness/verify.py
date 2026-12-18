@@ -127,7 +127,7 @@ def verify_endpoint(client, task: dict, out: Path, rounds: int, repairs: int, ti
     endpoint, context, previous, best, history = task["endpoint"], None, None, None, []
     for number in range(rounds):
         round_dir = out / f"round_{number}"
-        result = translate(client, task, round_dir / endpoint, repairs, timeout, context)
+        result = translate(client, task, round_dir / endpoint, repairs, timeout, context=context)
         row = {"round": number, "compiled": result["ok"], "prompt_tokens": result["prompt_tokens"],
                "completion_tokens": result["completion_tokens"]}
         history.append(row)

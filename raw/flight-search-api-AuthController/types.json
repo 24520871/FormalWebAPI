@@ -1,0 +1,387 @@
+{
+ "lean_api_id": "FlightSearchApiAuthController",
+ "module": "WebApiBench.FlightSearchApiAuthController.Types",
+ "structures": {
+  "BaseDomainModel": {
+   "lean": "BaseDomainModel",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "BaseEntity": {
+   "lean": "BaseEntity",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "InvalidTokenEntity": {
+   "lean": "InvalidTokenEntity",
+   "kind": "document",
+   "file": "src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "String",
+     "note": "key"
+    },
+    "tokenId": {
+     "lean": "tokenId",
+     "type": "(Option String)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": false
+   }
+  },
+  "LoginRequest": {
+   "lean": "LoginRequest",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/LoginRequest.java",
+   "fields": {
+    "email": {
+     "lean": "email",
+     "type": "String"
+    },
+    "password": {
+     "lean": "password",
+     "type": "String"
+    }
+   }
+  },
+  "RegisterRequest": {
+   "lean": "RegisterRequest",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+   "fields": {
+    "email": {
+     "lean": "email",
+     "type": "(Option String)"
+    },
+    "password": {
+     "lean": "password",
+     "type": "(Option String)"
+    },
+    "firstName": {
+     "lean": "firstName",
+     "type": "String"
+    },
+    "lastName": {
+     "lean": "lastName",
+     "type": "String"
+    },
+    "phoneNumber": {
+     "lean": "phoneNumber",
+     "type": "String"
+    },
+    "userType": {
+     "lean": "userType",
+     "type": "(Option UserType)"
+    }
+   }
+  },
+  "Token": {
+   "lean": "Token",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/auth/model/Token.java",
+   "fields": {
+    "accessToken": {
+     "lean": "accessToken",
+     "type": "(Option String)"
+    },
+    "accessTokenExpiresAt": {
+     "lean": "accessTokenExpiresAt",
+     "type": "(Option Int)"
+    },
+    "refreshToken": {
+     "lean": "refreshToken",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "TokenInvalidateRequest": {
+   "lean": "TokenInvalidateRequest",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/TokenInvalidateRequest.java",
+   "fields": {
+    "accessToken": {
+     "lean": "accessToken",
+     "type": "String"
+    },
+    "refreshToken": {
+     "lean": "refreshToken",
+     "type": "String"
+    }
+   }
+  },
+  "TokenRefreshRequest": {
+   "lean": "TokenRefreshRequest",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/TokenRefreshRequest.java",
+   "fields": {
+    "refreshToken": {
+     "lean": "refreshToken",
+     "type": "String"
+    }
+   }
+  },
+  "TokenResponse": {
+   "lean": "TokenResponse",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/auth/model/dto/response/TokenResponse.java",
+   "fields": {
+    "accessToken": {
+     "lean": "accessToken",
+     "type": "(Option String)"
+    },
+    "accessTokenExpiresAt": {
+     "lean": "accessTokenExpiresAt",
+     "type": "(Option Int)"
+    },
+    "refreshToken": {
+     "lean": "refreshToken",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "User": {
+   "lean": "User",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/auth/model/User.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "(Option String)"
+    },
+    "email": {
+     "lean": "email",
+     "type": "(Option String)"
+    },
+    "firstName": {
+     "lean": "firstName",
+     "type": "(Option String)"
+    },
+    "lastName": {
+     "lean": "lastName",
+     "type": "(Option String)"
+    },
+    "phoneNumber": {
+     "lean": "phoneNumber",
+     "type": "(Option String)"
+    },
+    "userType": {
+     "lean": "userType",
+     "type": "(Option UserType)"
+    },
+    "userStatus": {
+     "lean": "userStatus",
+     "type": "(Option UserStatus)"
+    }
+   }
+  },
+  "UserEntity": {
+   "lean": "UserEntity",
+   "kind": "document",
+   "file": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "String",
+     "note": "key"
+    },
+    "email": {
+     "lean": "email",
+     "type": "(Option String)"
+    },
+    "password": {
+     "lean": "password",
+     "type": "(Option String)"
+    },
+    "firstName": {
+     "lean": "firstName",
+     "type": "(Option String)"
+    },
+    "lastName": {
+     "lean": "lastName",
+     "type": "(Option String)"
+    },
+    "phoneNumber": {
+     "lean": "phoneNumber",
+     "type": "(Option String)"
+    },
+    "userType": {
+     "lean": "userType",
+     "type": "(Option UserType)"
+    },
+    "userStatus": {
+     "lean": "userStatus",
+     "type": "(Option UserStatus)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": false
+   }
+  }
+ },
+ "enums": {
+  "ConfigurationParameter": {
+   "lean": "ConfigurationParameter",
+   "constants": [
+    "ISSUER",
+    "AUTH_ACCESS_TOKEN_EXPIRE_MINUTE",
+    "AUTH_REFRESH_TOKEN_EXPIRE_DAY",
+    "AUTH_PUBLIC_KEY",
+    "AUTH_PRIVATE_KEY"
+   ]
+  },
+  "TokenClaims": {
+   "lean": "TokenClaims",
+   "constants": [
+    "JWT_ID",
+    "USER_ID",
+    "USER_TYPE",
+    "USER_STATUS",
+    "USER_FIRST_NAME",
+    "USER_LAST_NAME",
+    "USER_EMAIL",
+    "USER_PHONE_NUMBER",
+    "STORE_TITLE",
+    "ISSUED_AT",
+    "EXPIRES_AT",
+    "ALGORITHM",
+    "TYP"
+   ]
+  },
+  "TokenType": {
+   "lean": "TokenType",
+   "constants": [
+    "BEARER"
+   ]
+  },
+  "UserStatus": {
+   "lean": "UserStatus",
+   "constants": [
+    "ACTIVE",
+    "PASSIVE",
+    "SUSPENDED"
+   ]
+  },
+  "UserType": {
+   "lean": "UserType",
+   "constants": [
+    "USER",
+    "ADMIN"
+   ]
+  }
+ },
+ "state": {
+  "invalidTokenEntityTable": {
+   "kind": "table",
+   "entity": "InvalidTokenEntity",
+   "table": "collection = \"invalid-token-collection"
+  },
+  "userEntityTable": {
+   "kind": "table",
+   "entity": "UserEntity",
+   "table": "collection = \"user-collection"
+  },
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {
+  "CustomResponse": "generic class: not generated (use JVal)"
+ },
+ "assumptions": [
+  "dates and times are Nat (epoch milliseconds)",
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "18a2032956057fd39cbb0040a92a7752a3bd9244f7acb96e1fb322c095232ccb"
+}

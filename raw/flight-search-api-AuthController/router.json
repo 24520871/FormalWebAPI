@@ -1,0 +1,109 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "FlightSearchApiAuthController",
+ "namespace": "WebApiBench.FlightSearchApiAuthController.Impl",
+ "handlers_module": "WebApiBench.FlightSearchApiAuthController.Impl.Handlers",
+ "router_module": "WebApiBench.FlightSearchApiAuthController.Impl.Router",
+ "signature": "WebApiBench.FlightSearchApiAuthController.State → Request → PathParams → WebApiBench.FlightSearchApiAuthController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "POST /api/v1/authentication/user/register",
+   "lean": "registerAdmin",
+   "java_method": "registerAdmin",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/api/v1/authentication/user/register",
+   "consumes": [],
+   "code_path": "/api/v1/authentication/user/register",
+   "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "lines": [
+    64,
+    68
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "POST /api/v1/authentication/user/refresh-token",
+   "lean": "refreshToken",
+   "java_method": "refreshToken",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/api/v1/authentication/user/refresh-token",
+   "consumes": [],
+   "code_path": "/api/v1/authentication/user/refresh-token",
+   "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "lines": [
+    106,
+    111
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "POST /api/v1/authentication/user/logout",
+   "lean": "logout",
+   "java_method": "logout",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/api/v1/authentication/user/logout",
+   "consumes": [],
+   "code_path": "/api/v1/authentication/user/logout",
+   "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "lines": [
+    127,
+    131
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "POST /api/v1/authentication/user/login",
+   "lean": "loginAdmin",
+   "java_method": "loginAdmin",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/api/v1/authentication/user/login",
+   "consumes": [],
+   "code_path": "/api/v1/authentication/user/login",
+   "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "lines": [
+    84,
+    89
+   ],
+   "params": []
+  }
+ ],
+ "routes": [
+  {
+   "verb": "POST",
+   "path": "/api/v1/authentication/user/register",
+   "consumes": [],
+   "handler": "registerAdmin",
+   "endpoint": "POST /api/v1/authentication/user/register"
+  },
+  {
+   "verb": "POST",
+   "path": "/api/v1/authentication/user/refresh-token",
+   "consumes": [],
+   "handler": "refreshToken",
+   "endpoint": "POST /api/v1/authentication/user/refresh-token"
+  },
+  {
+   "verb": "POST",
+   "path": "/api/v1/authentication/user/logout",
+   "consumes": [],
+   "handler": "logout",
+   "endpoint": "POST /api/v1/authentication/user/logout"
+  },
+  {
+   "verb": "POST",
+   "path": "/api/v1/authentication/user/login",
+   "consumes": [],
+   "handler": "loginAdmin",
+   "endpoint": "POST /api/v1/authentication/user/login"
+  }
+ ],
+ "warnings": []
+}

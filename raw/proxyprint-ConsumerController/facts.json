@@ -1,0 +1,1627 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "proxyprint-ConsumerController",
+ "app": "proxyprint",
+ "controller_file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/proxyprint-ConsumerController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:17+00:00",
+ "endpoints": [
+  {
+   "id": "GET /consumer/balance",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "getConsumerBalance",
+    "lines": [
+     345,
+     357
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:343-357",
+     "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java:15-15",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/User.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java"
+    ],
+    "loc": 732,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/consumer/balance",
+    "params": [
+     {
+      "name": "principal",
+      "type": "Principal",
+      "source": null,
+      "annotations": []
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured({\"ROLE_USER\"})",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:345 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "operation_id": "getConsumerBalanceUsingGET",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "ConsumerDAO",
+     "kind": "repository",
+     "entity": "Consumer",
+     "methods": {
+      "findByUsername": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  },
+  {
+   "id": "POST /consumer/register",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "addUser",
+    "lines": [
+     68,
+     93
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:67-93",
+     "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java:15-15",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/User.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java"
+    ],
+    "loc": 741,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/consumer/register",
+    "params": [
+     {
+      "name": "request",
+      "type": "WebRequest",
+      "source": null,
+      "annotations": []
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "no",
+    "auth_location": "none",
+    "auth_evidence": "WebSecurityConfig.java:46-49 (chỉ /api/** bị bảo vệ)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "operation_id": "addUserUsingPOST",
+    "has_tests": "yes",
+    "test_files": "jdk_8_maven/cs/rest/original/proxyprint/src/test/java/controllers/ConsumerTests.java [path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "ConsumerDAO",
+     "kind": "repository",
+     "entity": "Consumer",
+     "methods": {
+      "findByUsername": "read",
+      "save": "write"
+     },
+     "mode": "read_write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "PUT /consumer/{username}/notifications",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "readAllNotifications",
+    "lines": [
+     229,
+     239
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:227-239",
+     "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java:15-15",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/User.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java"
+    ],
+    "loc": 728,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PUT",
+    "path": "/consumer/{username}/notifications",
+    "params": [
+     {
+      "name": "username",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_USER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:229 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "readAllNotificationsUsingPUT",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "ConsumerDAO",
+     "kind": "repository",
+     "entity": "Consumer",
+     "methods": {
+      "findByUsername": "read",
+      "save": "write"
+     },
+     "mode": "read_write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "DELETE /consumer/{username}/notifications",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "deleteAllNotifications",
+    "lines": [
+     216,
+     225
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:214-225",
+     "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java:15-15",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/User.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java"
+    ],
+    "loc": 728,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "DELETE",
+    "path": "/consumer/{username}/notifications",
+    "params": [
+     {
+      "name": "username",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_USER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:216 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "deleteAllNotificationsUsingDELETE",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "ConsumerDAO",
+     "kind": "repository",
+     "entity": "Consumer",
+     "methods": {
+      "findByUsername": "read",
+      "save": "write"
+     },
+     "mode": "read_write"
+    }
+   ],
+   "writes_state": true
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "kind": "controller",
+   "type": "ConsumerController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+     "method": "addUser",
+     "lines": [
+      67,
+      93
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+     "method": "deleteAllNotifications",
+     "lines": [
+      214,
+      225
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+     "method": "readAllNotifications",
+     "lines": [
+      227,
+      239
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+     "method": "getConsumerBalance",
+     "lines": [
+      343,
+      357
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "kind": "embeddable",
+   "type": "Money",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/User.java",
+   "kind": "entity",
+   "type": "User",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "kind": "entity",
+   "type": "Consumer",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+   "kind": "entity",
+   "type": "PrintingSchema",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "kind": "entity",
+   "type": "PrintRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+   "kind": "entity",
+   "type": "Notification",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+   "kind": "repository",
+   "type": "ConsumerDAO",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+     "method": "findByUsername",
+     "lines": [
+      15,
+      15
+     ]
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findByUsername": "read",
+     "save": "write"
+    },
+    "mode": "read_write"
+   }
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "kind": "uses_type"
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "addUser",
+    "lines": [
+     67,
+     93
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+    "method": "findByUsername",
+    "lines": [
+     15,
+     15
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "deleteAllNotifications",
+    "lines": [
+     214,
+     225
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+    "method": "removeAllNotifications",
+    "lines": [
+     147,
+     149
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "deleteAllNotifications",
+    "lines": [
+     214,
+     225
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+    "method": "findByUsername",
+    "lines": [
+     15,
+     15
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "readAllNotifications",
+    "lines": [
+     227,
+     239
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+    "method": "readAllNotifications",
+    "lines": [
+     151,
+     154
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "readAllNotifications",
+    "lines": [
+     227,
+     239
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+    "method": "findByUsername",
+    "lines": [
+     15,
+     15
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "getConsumerBalance",
+    "lines": [
+     343,
+     357
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+    "method": "getBalance",
+    "lines": [
+     156,
+     156
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "getConsumerBalance",
+    "lines": [
+     343,
+     357
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+    "method": "findByUsername",
+    "lines": [
+     15,
+     15
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+    "method": "readAllNotifications",
+    "lines": [
+     151,
+     154
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+    "method": "setReadStatus",
+    "lines": [
+     88,
+     90
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/Money.java"
+   ],
+   "kinds": [
+    "embeddable"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/User.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u03",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u05",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+    "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": true,
+   "depends_on": [
+    "u01",
+    "u02",
+    "u03",
+    "u04"
+   ]
+  },
+  {
+   "id": "u06",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u05"
+   ]
+  },
+  {
+   "id": "u07",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u05",
+    "u06"
+   ]
+  }
+ ],
+ "entities": {
+  "Money": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "kind": "embeddable",
+   "fields": [
+    {
+     "name": "currency",
+     "type": "String",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"balance_currency\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "balance_currency",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "integerPart",
+     "type": "int",
+     "line": 15,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"balance_integer_part\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "balance_integer_part",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "fractionalPart",
+     "type": "int",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"balance_fractional_part\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "balance_fractional_part",
+      "nullable": "false"
+     }
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Embeddable"
+   ]
+  },
+  "User": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/User.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "long",
+     "line": 42,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "username",
+     "type": "String",
+     "line": 45,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"username\", nullable = false, unique = true"
+      }
+     ],
+     "column": {
+      "name": "username",
+      "unique": "true",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "password",
+     "type": "String",
+     "line": 47,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"password\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "password",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "roles",
+     "type": "Set<String>",
+     "line": 50,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ElementCollection",
+       "args": "fetch = FetchType.EAGER"
+      },
+      {
+       "name": "CollectionTable",
+       "args": "name = \"roles\",\n            joinColumns = @JoinColumn(name = \"user_id\")"
+      },
+      {
+       "name": "Cascade",
+       "args": "CascadeType.ALL"
+      }
+     ],
+     "jpa": [
+      "ElementCollection"
+     ]
+    }
+   ],
+   "table": "users",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table",
+    "Inheritance"
+   ]
+  },
+  "Consumer": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "name",
+     "type": "String",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"name\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "name",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "email",
+     "type": "String",
+     "line": 22,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"email\", nullable = true"
+      }
+     ],
+     "column": {
+      "name": "email",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "latitude",
+     "type": "String",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"latitude\", nullable = true"
+      }
+     ],
+     "column": {
+      "name": "latitude",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "longitude",
+     "type": "String",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"longitude\", nullable = true"
+      }
+     ],
+     "column": {
+      "name": "longitude",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "printingSchemas",
+     "type": "Set<PrintingSchema>",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JoinColumn",
+       "args": "name = \"consumer_id\""
+      },
+      {
+       "name": "OneToMany",
+       "args": "cascade = CascadeType.ALL"
+      }
+     ],
+     "join_column": {
+      "name": "consumer_id"
+     },
+     "relation": {
+      "kind": "OneToMany",
+      "target": "PrintingSchema",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "printrequests",
+     "type": "Set<PrintRequest>",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "OneToMany",
+       "args": "cascade = CascadeType.ALL"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"consumer\""
+      },
+      {
+       "name": "Exclude",
+       "args": ""
+      }
+     ],
+     "join_column": {
+      "name": "consumer"
+     },
+     "relation": {
+      "kind": "OneToMany",
+      "target": "PrintRequest",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "notifications",
+     "type": "List<Notification>",
+     "line": 38,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "OneToMany",
+       "args": "cascade = CascadeType.ALL"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"consumer\""
+      },
+      {
+       "name": "Exclude",
+       "args": ""
+      }
+     ],
+     "join_column": {
+      "name": "consumer"
+     },
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Notification",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "balance",
+     "type": "Money",
+     "line": 43,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "unique = true"
+      }
+     ],
+     "column": {
+      "unique": "true"
+     }
+    }
+   ],
+   "table": "consumers",
+   "extends": [
+    "User"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Inheritance",
+    "Table"
+   ]
+  },
+  "PrintingSchema": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "long",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"pschema_name\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "pschema_name",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "paperSpecs",
+     "type": "String",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"paper_specs\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "paper_specs",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "bindingSpecs",
+     "type": "String",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"binding_specs\", nullable = true"
+      }
+     ],
+     "column": {
+      "name": "binding_specs",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "coverSpecs",
+     "type": "String",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"cover_specs\", nullable = true"
+      }
+     ],
+     "column": {
+      "name": "cover_specs",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "deleted",
+     "type": "boolean",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"is_deleted\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "is_deleted",
+      "nullable": "false"
+     }
+    }
+   ],
+   "table": "printing_schemas",
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
+  },
+  "PrintRequest": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "Status",
+     "type": "enum",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "id",
+     "type": "long",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "cost",
+     "type": "double",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"cost\""
+      }
+     ],
+     "column": {
+      "name": "cost",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "arrivalTimestamp",
+     "type": "Date",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"arrival\""
+      },
+      {
+       "name": "Temporal",
+       "args": "javax.persistence.TemporalType.TIMESTAMP"
+      }
+     ],
+     "column": {
+      "name": "arrival",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "finishedTimestamp",
+     "type": "Date",
+     "line": 40,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"finished\""
+      },
+      {
+       "name": "Temporal",
+       "args": "TemporalType.TIMESTAMP"
+      }
+     ],
+     "column": {
+      "name": "finished",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "deliveredTimestamp",
+     "type": "Date",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"delivered\""
+      },
+      {
+       "name": "Temporal",
+       "args": "javax.persistence.TemporalType.TIMESTAMP"
+      }
+     ],
+     "column": {
+      "name": "delivered",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "empAttended",
+     "type": "String",
+     "line": 48,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"empattended\""
+      }
+     ],
+     "column": {
+      "name": "empattended",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "empDelivered",
+     "type": "String",
+     "line": 51,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"empdelivered\""
+      }
+     ],
+     "column": {
+      "name": "empdelivered",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "status",
+     "type": "Status",
+     "line": 54,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"status\""
+      },
+      {
+       "name": "Enumerated",
+       "args": "EnumType.STRING"
+      }
+     ],
+     "column": {
+      "name": "status",
+      "nullable": "true"
+     },
+     "jpa": [
+      "Enumerated"
+     ]
+    },
+    {
+     "name": "payPalSaleID",
+     "type": "String",
+     "line": 57,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"paypal_sale_id\""
+      }
+     ],
+     "column": {
+      "name": "paypal_sale_id",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "printshop",
+     "type": "PrintShop",
+     "line": 59,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "cascade = CascadeType.ALL"
+      },
+      {
+       "name": "Exclude",
+       "args": ""
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "PrintShop",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "consumer",
+     "type": "Consumer",
+     "line": 63,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "cascade = CascadeType.ALL"
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "Consumer",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "documents",
+     "type": "Set<Document>",
+     "line": 66,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "OneToMany",
+       "args": "cascade = CascadeType.ALL"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"print_request_id\""
+      }
+     ],
+     "join_column": {
+      "name": "print_request_id"
+     },
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Document",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "paymentType",
+     "type": "String",
+     "line": 70,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"payment_type\""
+      }
+     ],
+     "column": {
+      "name": "payment_type",
+      "nullable": "true"
+     }
+    }
+   ],
+   "table": "print_requests",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
+  },
+  "Notification": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "long",
+     "line": 37,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "message",
+     "type": "String",
+     "line": 41,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"email\", nullable = true"
+      }
+     ],
+     "column": {
+      "name": "email",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "timestamp",
+     "type": "Date",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"timestamp\", nullable = true"
+      },
+      {
+       "name": "Temporal",
+       "args": "javax.persistence.TemporalType.TIMESTAMP"
+      }
+     ],
+     "column": {
+      "name": "timestamp",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "read",
+     "type": "boolean",
+     "line": 48,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"read\" , nullable=true"
+      }
+     ],
+     "column": {
+      "name": "read",
+      "nullable": "true"
+     }
+    }
+   ],
+   "table": "notification",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
+  }
+ },
+ "enums": {},
+ "repositories": {
+  "ConsumerDAO": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+   "entity": "Consumer",
+   "id_type": "Long",
+   "bases": [
+    "CrudRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "findByEmail",
+     "line": 18,
+     "signature": "public Consumer findByEmail(String email);",
+     "derived": {
+      "op": "find",
+      "all": false,
+      "props": [
+       "Email"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    },
+    {
+     "name": "findByUsername",
+     "line": 15,
+     "signature": "public Consumer findByUsername(String username);",
+     "derived": {
+      "op": "find",
+      "all": false,
+      "props": [
+       "Username"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    }
+   ]
+  }
+ },
+ "in_memory_stores": [],
+ "exceptions": {},
+ "exception_handlers": [],
+ "security_configs": [
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "class": "WebSecurityConfig",
+   "in_slice": false
+  }
+ ],
+ "oracles": [
+  {
+   "kind": "time",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+   "line": 56,
+   "text": "this.timestamp = Date.from(Instant.now());",
+   "endpoints": [
+    "GET /consumer/balance",
+    "POST /consumer/register",
+    "PUT /consumer/{username}/notifications",
+    "DELETE /consumer/{username}/notifications"
+   ]
+  }
+ ],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": [
+  "no @ControllerAdvice / ExceptionMapper found in source: exception -> status mapping must come from @ResponseStatus, framework defaults or P3 (record as ASSUMPTION)"
+ ]
+}

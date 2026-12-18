@@ -1,0 +1,99 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "proxyprint-RegisterRequestController",
+ "lean_api_id": "ProxyprintRegisterRequestController",
+ "app": "proxyprint",
+ "controller": "RegisterRequestController",
+ "language": "Java",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_8_maven/cs/rest/original/proxyprint"
+ },
+ "license": {
+  "name": "Apache-2.0",
+  "verified": "yes",
+  "file": "jdk_8_maven/cs/rest/original/proxyprint/LICENSE"
+ },
+ "openapi": {
+  "from": "openapi/proxyprint.json",
+  "operations": 1,
+  "sha256_lf_upstream": "c616e09081795114abd1fb260459bb16427b7936a2ff4e96927490fbbf3a596b",
+  "git_blob": "a122987a8646ad538eeb1481efee798747d65a78"
+ },
+ "endpoints": [
+  {
+   "id": "POST /request/register",
+   "method": "POST",
+   "path": "/request/register",
+   "operation_id": "registerRequestUsingPOST",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java",
+    "method": "registerRequest",
+    "lines": [
+     56,
+     60
+    ]
+   },
+   "slice_loc_upstream": 233,
+   "selection": {
+    "app": "proxyprint",
+    "method": "POST",
+    "path": "/request/register",
+    "requires_auth": "no",
+    "auth_evidence": "WebSecurityConfig.java:46-49 (chỉ /api/** bị bảo vệ)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java:56-60 | security WebSecurityConfig.java:46-49 (chỉ /api/** bị bảo vệ)",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái",
+    "operation_id": "registerRequestUsingPOST",
+    "handler": "registerRequest",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "233",
+    "auth_location": "none",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_8_maven/cs/rest/original/proxyprint/src/test/java/controllers/RegisterRequestTests.java [path]",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "role": "security_config",
+   "sha256_lf": "68c4d38129065d2f7c08a2be65cff38c44384babac943f999aebcded62639ef7",
+   "git_blob": "2b6e8738d29c055c69996f5e2a1bf3ff32c69dc2",
+   "loc": 58
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java",
+   "role": "controller",
+   "sha256_lf": "253bbef575e4b90d82aff651ec1e237bfe2aeaafcbde53e87d6260b2f7a61b4d",
+   "git_blob": "492568ccce3260a7aafee74f5e87f8592a11556a",
+   "loc": 126
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/RegisterRequest.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/RegisterRequest.java",
+   "role": "entity",
+   "sha256_lf": "0893071e83774d9a28a49877020c84bc77ec1c0dea36781b27a45d47411a29bb",
+   "git_blob": "6729161a227a84ae41c2cc93b583512c9d20909f",
+   "loc": 254
+  }
+ ],
+ "total_loc": 438,
+ "generated_at": "2026-12-18T08:04:19+00:00",
+ "warnings": []
+}

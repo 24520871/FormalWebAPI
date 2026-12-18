@@ -1,0 +1,564 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "proxyprint-PriceTableController",
+ "lean_api_id": "ProxyprintPriceTableController",
+ "app": "proxyprint",
+ "controller": "PriceTableController",
+ "language": "Java",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_8_maven/cs/rest/original/proxyprint"
+ },
+ "license": {
+  "name": "Apache-2.0",
+  "verified": "yes",
+  "file": "jdk_8_maven/cs/rest/original/proxyprint/LICENSE"
+ },
+ "openapi": {
+  "from": "openapi/proxyprint.json",
+  "operations": 10,
+  "sha256_lf_upstream": "c616e09081795114abd1fb260459bb16427b7936a2ff4e96927490fbbf3a596b",
+  "git_blob": "a122987a8646ad538eeb1481efee798747d65a78"
+ },
+ "endpoints": [
+  {
+   "id": "POST /printshops/{id}/pricetable/covers",
+   "method": "POST",
+   "path": "/printshops/{id}/pricetable/covers",
+   "operation_id": "addNewCoverItemUsingPOST",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewCoverItem",
+    "lines": [
+     169,
+     191
+    ]
+   },
+   "slice_loc_upstream": 892,
+   "selection": {
+    "app": "proxyprint",
+    "method": "POST",
+    "path": "/printshops/{id}/pricetable/covers",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:169 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:169-191",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "addNewCoverItemUsingPOST",
+    "handler": "addNewCoverItem",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "892",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "PUT /printshops/{id}/pricetable/covers",
+   "method": "PUT",
+   "path": "/printshops/{id}/pricetable/covers",
+   "operation_id": "editCoverItemUsingPUT",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editCoverItem",
+    "lines": [
+     195,
+     217
+    ]
+   },
+   "slice_loc_upstream": 892,
+   "selection": {
+    "app": "proxyprint",
+    "method": "PUT",
+    "path": "/printshops/{id}/pricetable/covers",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:195 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:195-217",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "editCoverItemUsingPUT",
+    "handler": "editCoverItem",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "892",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "POST /printshops/{id}/pricetable/deletecover",
+   "method": "POST",
+   "path": "/printshops/{id}/pricetable/deletecover",
+   "operation_id": "deleteCoverItemUsingPOST",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteCoverItem",
+    "lines": [
+     221,
+     240
+    ]
+   },
+   "slice_loc_upstream": 888,
+   "selection": {
+    "app": "proxyprint",
+    "method": "POST",
+    "path": "/printshops/{id}/pricetable/deletecover",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:221 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:221-240",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "deleteCoverItemUsingPOST",
+    "handler": "deleteCoverItem",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "888",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "POST /printshops/{id}/pricetable/deletepaper",
+   "method": "POST",
+   "path": "/printshops/{id}/pricetable/deletepaper",
+   "operation_id": "deletePaperItemUsingPOST",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deletePaperItem",
+    "lines": [
+     76,
+     95
+    ]
+   },
+   "slice_loc_upstream": 819,
+   "selection": {
+    "app": "proxyprint",
+    "method": "POST",
+    "path": "/printshops/{id}/pricetable/deletepaper",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:76 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:76-95",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "deletePaperItemUsingPOST",
+    "handler": "deletePaperItem",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "819",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "POST /printshops/{id}/pricetable/deletering",
+   "method": "POST",
+   "path": "/printshops/{id}/pricetable/deletering",
+   "operation_id": "deleteRingItemUsingPOST",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteRingItem",
+    "lines": [
+     144,
+     161
+    ]
+   },
+   "slice_loc_upstream": 916,
+   "selection": {
+    "app": "proxyprint",
+    "method": "POST",
+    "path": "/printshops/{id}/pricetable/deletering",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:144 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:144-161",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "deleteRingItemUsingPOST",
+    "handler": "deleteRingItem",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "916",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "POST /printshops/{id}/pricetable/papers",
+   "method": "POST",
+   "path": "/printshops/{id}/pricetable/papers",
+   "operation_id": "addNewPaperItemUsingPOST",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewPaperItem",
+    "lines": [
+     38,
+     53
+    ]
+   },
+   "slice_loc_upstream": 800,
+   "selection": {
+    "app": "proxyprint",
+    "method": "POST",
+    "path": "/printshops/{id}/pricetable/papers",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:38 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:38-53",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "addNewPaperItemUsingPOST",
+    "handler": "addNewPaperItem",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "800",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "PUT /printshops/{id}/pricetable/papers",
+   "method": "PUT",
+   "path": "/printshops/{id}/pricetable/papers",
+   "operation_id": "editPaperItemUsingPUT",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editPaperItem",
+    "lines": [
+     57,
+     72
+    ]
+   },
+   "slice_loc_upstream": 800,
+   "selection": {
+    "app": "proxyprint",
+    "method": "PUT",
+    "path": "/printshops/{id}/pricetable/papers",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:57 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:57-72",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "editPaperItemUsingPUT",
+    "handler": "editPaperItem",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "800",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "POST /printshops/{id}/pricetable/rings",
+   "method": "POST",
+   "path": "/printshops/{id}/pricetable/rings",
+   "operation_id": "addNewRingsItemUsingPOST",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewRingsItem",
+    "lines": [
+     104,
+     120
+    ]
+   },
+   "slice_loc_upstream": 916,
+   "selection": {
+    "app": "proxyprint",
+    "method": "POST",
+    "path": "/printshops/{id}/pricetable/rings",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:104 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:104-120",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "addNewRingsItemUsingPOST",
+    "handler": "addNewRingsItem",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "916",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "PUT /printshops/{id}/pricetable/rings",
+   "method": "PUT",
+   "path": "/printshops/{id}/pricetable/rings",
+   "operation_id": "editRingsItemUsingPUT",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editRingsItem",
+    "lines": [
+     124,
+     140
+    ]
+   },
+   "slice_loc_upstream": 916,
+   "selection": {
+    "app": "proxyprint",
+    "method": "PUT",
+    "path": "/printshops/{id}/pricetable/rings",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:124 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:124-140",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "editRingsItemUsingPUT",
+    "handler": "editRingsItem",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "916",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "PUT /printshops/{printShopID}/pricetable/editstapling",
+   "method": "PUT",
+   "path": "/printshops/{printShopID}/pricetable/editstapling",
+   "operation_id": "editStaplingPriceUsingPUT",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editStaplingPrice",
+    "lines": [
+     248,
+     264
+    ]
+   },
+   "slice_loc_upstream": 800,
+   "selection": {
+    "app": "proxyprint",
+    "method": "PUT",
+    "path": "/printshops/{printShopID}/pricetable/editstapling",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:248 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:248-264",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "editStaplingPriceUsingPUT",
+    "handler": "editStaplingPrice",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "800",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "role": "security_config",
+   "sha256_lf": "68c4d38129065d2f7c08a2be65cff38c44384babac943f999aebcded62639ef7",
+   "git_blob": "2b6e8738d29c055c69996f5e2a1bf3ff32c69dc2",
+   "loc": 58
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "role": "controller",
+   "sha256_lf": "c3b4a61a5b19177a966ce6ef537e512e9c30b095ca5944855b12d1fbf4f12d44",
+   "git_blob": "8796d1c473205138965a08832708c9cc13ef6aea",
+   "loc": 238
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+   "role": "dto",
+   "sha256_lf": "027057c62a2539a31c78500b827c82bd57f3dcdea78d01cb8ddab19a099c73c3",
+   "git_blob": "825b7f22741e7e66cf3228e8eef4ed1ff5baee7f",
+   "loc": 54
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "role": "dto",
+   "sha256_lf": "c7e69269aa8c481c2ae799117842d60f5b7f589a45a19027de6f067b69b90a28",
+   "git_blob": "662f1dc7122e49251ed0e5b85f6ca92c0878355d",
+   "loc": 91
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+   "role": "dto",
+   "sha256_lf": "073edbc7fe6050f57ac2030d92b900dca9635edbc6d6d0031fbec28b7f62b488",
+   "git_blob": "635943498fe4efe98ea46591f02c37b7ea3a10fd",
+   "loc": 68
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "role": "embeddable",
+   "sha256_lf": "5a193f53d0778c4e30887f6739c4f45a2f277c0ffd24db8463fb216de8da00a6",
+   "git_blob": "e57626ce814a340c74951546819d736e32a198b0",
+   "loc": 98
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "role": "entity",
+   "sha256_lf": "52fecaf352611f783fecb4ca3adfa6e3a537362794a3ede3cfe76ba8bcdfdeb7",
+   "git_blob": "97623fe7e26155e3fc6134316de7ca3a2b082c0e",
+   "loc": 187
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "role": "entity",
+   "sha256_lf": "eec17a43f3f2acf4fb1853b7e887888f788daa88ab58c40a81c9aa1992d811bc",
+   "git_blob": "910a7c05d21543c6760a5e9970e5620ccd04efa2",
+   "loc": 272
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+   "role": "entity",
+   "sha256_lf": "abca70aca4bccc3b78cef0b257a260807f107897736c03a20b15bda24012e4c8",
+   "git_blob": "73af123e9a8d0b4ff391814df5a168fcb0aadbc9",
+   "loc": 74
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "role": "dto",
+   "sha256_lf": "de498b54b764bf2bd6c147ba9c8d28ff56c26929415e175278e3ba91558cde53",
+   "git_blob": "71cee333f22067b6c9e186179c4b784f7aa9349f",
+   "loc": 53
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "role": "dto",
+   "sha256_lf": "5f00991155a5f01ffd72179b6cbe462393f5bd60566590d3747c3b4aa1b429ab",
+   "git_blob": "fce774c15a18d819ec23fb7eec383f6c09fea826",
+   "loc": 39
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "role": "dto",
+   "sha256_lf": "f7cf60937858e46a09584cc6f9ba9a27939d1f895bf1c1a20a87285fa2f0081a",
+   "git_blob": "549144e1e6ce2a6691339e3f01b03e62026274f3",
+   "loc": 42
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+   "role": "component",
+   "sha256_lf": "a59214c8b42a190ad6e5e91de2581726eef171ca3743c69f5e92c3f0621ce779",
+   "git_blob": "e627572a07f92724c3e2f68399c42566dfeb0642",
+   "loc": 83
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "role": "dto",
+   "sha256_lf": "0decb637bc8a8b5bf30456f05c3be1bf683cf9b7e21e06017b8cb6780ad23e0e",
+   "git_blob": "033bcc2f38606f696aaf73d7edd34ab10f4d7ce2",
+   "loc": 73
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "role": "dto",
+   "sha256_lf": "77b041e6a8435afaf9cd6ace1d5b432b0b1ffde8abd5cf4d523681f2fcc2476c",
+   "git_blob": "7eb66df64a20622f35b61e840a70f5208a1f8199",
+   "loc": 45
+  }
+ ],
+ "total_loc": 1475,
+ "generated_at": "2026-12-18T08:04:18+00:00",
+ "warnings": []
+}

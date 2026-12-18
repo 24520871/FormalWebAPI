@@ -1,0 +1,139 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "FlightSearchApiFlightController",
+ "namespace": "WebApiBench.FlightSearchApiFlightController.Impl",
+ "handlers_module": "WebApiBench.FlightSearchApiFlightController.Impl.Handlers",
+ "router_module": "WebApiBench.FlightSearchApiFlightController.Impl.Router",
+ "signature": "WebApiBench.FlightSearchApiFlightController.State → Request → PathParams → WebApiBench.FlightSearchApiFlightController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /api/v1/flights/{id}",
+   "lean": "getFlightById",
+   "java_method": "getFlightById",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/api/v1/flights/{id}",
+   "consumes": [],
+   "code_path": "/api/v1/flights/{id}",
+   "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "lines": [
+    85,
+    95
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "PUT /api/v1/flights/{id}",
+   "lean": "updateFlightById",
+   "java_method": "updateFlightById",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/api/v1/flights/{id}",
+   "consumes": [],
+   "code_path": "/api/v1/flights/{id}",
+   "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "lines": [
+    143,
+    154
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "DELETE /api/v1/flights/{id}",
+   "lean": "deleteAirportById",
+   "java_method": "deleteAirportById",
+   "verbs": [
+    "DELETE"
+   ],
+   "path": "/api/v1/flights/{id}",
+   "consumes": [],
+   "code_path": "/api/v1/flights/{id}",
+   "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "lines": [
+    173,
+    181
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "GET /api/v1/flights",
+   "lean": "getAllFlights",
+   "java_method": "getAllFlights",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/api/v1/flights",
+   "consumes": [],
+   "code_path": "/api/v1/flights",
+   "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "lines": [
+    114,
+    123
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "POST /api/v1/flights",
+   "lean": "createFlight",
+   "java_method": "createFlight",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/api/v1/flights",
+   "consumes": [],
+   "code_path": "/api/v1/flights",
+   "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "lines": [
+    60,
+    66
+   ],
+   "params": []
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/api/v1/flights",
+   "consumes": [],
+   "handler": "getAllFlights",
+   "endpoint": "GET /api/v1/flights"
+  },
+  {
+   "verb": "POST",
+   "path": "/api/v1/flights",
+   "consumes": [],
+   "handler": "createFlight",
+   "endpoint": "POST /api/v1/flights"
+  },
+  {
+   "verb": "GET",
+   "path": "/api/v1/flights/{id}",
+   "consumes": [],
+   "handler": "getFlightById",
+   "endpoint": "GET /api/v1/flights/{id}"
+  },
+  {
+   "verb": "PUT",
+   "path": "/api/v1/flights/{id}",
+   "consumes": [],
+   "handler": "updateFlightById",
+   "endpoint": "PUT /api/v1/flights/{id}"
+  },
+  {
+   "verb": "DELETE",
+   "path": "/api/v1/flights/{id}",
+   "consumes": [],
+   "handler": "deleteAirportById",
+   "endpoint": "DELETE /api/v1/flights/{id}"
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,351 @@
+{
+ "lean_api_id": "ProxyprintPrintingSchemaController",
+ "module": "WebApiBench.ProxyprintPrintingSchemaController.Types",
+ "structures": {
+  "BindingItem": {
+   "lean": "BindingItem",
+   "kind": "dto",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "fields": {
+    "ringsType": {
+     "lean": "ringsType",
+     "type": "(Option JVal)"
+    },
+    "ringThicknessInfLim": {
+     "lean": "ringThicknessInfLim",
+     "type": "Int"
+    },
+    "ringThicknessSupLim": {
+     "lean": "ringThicknessSupLim",
+     "type": "Int"
+    }
+   }
+  },
+  "Money": {
+   "lean": "Money",
+   "kind": "embeddable",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "fields": {
+    "currency": {
+     "lean": "currency",
+     "type": "String"
+    },
+    "integerPart": {
+     "lean": "integerPart",
+     "type": "Int"
+    },
+    "fractionalPart": {
+     "lean": "fractionalPart",
+     "type": "Int"
+    }
+   }
+  },
+  "Consumer": {
+   "lean": "Consumer",
+   "kind": "entity",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "username": {
+     "lean": "username",
+     "type": "String"
+    },
+    "password": {
+     "lean": "password",
+     "type": "String"
+    },
+    "roles": {
+     "lean": "roles",
+     "type": "(List String)"
+    },
+    "name": {
+     "lean": "name",
+     "type": "String"
+    },
+    "email": {
+     "lean": "email",
+     "type": "(Option String)"
+    },
+    "latitude": {
+     "lean": "latitude",
+     "type": "(Option String)"
+    },
+    "longitude": {
+     "lean": "longitude",
+     "type": "(Option String)"
+    },
+    "printingSchemas": {
+     "lean": "printingSchemaIds",
+     "type": "(List Nat)",
+     "note": "OneToMany -> PrintingSchema.id (join table)"
+    },
+    "printrequests": {
+     "lean": "printrequestIds",
+     "type": "(List Nat)",
+     "note": "OneToMany -> PrintRequest.id (join table)"
+    },
+    "notifications": {
+     "lean": "notificationIds",
+     "type": "(List Nat)",
+     "note": "OneToMany -> Notification.id (join table)"
+    },
+    "balance": {
+     "lean": "balance",
+     "type": "(Option Money)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "PaperItem": {
+   "lean": "PaperItem",
+   "kind": "dto",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "fields": {
+    "format": {
+     "lean": "format",
+     "type": "(Option JVal)"
+    },
+    "sides": {
+     "lean": "sides",
+     "type": "(Option JVal)"
+    },
+    "colors": {
+     "lean": "colors",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "CoverItem": {
+   "lean": "CoverItem",
+   "kind": "dto",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "fields": {
+    "coverType": {
+     "lean": "coverType",
+     "type": "(Option JVal)"
+    },
+    "format": {
+     "lean": "format",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "Notification": {
+   "lean": "Notification",
+   "kind": "entity",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "message": {
+     "lean": "message",
+     "type": "(Option String)"
+    },
+    "timestamp": {
+     "lean": "timestamp",
+     "type": "(Option Nat)"
+    },
+    "read": {
+     "lean": "read",
+     "type": "Bool"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "PrintRequest": {
+   "lean": "PrintRequest",
+   "kind": "entity",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "fields": {
+    "Status": {
+     "lean": "Status",
+     "type": "(Option JVal)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "cost": {
+     "lean": "cost",
+     "type": "Int"
+    },
+    "arrivalTimestamp": {
+     "lean": "arrivalTimestamp",
+     "type": "(Option Nat)"
+    },
+    "finishedTimestamp": {
+     "lean": "finishedTimestamp",
+     "type": "(Option Nat)"
+    },
+    "deliveredTimestamp": {
+     "lean": "deliveredTimestamp",
+     "type": "(Option Nat)"
+    },
+    "empAttended": {
+     "lean": "empAttended",
+     "type": "(Option String)"
+    },
+    "empDelivered": {
+     "lean": "empDelivered",
+     "type": "(Option String)"
+    },
+    "status": {
+     "lean": "status",
+     "type": "(Option JVal)"
+    },
+    "payPalSaleID": {
+     "lean": "payPalSaleID",
+     "type": "(Option String)"
+    },
+    "printshop": {
+     "lean": "printshopId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> PrintShop"
+    },
+    "consumer": {
+     "lean": "consumerId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> Consumer.id"
+    },
+    "documents": {
+     "lean": "documentIds",
+     "type": "(List Nat)",
+     "note": "OneToMany -> Document (join table)"
+    },
+    "paymentType": {
+     "lean": "paymentType",
+     "type": "(Option String)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "PrintingSchema": {
+   "lean": "PrintingSchema",
+   "kind": "entity",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "String"
+    },
+    "paperSpecs": {
+     "lean": "paperSpecs",
+     "type": "String"
+    },
+    "bindingSpecs": {
+     "lean": "bindingSpecs",
+     "type": "(Option String)"
+    },
+    "coverSpecs": {
+     "lean": "coverSpecs",
+     "type": "(Option String)"
+    },
+    "deleted": {
+     "lean": "deleted",
+     "type": "Bool"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "User": {
+   "lean": "User",
+   "kind": "entity",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/User.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "username": {
+     "lean": "username",
+     "type": "String"
+    },
+    "password": {
+     "lean": "password",
+     "type": "String"
+    },
+    "roles": {
+     "lean": "roles",
+     "type": "(List String)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  }
+ },
+ "enums": {},
+ "state": {
+  "consumerTable": {
+   "kind": "table",
+   "entity": "Consumer",
+   "table": "consumers"
+  },
+  "notificationTable": {
+   "kind": "table",
+   "entity": "Notification",
+   "table": "notification"
+  },
+  "printRequestTable": {
+   "kind": "table",
+   "entity": "PrintRequest",
+   "table": "print_requests"
+  },
+  "printingSchemaTable": {
+   "kind": "table",
+   "entity": "PrintingSchema",
+   "table": "printing_schemas"
+  },
+  "userTable": {
+   "kind": "table",
+   "entity": "User",
+   "table": "users"
+  },
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {
+  "Item": "no instance fields"
+ },
+ "assumptions": [
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+  "owning @ManyToMany / unidirectional @OneToMany are id lists `<field>Ids`",
+  "dates and times are Nat (epoch milliseconds)",
+  "decimal numbers (double, float, BigDecimal) are modelled as Int",
+  "owning @ManyToOne/@OneToOne relations are foreign keys `<field>Id` (or `<field><Column>` when @JoinColumn(referencedColumnName) names another column); inverse sides (mappedBy) are omitted",
+  "types not available in the sample are JVal: Colors, CoverType, Format, RingType, Sides, Status, enum"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "dae148624f94097a4e3c4ed1b92c9cbede473d3a13ee7abf0af8a7e997020f70"
+}

@@ -1,0 +1,403 @@
+{
+ "lean_api_id": "PayPublicapiPaymentRefundsResource",
+ "module": "WebApiBench.PayPublicapiPaymentRefundsResource.Types",
+ "structures": {
+  "Account": {
+   "lean": "Account",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "fields": {
+    "accountId": {
+     "lean": "accountId",
+     "type": "(Option String)"
+    },
+    "paymentType": {
+     "lean": "paymentType",
+     "type": "(Option TokenPaymentType)"
+    },
+    "tokenLink": {
+     "lean": "tokenLink",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "ApiErrorResponse": {
+   "lean": "ApiErrorResponse",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java",
+   "fields": {
+    "Code": {
+     "lean": "Code",
+     "type": "(Option JVal)"
+    },
+    "code": {
+     "lean": "code",
+     "type": "(Option JVal)"
+    },
+    "description": {
+     "lean": "description",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "GetPaymentRefundStrategy": {
+   "lean": "GetPaymentRefundStrategy",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundStrategy.java",
+   "fields": {
+    "strategy": {
+     "lean": "strategy",
+     "type": "(Option String)"
+    },
+    "VALID_STRATEGIES": {
+     "lean": "VALID_STRATEGIES",
+     "type": "(List String)"
+    },
+    "account": {
+     "lean": "account",
+     "type": "(Option Account)"
+    },
+    "paymentId": {
+     "lean": "paymentId",
+     "type": "(Option String)"
+    },
+    "refundId": {
+     "lean": "refundId",
+     "type": "(Option String)"
+    },
+    "getPaymentRefundsService": {
+     "lean": "getPaymentRefundsService",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "GetPaymentRefundsStrategy": {
+   "lean": "GetPaymentRefundsStrategy",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundsStrategy.java",
+   "fields": {
+    "strategy": {
+     "lean": "strategy",
+     "type": "(Option String)"
+    },
+    "VALID_STRATEGIES": {
+     "lean": "VALID_STRATEGIES",
+     "type": "(List String)"
+    },
+    "account": {
+     "lean": "account",
+     "type": "(Option Account)"
+    },
+    "paymentId": {
+     "lean": "paymentId",
+     "type": "(Option String)"
+    },
+    "getPaymentRefundsService": {
+     "lean": "getPaymentRefundsService",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "Link": {
+   "lean": "Link",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "fields": {
+    "href": {
+     "lean": "href",
+     "type": "(Option String)"
+    },
+    "method": {
+     "lean": "method",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "RefundLinksForSearch": {
+   "lean": "RefundLinksForSearch",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+   "fields": {
+    "self": {
+     "lean": "self",
+     "type": "(Option Link)"
+    },
+    "payment": {
+     "lean": "payment",
+     "type": "(Option Link)"
+    }
+   }
+  },
+  "RefundSettlementSummary": {
+   "lean": "RefundSettlementSummary",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/RefundSettlementSummary.java",
+   "fields": {
+    "settledDate": {
+     "lean": "settledDate",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "RefundForSearchRefundsResult": {
+   "lean": "RefundForSearchRefundsResult",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchRefundsResult.java",
+   "fields": {
+    "refundId": {
+     "lean": "refundId",
+     "type": "(Option String)"
+    },
+    "createdDate": {
+     "lean": "createdDate",
+     "type": "(Option String)"
+    },
+    "chargeId": {
+     "lean": "chargeId",
+     "type": "(Option String)"
+    },
+    "amount": {
+     "lean": "amount",
+     "type": "(Option Int)"
+    },
+    "links": {
+     "lean": "links",
+     "type": "(Option RefundLinksForSearch)"
+    },
+    "settlementSummary": {
+     "lean": "settlementSummary",
+     "type": "(Option RefundSettlementSummary)"
+    }
+   }
+  },
+  "RefundForSearchResult": {
+   "lean": "RefundForSearchResult",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchResult.java",
+   "fields": {
+    "paymentId": {
+     "lean": "paymentId",
+     "type": "(Option String)"
+    },
+    "links": {
+     "lean": "links",
+     "type": "(Option RefundLinksForSearch)"
+    },
+    "embedded": {
+     "lean": "embedded",
+     "type": "(Option JVal)"
+    },
+    "Embedded": {
+     "lean": "Embedded",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "RefundFromConnector": {
+   "lean": "RefundFromConnector",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/RefundFromConnector.java",
+   "fields": {
+    "refundId": {
+     "lean": "refundId",
+     "type": "(Option String)"
+    },
+    "createdDate": {
+     "lean": "createdDate",
+     "type": "(Option String)"
+    },
+    "amount": {
+     "lean": "amount",
+     "type": "(Option Int)"
+    },
+    "status": {
+     "lean": "status",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "RefundResponse": {
+   "lean": "RefundResponse",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+   "fields": {
+    "refundId": {
+     "lean": "refundId",
+     "type": "(Option String)"
+    },
+    "createdDate": {
+     "lean": "createdDate",
+     "type": "(Option String)"
+    },
+    "amount": {
+     "lean": "amount",
+     "type": "(Option Int)"
+    },
+    "links": {
+     "lean": "links",
+     "type": "(Option RefundLinksForSearch)"
+    },
+    "settlementSummary": {
+     "lean": "settlementSummary",
+     "type": "(Option RefundSettlementSummary)"
+    }
+   }
+  },
+  "RefundResult": {
+   "lean": "RefundResult",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/search/card/RefundResult.java",
+   "fields": {
+    "refunds": {
+     "lean": "refunds",
+     "type": "(Option RefundForSearchRefundsResult)"
+    },
+    "links": {
+     "lean": "links",
+     "type": "(Option RefundLinksForSearch)"
+    }
+   }
+  },
+  "TransactionState": {
+   "lean": "TransactionState",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/ledger/TransactionState.java",
+   "fields": {
+    "status": {
+     "lean": "status",
+     "type": "(Option String)"
+    },
+    "finished": {
+     "lean": "finished",
+     "type": "Bool"
+    },
+    "message": {
+     "lean": "message",
+     "type": "(Option String)"
+    },
+    "code": {
+     "lean": "code",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "RefundTransactionFromLedger": {
+   "lean": "RefundTransactionFromLedger",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/ledger/RefundTransactionFromLedger.java",
+   "fields": {
+    "amount": {
+     "lean": "amount",
+     "type": "(Option Int)"
+    },
+    "description": {
+     "lean": "description",
+     "type": "(Option String)"
+    },
+    "reference": {
+     "lean": "reference",
+     "type": "(Option String)"
+    },
+    "createdDate": {
+     "lean": "createdDate",
+     "type": "(Option String)"
+    },
+    "refundedBy": {
+     "lean": "refundedBy",
+     "type": "(Option String)"
+    },
+    "transactionId": {
+     "lean": "transactionId",
+     "type": "(Option String)"
+    },
+    "parentTransactionId": {
+     "lean": "parentTransactionId",
+     "type": "(Option String)"
+    },
+    "state": {
+     "lean": "state",
+     "type": "(Option TransactionState)"
+    },
+    "settlementSummary": {
+     "lean": "settlementSummary",
+     "type": "(Option RefundSettlementSummary)"
+    }
+   }
+  },
+  "RefundsResponse": {
+   "lean": "RefundsResponse",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/RefundsResponse.java",
+   "fields": {
+    "paymentId": {
+     "lean": "paymentId",
+     "type": "(Option String)"
+    },
+    "links": {
+     "lean": "links",
+     "type": "(Option RefundLinksForSearch)"
+    },
+    "embedded": {
+     "lean": "embedded",
+     "type": "(Option JVal)"
+    },
+    "EmbeddedRefunds": {
+     "lean": "EmbeddedRefunds",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "RequestError": {
+   "lean": "RequestError",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/RequestError.java",
+   "fields": {
+    "Code": {
+     "lean": "Code",
+     "type": "(Option JVal)"
+    },
+    "field": {
+     "lean": "field",
+     "type": "(Option String)"
+    },
+    "header": {
+     "lean": "header",
+     "type": "(Option String)"
+    },
+    "code": {
+     "lean": "code",
+     "type": "(Option JVal)"
+    },
+    "description": {
+     "lean": "description",
+     "type": "(Option String)"
+    }
+   }
+  }
+ },
+ "enums": {
+  "TokenPaymentType": {
+   "lean": "TokenPaymentType",
+   "constants": [
+    "CARD"
+   ]
+  }
+ },
+ "state": {
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {
+  "LedgerOrConnectorStrategyTemplate": "generic class: not generated (use JVal)"
+ },
+ "assumptions": [
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+  "types not available in the sample are JVal: Code, Embedded, EmbeddedRefunds, GetPaymentRefundService, GetPaymentRefundsService, class, enum"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "a91daee939a03a53e91afe573b473b02b401529163604ebaa30955895f0a2148"
+}

@@ -42,8 +42,44 @@ benchmarks/vampi/.venv/Scripts/python benchmarks/vampi/verification/differential
 benchmarks/vampi/.venv/Scripts/python benchmarks/vampi/verification/differential/run.py   # chấm bằng inputs/frozen
 ```
 
-`run.py`: `--inputs <file.jsonl>` (lặp được, vd. bộ dev), `--impl-dir <thư mục <endpoint>/Impl.lean>`,
-`--only a,b`, `--out report.json`. Exit code 0 khi mọi endpoint PASS.
+### Sandbox không cài Python/Flask (tách oracle và Lean)
+
+Giữ nguyên `sbx`. **Ngoài sandbox**, trên máy có Python 3.11 với
+`requirements.txt` đã cài và cùng phiên bản raw VAmPI, chạy app thật để
+xuất kết quả oracle (không biên dịch hay chạy Lean ở bước này):
+
+```bash
+python3.11 benchmarks/vampi/verification/differential/run.py \
+  --inputs benchmarks/vampi/verification/differential/inputs/dev/handwritten.jsonl \
+  --only home --export-oracle results/raw_outputs/vampi_diff/oracle-home.json
+```
+
+Chép `oracle-home.json` vào repo được mount trong `sbx` (thư mục
+`results/raw_outputs/` đã Git ignore). **Trong `sbx`**, so với Lean:
+
+```bash
+/home/agent/formalwebapi-venv/bin/python \
+  benchmarks/vampi/verification/differential/run.py \
+  --inputs benchmarks/vampi/verification/differential/inputs/dev/handwritten.jsonl \
+  --only home --oracle-records results/raw_outputs/vampi_diff/oracle-home.json \
+  --impl-dir results/raw_outputs/vampi_translate/backend-reopened \
+  --out results/raw_outputs/vampi_diff/home.json
+```
+
+Verifier kiểm tra hash của case và raw source, từ chối record không khớp.
+Chỉ dùng record **tin cậy được tạo bởi app thật**: hash không phải chữ ký số
+và không chứng minh ai đã tạo record. Không thể chấm độc lập nếu chưa có
+oracle record; không tạo response giả từ bản Lean.
+
+`run.py`: `--inputs <file.jsonl>` (lặp được; mặc định các file frozen), `--impl-dir <thư mục <endpoint>/Impl.lean>`,
+`--only a,b`, `--out report.json`. Exit code 0 khi mọi endpoint PASS. Bộ dev dùng `--inputs inputs/dev/<file>.jsonl`.
+
+## Định dạng đầu vào
+
+Mỗi dòng một case; xem docstring của `inputs.py`. Tóm tắt:
+`name, method, path (theo OpenAPI), params, auth (null | {"raw"} | {"jwt": claim tương đối theo
+giờ chạy}), body (không có = không gửi body), fixture ({bảng: [dòng theo tên cột thật]}), choices (giá trị
+cho các lần random của app)`.
 
 ## Quy ước "thư viện ngoài" (Environment)
 

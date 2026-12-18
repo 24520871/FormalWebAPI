@@ -1,0 +1,89 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "TestingSystemTestEventController",
+ "namespace": "WebApiBench.TestingSystemTestEventController.Impl",
+ "handlers_module": "WebApiBench.TestingSystemTestEventController.Impl.Handlers",
+ "router_module": "WebApiBench.TestingSystemTestEventController.Impl.Router",
+ "signature": "WebApiBench.TestingSystemTestEventController.State → Request → PathParams → WebApiBench.TestingSystemTestEventController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /admin/test-events",
+   "lean": "getAllTestEvents",
+   "java_method": "getAllTestEvents",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/admin/test-events",
+   "consumes": [],
+   "code_path": "/admin/test-events",
+   "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "lines": [
+    25,
+    29
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "GET /admin/test-events/{id}",
+   "lean": "getTestEventById",
+   "java_method": "getTestEventById",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/admin/test-events/{id}",
+   "consumes": [],
+   "code_path": "/admin/test-events/{id}",
+   "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "lines": [
+    31,
+    35
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "GET /admin/test-events/{id}/test-attempt",
+   "lean": "getTestAttempt",
+   "java_method": "getTestAttempt",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/admin/test-events/{id}/test-attempt",
+   "consumes": [],
+   "code_path": "/admin/test-events/{id}/test-attempt",
+   "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "lines": [
+    37,
+    41
+   ],
+   "params": [
+    "id"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/admin/test-events",
+   "consumes": [],
+   "handler": "getAllTestEvents",
+   "endpoint": "GET /admin/test-events"
+  },
+  {
+   "verb": "GET",
+   "path": "/admin/test-events/{id}",
+   "consumes": [],
+   "handler": "getTestEventById",
+   "endpoint": "GET /admin/test-events/{id}"
+  },
+  {
+   "verb": "GET",
+   "path": "/admin/test-events/{id}/test-attempt",
+   "consumes": [],
+   "handler": "getTestAttempt",
+   "endpoint": "GET /admin/test-events/{id}/test-attempt"
+  }
+ ],
+ "warnings": []
+}

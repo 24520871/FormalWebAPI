@@ -1,0 +1,63 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "TestingSystemUserManagementController",
+ "namespace": "WebApiBench.TestingSystemUserManagementController.Impl",
+ "handlers_module": "WebApiBench.TestingSystemUserManagementController.Impl.Handlers",
+ "router_module": "WebApiBench.TestingSystemUserManagementController.Impl.Router",
+ "signature": "WebApiBench.TestingSystemUserManagementController.State → Request → PathParams → WebApiBench.TestingSystemUserManagementController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /admin/users/{id}",
+   "lean": "getUserById",
+   "java_method": "getUserById",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/admin/users/{id}",
+   "consumes": [],
+   "code_path": "/admin/users/{id}",
+   "file": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+   "lines": [
+    50,
+    54
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "GET /admin/profile",
+   "lean": "getProfile",
+   "java_method": "getProfile",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/admin/profile",
+   "consumes": [],
+   "code_path": "/admin/profile",
+   "file": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+   "lines": [
+    30,
+    34
+   ],
+   "params": []
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/admin/profile",
+   "consumes": [],
+   "handler": "getProfile",
+   "endpoint": "GET /admin/profile"
+  },
+  {
+   "verb": "GET",
+   "path": "/admin/users/{id}",
+   "consumes": [],
+   "handler": "getUserById",
+   "endpoint": "GET /admin/users/{id}"
+  }
+ ],
+ "warnings": []
+}

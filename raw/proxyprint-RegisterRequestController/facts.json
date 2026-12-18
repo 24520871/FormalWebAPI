@@ -1,0 +1,398 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "proxyprint-RegisterRequestController",
+ "app": "proxyprint",
+ "controller_file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/proxyprint-RegisterRequestController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:19+00:00",
+ "endpoints": [
+  {
+   "id": "POST /request/register",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java",
+    "method": "registerRequest",
+    "lines": [
+     56,
+     60
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java:55-60",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/RegisterRequest.java"
+    ],
+    "loc": 233,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/request/register",
+    "params": [
+     {
+      "name": "registerRequest",
+      "type": "RegisterRequest",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "no",
+    "auth_location": "none",
+    "auth_evidence": "WebSecurityConfig.java:46-49 (chỉ /api/** bị bảo vệ)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "operation_id": "registerRequestUsingPOST",
+    "has_tests": "yes",
+    "test_files": "jdk_8_maven/cs/rest/original/proxyprint/src/test/java/controllers/RegisterRequestTests.java [path]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java",
+   "kind": "controller",
+   "type": "RegisterRequestController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java",
+     "method": "registerRequest",
+     "lines": [
+      55,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/RegisterRequest.java",
+   "kind": "entity",
+   "type": "RegisterRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/RegisterRequest.java",
+   "kind": "uses_type"
+  }
+ ],
+ "method_edges": [],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/printshops/RegisterRequest.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/RegisterRequestController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  }
+ ],
+ "entities": {
+  "RegisterRequest": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/RegisterRequest.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "long",
+     "line": 35,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "managerName",
+     "type": "String",
+     "line": 38,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"manager_name\""
+      }
+     ],
+     "column": {
+      "name": "manager_name",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "managerUsername",
+     "type": "String",
+     "line": 40,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"manager_username\""
+      }
+     ],
+     "column": {
+      "name": "manager_username",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "managerEmail",
+     "type": "String",
+     "line": 42,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"manager_email\""
+      }
+     ],
+     "column": {
+      "name": "manager_email",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "managerPassword",
+     "type": "String",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"manager_password\""
+      }
+     ],
+     "column": {
+      "name": "manager_password",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "pShopAddress",
+     "type": "String",
+     "line": 46,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"pshop_address\""
+      }
+     ],
+     "column": {
+      "name": "pshop_address",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "pShopLatitude",
+     "type": "Double",
+     "line": 48,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"pshop_latitude\""
+      }
+     ],
+     "column": {
+      "name": "pshop_latitude",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "pShopLongitude",
+     "type": "Double",
+     "line": 50,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"pshop_longitude\""
+      }
+     ],
+     "column": {
+      "name": "pshop_longitude",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "pShopNIF",
+     "type": "String",
+     "line": 52,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"pshop_nif\""
+      }
+     ],
+     "column": {
+      "name": "pshop_nif",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "pShopName",
+     "type": "String",
+     "line": 54,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"pshop_name\""
+      }
+     ],
+     "column": {
+      "name": "pshop_name",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "accepted",
+     "type": "boolean",
+     "line": 56,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"accepted\""
+      }
+     ],
+     "column": {
+      "name": "accepted",
+      "nullable": "false"
+     },
+     "init": "false"
+    },
+    {
+     "name": "pShopDateRequest",
+     "type": "String",
+     "line": 59,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"pshop_date_request\""
+      }
+     ],
+     "column": {
+      "name": "pshop_date_request",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "pShopDateRequestAccepted",
+     "type": "String",
+     "line": 61,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"pshop_date_request_accepted\""
+      }
+     ],
+     "column": {
+      "name": "pshop_date_request_accepted",
+      "nullable": "true"
+     }
+    }
+   ],
+   "table": "register_requests",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
+  }
+ },
+ "enums": {},
+ "repositories": {},
+ "in_memory_stores": [],
+ "exceptions": {},
+ "exception_handlers": [],
+ "security_configs": [
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "class": "WebSecurityConfig",
+   "in_slice": false
+  }
+ ],
+ "oracles": [],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": [
+  "POST /request/register: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "no @ControllerAdvice / ExceptionMapper found in source: exception -> status mapping must come from @ResponseStatus, framework defaults or P3 (record as ASSUMPTION)"
+ ]
+}

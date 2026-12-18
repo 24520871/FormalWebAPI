@@ -1,0 +1,580 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "description": "Komga REST API.\n\n## Reference\n\nCheck the API reference:\n- on the [Komga website](https://komga.org/docs/openapi/komga-api)\n- on any running Komga instance at `/swagger-ui.html`\n- on [GitHub](https://raw.githubusercontent.com/gotson/komga/refs/heads/master/komga/docs/openapi.json)\n\n## Authentication\n\nMost endpoints require authentication. Authentication is done using either:\n- Basic Authentication\n- Passing an API Key in the `X-API-Key` header\n\n## Sessions\n\nUpon successful authentication, a session is created, and can be reused.\n\n- By default, a `KOMGA-SESSION` cookie is set via `Set-Cookie` response header. This works well for browsers and clients that can handle cookies.\n- If you specify a header `X-Auth-Token` during authentication, the session ID will be returned via this same header. You can then pass that header again for subsequent requests to reuse the session.\n\nIf you need to set the session cookie later on, you can call `/api/v1/login/set-cookie` with `X-Auth-Token`. The response will contain the `Set-Cookie` header.\n\n## Remember Me\n\nDuring authentication, if a request parameter `remember-me` is passed and set to `true`, the server will also return a `komga-remember-me` cookie. This cookie will be used to login automatically even if the session has expired.\n\n## Logout\n\nYou can explicitly logout an existing session by calling `/api/logout`. This would return a `204`.\n\n## Deprecation\n\nAPI endpoints marked as deprecated will be removed in the next major version.",
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/gotson/komga/blob/master/LICENSE"
+    },
+    "title": "Komga API",
+    "version": "1.26.3"
+  },
+  "externalDocs": {
+    "description": "Komga documentation",
+    "url": "https://komga.org"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:12345",
+      "description": "Generated server url"
+    }
+  ],
+  "security": [
+    {
+      "basicAuth": []
+    },
+    {
+      "apiKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Deprecated"
+    },
+    {
+      "description": "Manage libraries.",
+      "name": "Libraries"
+    },
+    {
+      "description": "Manage series.",
+      "name": "Series"
+    },
+    {
+      "description": "Manage posters for series.",
+      "name": "Series Poster"
+    },
+    {
+      "description": "Manage books.",
+      "name": "Books"
+    },
+    {
+      "description": "Manage posters for books.",
+      "name": "Book Poster"
+    },
+    {
+      "name": "Book Pages"
+    },
+    {
+      "name": "WebPub Manifest"
+    },
+    {
+      "name": "Import"
+    },
+    {
+      "description": "Provide font files and CSS for the Epub Reader.",
+      "name": "Fonts"
+    },
+    {
+      "description": "Manage duplicate pages. Duplicate pages are identified by a page hash.",
+      "name": "Duplicate Pages"
+    },
+    {
+      "description": "Manage collections.",
+      "name": "Collections"
+    },
+    {
+      "description": "Manage posters for collections.",
+      "name": "Collection Poster"
+    },
+    {
+      "name": "Collection Series"
+    },
+    {
+      "description": "Manage readlists.",
+      "name": "Readlists"
+    },
+    {
+      "description": "Manage posters for readlists.",
+      "name": "Readlist Poster"
+    },
+    {
+      "name": "Readlist Books"
+    },
+    {
+      "description": "Retrieve referential metadata from all items in the Komga server.",
+      "name": "Referential metadata"
+    },
+    {
+      "description": "Manage current user.",
+      "name": "Current user"
+    },
+    {
+      "description": "Manage users.",
+      "name": "Users"
+    },
+    {
+      "description": "Manage API Keys",
+      "name": "API Keys"
+    },
+    {
+      "name": "User session"
+    },
+    {
+      "description": "List registered OAuth2 providers",
+      "name": "OAuth2"
+    },
+    {
+      "description": "Sync points are automatically created during a Kobo sync.",
+      "name": "Sync points"
+    },
+    {
+      "description": "Claim a freshly installed Komga server.",
+      "name": "Claim"
+    },
+    {
+      "description": "Manage server tasks",
+      "name": "Tasks"
+    },
+    {
+      "description": "Server events history",
+      "name": "History"
+    },
+    {
+      "description": "List files from the host server's file system",
+      "name": "File system"
+    },
+    {
+      "description": "Store and retrieve server settings",
+      "name": "Server settings"
+    },
+    {
+      "description": "Retrieve releases information",
+      "name": "Releases"
+    },
+    {
+      "description": "Retrieve announcements from the Komga website",
+      "name": "Announcements"
+    },
+    {
+      "description": "Manage server",
+      "name": "Management"
+    },
+    {
+      "name": "Mihon"
+    },
+    {
+      "name": "ComicRack"
+    },
+    {
+      "description": "Store and retrieve global and per-user settings. Those settings are not used by Komga itself, but can be stored for convenience by client applications.",
+      "name": "Client settings"
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "Deprecation",
+      "tags": [
+        "Deprecated"
+      ]
+    },
+    {
+      "name": "Libraries",
+      "tags": [
+        "Libraries"
+      ]
+    },
+    {
+      "name": "Series",
+      "tags": [
+        "Series",
+        "Series Poster"
+      ]
+    },
+    {
+      "name": "Books",
+      "tags": [
+        "Books",
+        "Book Pages",
+        "Book Poster",
+        "Import",
+        "Duplicate Pages",
+        "WebPub Manifest",
+        "Fonts"
+      ]
+    },
+    {
+      "name": "Collections",
+      "tags": [
+        "Collections",
+        "Collection Series",
+        "Collection Poster"
+      ]
+    },
+    {
+      "name": "Readlists",
+      "tags": [
+        "Readlists",
+        "Readlist Books",
+        "Readlist Poster"
+      ]
+    },
+    {
+      "name": "Referential",
+      "tags": [
+        "Referential metadata"
+      ]
+    },
+    {
+      "name": "Users",
+      "tags": [
+        "Current user",
+        "Users",
+        "API Keys",
+        "User session",
+        "OAuth2",
+        "Sync points"
+      ]
+    },
+    {
+      "name": "Server",
+      "tags": [
+        "Claim",
+        "Server settings",
+        "Tasks",
+        "History",
+        "File system",
+        "Releases",
+        "Announcements",
+        "Management"
+      ]
+    },
+    {
+      "name": "Integrations",
+      "tags": [
+        "Client settings",
+        "Mihon",
+        "ComicRack"
+      ]
+    }
+  ],
+  "paths": {
+    "/api/v1/client-settings/global": {
+      "patch": {
+        "description": "Setting key should be a valid lowercase namespace string like 'application.domain.key'\n\nRequired role: **ADMIN**",
+        "operationId": "saveGlobalSetting",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "application.key1": {
+                  "value": "a string value",
+                  "allowUnauthorized": true
+                },
+                "application.key2": {
+                  "value": "{\"json\":\"object\"}",
+                  "allowUnauthorized": false
+                }
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/ClientSettingGlobalUpdateDto"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          }
+        },
+        "summary": "Save global settings",
+        "tags": [
+          "Client settings"
+        ]
+      },
+      "delete": {
+        "description": "Setting key should be a valid lowercase namespace string like 'application.domain.key'\n\nRequired role: **ADMIN**",
+        "operationId": "deleteGlobalSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": [
+                "application.key1",
+                "application.key2"
+              ],
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          }
+        },
+        "summary": "Delete global settings",
+        "tags": [
+          "Client settings"
+        ]
+      }
+    },
+    "/api/v1/client-settings/global/list": {
+      "get": {
+        "description": "For unauthenticated users, only settings with 'allowUnauthorized=true' will be returned.",
+        "operationId": "getGlobalSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/ClientSettingDto"
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          }
+        },
+        "security": [],
+        "summary": "Retrieve global client settings",
+        "tags": [
+          "Client settings"
+        ]
+      }
+    },
+    "/api/v1/client-settings/user": {
+      "patch": {
+        "description": "Setting key should be a valid lowercase namespace string like 'application.domain.key'",
+        "operationId": "saveUserSetting",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "application.key1": {
+                  "value": "a string value"
+                },
+                "application.key2": {
+                  "value": "{\"json\":\"object\"}"
+                }
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/ClientSettingUserUpdateDto"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          }
+        },
+        "summary": "Save user settings",
+        "tags": [
+          "Client settings"
+        ]
+      },
+      "delete": {
+        "description": "Setting key should be a valid lowercase namespace string like 'application.domain.key'",
+        "operationId": "deleteUserSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": [
+                "application.key1",
+                "application.key2"
+              ],
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          }
+        },
+        "summary": "Delete user settings",
+        "tags": [
+          "Client settings"
+        ]
+      }
+    },
+    "/api/v1/client-settings/user/list": {
+      "get": {
+        "operationId": "getUserSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/ClientSettingDto"
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          }
+        },
+        "summary": "Retrieve user client settings",
+        "tags": [
+          "Client settings"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ClientSettingDto": {
+        "type": "object",
+        "properties": {
+          "allowUnauthorized": {
+            "type": "boolean"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "ClientSettingGlobalUpdateDto": {
+        "type": "object",
+        "properties": {
+          "allowUnauthorized": {
+            "type": "boolean"
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "allowUnauthorized",
+          "value"
+        ]
+      },
+      "ClientSettingUserUpdateDto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "ValidationErrorResponse": {
+        "type": "object",
+        "properties": {
+          "violations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Violation"
+            }
+          }
+        },
+        "required": [
+          "violations"
+        ]
+      },
+      "Violation": {
+        "type": "object",
+        "properties": {
+          "fieldName": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "in": "header",
+        "name": "X-API-Key",
+        "type": "apiKey"
+      },
+      "basicAuth": {
+        "scheme": "basic",
+        "type": "http"
+      }
+    }
+  }
+}

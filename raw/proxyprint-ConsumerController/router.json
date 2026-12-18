@@ -1,0 +1,113 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "ProxyprintConsumerController",
+ "namespace": "WebApiBench.ProxyprintConsumerController.Impl",
+ "handlers_module": "WebApiBench.ProxyprintConsumerController.Impl.Handlers",
+ "router_module": "WebApiBench.ProxyprintConsumerController.Impl.Router",
+ "signature": "WebApiBench.ProxyprintConsumerController.State → Request → PathParams → WebApiBench.ProxyprintConsumerController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /consumer/balance",
+   "lean": "getConsumerBalance",
+   "java_method": "getConsumerBalance",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/consumer/balance",
+   "consumes": [],
+   "code_path": "/consumer/balance",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "lines": [
+    345,
+    357
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "POST /consumer/register",
+   "lean": "addUser",
+   "java_method": "addUser",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/consumer/register",
+   "consumes": [],
+   "code_path": "/consumer/register",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "lines": [
+    68,
+    93
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "PUT /consumer/{username}/notifications",
+   "lean": "readAllNotifications",
+   "java_method": "readAllNotifications",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/consumer/{username}/notifications",
+   "consumes": [],
+   "code_path": "/consumer/{username}/notifications",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "lines": [
+    229,
+    239
+   ],
+   "params": [
+    "username"
+   ]
+  },
+  {
+   "endpoint": "DELETE /consumer/{username}/notifications",
+   "lean": "deleteAllNotifications",
+   "java_method": "deleteAllNotifications",
+   "verbs": [
+    "DELETE"
+   ],
+   "path": "/consumer/{username}/notifications",
+   "consumes": [],
+   "code_path": "/consumer/{username}/notifications",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "lines": [
+    216,
+    225
+   ],
+   "params": [
+    "username"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/consumer/balance",
+   "consumes": [],
+   "handler": "getConsumerBalance",
+   "endpoint": "GET /consumer/balance"
+  },
+  {
+   "verb": "POST",
+   "path": "/consumer/register",
+   "consumes": [],
+   "handler": "addUser",
+   "endpoint": "POST /consumer/register"
+  },
+  {
+   "verb": "PUT",
+   "path": "/consumer/{username}/notifications",
+   "consumes": [],
+   "handler": "readAllNotifications",
+   "endpoint": "PUT /consumer/{username}/notifications"
+  },
+  {
+   "verb": "DELETE",
+   "path": "/consumer/{username}/notifications",
+   "consumes": [],
+   "handler": "deleteAllNotifications",
+   "endpoint": "DELETE /consumer/{username}/notifications"
+  }
+ ],
+ "warnings": []
+}

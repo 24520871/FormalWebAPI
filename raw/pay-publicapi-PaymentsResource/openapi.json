@@ -1,0 +1,437 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "The GOV.UK Pay REST API. Read [our documentation](https://docs.payments.service.gov.uk/) for more details.",
+    "title": "GOV.UK Pay API",
+    "version": "1.0.3"
+  },
+  "servers": [
+    {
+      "url": "https://publicapi.payments.service.gov.uk"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Agreements"
+    },
+    {
+      "name": "Card payments"
+    },
+    {
+      "name": "Refunding card payments"
+    }
+  ],
+  "paths": {
+    "/v1/payments/{paymentId}/cancel": {
+      "post": {
+        "description": "You can use this endpoint [to cancel an unfinished payment](https://docs.payments.service.gov.uk/making_payments/#cancel-a-payment-that-s-in-progress).",
+        "operationId": "Cancel a payment",
+        "parameters": [
+          {
+            "description": "The `payment_id` of the payment you’re cancelling.",
+            "example": "hu20sqlact5260q2nanm0q8u93",
+            "in": "path",
+            "name": "paymentId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Cancellation of payment failed"
+          },
+          "401": {
+            "description": "Your API key is missing or invalid. Read more about [authenticating GOV.UK Pay API requests](https://docs.payments.service.gov.uk/api_reference/#authentication)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Downstream system error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Cancel payment",
+        "tags": [
+          "Card payments"
+        ]
+      }
+    },
+    "/v1/payments/{paymentId}/capture": {
+      "post": {
+        "description": "You can use this endpoint to [take (‘capture’) a delayed payment from the paying user’s bank account](https://docs.payments.service.gov.uk/delayed_capture/).",
+        "operationId": "Capture a payment",
+        "parameters": [
+          {
+            "description": "The `payment_id` of the payment you’re capturing.",
+            "example": "hu20sqlact5260q2nanm0q8u93",
+            "in": "path",
+            "name": "paymentId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Capture of payment failed"
+          },
+          "401": {
+            "description": "Your API key is missing or invalid. Read more about [authenticating GOV.UK Pay API requests](https://docs.payments.service.gov.uk/api_reference/#authentication)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Downstream system error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Take a delayed payment",
+        "tags": [
+          "Card payments"
+        ]
+      }
+    },
+    "/v1/payments/{paymentId}/events": {
+      "get": {
+        "description": "You can use this endpoint to [get a list of a payment’s events](https://docs.payments.service.gov.uk/reporting/#get-a-payment-s-events). A payment event is when a payment’s `state` changes, such as when the payment is created, or when the paying user submits their details.",
+        "operationId": "Get events for a payment",
+        "parameters": [
+          {
+            "description": "Payment identifier",
+            "example": "hu20sqlact5260q2nanm0q8u93",
+            "in": "path",
+            "name": "paymentId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentEvents"
+                }
+              }
+            },
+            "description": "OK - your request was successful."
+          },
+          "401": {
+            "description": "Your API key is missing or invalid. Read more about [authenticating GOV.UK Pay API requests](https://docs.payments.service.gov.uk/api_reference/#authentication)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Downstream system error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get a payment's events",
+        "tags": [
+          "Card payments"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "description": "An error response",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A GOV.UK Pay API error code. You can [find out more about this code in our documentation](https://docs.payments.service.gov.uk/api_reference/#gov-uk-pay-api-error-codes).",
+            "example": "P0900"
+          },
+          "description": {
+            "type": "string",
+            "description": "Additional details about the error",
+            "example": "Too many requests"
+          }
+        }
+      },
+      "Link": {
+        "type": "object",
+        "description": "A link related to a payment",
+        "properties": {
+          "href": {
+            "type": "string",
+            "description": "A URL that lets you perform additional actions to this payment when combined with the associated `method`.",
+            "example": "https://an.example.link/from/payment/platform",
+            "readOnly": true
+          },
+          "method": {
+            "type": "string",
+            "description": "An API method that lets you perform additional actions to this paymentwhen combined with the associated `href`.",
+            "example": "GET",
+            "readOnly": true
+          }
+        }
+      },
+      "PaymentEvent": {
+        "type": "object",
+        "description": "A List of Payment Events information",
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/PaymentEventLink"
+          },
+          "payment_id": {
+            "type": "string",
+            "description": "The unique ID GOV.UK Pay automatically associated with this payment when you created it.",
+            "example": "hu20sqlact5260q2nanm0q8u93",
+            "readOnly": true
+          },
+          "state": {
+            "$ref": "#/components/schemas/PaymentState"
+          },
+          "updated": {
+            "type": "string",
+            "description": "When this payment’s state changed. This value uses Coordinated Universal Time (UTC) and ISO-8601 format - `YYYY-MM-DDThh:mm:ss.SSSZ`.",
+            "example": "2017-01-10T16:44:48.646Z",
+            "readOnly": true
+          }
+        }
+      },
+      "PaymentEventLink": {
+        "type": "object",
+        "description": "Resource link for a payment of a payment event",
+        "properties": {
+          "payment_url": {
+            "$ref": "#/components/schemas/Link"
+          }
+        }
+      },
+      "PaymentEvents": {
+        "type": "object",
+        "description": "A List of Payment Events information",
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/PaymentLinksForEvents"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentEvent"
+            }
+          },
+          "payment_id": {
+            "type": "string",
+            "description": "The unique ID GOV.UK Pay automatically associated with this payment when you created it.",
+            "example": "hu20sqlact5260q2nanm0q8u93",
+            "readOnly": true
+          }
+        }
+      },
+      "PaymentLinksForEvents": {
+        "type": "object",
+        "description": "links for events resource",
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/Link"
+          }
+        }
+      },
+      "PaymentState": {
+        "type": "object",
+        "description": "A structure representing the current state of the payment in its lifecycle.",
+        "properties": {
+          "can_retry": {
+            "type": "boolean",
+            "description": "If `can_retry` is `true`, you can use this agreement to try to take another recurring payment. If `can_retry` is `false`, you cannot take another recurring payment with this agreement. `can_retry` only appears on failed payments that were attempted using an agreement for recurring payments.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "code": {
+            "type": "string",
+            "description": "An [API error code](https://docs.payments.service.gov.uk/api_reference/#gov-uk-pay-api-error-codes)that explains why the payment failed. `code` only appears if the payment failed.",
+            "example": "P010",
+            "readOnly": true
+          },
+          "finished": {
+            "type": "boolean",
+            "description": "Indicates whether a payment journey is finished.",
+            "readOnly": true
+          },
+          "message": {
+            "type": "string",
+            "description": "A description of what went wrong with this payment. `message` only appears if the payment failed.",
+            "example": "User cancelled the payment",
+            "readOnly": true
+          },
+          "status": {
+            "type": "string",
+            "description": "Where the payment is in [the payment status lifecycle](https://docs.payments.service.gov.uk/api_reference/#payment-status-meanings).",
+            "example": "created",
+            "readOnly": true
+          }
+        }
+      },
+      "RequestError": {
+        "type": "object",
+        "description": "A Request Error response",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "An [API error code](https://docs.payments.service.gov.uk/api_reference/#gov-uk-pay-api-error-codes)that explains why the payment failed.<br><br>`code` only appears if the payment failed.",
+            "example": "P0102"
+          },
+          "description": {
+            "type": "string",
+            "description": "Additional details about the error.",
+            "example": "Invalid attribute value: amount. Must be less than or equal to 10000000"
+          },
+          "field": {
+            "type": "string",
+            "description": "The parameter in your request that's causing the error.",
+            "example": "amount"
+          },
+          "header": {
+            "type": "string",
+            "description": "The header in your request that's causing the error.",
+            "example": "Idempotency-Key"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "description": "GOV.UK Pay authenticates API calls with [OAuth2 HTTP bearer tokens](http://tools.ietf.org/html/rfc6750). You need to use an `\"Authorization\"` HTTP header to provide your API key, with a `\"Bearer\"` prefix. For example: `Authorization: Bearer {YOUR_API_KEY_HERE}`",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  }
+}

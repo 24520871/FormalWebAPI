@@ -1,0 +1,148 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "tiltaksgjennomforing-FeatureToggleController",
+ "lean_api_id": "TiltaksgjennomforingFeatureToggleController",
+ "app": "tiltaksgjennomforing",
+ "controller": "FeatureToggleController",
+ "language": "Java",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_17_maven/cs/rest/tiltaksgjennomforing"
+ },
+ "license": {
+  "name": "MIT",
+  "verified": "yes",
+  "file": "jdk_17_maven/cs/rest/tiltaksgjennomforing/LICENSE.md"
+ },
+ "openapi": {
+  "from": "openapi/tiltaksgjennomforing.json",
+  "operations": 2,
+  "sha256_lf_upstream": "f7bd91fb4d2bd5ebcaa74247cf5d72c28adfdb991563d290c5be24572181d85e",
+  "git_blob": "06165b32c4658a11bf77d39fc8bc91da1aea5219"
+ },
+ "endpoints": [
+  {
+   "id": "GET /feature",
+   "method": "GET",
+   "path": "/feature",
+   "operation_id": "feature",
+   "handler": {
+    "file": "source/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+    "method": "feature",
+    "lines": [
+     24,
+     27
+    ]
+   },
+   "slice_loc_upstream": 42,
+   "selection": {
+    "app": "tiltaksgjennomforing",
+    "method": "GET",
+    "path": "/feature",
+    "requires_auth": "no",
+    "auth_evidence": "jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java (class-level @Unprotected/@PermitAll)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "query:feature required",
+    "ownership_check": "no",
+    "source_files": "controller jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java:24-27 | service jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java:26",
+    "decision": "giữ",
+    "reason": "có ràng buộc tham số",
+    "operation_id": "feature",
+    "handler": "feature",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "42",
+    "auth_location": "none",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_17_maven/cs/rest/tiltaksgjennomforing/src/test/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleServiceTest.java [service.method]",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "GET /feature/variant",
+   "method": "GET",
+   "path": "/feature/variant",
+   "operation_id": "variant",
+   "handler": {
+    "file": "source/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+    "method": "variant",
+    "lines": [
+     29,
+     32
+    ]
+   },
+   "slice_loc_upstream": 39,
+   "selection": {
+    "app": "tiltaksgjennomforing",
+    "method": "GET",
+    "path": "/feature/variant",
+    "requires_auth": "no",
+    "auth_evidence": "jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java (class-level @Unprotected/@PermitAll)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "query:feature required",
+    "ownership_check": "no",
+    "source_files": "controller jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java:29-32 | service jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java:34",
+    "decision": "giữ",
+    "reason": "có ràng buộc tham số",
+    "operation_id": "variant",
+    "handler": "variant",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "39",
+    "auth_location": "none",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+   "from": "jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+   "role": "component",
+   "sha256_lf": "6f8f8476be9fb893bb9f53bcfa25c58cb24d42b005dbbbeede942e06c2a6e8e7",
+   "git_blob": "0a781cfd1fa27595a6d1d71b6a89a51f0d72e87d",
+   "loc": 81
+  },
+  {
+   "path": "source/src/main/java/no/nav/tag/tiltaksgjennomforing/exceptions/FeilkodeExceptionHandler.java",
+   "from": "jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/exceptions/FeilkodeExceptionHandler.java",
+   "role": "exception_handler",
+   "sha256_lf": "c15f12cbe6b4496fc7cb9d7ec6ee1f8c60d14804906e83230267bae30bda847d",
+   "git_blob": "5b645496337243d00e9933f948e8272f4d55368d",
+   "loc": 19
+  },
+  {
+   "path": "source/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+   "from": "jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+   "role": "controller",
+   "sha256_lf": "0815e1251bfec5574c31dd17171ea5feff9be80a1ddc6614123e8df49e94cf59",
+   "git_blob": "7485c2513e37bd9e5a7d66b75c31f12b98161da2",
+   "loc": 28
+  },
+  {
+   "path": "source/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+   "from": "jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+   "role": "service",
+   "sha256_lf": "cb5950c0b4772748003ded68dd14fcb339227b776b86a555b4ad6e20d28e1446",
+   "git_blob": "e9fcde6d3dbcfe00ede7f3bf0ac75bac79624228",
+   "loc": 40
+  }
+ ],
+ "total_loc": 168,
+ "generated_at": "2026-12-18T08:04:37+00:00",
+ "warnings": []
+}

@@ -1,0 +1,384 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "komga-ClientSettingsController",
+ "lean_api_id": "KomgaClientSettingsController",
+ "app": "komga",
+ "controller": "ClientSettingsController",
+ "language": "Kotlin",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_17_gradle/cs/rest/komga"
+ },
+ "license": {
+  "name": "MIT",
+  "verified": "yes",
+  "file": "jdk_17_gradle/cs/rest/komga/LICENSE"
+ },
+ "openapi": {
+  "from": "openapi/komga.json",
+  "operations": 6,
+  "sha256_lf_upstream": "db8a58186f137ccacdc4662e11cf79e5f597eac65e09f0750d6fd8fbc56316c6",
+  "git_blob": "562ddb59b249b34525164f3cabdd3f02a7ac20c9"
+ },
+ "endpoints": [
+  {
+   "id": "PATCH /api/v1/client-settings/global",
+   "method": "PATCH",
+   "path": "/api/v1/client-settings/global",
+   "operation_id": "saveGlobalSetting",
+   "handler": {
+    "file": "source/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "saveGlobalSetting",
+    "lines": [
+     53,
+     91
+    ]
+   },
+   "slice_loc_upstream": 298,
+   "selection": {
+    "app": "komga",
+    "method": "PATCH",
+    "path": "/api/v1/client-settings/global",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:53 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:53-91",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số",
+    "operation_id": "saveGlobalSetting",
+    "handler": "saveGlobalSetting",
+    "language": "Kotlin",
+    "framework": "Spring Boot",
+    "slice_loc": "298",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "DELETE /api/v1/client-settings/global",
+   "method": "DELETE",
+   "path": "/api/v1/client-settings/global",
+   "operation_id": "deleteGlobalSettings",
+   "handler": {
+    "file": "source/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "deleteGlobalSettings",
+    "lines": [
+     131,
+     152
+    ]
+   },
+   "slice_loc_upstream": 27,
+   "selection": {
+    "app": "komga",
+    "method": "DELETE",
+    "path": "/api/v1/client-settings/global",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:131 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:131-152",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số",
+    "operation_id": "deleteGlobalSettings",
+    "handler": "deleteGlobalSettings",
+    "language": "Kotlin",
+    "framework": "Spring Boot",
+    "slice_loc": "27",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "runnable": "yes",
+    "ghi_chu": ""
+   }
+  },
+  {
+   "id": "GET /api/v1/client-settings/global/list",
+   "method": "GET",
+   "path": "/api/v1/client-settings/global/list",
+   "operation_id": "getGlobalSettings",
+   "handler": {
+    "file": "source/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getGlobalSettings",
+    "lines": [
+     40,
+     82
+    ]
+   },
+   "slice_loc_upstream": 454,
+   "selection": {
+    "app": "komga",
+    "method": "GET",
+    "path": "/api/v1/client-settings/global/list",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:40 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "source_files": "controller jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:40-82",
+    "decision": "giữ",
+    "reason": "yêu cầu auth",
+    "operation_id": "getGlobalSettings",
+    "handler": "getGlobalSettings",
+    "language": "Kotlin",
+    "framework": "Spring Boot",
+    "slice_loc": "454",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "PATCH /api/v1/client-settings/user",
+   "method": "PATCH",
+   "path": "/api/v1/client-settings/user",
+   "operation_id": "saveUserSetting",
+   "handler": {
+    "file": "source/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "saveUserSetting",
+    "lines": [
+     93,
+     129
+    ]
+   },
+   "slice_loc_upstream": 164,
+   "selection": {
+    "app": "komga",
+    "method": "PATCH",
+    "path": "/api/v1/client-settings/user",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:93 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:93-129",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số",
+    "operation_id": "saveUserSetting",
+    "handler": "saveUserSetting",
+    "language": "Kotlin",
+    "framework": "Spring Boot",
+    "slice_loc": "164",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "DELETE /api/v1/client-settings/user",
+   "method": "DELETE",
+   "path": "/api/v1/client-settings/user",
+   "operation_id": "deleteUserSettings",
+   "handler": {
+    "file": "source/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "deleteUserSettings",
+    "lines": [
+     154,
+     175
+    ]
+   },
+   "slice_loc_upstream": 147,
+   "selection": {
+    "app": "komga",
+    "method": "DELETE",
+    "path": "/api/v1/client-settings/user",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:154 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:154-175",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số",
+    "operation_id": "deleteUserSettings",
+    "handler": "deleteUserSettings",
+    "language": "Kotlin",
+    "framework": "Spring Boot",
+    "slice_loc": "147",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "GET /api/v1/client-settings/user/list",
+   "method": "GET",
+   "path": "/api/v1/client-settings/user/list",
+   "operation_id": "getUserSettings",
+   "handler": {
+    "file": "source/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getUserSettings",
+    "lines": [
+     47,
+     93
+    ]
+   },
+   "slice_loc_upstream": 443,
+   "selection": {
+    "app": "komga",
+    "method": "GET",
+    "path": "/api/v1/client-settings/user/list",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:47 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "source_files": "controller jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:47-93",
+    "decision": "giữ",
+    "reason": "yêu cầu auth",
+    "operation_id": "getUserSettings",
+    "handler": "getUserSettings",
+    "language": "Kotlin",
+    "framework": "Spring Boot",
+    "slice_loc": "443",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/domain/model/AgeRestriction.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/domain/model/AgeRestriction.kt",
+   "role": "dto",
+   "sha256_lf": "9074dfb19284c07f6a7d4f6aa13a340fbb3087706c0b3ec8714ed49e5e2c5255",
+   "git_blob": "70d63d49ef4a80b94878e3de97fe24784b74815d",
+   "loc": 9
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+   "role": "dto",
+   "sha256_lf": "9c21c7bb3434379e1b8b3c2e19e71e0d562f5ac90dcac88269a6366a1f33ea24",
+   "git_blob": "af644afcb57e1812156cee5225f46e00f90c9b57",
+   "loc": 11
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/domain/model/ContentRestrictions.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/domain/model/ContentRestrictions.kt",
+   "role": "dto",
+   "sha256_lf": "ccd049d24a75b6392496c5765570cf4ba2960d2b552a11f8a6c365b415db05cc",
+   "git_blob": "28479ccc4839b4962ae4bdf536a3f6fe4d3e3d64",
+   "loc": 31
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+   "role": "dto",
+   "sha256_lf": "f73183aa3a6d8d08e440531587c26807b4f0192c4eaa63698de330b02df0ce6d",
+   "git_blob": "6d5ef529342de07a05b5eee5683109689fec1728",
+   "loc": 79
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt",
+   "role": "dto",
+   "sha256_lf": "e78c9d2cb43ea57db18d55adc882f4390e7a003a73fa1980568c45ace090c365",
+   "git_blob": "974fa6bd29ac07e8d6f2a6008fc4d45b946b7397",
+   "loc": 248
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/domain/model/UserRoles.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/domain/model/UserRoles.kt",
+   "role": "enum",
+   "sha256_lf": "8164939517f56833d0e954ed161fc93d94436582fd297b8b5c34d37aa3242584",
+   "git_blob": "8d883bc8ec092689040e9d59ad9906fa2e695214",
+   "loc": 25
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+   "role": "component",
+   "sha256_lf": "8e8fb68503d6b1fe0315cf9c578debcd00dafc9a33d0025856cbdeba97181a03",
+   "git_blob": "92035a5af6fe060718c2f790da8745e19eef768d",
+   "loc": 77
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt",
+   "role": "dto",
+   "sha256_lf": "38ccb833151c7a9c85e23546255312effaf06fc8c652fc544cc9e62cec87ec44",
+   "git_blob": "033d83b3af78d34e8437f3ecdb6939b5e72e089d",
+   "loc": 35
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/infrastructure/security/SecurityConfiguration.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/infrastructure/security/SecurityConfiguration.kt",
+   "role": "security_config",
+   "sha256_lf": "a837ccf22aecb57137d9bfd23361e1132e3e7044cce000c33b361f02daa2598f",
+   "git_blob": "3608beabc57f9f3d311bb290ecabf1823179f8e4",
+   "loc": 237
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "role": "controller",
+   "sha256_lf": "5bd73c7734ef43453634d0d76c1a1872c1f8b9d4ed7b39810043a27ed38ff328",
+   "git_blob": "bc9116643847d0b7f24232bee6c165e7256ce9e2",
+   "loc": 168
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ErrorHandlingControllerAdvice.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ErrorHandlingControllerAdvice.kt",
+   "role": "exception_handler",
+   "sha256_lf": "d226afd4501b55ecd43b2928400574ad748f465c4f33f85c4924d7e7176279bc",
+   "git_blob": "c170d9275ec282b45f8882720b0b52ed0db1b07d",
+   "loc": 41
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt",
+   "role": "dto",
+   "sha256_lf": "ba0160b98fe4214cd040271ad09161bb2035bdcab071a990cef3215b3231bf79",
+   "git_blob": "b227fca0b8f9c8965503b3481cc3109415e45f62",
+   "loc": 17
+  },
+  {
+   "path": "source/komga/src/main/kotlin/org/gotson/komga/interfaces/mvc/ResourceNotFoundController.kt",
+   "from": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/mvc/ResourceNotFoundController.kt",
+   "role": "exception_handler",
+   "sha256_lf": "380674b1beee9b31d2f9fe328fc3777200766f7cf8fa8cd1670cceb0b109ab5f",
+   "git_blob": "89ab0a2a3eaee29c3718976f286fe5757fa2c0e8",
+   "loc": 18
+  }
+ ],
+ "total_loc": 996,
+ "generated_at": "2026-12-18T08:04:35+00:00",
+ "warnings": []
+}

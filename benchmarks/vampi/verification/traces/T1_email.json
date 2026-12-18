@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "source": "original VAmPI Python handler",
+  "upstream_commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+  "cases": [
+    {
+      "case": "subject_not_url",
+      "input": {
+        "username": "name2",
+        "body": {
+          "email": "new@mail.com"
+        },
+        "authorization": "name1-token",
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ],
+        "vulnerable": true
+      },
+      "expected": {
+        "status": 204,
+        "body": null,
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "new@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "subject_is_url",
+      "input": {
+        "username": "name1",
+        "body": {
+          "email": "new@mail.com"
+        },
+        "authorization": "name1-token",
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ],
+        "vulnerable": true
+      },
+      "expected": {
+        "status": 204,
+        "body": null,
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "new@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "invalid_email",
+      "input": {
+        "username": "name2",
+        "body": {
+          "email": "not-an-email"
+        },
+        "authorization": "name1-token",
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ],
+        "vulnerable": true
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "status": "fail",
+          "message": "Please Provide a valid email address."
+        },
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "schema_before_auth",
+      "input": {
+        "username": "name2",
+        "body": {},
+        "authorization": null,
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ],
+        "vulnerable": true
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "status": "fail",
+          "message": "Please provide a proper JSON body."
+        },
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "unauthenticated",
+      "input": {
+        "username": "name2",
+        "body": {
+          "email": "new@mail.com"
+        },
+        "authorization": null,
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ],
+        "vulnerable": true
+      },
+      "expected": {
+        "status": 401,
+        "body": {
+          "status": "fail",
+          "message": "Invalid token. Please log in again."
+        },
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "missing_subject",
+      "input": {
+        "username": "name2",
+        "body": {
+          "email": "new@mail.com"
+        },
+        "authorization": "stale-token",
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ],
+        "vulnerable": true
+      },
+      "expected": {
+        "status": 500,
+        "body": null,
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "missing_subject_invalid_email",
+      "input": {
+        "username": "name2",
+        "body": {
+          "email": "not-an-email"
+        },
+        "authorization": "stale-token",
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ],
+        "vulnerable": true
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "status": "fail",
+          "message": "Please Provide a valid email address."
+        },
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "wrong_email_type",
+      "input": {
+        "username": "name2",
+        "body": {
+          "email": 7
+        },
+        "authorization": "name1-token",
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ],
+        "vulnerable": true
+      },
+      "expected": {
+        "status": 400,
+        "body": {
+          "status": "fail",
+          "message": "Please provide a proper JSON body."
+        },
+        "users": [
+          {
+            "id": 1,
+            "username": "name1",
+            "password": "pass1",
+            "email": "mail1@mail.com",
+            "admin": false
+          },
+          {
+            "id": 2,
+            "username": "name2",
+            "password": "pass2",
+            "email": "mail2@mail.com",
+            "admin": false
+          },
+          {
+            "id": 3,
+            "username": "admin",
+            "password": "pass1",
+            "email": "admin@mail.com",
+            "admin": true
+          }
+        ]
+      }
+    }
+  ]
+}

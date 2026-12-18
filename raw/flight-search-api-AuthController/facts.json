@@ -1,0 +1,3853 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "flight-search-api-AuthController",
+ "app": "flight-search-api",
+ "controller_file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/flight-search-api-AuthController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:25+00:00",
+ "endpoints": [
+  {
+   "id": "POST /api/v1/authentication/user/register",
+   "handler": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "registerAdmin",
+    "lines": [
+     64,
+     68
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/example/demo/auth/controller/AuthController.java:64-68",
+     "src/main/java/com/example/demo/auth/model/mapper/RegisterRequestToUserEntityMapper.java:25-34",
+     "src/main/java/com/example/demo/auth/model/mapper/UserEntityToUserMapper.java:24-25",
+     "src/main/java/com/example/demo/auth/service/RegisterService.java:21-21",
+     "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java:41-56",
+     "src/main/java/com/example/demo/auth/exception/UserAlreadyExistException.java",
+     "src/main/java/com/example/demo/auth/model/User.java",
+     "src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+     "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+     "src/main/java/com/example/demo/auth/model/enums/TokenClaims.java",
+     "src/main/java/com/example/demo/auth/model/enums/UserStatus.java",
+     "src/main/java/com/example/demo/auth/model/enums/UserType.java",
+     "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+     "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+     "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+     "src/main/java/com/example/demo/common/model/entity/BaseEntity.java"
+    ],
+    "loc": 257,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/api/v1/authentication/user/register",
+    "params": [
+     {
+      "name": "registerRequest",
+      "type": "RegisterRequest",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Valid"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "PostMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "no",
+    "auth_location": "none",
+    "auth_evidence": "SecurityConfig.java:72",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:firstName,lastName,phoneNumber; body.email.minLength; body.email.maxLength; body.password.minLength; body.password.maxLength",
+    "ownership_check": "no",
+    "operation_id": "registerAdmin",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/auth/controller/AuthControllerTest.java [service.method+path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "UserRepository",
+     "kind": "repository",
+     "entity": "UserEntity",
+     "methods": {
+      "existsUserEntityByEmail": "read",
+      "save": "write"
+     },
+     "mode": "read_write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "POST /api/v1/authentication/user/refresh-token",
+   "handler": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "refreshToken",
+    "lines": [
+     106,
+     111
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/example/demo/auth/controller/AuthController.java:106-111",
+     "src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java:24-25",
+     "src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java:22-22",
+     "src/main/java/com/example/demo/auth/service/InvalidTokenService.java:28-28",
+     "src/main/java/com/example/demo/auth/service/RefreshTokenService.java:21-21",
+     "src/main/java/com/example/demo/auth/service/TokenService.java:26-26,37-37,56-56,66-66,85-85",
+     "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java:50-57",
+     "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java:36-55",
+     "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java:44-90,101-134,183-189,199-202,227-234",
+     "src/main/java/com/example/demo/auth/exception/TokenAlreadyInvalidatedException.java",
+     "src/main/java/com/example/demo/auth/exception/UserNotFoundException.java",
+     "src/main/java/com/example/demo/auth/model/Token.java",
+     "src/main/java/com/example/demo/auth/model/dto/request/TokenRefreshRequest.java",
+     "src/main/java/com/example/demo/auth/model/dto/response/TokenResponse.java",
+     "src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+     "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+     "src/main/java/com/example/demo/auth/model/enums/ConfigurationParameter.java",
+     "src/main/java/com/example/demo/auth/model/enums/TokenClaims.java",
+     "src/main/java/com/example/demo/auth/model/enums/TokenType.java",
+     "src/main/java/com/example/demo/auth/model/enums/UserStatus.java",
+     "src/main/java/com/example/demo/auth/model/enums/UserType.java",
+     "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+     "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+     "src/main/java/com/example/demo/common/model/entity/BaseEntity.java"
+    ],
+    "loc": 427,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/api/v1/authentication/user/refresh-token",
+    "params": [
+     {
+      "name": "tokenRefreshRequest",
+      "type": "TokenRefreshRequest",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Valid"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "PostMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "no",
+    "auth_location": "none",
+    "auth_evidence": "SecurityConfig.java:72",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:refreshToken; annotation validation",
+    "ownership_check": "no",
+    "operation_id": "refreshToken",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/auth/controller/AuthControllerTest.java [controller.method+service.method+path]",
+    "ghi_chu": "dùng UUID.randomUUID (không rõ có quyết định logic) | có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "InvalidTokenRepository",
+     "kind": "repository",
+     "entity": "InvalidTokenEntity",
+     "methods": {
+      "findByTokenId": "read"
+     },
+     "mode": "read"
+    },
+    {
+     "target": "UserRepository",
+     "kind": "repository",
+     "entity": "UserEntity",
+     "methods": {
+      "findById": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  },
+  {
+   "id": "POST /api/v1/authentication/user/logout",
+   "handler": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "logout",
+    "lines": [
+     127,
+     131
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/example/demo/auth/controller/AuthController.java:127-131",
+     "src/main/java/com/example/demo/auth/service/InvalidTokenService.java:19-19,28-28",
+     "src/main/java/com/example/demo/auth/service/LogoutService.java:19-19",
+     "src/main/java/com/example/demo/auth/service/TokenService.java:56-56,66-66,85-85",
+     "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java:31-41,50-57",
+     "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java:31-56",
+     "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java:183-189,199-202,227-234",
+     "src/main/java/com/example/demo/auth/exception/TokenAlreadyInvalidatedException.java",
+     "src/main/java/com/example/demo/auth/model/dto/request/TokenInvalidateRequest.java",
+     "src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+     "src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java",
+     "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+     "src/main/java/com/example/demo/common/model/entity/BaseEntity.java"
+    ],
+    "loc": 175,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/api/v1/authentication/user/logout",
+    "params": [
+     {
+      "name": "tokenInvalidateRequest",
+      "type": "TokenInvalidateRequest",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Valid"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "PostMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "no",
+    "auth_location": "none",
+    "auth_evidence": "SecurityConfig.java:72",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:accessToken,refreshToken; annotation validation",
+    "ownership_check": "no",
+    "operation_id": "logout",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/auth/controller/AuthControllerTest.java [controller.method+service.method+path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "InvalidTokenRepository",
+     "kind": "repository",
+     "entity": "InvalidTokenEntity",
+     "methods": {
+      "findByTokenId": "read",
+      "saveAll": "write"
+     },
+     "mode": "read_write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "POST /api/v1/authentication/user/login",
+   "handler": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "loginAdmin",
+    "lines": [
+     84,
+     89
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/example/demo/auth/controller/AuthController.java:84-89",
+     "src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java:24-25",
+     "src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java:22-22",
+     "src/main/java/com/example/demo/auth/repository/UserRepository.java:31-31",
+     "src/main/java/com/example/demo/auth/service/InvalidTokenService.java:28-28",
+     "src/main/java/com/example/demo/auth/service/LoginService.java:21-21",
+     "src/main/java/com/example/demo/auth/service/TokenService.java:26-26,37-37",
+     "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java:50-57",
+     "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java:36-52",
+     "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java:44-90,101-134",
+     "src/main/java/com/example/demo/auth/exception/PasswordNotValidException.java",
+     "src/main/java/com/example/demo/auth/exception/TokenAlreadyInvalidatedException.java",
+     "src/main/java/com/example/demo/auth/exception/UserNotFoundException.java",
+     "src/main/java/com/example/demo/auth/model/Token.java",
+     "src/main/java/com/example/demo/auth/model/dto/request/LoginRequest.java",
+     "src/main/java/com/example/demo/auth/model/dto/response/TokenResponse.java",
+     "src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+     "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+     "src/main/java/com/example/demo/auth/model/enums/ConfigurationParameter.java",
+     "src/main/java/com/example/demo/auth/model/enums/TokenClaims.java",
+     "src/main/java/com/example/demo/auth/model/enums/TokenType.java",
+     "src/main/java/com/example/demo/auth/model/enums/UserStatus.java",
+     "src/main/java/com/example/demo/auth/model/enums/UserType.java",
+     "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+     "src/main/java/com/example/demo/common/model/entity/BaseEntity.java"
+    ],
+    "loc": 414,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/api/v1/authentication/user/login",
+    "params": [
+     {
+      "name": "loginRequest",
+      "type": "LoginRequest",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Valid"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "PostMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "no",
+    "auth_location": "none",
+    "auth_evidence": "SecurityConfig.java:72",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:email,password; annotation validation",
+    "ownership_check": "no",
+    "operation_id": "loginAdmin",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/auth/controller/AuthControllerTest.java [service.method+path]",
+    "ghi_chu": "dùng UUID.randomUUID (không rõ có quyết định logic) | có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "InvalidTokenRepository",
+     "kind": "repository",
+     "entity": "InvalidTokenEntity",
+     "methods": {
+      "findByTokenId": "read"
+     },
+     "mode": "read"
+    },
+    {
+     "target": "UserRepository",
+     "kind": "repository",
+     "entity": "UserEntity",
+     "methods": {
+      "findUserEntityByEmail": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "kind": "controller",
+   "type": "AuthController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+     "method": "registerAdmin",
+     "lines": [
+      64,
+      68
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+     "method": "loginAdmin",
+     "lines": [
+      84,
+      89
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+     "method": "refreshToken",
+     "lines": [
+      106,
+      111
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+     "method": "logout",
+     "lines": [
+      127,
+      131
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/exception/PasswordNotValidException.java",
+   "kind": "exception",
+   "type": "PasswordNotValidException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/exception/TokenAlreadyInvalidatedException.java",
+   "kind": "exception",
+   "type": "TokenAlreadyInvalidatedException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/exception/UserAlreadyExistException.java",
+   "kind": "exception",
+   "type": "UserAlreadyExistException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/exception/UserNotFoundException.java",
+   "kind": "exception",
+   "type": "UserNotFoundException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/Token.java",
+   "kind": "dto",
+   "type": "Token",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/User.java",
+   "kind": "dto",
+   "type": "User",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/LoginRequest.java",
+   "kind": "dto",
+   "type": "LoginRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+   "kind": "dto",
+   "type": "RegisterRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/TokenInvalidateRequest.java",
+   "kind": "dto",
+   "type": "TokenInvalidateRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/TokenRefreshRequest.java",
+   "kind": "dto",
+   "type": "TokenRefreshRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/dto/response/TokenResponse.java",
+   "kind": "dto",
+   "type": "TokenResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+   "kind": "document",
+   "type": "InvalidTokenEntity",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "kind": "document",
+   "type": "UserEntity",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/enums/ConfigurationParameter.java",
+   "kind": "enum",
+   "type": "ConfigurationParameter",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/enums/TokenClaims.java",
+   "kind": "enum",
+   "type": "TokenClaims",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/enums/TokenType.java",
+   "kind": "enum",
+   "type": "TokenType",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/enums/UserStatus.java",
+   "kind": "enum",
+   "type": "UserStatus",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/enums/UserType.java",
+   "kind": "enum",
+   "type": "UserType",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/mapper/RegisterRequestToUserEntityMapper.java",
+   "kind": "component",
+   "type": "RegisterRequestToUserEntityMapper",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/model/mapper/RegisterRequestToUserEntityMapper.java",
+     "method": "mapForSaving",
+     "lines": [
+      25,
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java",
+   "kind": "component",
+   "type": "TokenToTokenResponseMapper",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java",
+     "method": "map",
+     "lines": [
+      24,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/model/mapper/UserEntityToUserMapper.java",
+   "kind": "component",
+   "type": "UserEntityToUserMapper",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/model/mapper/UserEntityToUserMapper.java",
+     "method": "map",
+     "lines": [
+      24,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java",
+   "kind": "repository",
+   "type": "InvalidTokenRepository",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java",
+     "method": "findByTokenId",
+     "lines": [
+      22,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+   "kind": "repository",
+   "type": "UserRepository",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+     "method": "findUserEntityByEmail",
+     "lines": [
+      31,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/InvalidTokenService.java",
+   "kind": "security_component",
+   "type": "InvalidTokenService",
+   "stage": "P3_context",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/InvalidTokenService.java",
+     "method": "invalidateTokens",
+     "lines": [
+      19,
+      19
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/service/InvalidTokenService.java",
+     "method": "checkForInvalidityOfToken",
+     "lines": [
+      28,
+      28
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/LoginService.java",
+   "kind": "service",
+   "type": "LoginService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/LoginService.java",
+     "method": "login",
+     "lines": [
+      21,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/LogoutService.java",
+   "kind": "service",
+   "type": "LogoutService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/LogoutService.java",
+     "method": "logout",
+     "lines": [
+      19,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/RefreshTokenService.java",
+   "kind": "security_component",
+   "type": "RefreshTokenService",
+   "stage": "P3_context",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/RefreshTokenService.java",
+     "method": "refreshToken",
+     "lines": [
+      21,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/RegisterService.java",
+   "kind": "service",
+   "type": "RegisterService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/RegisterService.java",
+     "method": "registerUser",
+     "lines": [
+      21,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+   "kind": "service",
+   "type": "TokenService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+     "method": "generateToken",
+     "lines": [
+      26,
+      26
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+     "method": "generateToken",
+     "lines": [
+      37,
+      37
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+     "method": "verifyAndValidate",
+     "lines": [
+      56,
+      56
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+     "method": "verifyAndValidate",
+     "lines": [
+      66,
+      66
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+     "method": "getPayload",
+     "lines": [
+      85,
+      85
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+   "kind": "service",
+   "type": "InvalidTokenServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+     "method": "invalidateTokens",
+     "lines": [
+      31,
+      41
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+     "method": "checkForInvalidityOfToken",
+     "lines": [
+      50,
+      57
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "kind": "service",
+   "type": "LoginServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+     "method": "login",
+     "lines": [
+      36,
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+   "kind": "service",
+   "type": "LogoutServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+     "method": "logout",
+     "lines": [
+      31,
+      56
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "kind": "service",
+   "type": "RefreshTokenServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+     "method": "refreshToken",
+     "lines": [
+      36,
+      55
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "kind": "service",
+   "type": "RegisterServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+     "method": "registerUser",
+     "lines": [
+      41,
+      56
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "kind": "service",
+   "type": "TokenServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+     "method": "generateToken",
+     "lines": [
+      44,
+      90
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+     "method": "generateToken",
+     "lines": [
+      101,
+      134
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+     "method": "verifyAndValidate",
+     "lines": [
+      183,
+      189
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+     "method": "verifyAndValidate",
+     "lines": [
+      199,
+      202
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+     "method": "getPayload",
+     "lines": [
+      227,
+      234
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "kind": "dto",
+   "type": "BaseDomainModel",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "kind": "dto",
+   "type": "CustomResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "kind": "dto",
+   "type": "BaseEntity",
+   "stage": "P2_types",
+   "whole_file": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/model/Token.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/LoginRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/TokenInvalidateRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/TokenRefreshRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/response/TokenResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/service/LoginService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/service/LogoutService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/service/RefreshTokenService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/service/RegisterService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/User.java",
+   "to": "src/main/java/com/example/demo/auth/model/enums/UserStatus.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/User.java",
+   "to": "src/main/java/com/example/demo/auth/model/enums/UserType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/User.java",
+   "to": "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+   "to": "src/main/java/com/example/demo/auth/model/enums/UserType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+   "to": "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "to": "src/main/java/com/example/demo/auth/model/enums/TokenClaims.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "to": "src/main/java/com/example/demo/auth/model/enums/UserStatus.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "to": "src/main/java/com/example/demo/auth/model/enums/UserType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "to": "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/mapper/RegisterRequestToUserEntityMapper.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/mapper/RegisterRequestToUserEntityMapper.java",
+   "to": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java",
+   "to": "src/main/java/com/example/demo/auth/model/Token.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/response/TokenResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/mapper/UserEntityToUserMapper.java",
+   "to": "src/main/java/com/example/demo/auth/model/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/model/mapper/UserEntityToUserMapper.java",
+   "to": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java",
+   "to": "src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+   "to": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/LoginService.java",
+   "to": "src/main/java/com/example/demo/auth/model/Token.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/LoginService.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/LoginRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/LogoutService.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/TokenInvalidateRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/RefreshTokenService.java",
+   "to": "src/main/java/com/example/demo/auth/model/Token.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/RefreshTokenService.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/TokenRefreshRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/RegisterService.java",
+   "to": "src/main/java/com/example/demo/auth/model/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/RegisterService.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/TokenService.java",
+   "to": "src/main/java/com/example/demo/auth/model/Token.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/exception/TokenAlreadyInvalidatedException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findByTokenId": "read",
+     "saveAll": "write"
+    },
+    "mode": "read_write"
+   }
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/exception/PasswordNotValidException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/exception/UserNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/Token.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/LoginRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findUserEntityByEmail": "read"
+    },
+    "mode": "read"
+   }
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/service/TokenService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/TokenInvalidateRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/service/InvalidTokenService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/service/TokenService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/exception/UserNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/Token.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/TokenRefreshRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/enums/TokenClaims.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findById": "read"
+    },
+    "mode": "read"
+   }
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/service/TokenService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/exception/UserAlreadyExistException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/mapper/RegisterRequestToUserEntityMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/mapper/UserEntityToUserMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "existsUserEntityByEmail": "read",
+     "save": "write"
+    },
+    "mode": "read_write"
+   }
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/Token.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/enums/ConfigurationParameter.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/enums/TokenClaims.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/model/enums/TokenType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/service/InvalidTokenService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "to": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+   "kind": "calls"
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "registerAdmin",
+    "lines": [
+     64,
+     68
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/RegisterService.java",
+    "method": "registerUser",
+    "lines": [
+     21,
+     21
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "registerAdmin",
+    "lines": [
+     64,
+     68
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+    "method": "registerUser",
+    "lines": [
+     41,
+     56
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "loginAdmin",
+    "lines": [
+     84,
+     89
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java",
+    "method": "map",
+    "lines": [
+     24,
+     25
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "loginAdmin",
+    "lines": [
+     84,
+     89
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/LoginService.java",
+    "method": "login",
+    "lines": [
+     21,
+     21
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "loginAdmin",
+    "lines": [
+     84,
+     89
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+    "method": "login",
+    "lines": [
+     36,
+     52
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "loginAdmin",
+    "lines": [
+     84,
+     89
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+    "method": "successOf",
+    "lines": [
+     48,
+     54
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "refreshToken",
+    "lines": [
+     106,
+     111
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java",
+    "method": "map",
+    "lines": [
+     24,
+     25
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "refreshToken",
+    "lines": [
+     106,
+     111
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/RefreshTokenService.java",
+    "method": "refreshToken",
+    "lines": [
+     21,
+     21
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "refreshToken",
+    "lines": [
+     106,
+     111
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "refreshToken",
+    "lines": [
+     106,
+     111
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+    "method": "successOf",
+    "lines": [
+     48,
+     54
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "logout",
+    "lines": [
+     127,
+     131
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/LogoutService.java",
+    "method": "logout",
+    "lines": [
+     19,
+     19
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "logout",
+    "lines": [
+     127,
+     131
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+    "method": "checkForInvalidityOfToken",
+    "lines": [
+     50,
+     57
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java",
+    "method": "findByTokenId",
+    "lines": [
+     22,
+     22
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+    "method": "login",
+    "lines": [
+     36,
+     52
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+    "method": "getClaims",
+    "lines": [
+     66,
+     78
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+    "method": "login",
+    "lines": [
+     36,
+     52
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+    "method": "findUserEntityByEmail",
+    "lines": [
+     31,
+     31
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+    "method": "login",
+    "lines": [
+     36,
+     52
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+    "method": "generateToken",
+    "lines": [
+     26,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+    "method": "login",
+    "lines": [
+     36,
+     52
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+    "method": "generateToken",
+    "lines": [
+     37,
+     37
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+    "method": "login",
+    "lines": [
+     36,
+     52
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "generateToken",
+    "lines": [
+     44,
+     90
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+    "method": "login",
+    "lines": [
+     36,
+     52
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "generateToken",
+    "lines": [
+     101,
+     134
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/InvalidTokenService.java",
+    "method": "invalidateTokens",
+    "lines": [
+     19,
+     19
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/InvalidTokenService.java",
+    "method": "checkForInvalidityOfToken",
+    "lines": [
+     28,
+     28
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+    "method": "verifyAndValidate",
+    "lines": [
+     56,
+     56
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+    "method": "verifyAndValidate",
+    "lines": [
+     66,
+     66
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+    "method": "getPayload",
+    "lines": [
+     85,
+     85
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+    "method": "invalidateTokens",
+    "lines": [
+     31,
+     41
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+    "method": "checkForInvalidityOfToken",
+    "lines": [
+     50,
+     57
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "verifyAndValidate",
+    "lines": [
+     183,
+     189
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "verifyAndValidate",
+    "lines": [
+     199,
+     202
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+    "method": "logout",
+    "lines": [
+     31,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "getPayload",
+    "lines": [
+     227,
+     234
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+    "method": "getClaims",
+    "lines": [
+     66,
+     78
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+    "method": "generateToken",
+    "lines": [
+     26,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+    "method": "generateToken",
+    "lines": [
+     37,
+     37
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+    "method": "verifyAndValidate",
+    "lines": [
+     56,
+     56
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+    "method": "verifyAndValidate",
+    "lines": [
+     66,
+     66
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/TokenService.java",
+    "method": "getPayload",
+    "lines": [
+     85,
+     85
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "generateToken",
+    "lines": [
+     44,
+     90
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "generateToken",
+    "lines": [
+     101,
+     134
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "verifyAndValidate",
+    "lines": [
+     183,
+     189
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "verifyAndValidate",
+    "lines": [
+     199,
+     202
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+    "method": "refreshToken",
+    "lines": [
+     36,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "getPayload",
+    "lines": [
+     227,
+     234
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+    "method": "registerUser",
+    "lines": [
+     41,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/model/mapper/RegisterRequestToUserEntityMapper.java",
+    "method": "mapForSaving",
+    "lines": [
+     25,
+     34
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+    "method": "registerUser",
+    "lines": [
+     41,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/model/mapper/UserEntityToUserMapper.java",
+    "method": "map",
+    "lines": [
+     24,
+     25
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+    "method": "registerUser",
+    "lines": [
+     41,
+     56
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+    "method": "existsUserEntityByEmail",
+    "lines": [
+     22,
+     22
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "generateToken",
+    "lines": [
+     101,
+     134
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/InvalidTokenService.java",
+    "method": "checkForInvalidityOfToken",
+    "lines": [
+     28,
+     28
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+    "method": "generateToken",
+    "lines": [
+     101,
+     134
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+    "method": "checkForInvalidityOfToken",
+    "lines": [
+     50,
+     57
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/enums/ConfigurationParameter.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/enums/TokenClaims.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u03",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/enums/TokenType.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/enums/UserStatus.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u05",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/enums/UserType.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u06",
+   "files": [
+    "src/main/java/com/example/demo/auth/exception/PasswordNotValidException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u07",
+   "files": [
+    "src/main/java/com/example/demo/auth/exception/TokenAlreadyInvalidatedException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u08",
+   "files": [
+    "src/main/java/com/example/demo/auth/exception/UserAlreadyExistException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u09",
+   "files": [
+    "src/main/java/com/example/demo/auth/exception/UserNotFoundException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u10",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/Token.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u11",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/dto/request/LoginRequest.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u12",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u05"
+   ]
+  },
+  {
+   "id": "u13",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/dto/request/TokenInvalidateRequest.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u14",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/dto/request/TokenRefreshRequest.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u15",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/dto/response/TokenResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u16",
+   "files": [
+    "src/main/java/com/example/demo/common/model/BaseDomainModel.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u17",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/User.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u04",
+    "u05",
+    "u16"
+   ]
+  },
+  {
+   "id": "u18",
+   "files": [
+    "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u19",
+   "files": [
+    "src/main/java/com/example/demo/common/model/entity/BaseEntity.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u20",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java"
+   ],
+   "kinds": [
+    "document"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u19"
+   ]
+  },
+  {
+   "id": "u21",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/entity/UserEntity.java"
+   ],
+   "kinds": [
+    "document"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u04",
+    "u05",
+    "u19"
+   ]
+  },
+  {
+   "id": "u22",
+   "files": [
+    "src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u20"
+   ]
+  },
+  {
+   "id": "u23",
+   "files": [
+    "src/main/java/com/example/demo/auth/repository/UserRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u21"
+   ]
+  },
+  {
+   "id": "u24",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/InvalidTokenService.java"
+   ],
+   "kinds": [
+    "security_component"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u25",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/RefreshTokenService.java"
+   ],
+   "kinds": [
+    "security_component"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": [
+    "u10",
+    "u14"
+   ]
+  },
+  {
+   "id": "u26",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/mapper/RegisterRequestToUserEntityMapper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u12",
+    "u21"
+   ]
+  },
+  {
+   "id": "u27",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u10",
+    "u15"
+   ]
+  },
+  {
+   "id": "u28",
+   "files": [
+    "src/main/java/com/example/demo/auth/model/mapper/UserEntityToUserMapper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u17",
+    "u21"
+   ]
+  },
+  {
+   "id": "u29",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/LoginService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u10",
+    "u11"
+   ]
+  },
+  {
+   "id": "u30",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/LogoutService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u13"
+   ]
+  },
+  {
+   "id": "u31",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/RegisterService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u12",
+    "u17"
+   ]
+  },
+  {
+   "id": "u32",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/TokenService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u10"
+   ]
+  },
+  {
+   "id": "u33",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u07",
+    "u20",
+    "u22"
+   ]
+  },
+  {
+   "id": "u34",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u08",
+    "u12",
+    "u17",
+    "u21",
+    "u23",
+    "u26",
+    "u28"
+   ]
+  },
+  {
+   "id": "u35",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u02",
+    "u03",
+    "u10",
+    "u24",
+    "u33"
+   ]
+  },
+  {
+   "id": "u36",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u06",
+    "u09",
+    "u10",
+    "u11",
+    "u21",
+    "u23",
+    "u32",
+    "u35"
+   ]
+  },
+  {
+   "id": "u37",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u13",
+    "u24",
+    "u32",
+    "u33",
+    "u35"
+   ]
+  },
+  {
+   "id": "u38",
+   "files": [
+    "src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u09",
+    "u10",
+    "u14",
+    "u21",
+    "u23",
+    "u32",
+    "u35"
+   ]
+  },
+  {
+   "id": "u39",
+   "files": [
+    "src/main/java/com/example/demo/auth/controller/AuthController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u10",
+    "u11",
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u18",
+    "u25",
+    "u27",
+    "u29",
+    "u30",
+    "u31",
+    "u34",
+    "u36",
+    "u37",
+    "u38"
+   ]
+  }
+ ],
+ "entities": {
+  "Token": {
+   "file": "src/main/java/com/example/demo/auth/model/Token.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "accessToken",
+     "type": "String",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "accessTokenExpiresAt",
+     "type": "Long",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "refreshToken",
+     "type": "String",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Builder"
+   ]
+  },
+  "User": {
+   "file": "src/main/java/com/example/demo/auth/model/User.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "String",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "email",
+     "type": "String",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "firstName",
+     "type": "String",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "lastName",
+     "type": "String",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "phoneNumber",
+     "type": "String",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "userType",
+     "type": "UserType",
+     "line": 28,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "userStatus",
+     "type": "UserStatus",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "BaseDomainModel"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "EqualsAndHashCode"
+   ]
+  },
+  "LoginRequest": {
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/LoginRequest.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "email",
+     "type": "String",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      }
+     ],
+     "constraints": {
+      "NotBlank": true
+     }
+    },
+    {
+     "name": "password",
+     "type": "String",
+     "line": 21,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      }
+     ],
+     "constraints": {
+      "NotBlank": true
+     }
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "Builder"
+   ]
+  },
+  "RegisterRequest": {
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "email",
+     "type": "String",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Email",
+       "args": "message = \"Please enter a valid e-mail address\""
+      },
+      {
+       "name": "Size",
+       "args": "min = 7, message = \"Minimum e-mail length is 7 characters.\""
+      }
+     ],
+     "constraints": {
+      "Size": "min = 7, message = \"Minimum e-mail length is 7 characters.\"",
+      "Email": "message = \"Please enter a valid e-mail address\""
+     }
+    },
+    {
+     "name": "password",
+     "type": "String",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Size",
+       "args": "min = 8, message = \"Minimum password length is 8 characters.\""
+      }
+     ],
+     "constraints": {
+      "Size": "min = 8, message = \"Minimum password length is 8 characters.\""
+     }
+    },
+    {
+     "name": "firstName",
+     "type": "String",
+     "line": 30,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": "message = \"First name can't be blank.\""
+      }
+     ],
+     "constraints": {
+      "NotBlank": "message = \"First name can't be blank.\""
+     }
+    },
+    {
+     "name": "lastName",
+     "type": "String",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": "message = \"Last name can't be blank.\""
+      }
+     ],
+     "constraints": {
+      "NotBlank": "message = \"Last name can't be blank.\""
+     }
+    },
+    {
+     "name": "phoneNumber",
+     "type": "String",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": "message = \"Phone number can't be blank.\""
+      },
+      {
+       "name": "Size",
+       "args": "min = 11, max = 20, message = \"Phone number must be between 11 and 20 characters.\""
+      }
+     ],
+     "constraints": {
+      "NotBlank": "message = \"Phone number can't be blank.\"",
+      "Size": "min = 11, max = 20, message = \"Phone number must be between 11 and 20 characters.\""
+     }
+    },
+    {
+     "name": "userType",
+     "type": "UserType",
+     "line": 40,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Builder"
+   ]
+  },
+  "TokenInvalidateRequest": {
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/TokenInvalidateRequest.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "accessToken",
+     "type": "String",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      }
+     ],
+     "constraints": {
+      "NotBlank": true
+     }
+    },
+    {
+     "name": "refreshToken",
+     "type": "String",
+     "line": 22,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      }
+     ],
+     "constraints": {
+      "NotBlank": true
+     }
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
+  },
+  "TokenRefreshRequest": {
+   "file": "src/main/java/com/example/demo/auth/model/dto/request/TokenRefreshRequest.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "refreshToken",
+     "type": "String",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      }
+     ],
+     "constraints": {
+      "NotBlank": true
+     }
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "Builder",
+    "AllArgsConstructor",
+    "NoArgsConstructor"
+   ]
+  },
+  "TokenResponse": {
+   "file": "src/main/java/com/example/demo/auth/model/dto/response/TokenResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "accessToken",
+     "type": "String",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "accessTokenExpiresAt",
+     "type": "Long",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "refreshToken",
+     "type": "String",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
+  },
+  "InvalidTokenEntity": {
+   "file": "src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+   "kind": "document",
+   "fields": [
+    {
+     "name": "id",
+     "type": "String",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "Indexed",
+       "args": "unique = true"
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "tokenId",
+     "type": "String",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"TOKEN_ID\""
+      }
+     ]
+    }
+   ],
+   "table": "collection = \"invalid-token-collection",
+   "extends": [
+    "BaseEntity"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "EqualsAndHashCode",
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Document"
+   ]
+  },
+  "UserEntity": {
+   "file": "src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "kind": "document",
+   "fields": [
+    {
+     "name": "id",
+     "type": "String",
+     "line": 31,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "Indexed",
+       "args": "unique = true"
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "email",
+     "type": "String",
+     "line": 35,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"EMAIL\""
+      },
+      {
+       "name": "Indexed",
+       "args": "unique = true"
+      }
+     ]
+    },
+    {
+     "name": "password",
+     "type": "String",
+     "line": 39,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"PASSWORD\""
+      }
+     ]
+    },
+    {
+     "name": "firstName",
+     "type": "String",
+     "line": 42,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"FIRST_NAME\""
+      }
+     ]
+    },
+    {
+     "name": "lastName",
+     "type": "String",
+     "line": 45,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"LAST_NAME\""
+      }
+     ]
+    },
+    {
+     "name": "phoneNumber",
+     "type": "String",
+     "line": 48,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"PHONE_NUMBER\""
+      }
+     ]
+    },
+    {
+     "name": "userType",
+     "type": "UserType",
+     "line": 51,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"USER_TYPE\""
+      }
+     ]
+    },
+    {
+     "name": "userStatus",
+     "type": "UserStatus",
+     "line": 54,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Default",
+       "args": ""
+      },
+      {
+       "name": "Field",
+       "args": "name = \"USER_STATUS\""
+      }
+     ],
+     "init": "UserStatus.ACTIVE"
+    }
+   ],
+   "table": "collection = \"user-collection",
+   "extends": [
+    "BaseEntity"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "EqualsAndHashCode",
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Document"
+   ]
+  },
+  "BaseDomainModel": {
+   "file": "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "createdAt",
+     "type": "LocalDateTime",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"createdAt\""
+      }
+     ]
+    },
+    {
+     "name": "createdBy",
+     "type": "String",
+     "line": 28,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"createdBy\""
+      }
+     ]
+    },
+    {
+     "name": "updatedAt",
+     "type": "LocalDateTime",
+     "line": 31,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"updatedAt\""
+      }
+     ]
+    },
+    {
+     "name": "updatedBy",
+     "type": "String",
+     "line": 34,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"updatedBy\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
+  },
+  "CustomResponse": {
+   "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "time",
+     "type": "LocalDateTime",
+     "line": 21,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Default",
+       "args": ""
+      }
+     ],
+     "init": "LocalDateTime.now()"
+    },
+    {
+     "name": "httpStatus",
+     "type": "HttpStatus",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "isSuccess",
+     "type": "Boolean",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "response",
+     "type": "T",
+     "line": 28,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonInclude",
+       "args": "JsonInclude.Include.NON_NULL"
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [
+    "T"
+   ],
+   "generic": true,
+   "class_annotations": [
+    "Getter",
+    "Builder"
+   ]
+  },
+  "BaseEntity": {
+   "file": "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "createdAt",
+     "type": "LocalDateTime",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"createdAt\""
+      }
+     ]
+    },
+    {
+     "name": "createdBy",
+     "type": "String",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"createdBy\""
+      }
+     ]
+    },
+    {
+     "name": "updatedAt",
+     "type": "LocalDateTime",
+     "line": 32,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"updatedAt\""
+      }
+     ]
+    },
+    {
+     "name": "updatedBy",
+     "type": "String",
+     "line": 35,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"updatedBy\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
+  }
+ },
+ "enums": {
+  "ConfigurationParameter": {
+   "file": "src/main/java/com/example/demo/auth/model/enums/ConfigurationParameter.java",
+   "constants": [
+    "ISSUER",
+    "AUTH_ACCESS_TOKEN_EXPIRE_MINUTE",
+    "AUTH_REFRESH_TOKEN_EXPIRE_DAY",
+    "AUTH_PUBLIC_KEY",
+    "AUTH_PRIVATE_KEY"
+   ]
+  },
+  "TokenClaims": {
+   "file": "src/main/java/com/example/demo/auth/model/enums/TokenClaims.java",
+   "constants": [
+    "JWT_ID",
+    "USER_ID",
+    "USER_TYPE",
+    "USER_STATUS",
+    "USER_FIRST_NAME",
+    "USER_LAST_NAME",
+    "USER_EMAIL",
+    "USER_PHONE_NUMBER",
+    "STORE_TITLE",
+    "ISSUED_AT",
+    "EXPIRES_AT",
+    "ALGORITHM",
+    "TYP"
+   ]
+  },
+  "TokenType": {
+   "file": "src/main/java/com/example/demo/auth/model/enums/TokenType.java",
+   "constants": [
+    "BEARER"
+   ]
+  },
+  "UserStatus": {
+   "file": "src/main/java/com/example/demo/auth/model/enums/UserStatus.java",
+   "constants": [
+    "ACTIVE",
+    "PASSIVE",
+    "SUSPENDED"
+   ]
+  },
+  "UserType": {
+   "file": "src/main/java/com/example/demo/auth/model/enums/UserType.java",
+   "constants": [
+    "USER",
+    "ADMIN"
+   ]
+  }
+ },
+ "repositories": {
+  "InvalidTokenRepository": {
+   "file": "src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java",
+   "entity": "InvalidTokenEntity",
+   "id_type": "String",
+   "bases": [
+    "MongoRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "findByTokenId",
+     "line": 22,
+     "signature": "Optional<InvalidTokenEntity> findByTokenId(final String tokenId);",
+     "derived": {
+      "op": "find",
+      "all": false,
+      "props": [
+       "TokenId"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    }
+   ]
+  },
+  "UserRepository": {
+   "file": "src/main/java/com/example/demo/auth/repository/UserRepository.java",
+   "entity": "UserEntity",
+   "id_type": "String",
+   "bases": [
+    "MongoRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "existsUserEntityByEmail",
+     "line": 22,
+     "signature": "boolean existsUserEntityByEmail(final String email);"
+    },
+    {
+     "name": "findUserEntityByEmail",
+     "line": 31,
+     "signature": "Optional<UserEntity> findUserEntityByEmail(final String email);"
+    }
+   ]
+  }
+ },
+ "in_memory_stores": [],
+ "exceptions": {
+  "PasswordNotValidException": {
+   "file": "src/main/java/com/example/demo/auth/exception/PasswordNotValidException.java",
+   "name": "PasswordNotValidException",
+   "extends": [
+    "RuntimeException"
+   ]
+  },
+  "TokenAlreadyInvalidatedException": {
+   "file": "src/main/java/com/example/demo/auth/exception/TokenAlreadyInvalidatedException.java",
+   "name": "TokenAlreadyInvalidatedException",
+   "extends": [
+    "RuntimeException"
+   ]
+  },
+  "UserAlreadyExistException": {
+   "file": "src/main/java/com/example/demo/auth/exception/UserAlreadyExistException.java",
+   "name": "UserAlreadyExistException",
+   "extends": [
+    "RuntimeException"
+   ]
+  },
+  "UserNotFoundException": {
+   "file": "src/main/java/com/example/demo/auth/exception/UserNotFoundException.java",
+   "name": "UserNotFoundException",
+   "extends": [
+    "RuntimeException"
+   ]
+  }
+ },
+ "exception_handlers": [
+  {
+   "file": "src/main/java/com/example/demo/common/exception/GlobalExceptionHandler.java",
+   "class": "GlobalExceptionHandler",
+   "handlers": [
+    {
+     "method": "handleMethodArgumentNotValid",
+     "exceptions": [
+      "MethodArgumentNotValidException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 35,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handlePathVariableErrors",
+     "exceptions": [
+      "ConstraintViolationException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 73,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleRuntimeException",
+     "exceptions": [
+      "RuntimeException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 106,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleAccessDeniedException",
+     "exceptions": [
+      "AccessDeniedException"
+     ],
+     "statuses": [
+      403
+     ],
+     "line": 124,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handlePasswordNotValidException",
+     "exceptions": [
+      "PasswordNotValidException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 142,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleRoleNotFoundException",
+     "exceptions": [
+      "RoleNotFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 161,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleTokenAlreadyInvalidatedException",
+     "exceptions": [
+      "TokenAlreadyInvalidatedException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 181,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleUserAlreadyExistException",
+     "exceptions": [
+      "UserAlreadyExistException"
+     ],
+     "statuses": [
+      409
+     ],
+     "line": 200,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleUserNotFoundException",
+     "exceptions": [
+      "UserNotFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 218,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleUserStatusNotValidException",
+     "exceptions": [
+      "UserStatusNotValidException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 236,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleUnAuthorizeAttempt",
+     "exceptions": [
+      "UnAuthorizeAttemptException"
+     ],
+     "statuses": [
+      401
+     ],
+     "line": 254,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleAirportNotFoundException",
+     "exceptions": [
+      "AirportNotFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 273,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleAirportNameAlreadyExistException",
+     "exceptions": [
+      "AirportNameAlreadyExistException"
+     ],
+     "statuses": [],
+     "line": 295,
+     "via": "ExceptionHandler"
+    }
+   ]
+  }
+ ],
+ "security_configs": [
+  {
+   "file": "src/main/java/com/example/demo/auth/config/SecurityConfig.java",
+   "class": "SecurityConfig",
+   "in_slice": false
+  }
+ ],
+ "oracles": [
+  {
+   "kind": "time",
+   "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "line": 47,
+   "text": "final long currentTimeMillis = System.currentTimeMillis();",
+   "endpoints": [
+    "POST /api/v1/authentication/user/refresh-token",
+    "POST /api/v1/authentication/user/login"
+   ]
+  },
+  {
+   "kind": "uuid",
+   "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "line": 60,
+   "text": ".id(UUID.randomUUID().toString())",
+   "endpoints": [
+    "POST /api/v1/authentication/user/refresh-token",
+    "POST /api/v1/authentication/user/login"
+   ]
+  },
+  {
+   "kind": "uuid",
+   "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "line": 77,
+   "text": ".id(UUID.randomUUID().toString())",
+   "endpoints": [
+    "POST /api/v1/authentication/user/refresh-token",
+    "POST /api/v1/authentication/user/login"
+   ]
+  },
+  {
+   "kind": "time",
+   "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "line": 104,
+   "text": "final long currentTimeMillis = System.currentTimeMillis();",
+   "endpoints": [
+    "POST /api/v1/authentication/user/refresh-token",
+    "POST /api/v1/authentication/user/login"
+   ]
+  },
+  {
+   "kind": "uuid",
+   "file": "src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "line": 121,
+   "text": ".id(UUID.randomUUID().toString())",
+   "endpoints": [
+    "POST /api/v1/authentication/user/refresh-token",
+    "POST /api/v1/authentication/user/login"
+   ]
+  },
+  {
+   "kind": "time",
+   "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "line": 22,
+   "text": "private LocalDateTime time = LocalDateTime.now();",
+   "endpoints": [
+    "POST /api/v1/authentication/user/register",
+    "POST /api/v1/authentication/user/refresh-token",
+    "POST /api/v1/authentication/user/logout",
+    "POST /api/v1/authentication/user/login"
+   ]
+  }
+ ],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": [
+  "POST /api/v1/authentication/user/refresh-token: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "POST /api/v1/authentication/user/login: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)"
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "lean_api_id": "ProxyprintRegisterRequestController",
+ "module": "WebApiBench.ProxyprintRegisterRequestController.Types",
+ "structures": {
+  "RegisterRequest": {
+   "lean": "RegisterRequest",
+   "kind": "entity",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/RegisterRequest.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "managerName": {
+     "lean": "managerName",
+     "type": "String"
+    },
+    "managerUsername": {
+     "lean": "managerUsername",
+     "type": "String"
+    },
+    "managerEmail": {
+     "lean": "managerEmail",
+     "type": "String"
+    },
+    "managerPassword": {
+     "lean": "managerPassword",
+     "type": "String"
+    },
+    "pShopAddress": {
+     "lean": "pShopAddress",
+     "type": "String"
+    },
+    "pShopLatitude": {
+     "lean": "pShopLatitude",
+     "type": "Int"
+    },
+    "pShopLongitude": {
+     "lean": "pShopLongitude",
+     "type": "Int"
+    },
+    "pShopNIF": {
+     "lean": "pShopNIF",
+     "type": "String"
+    },
+    "pShopName": {
+     "lean": "pShopName",
+     "type": "String"
+    },
+    "accepted": {
+     "lean": "accepted",
+     "type": "Bool"
+    },
+    "pShopDateRequest": {
+     "lean": "pShopDateRequest",
+     "type": "String"
+    },
+    "pShopDateRequestAccepted": {
+     "lean": "pShopDateRequestAccepted",
+     "type": "(Option String)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  }
+ },
+ "enums": {},
+ "state": {
+  "registerRequestTable": {
+   "kind": "table",
+   "entity": "RegisterRequest",
+   "table": "register_requests"
+  },
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {},
+ "assumptions": [
+  "decimal numbers (double, float, BigDecimal) are modelled as Int",
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "d3b8d605ab45a9908a2cb715e12a21937cde7ed4aab2d3787138d12f65c127f0"
+}

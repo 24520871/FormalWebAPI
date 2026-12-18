@@ -1,0 +1,2327 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "pay-publicapi-PaymentsResource",
+ "app": "pay-publicapi",
+ "controller_file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/pay-publicapi-PaymentsResource/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:22+00:00",
+ "endpoints": [
+  {
+   "id": "POST /v1/payments/{paymentId}/cancel",
+   "handler": {
+    "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+    "method": "cancelPayment",
+    "lines": [
+     332,
+     365
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/uk/gov/pay/api/app/config/PublicApiConfig.java:55-57",
+     "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:332-365",
+     "src/main/java/uk/gov/pay/api/service/CancelPaymentService.java:22-34",
+     "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java:35-38,74-76,78-84",
+     "src/main/java/uk/gov/pay/api/auth/Account.java",
+     "src/main/java/uk/gov/pay/api/exception/CancelChargeException.java",
+     "src/main/java/uk/gov/pay/api/exception/ConnectorResponseErrorException.java",
+     "src/main/java/uk/gov/pay/api/model/RequestError.java",
+     "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+     "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java"
+    ],
+    "loc": 405,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/v1/payments/{paymentId}/cancel",
+    "params": [
+     {
+      "name": "account",
+      "type": "Account",
+      "source": "Auth",
+      "annotations": [
+       "Parameter",
+       "Auth"
+      ]
+     },
+     {
+      "name": "paymentId",
+      "type": "String",
+      "source": "PathParam",
+      "annotations": [
+       "PathParam",
+       "Parameter"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json"
+    ],
+    "annotations": [
+     "POST",
+     "Timed",
+     "Path",
+     "Produces"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation+code",
+    "auth_evidence": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:332 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "yes",
+    "operation_id": "Cancel a payment",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/RateLimiterKeyTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/AuthorisationIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/PaymentRefundsResourceIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/PaymentResourceITestBase.java [path]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "POST /v1/payments/{paymentId}/capture",
+   "handler": {
+    "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+    "method": "capturePayment",
+    "lines": [
+     367,
+     406
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/uk/gov/pay/api/app/config/PublicApiConfig.java:55-57",
+     "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:367-406",
+     "src/main/java/uk/gov/pay/api/service/CapturePaymentService.java:21-26",
+     "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java:44-47,74-76,78-84",
+     "src/main/java/uk/gov/pay/api/auth/Account.java",
+     "src/main/java/uk/gov/pay/api/exception/CaptureChargeException.java",
+     "src/main/java/uk/gov/pay/api/exception/ConnectorResponseErrorException.java",
+     "src/main/java/uk/gov/pay/api/model/RequestError.java",
+     "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+     "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java"
+    ],
+    "loc": 405,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/v1/payments/{paymentId}/capture",
+    "params": [
+     {
+      "name": "account",
+      "type": "Account",
+      "source": "Auth",
+      "annotations": [
+       "Parameter",
+       "Auth"
+      ]
+     },
+     {
+      "name": "paymentId",
+      "type": "String",
+      "source": "PathParam",
+      "annotations": [
+       "PathParam",
+       "Parameter"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json"
+    ],
+    "annotations": [
+     "POST",
+     "Timed",
+     "Path",
+     "Produces"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation+code",
+    "auth_evidence": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:367 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "yes",
+    "operation_id": "Capture a payment",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/RateLimiterKeyTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/AuthorisationIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/PaymentRefundsResourceIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/PaymentResourceITestBase.java [path]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "GET /v1/payments/{paymentId}/events",
+   "handler": {
+    "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+    "method": "getPaymentEvents",
+    "lines": [
+     136,
+     173
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:136-173",
+     "src/main/java/uk/gov/pay/api/auth/Account.java",
+     "src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+     "src/main/java/uk/gov/pay/api/model/PaymentEvents.java",
+     "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+     "src/main/java/uk/gov/pay/api/model/RequestError.java",
+     "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+     "src/main/java/uk/gov/pay/api/model/TransactionEvents.java",
+     "src/main/java/uk/gov/pay/api/model/links/PaymentLinksForEvents.java",
+     "src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java",
+     "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+     "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java"
+    ],
+    "loc": 503,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/v1/payments/{paymentId}/events",
+    "params": [
+     {
+      "name": "account",
+      "type": "Account",
+      "source": "Auth",
+      "annotations": [
+       "Parameter",
+       "Auth"
+      ]
+     },
+     {
+      "name": "paymentId",
+      "type": "String",
+      "source": "PathParam",
+      "annotations": [
+       "PathParam",
+       "Parameter"
+      ]
+     },
+     {
+      "name": "strategyName",
+      "type": "String",
+      "source": "HeaderParam",
+      "annotations": [
+       "Parameter",
+       "HeaderParam"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json"
+    ],
+    "annotations": [
+     "GET",
+     "Timed",
+     "Path",
+     "Produces"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation+code",
+    "auth_evidence": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentsResource.java:136 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "yes",
+    "operation_id": "Get events for a payment",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/AuthorizationValidationFilterTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/RateLimiterKeyTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/AuthorisationIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/CachingAuthenticatorIT.java [path]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/uk/gov/pay/api/app/config/PublicApiConfig.java",
+   "kind": "component",
+   "type": "PublicApiConfig",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/uk/gov/pay/api/app/config/PublicApiConfig.java",
+     "method": "getConnectorUrl",
+     "lines": [
+      55,
+      57
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "dto",
+   "type": "Account",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/CancelChargeException.java",
+   "kind": "exception",
+   "type": "CancelChargeException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/CaptureChargeException.java",
+   "kind": "exception",
+   "type": "CaptureChargeException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/ConnectorResponseErrorException.java",
+   "kind": "exception",
+   "type": "ConnectorResponseErrorException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEvent.java",
+   "kind": "dto",
+   "type": "PaymentEvent",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+   "kind": "dto",
+   "type": "PaymentEventResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEvents.java",
+   "kind": "dto",
+   "type": "PaymentEvents",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "kind": "dto",
+   "type": "PaymentEventsResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentState.java",
+   "kind": "dto",
+   "type": "PaymentState",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/RequestError.java",
+   "kind": "dto",
+   "type": "RequestError",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+   "kind": "enum",
+   "type": "TokenPaymentType",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/TransactionEvent.java",
+   "kind": "dto",
+   "type": "TransactionEvent",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/TransactionEvents.java",
+   "kind": "dto",
+   "type": "TransactionEvents",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "kind": "dto",
+   "type": "Link",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/links/PaymentEventLink.java",
+   "kind": "dto",
+   "type": "PaymentEventLink",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/links/PaymentLinksForEvents.java",
+   "kind": "dto",
+   "type": "PaymentLinksForEvents",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java",
+   "kind": "dto",
+   "type": "GetPaymentEventsStrategy",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+   "kind": "dto",
+   "type": "LedgerOrConnectorStrategyTemplate",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "kind": "controller",
+   "type": "PaymentsResource",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+     "method": "getPaymentEvents",
+     "lines": [
+      136,
+      173
+     ]
+    },
+    {
+     "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+     "method": "cancelPayment",
+     "lines": [
+      332,
+      365
+     ]
+    },
+    {
+     "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+     "method": "capturePayment",
+     "lines": [
+      367,
+      406
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java",
+   "kind": "dto",
+   "type": "ApiErrorResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/service/CancelPaymentService.java",
+   "kind": "service",
+   "type": "CancelPaymentService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/uk/gov/pay/api/service/CancelPaymentService.java",
+     "method": "cancel",
+     "lines": [
+      22,
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/service/CapturePaymentService.java",
+   "kind": "service",
+   "type": "CapturePaymentService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/uk/gov/pay/api/service/CapturePaymentService.java",
+     "method": "capture",
+     "lines": [
+      21,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+   "kind": "dto",
+   "type": "ConnectorUriGenerator",
+   "stage": "P2_types",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+     "method": "cancelURI",
+     "lines": [
+      35,
+      38
+     ]
+    },
+    {
+     "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+     "method": "captureURI",
+     "lines": [
+      44,
+      47
+     ]
+    },
+    {
+     "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+     "method": "buildConnectorUri",
+     "lines": [
+      74,
+      76
+     ]
+    },
+    {
+     "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+     "method": "buildConnectorUri",
+     "lines": [
+      78,
+      84
+     ]
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "to": "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/exception/CancelChargeException.java",
+   "to": "src/main/java/uk/gov/pay/api/exception/ConnectorResponseErrorException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/exception/CaptureChargeException.java",
+   "to": "src/main/java/uk/gov/pay/api/exception/ConnectorResponseErrorException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/PaymentEvent.java",
+   "to": "src/main/java/uk/gov/pay/api/model/PaymentState.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/PaymentEvent.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/PaymentState.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/TransactionEvent.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/links/PaymentEventLink.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/PaymentEvents.java",
+   "to": "src/main/java/uk/gov/pay/api/model/PaymentEvent.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/PaymentEvents.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/TransactionEvents.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/links/PaymentLinksForEvents.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/TransactionEvent.java",
+   "to": "src/main/java/uk/gov/pay/api/model/PaymentState.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/TransactionEvents.java",
+   "to": "src/main/java/uk/gov/pay/api/model/TransactionEvent.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/links/PaymentEventLink.java",
+   "to": "src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/links/PaymentLinksForEvents.java",
+   "to": "src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java",
+   "to": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java",
+   "to": "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java",
+   "to": "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/exception/CaptureChargeException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RequestError.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/service/CancelPaymentService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/service/CapturePaymentService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/service/CancelPaymentService.java",
+   "to": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/service/CancelPaymentService.java",
+   "to": "src/main/java/uk/gov/pay/api/exception/CancelChargeException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/service/CancelPaymentService.java",
+   "to": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/service/CapturePaymentService.java",
+   "to": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/service/CapturePaymentService.java",
+   "to": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+   "to": "src/main/java/uk/gov/pay/api/app/config/PublicApiConfig.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+   "to": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+   "to": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "uses_type"
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+    "method": "cancelPayment",
+    "lines": [
+     332,
+     365
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/service/CancelPaymentService.java",
+    "method": "cancel",
+    "lines": [
+     22,
+     34
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+    "method": "capturePayment",
+    "lines": [
+     367,
+     406
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/service/CapturePaymentService.java",
+    "method": "capture",
+    "lines": [
+     21,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/service/CancelPaymentService.java",
+    "method": "cancel",
+    "lines": [
+     22,
+     34
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "cancelURI",
+    "lines": [
+     35,
+     38
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/service/CapturePaymentService.java",
+    "method": "capture",
+    "lines": [
+     21,
+     26
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "captureURI",
+    "lines": [
+     44,
+     47
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "cancelURI",
+    "lines": [
+     35,
+     38
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/auth/Account.java",
+    "method": "getAccountId",
+    "lines": [
+     28,
+     30
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "cancelURI",
+    "lines": [
+     35,
+     38
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "buildConnectorUri",
+    "lines": [
+     74,
+     76
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "cancelURI",
+    "lines": [
+     35,
+     38
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "buildConnectorUri",
+    "lines": [
+     78,
+     84
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "captureURI",
+    "lines": [
+     44,
+     47
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/auth/Account.java",
+    "method": "getAccountId",
+    "lines": [
+     28,
+     30
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "captureURI",
+    "lines": [
+     44,
+     47
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "buildConnectorUri",
+    "lines": [
+     74,
+     76
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "captureURI",
+    "lines": [
+     44,
+     47
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "buildConnectorUri",
+    "lines": [
+     78,
+     84
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "buildConnectorUri",
+    "lines": [
+     74,
+     76
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "buildConnectorUri",
+    "lines": [
+     78,
+     84
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+    "method": "buildConnectorUri",
+    "lines": [
+     78,
+     84
+    ]
+   },
+   "to": {
+    "file": "src/main/java/uk/gov/pay/api/app/config/PublicApiConfig.java",
+    "method": "getConnectorUrl",
+    "lines": [
+     55,
+     57
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/uk/gov/pay/api/auth/Account.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u03",
+   "files": [
+    "src/main/java/uk/gov/pay/api/exception/ConnectorResponseErrorException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "src/main/java/uk/gov/pay/api/exception/CancelChargeException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": [
+    "u03"
+   ]
+  },
+  {
+   "id": "u05",
+   "files": [
+    "src/main/java/uk/gov/pay/api/exception/CaptureChargeException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": [
+    "u03"
+   ]
+  },
+  {
+   "id": "u06",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/PaymentState.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u07",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/PaymentEvent.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u06"
+   ]
+  },
+  {
+   "id": "u08",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/PaymentEvents.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u07"
+   ]
+  },
+  {
+   "id": "u09",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/RequestError.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u10",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/TransactionEvent.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u06"
+   ]
+  },
+  {
+   "id": "u11",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/TransactionEvents.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u10"
+   ]
+  },
+  {
+   "id": "u12",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/links/Link.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u13",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/links/PaymentEventLink.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u12"
+   ]
+  },
+  {
+   "id": "u14",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u06",
+    "u07",
+    "u10",
+    "u13"
+   ]
+  },
+  {
+   "id": "u15",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/links/PaymentLinksForEvents.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u12"
+   ]
+  },
+  {
+   "id": "u16",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u08",
+    "u11",
+    "u14",
+    "u15"
+   ]
+  },
+  {
+   "id": "u17",
+   "files": [
+    "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u18",
+   "files": [
+    "src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u16",
+    "u17"
+   ]
+  },
+  {
+   "id": "u19",
+   "files": [
+    "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u20",
+   "files": [
+    "src/main/java/uk/gov/pay/api/app/config/PublicApiConfig.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u21",
+   "files": [
+    "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u20"
+   ]
+  },
+  {
+   "id": "u22",
+   "files": [
+    "src/main/java/uk/gov/pay/api/service/CancelPaymentService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u04",
+    "u21"
+   ]
+  },
+  {
+   "id": "u23",
+   "files": [
+    "src/main/java/uk/gov/pay/api/service/CapturePaymentService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u21"
+   ]
+  },
+  {
+   "id": "u24",
+   "files": [
+    "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u05",
+    "u09",
+    "u16",
+    "u18",
+    "u19",
+    "u22",
+    "u23"
+   ]
+  }
+ ],
+ "entities": {
+  "Account": {
+   "file": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "accountId",
+     "type": "String",
+     "line": 9,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "paymentType",
+     "type": "TokenPaymentType",
+     "line": 10,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "tokenLink",
+     "type": "String",
+     "line": 11,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "Principal"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "PaymentEvent": {
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEvent.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "state",
+     "type": "PaymentState",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"state\""
+      }
+     ]
+    },
+    {
+     "name": "updated",
+     "type": "String",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"updated\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonIgnoreProperties"
+   ]
+  },
+  "PaymentEventResponse": {
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "paymentId",
+     "type": "String",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"payment_id\""
+      }
+     ]
+    },
+    {
+     "name": "state",
+     "type": "PaymentState",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"state\""
+      }
+     ]
+    },
+    {
+     "name": "updated",
+     "type": "String",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"updated\""
+      }
+     ]
+    },
+    {
+     "name": "paymentLink",
+     "type": "PaymentEventLink",
+     "line": 22,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"_links\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema",
+    "JsonIgnoreProperties"
+   ]
+  },
+  "PaymentEvents": {
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEvents.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "chargeId",
+     "type": "String",
+     "line": 10,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"charge_id\""
+      }
+     ]
+    },
+    {
+     "name": "events",
+     "type": "List<PaymentEvent>",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonIgnoreProperties"
+   ]
+  },
+  "PaymentEventsResponse": {
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "paymentId",
+     "type": "String",
+     "line": 15,
+     "static": false,
+     "final": true,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"payment_id\""
+      }
+     ]
+    },
+    {
+     "name": "events",
+     "type": "List<PaymentEventResponse>",
+     "line": 18,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "links",
+     "type": "PaymentLinksForEvents",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"_links\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema"
+   ]
+  },
+  "PaymentState": {
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentState.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "status",
+     "type": "String",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"status\""
+      }
+     ]
+    },
+    {
+     "name": "finished",
+     "type": "boolean",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"finished\""
+      }
+     ]
+    },
+    {
+     "name": "message",
+     "type": "String",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"message\""
+      }
+     ]
+    },
+    {
+     "name": "code",
+     "type": "String",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"code\""
+      }
+     ]
+    },
+    {
+     "name": "canRetry",
+     "type": "Boolean",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"can_retry\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonInclude",
+    "JsonIgnoreProperties",
+    "Schema"
+   ]
+  },
+  "RequestError": {
+   "file": "src/main/java/uk/gov/pay/api/model/RequestError.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "Code",
+     "type": "enum",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "field",
+     "type": "String",
+     "line": 124,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "header",
+     "type": "String",
+     "line": 125,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "code",
+     "type": "Code",
+     "line": 126,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "description",
+     "type": "String",
+     "line": 127,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema",
+    "JsonInclude"
+   ]
+  },
+  "TransactionEvent": {
+   "file": "src/main/java/uk/gov/pay/api/model/TransactionEvent.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "state",
+     "type": "PaymentState",
+     "line": 8,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "timestamp",
+     "type": "String",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonIgnoreProperties"
+   ]
+  },
+  "TransactionEvents": {
+   "file": "src/main/java/uk/gov/pay/api/model/TransactionEvents.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "transactionId",
+     "type": "String",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "events",
+     "type": "List<TransactionEvent>",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonIgnoreProperties",
+    "JsonNaming"
+   ]
+  },
+  "Link": {
+   "file": "src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "href",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "value = \"href\""
+      },
+      {
+       "name": "Schema",
+       "args": "example = \"https://an.example.link/from/payment/platform\", \n            description = \"A URL that lets you perform additional actions to this payment \" +\n                    \"when combined with the associated `method`.\",\n            accessMode = READ_ONLY"
+      }
+     ]
+    },
+    {
+     "name": "method",
+     "type": "String",
+     "line": 22,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "value = \"method\""
+      },
+      {
+       "name": "Schema",
+       "args": "example = \"GET\", \n            description = \"An API method that lets you perform additional actions to this payment\" +\n                    \"when combined with the associated `href`.\",\n            accessMode = READ_ONLY"
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema",
+    "JsonInclude"
+   ]
+  },
+  "PaymentEventLink": {
+   "file": "src/main/java/uk/gov/pay/api/model/links/PaymentEventLink.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "paymentLink",
+     "type": "Link",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "value = PAYMENT_LINK"
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema"
+   ]
+  },
+  "PaymentLinksForEvents": {
+   "file": "src/main/java/uk/gov/pay/api/model/links/PaymentLinksForEvents.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "self",
+     "type": "Link",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "value = SELF"
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema"
+   ]
+  },
+  "GetPaymentEventsStrategy": {
+   "file": "src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "account",
+     "type": "Account",
+     "line": 8,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "paymentId",
+     "type": "String",
+     "line": 9,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "getPaymentEventsService",
+     "type": "GetPaymentEventsService",
+     "line": 10,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "LedgerOrConnectorStrategyTemplate"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "LedgerOrConnectorStrategyTemplate": {
+   "file": "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "strategy",
+     "type": "String",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "VALID_STRATEGIES",
+     "type": "List<String>",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "ImmutableList.of(\"ledger-only\", \"connector-only\")"
+    }
+   ],
+   "table": null,
+   "extends": [
+    "T"
+   ],
+   "generic": true,
+   "class_annotations": []
+  },
+  "ApiErrorResponse": {
+   "file": "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "Code",
+     "type": "enum",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "code",
+     "type": "Code",
+     "line": 34,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "description",
+     "type": "String",
+     "line": 35,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema",
+    "JsonInclude"
+   ]
+  },
+  "ConnectorUriGenerator": {
+   "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "configuration",
+     "type": "PublicApiConfig",
+     "line": 14,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
+  }
+ },
+ "enums": {
+  "TokenPaymentType": {
+   "file": "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+   "constants": [
+    "CARD"
+   ]
+  }
+ },
+ "repositories": {},
+ "in_memory_stores": [],
+ "exceptions": {
+  "CancelChargeException": {
+   "file": "src/main/java/uk/gov/pay/api/exception/CancelChargeException.java",
+   "name": "CancelChargeException",
+   "extends": [
+    "ConnectorResponseErrorException"
+   ]
+  },
+  "CaptureChargeException": {
+   "file": "src/main/java/uk/gov/pay/api/exception/CaptureChargeException.java",
+   "name": "CaptureChargeException",
+   "extends": [
+    "ConnectorResponseErrorException"
+   ]
+  },
+  "ConnectorResponseErrorException": {
+   "file": "src/main/java/uk/gov/pay/api/exception/ConnectorResponseErrorException.java",
+   "name": "ConnectorResponseErrorException",
+   "extends": [
+    "RuntimeException"
+   ]
+  }
+ },
+ "exception_handlers": [
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/AgreementValidationExceptionMapper.java",
+   "class": "AgreementValidationExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "AgreementValidationException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/AuthorisationRequestExceptionMapper.java",
+   "class": "AuthorisationRequestExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "AuthorisationRequestException"
+     ],
+     "statuses": [
+      400,
+      402,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/BadRefundsRequestExceptionMapper.java",
+   "class": "BadRefundsRequestExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "BadRefundsRequestException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/BadRequestExceptionMapper.java",
+   "class": "BadRequestExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "BadRequestException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CancelAgreementExceptionMapper.java",
+   "class": "CancelAgreementExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CancelAgreementException"
+     ],
+     "statuses": [
+      400,
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CancelChargeExceptionMapper.java",
+   "class": "CancelChargeExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CancelChargeException"
+     ],
+     "statuses": [
+      400,
+      404,
+      409,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CaptureChargeExceptionMapper.java",
+   "class": "CaptureChargeExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CaptureChargeException"
+     ],
+     "statuses": [
+      400,
+      404,
+      409,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CreateAgreementExceptionMapper.java",
+   "class": "CreateAgreementExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CreateAgreementException"
+     ],
+     "statuses": [
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CreateChargeExceptionMapper.java",
+   "class": "CreateChargeExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CreateChargeException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CreateRefundExceptionMapper.java",
+   "class": "CreateRefundExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CreateRefundException"
+     ],
+     "statuses": [
+      400,
+      403,
+      404,
+      412,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/DisputeValidationExceptionMapper.java",
+   "class": "DisputeValidationExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "DisputesValidationException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/GetAgreementExceptionMapper.java",
+   "class": "GetAgreementExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "GetAgreementException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/GetChargeExceptionMapper.java",
+   "class": "GetChargeExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "GetChargeException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/GetEventsExceptionMapper.java",
+   "class": "GetEventsExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "GetEventsException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/GetRefundExceptionMapper.java",
+   "class": "GetRefundExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "GetRefundException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/GetRefundsExceptionMapper.java",
+   "class": "GetRefundsExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "GetRefundsException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/InternalServerExceptionMapper.java",
+   "class": "InternalServerExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "InternalServerException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/PaymentValidationExceptionMapper.java",
+   "class": "PaymentValidationExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "PaymentValidationException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/RefundsValidationExceptionMapper.java",
+   "class": "RefundsValidationExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "RefundsValidationException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/SearchAgreementsExceptionMapper.java",
+   "class": "SearchAgreementsExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "SearchAgreementsException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/SearchChargesExceptionMapper.java",
+   "class": "SearchChargesExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "SearchPaymentsException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/SearchDisputesExceptionMapper.java",
+   "class": "SearchDisputesExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "SearchDisputesException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/SearchRefundsExceptionMapper.java",
+   "class": "SearchRefundsExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "SearchRefundsException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/ViolationExceptionMapper.java",
+   "class": "ViolationExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "JerseyViolationException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  }
+ ],
+ "security_configs": [],
+ "oracles": [],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": [
+  "POST /v1/payments/{paymentId}/cancel: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "POST /v1/payments/{paymentId}/capture: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)"
+ ]
+}

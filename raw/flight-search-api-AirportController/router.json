@@ -1,0 +1,139 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "FlightSearchApiAirportController",
+ "namespace": "WebApiBench.FlightSearchApiAirportController.Impl",
+ "handlers_module": "WebApiBench.FlightSearchApiAirportController.Impl.Handlers",
+ "router_module": "WebApiBench.FlightSearchApiAirportController.Impl.Router",
+ "signature": "WebApiBench.FlightSearchApiAirportController.State → Request → PathParams → WebApiBench.FlightSearchApiAirportController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /api/v1/airports/{id}",
+   "lean": "getAirportById",
+   "java_method": "getAirportById",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/api/v1/airports/{id}",
+   "consumes": [],
+   "code_path": "/api/v1/airports/{id}",
+   "file": "src/main/java/com/example/demo/flight/controller/AirportController.java",
+   "lines": [
+    85,
+    93
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "PUT /api/v1/airports/{id}",
+   "lean": "updateAirportById",
+   "java_method": "updateAirportById",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/api/v1/airports/{id}",
+   "consumes": [],
+   "code_path": "/api/v1/airports/{id}",
+   "file": "src/main/java/com/example/demo/flight/controller/AirportController.java",
+   "lines": [
+    141,
+    153
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "DELETE /api/v1/airports/{id}",
+   "lean": "deleteAirportById",
+   "java_method": "deleteAirportById",
+   "verbs": [
+    "DELETE"
+   ],
+   "path": "/api/v1/airports/{id}",
+   "consumes": [],
+   "code_path": "/api/v1/airports/{id}",
+   "file": "src/main/java/com/example/demo/flight/controller/AirportController.java",
+   "lines": [
+    172,
+    180
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "GET /api/v1/airports",
+   "lean": "getAllAirports",
+   "java_method": "getAllAirports",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/api/v1/airports",
+   "consumes": [],
+   "code_path": "/api/v1/airports",
+   "file": "src/main/java/com/example/demo/flight/controller/AirportController.java",
+   "lines": [
+    112,
+    121
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "POST /api/v1/airports",
+   "lean": "createAirport",
+   "java_method": "createAirport",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/api/v1/airports",
+   "consumes": [],
+   "code_path": "/api/v1/airports",
+   "file": "src/main/java/com/example/demo/flight/controller/AirportController.java",
+   "lines": [
+    60,
+    66
+   ],
+   "params": []
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/api/v1/airports",
+   "consumes": [],
+   "handler": "getAllAirports",
+   "endpoint": "GET /api/v1/airports"
+  },
+  {
+   "verb": "POST",
+   "path": "/api/v1/airports",
+   "consumes": [],
+   "handler": "createAirport",
+   "endpoint": "POST /api/v1/airports"
+  },
+  {
+   "verb": "GET",
+   "path": "/api/v1/airports/{id}",
+   "consumes": [],
+   "handler": "getAirportById",
+   "endpoint": "GET /api/v1/airports/{id}"
+  },
+  {
+   "verb": "PUT",
+   "path": "/api/v1/airports/{id}",
+   "consumes": [],
+   "handler": "updateAirportById",
+   "endpoint": "PUT /api/v1/airports/{id}"
+  },
+  {
+   "verb": "DELETE",
+   "path": "/api/v1/airports/{id}",
+   "consumes": [],
+   "handler": "deleteAirportById",
+   "endpoint": "DELETE /api/v1/airports/{id}"
+  }
+ ],
+ "warnings": []
+}

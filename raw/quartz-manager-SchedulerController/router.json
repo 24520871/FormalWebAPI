@@ -1,0 +1,109 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "QuartzManagerSchedulerController",
+ "namespace": "WebApiBench.QuartzManagerSchedulerController.Impl",
+ "handlers_module": "WebApiBench.QuartzManagerSchedulerController.Impl.Handlers",
+ "router_module": "WebApiBench.QuartzManagerSchedulerController.Impl.Router",
+ "signature": "WebApiBench.QuartzManagerSchedulerController.State → Request → PathParams → WebApiBench.QuartzManagerSchedulerController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /quartz-manager/scheduler/stop",
+   "lean": "stop",
+   "java_method": "stop",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/stop",
+   "consumes": [],
+   "code_path": "/stop",
+   "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+   "lines": [
+    87,
+    95
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "GET /quartz-manager/scheduler/run",
+   "lean": "run",
+   "java_method": "run",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/run",
+   "consumes": [],
+   "code_path": "/run",
+   "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+   "lines": [
+    76,
+    84
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "GET /quartz-manager/scheduler/resume",
+   "lean": "resume",
+   "java_method": "resume",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/resume",
+   "consumes": [],
+   "code_path": "/resume",
+   "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+   "lines": [
+    65,
+    73
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "GET /quartz-manager/scheduler/pause",
+   "lean": "pause",
+   "java_method": "pause",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/pause",
+   "consumes": [],
+   "code_path": "/pause",
+   "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+   "lines": [
+    54,
+    62
+   ],
+   "params": []
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/stop",
+   "consumes": [],
+   "handler": "stop",
+   "endpoint": "GET /quartz-manager/scheduler/stop"
+  },
+  {
+   "verb": "GET",
+   "path": "/run",
+   "consumes": [],
+   "handler": "run",
+   "endpoint": "GET /quartz-manager/scheduler/run"
+  },
+  {
+   "verb": "GET",
+   "path": "/resume",
+   "consumes": [],
+   "handler": "resume",
+   "endpoint": "GET /quartz-manager/scheduler/resume"
+  },
+  {
+   "verb": "GET",
+   "path": "/pause",
+   "consumes": [],
+   "handler": "pause",
+   "endpoint": "GET /quartz-manager/scheduler/pause"
+  }
+ ],
+ "warnings": []
+}

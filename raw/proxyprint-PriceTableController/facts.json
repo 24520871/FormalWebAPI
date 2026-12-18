@@ -1,0 +1,3349 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "proxyprint-PriceTableController",
+ "app": "proxyprint",
+ "controller_file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/proxyprint-PriceTableController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:19+00:00",
+ "endpoints": [
+  {
+   "id": "POST /printshops/{id}/pricetable/covers",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewCoverItem",
+    "lines": [
+     169,
+     191
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:167-191",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+    ],
+    "loc": 892,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/printshops/{id}/pricetable/covers",
+    "params": [
+     {
+      "name": "id",
+      "type": "long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "cti",
+      "type": "CoverTableItem",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_MANAGER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:169 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "addNewCoverItemUsingPOST",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "PUT /printshops/{id}/pricetable/covers",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editCoverItem",
+    "lines": [
+     195,
+     217
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:193-217",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+    ],
+    "loc": 892,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PUT",
+    "path": "/printshops/{id}/pricetable/covers",
+    "params": [
+     {
+      "name": "id",
+      "type": "long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "cti",
+      "type": "CoverTableItem",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_MANAGER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:195 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "editCoverItemUsingPUT",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "POST /printshops/{id}/pricetable/deletecover",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteCoverItem",
+    "lines": [
+     221,
+     240
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:219-240",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+    ],
+    "loc": 888,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/printshops/{id}/pricetable/deletecover",
+    "params": [
+     {
+      "name": "id",
+      "type": "long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "cti",
+      "type": "CoverTableItem",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_MANAGER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:221 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "deleteCoverItemUsingPOST",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "POST /printshops/{id}/pricetable/deletepaper",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deletePaperItem",
+    "lines": [
+     76,
+     95
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:74-95",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java:81-98",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+    ],
+    "loc": 819,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/printshops/{id}/pricetable/deletepaper",
+    "params": [
+     {
+      "name": "id",
+      "type": "long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "pti",
+      "type": "PaperTableItem",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_MANAGER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:76 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "deletePaperItemUsingPOST",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "POST /printshops/{id}/pricetable/deletering",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteRingItem",
+    "lines": [
+     144,
+     161
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:142-161",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+    ],
+    "loc": 916,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/printshops/{id}/pricetable/deletering",
+    "params": [
+     {
+      "name": "id",
+      "type": "long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "rti",
+      "type": "RingTableItem",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_MANAGER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:144 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "deleteRingItemUsingPOST",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "POST /printshops/{id}/pricetable/papers",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewPaperItem",
+    "lines": [
+     38,
+     53
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:36-53",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+    ],
+    "loc": 800,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/printshops/{id}/pricetable/papers",
+    "params": [
+     {
+      "name": "id",
+      "type": "long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "pti",
+      "type": "PaperTableItem",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_MANAGER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:38 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "addNewPaperItemUsingPOST",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "PUT /printshops/{id}/pricetable/papers",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editPaperItem",
+    "lines": [
+     57,
+     72
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:55-72",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+    ],
+    "loc": 800,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PUT",
+    "path": "/printshops/{id}/pricetable/papers",
+    "params": [
+     {
+      "name": "id",
+      "type": "long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "pti",
+      "type": "PaperTableItem",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_MANAGER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:57 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "editPaperItemUsingPUT",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "POST /printshops/{id}/pricetable/rings",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewRingsItem",
+    "lines": [
+     104,
+     120
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:102-120",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+    ],
+    "loc": 916,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/printshops/{id}/pricetable/rings",
+    "params": [
+     {
+      "name": "id",
+      "type": "long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "rti",
+      "type": "RingTableItem",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_MANAGER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:104 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "addNewRingsItemUsingPOST",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "PUT /printshops/{id}/pricetable/rings",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editRingsItem",
+    "lines": [
+     124,
+     140
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:122-140",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+    ],
+    "loc": 916,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PUT",
+    "path": "/printshops/{id}/pricetable/rings",
+    "params": [
+     {
+      "name": "id",
+      "type": "long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "rti",
+      "type": "RingTableItem",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_MANAGER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:124 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "editRingsItemUsingPUT",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "PUT /printshops/{printShopID}/pricetable/editstapling",
+   "handler": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editStaplingPrice",
+    "lines": [
+     248,
+     264
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:246-264",
+     "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+     "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+    ],
+    "loc": 800,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PUT",
+    "path": "/printshops/{printShopID}/pricetable/editstapling",
+    "params": [
+     {
+      "name": "psid",
+      "type": "long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     },
+     {
+      "name": "newStaplingPrice",
+      "type": "String",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "Secured(\"ROLE_MANAGER\")",
+     "RequestMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java:248 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "editStaplingPriceUsingPUT",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "kind": "controller",
+   "type": "PriceTableController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+     "method": "addNewPaperItem",
+     "lines": [
+      36,
+      53
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+     "method": "editPaperItem",
+     "lines": [
+      55,
+      72
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+     "method": "deletePaperItem",
+     "lines": [
+      74,
+      95
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+     "method": "addNewRingsItem",
+     "lines": [
+      102,
+      120
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+     "method": "editRingsItem",
+     "lines": [
+      122,
+      140
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+     "method": "deleteRingItem",
+     "lines": [
+      142,
+      161
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+     "method": "addNewCoverItem",
+     "lines": [
+      167,
+      191
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+     "method": "editCoverItem",
+     "lines": [
+      193,
+      217
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+     "method": "deleteCoverItem",
+     "lines": [
+      219,
+      240
+     ]
+    },
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+     "method": "editStaplingPrice",
+     "lines": [
+      246,
+      264
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+   "kind": "dto",
+   "type": "CoverTableItem",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "kind": "dto",
+   "type": "PaperTableItem",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+   "kind": "dto",
+   "type": "RingTableItem",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "kind": "embeddable",
+   "type": "Money",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "kind": "entity",
+   "type": "PrintRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "kind": "entity",
+   "type": "PrintShop",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+   "kind": "entity",
+   "type": "Review",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "kind": "dto",
+   "type": "BindingItem",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "kind": "dto",
+   "type": "CoverItem",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "dto",
+   "type": "Item",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+   "kind": "component",
+   "type": "ItemFactory",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+     "method": "fromPaperTableItemToPaperItems",
+     "lines": [
+      81,
+      98
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "kind": "dto",
+   "type": "PaperItem",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "kind": "dto",
+   "type": "RangePaperItem",
+   "stage": "P2_types",
+   "whole_file": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "to": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "kind": "uses_type"
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewPaperItem",
+    "lines": [
+     36,
+     53
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "insertPaperTableItemsInPriceTable",
+    "lines": [
+     216,
+     233
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editPaperItem",
+    "lines": [
+     55,
+     72
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "insertPaperTableItemsInPriceTable",
+    "lines": [
+     216,
+     233
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deletePaperItem",
+    "lines": [
+     74,
+     95
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "getPriceTable",
+    "lines": [
+     199,
+     201
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deletePaperItem",
+    "lines": [
+     74,
+     95
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "convertPaperTableItemToPaperItems",
+    "lines": [
+     235,
+     238
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deletePaperItem",
+    "lines": [
+     74,
+     95
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+    "method": "genKey",
+    "lines": [
+     48,
+     51
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewRingsItem",
+    "lines": [
+     102,
+     120
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getRingType",
+    "lines": [
+     24,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewRingsItem",
+    "lines": [
+     102,
+     120
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getInfLim",
+    "lines": [
+     32,
+     34
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewRingsItem",
+    "lines": [
+     102,
+     120
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getSupLim",
+    "lines": [
+     40,
+     42
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewRingsItem",
+    "lines": [
+     102,
+     120
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getPrice",
+    "lines": [
+     48,
+     50
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewRingsItem",
+    "lines": [
+     102,
+     120
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "addItemPriceTable",
+    "lines": [
+     167,
+     169
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewRingsItem",
+    "lines": [
+     102,
+     120
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+    "method": "genKey",
+    "lines": [
+     66,
+     69
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editRingsItem",
+    "lines": [
+     122,
+     140
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getRingType",
+    "lines": [
+     24,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editRingsItem",
+    "lines": [
+     122,
+     140
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getInfLim",
+    "lines": [
+     32,
+     34
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editRingsItem",
+    "lines": [
+     122,
+     140
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getSupLim",
+    "lines": [
+     40,
+     42
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editRingsItem",
+    "lines": [
+     122,
+     140
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getPrice",
+    "lines": [
+     48,
+     50
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editRingsItem",
+    "lines": [
+     122,
+     140
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "addItemPriceTable",
+    "lines": [
+     167,
+     169
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editRingsItem",
+    "lines": [
+     122,
+     140
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+    "method": "genKey",
+    "lines": [
+     66,
+     69
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteRingItem",
+    "lines": [
+     142,
+     161
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getRingType",
+    "lines": [
+     24,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteRingItem",
+    "lines": [
+     142,
+     161
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getInfLim",
+    "lines": [
+     32,
+     34
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteRingItem",
+    "lines": [
+     142,
+     161
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getSupLim",
+    "lines": [
+     40,
+     42
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteRingItem",
+    "lines": [
+     142,
+     161
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+    "method": "getRingTypeForPresentationString",
+    "lines": [
+     73,
+     82
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteRingItem",
+    "lines": [
+     142,
+     161
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "getPriceTable",
+    "lines": [
+     199,
+     201
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteRingItem",
+    "lines": [
+     142,
+     161
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+    "method": "genKey",
+    "lines": [
+     66,
+     69
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewCoverItem",
+    "lines": [
+     167,
+     191
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+    "method": "getPriceA4",
+    "lines": [
+     33,
+     33
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewCoverItem",
+    "lines": [
+     167,
+     191
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+    "method": "getPriceA3",
+    "lines": [
+     37,
+     37
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewCoverItem",
+    "lines": [
+     167,
+     191
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+    "method": "convertToCoverItems",
+    "lines": [
+     52,
+     67
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewCoverItem",
+    "lines": [
+     167,
+     191
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "addItemPriceTable",
+    "lines": [
+     167,
+     169
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewCoverItem",
+    "lines": [
+     167,
+     191
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+    "method": "getFormat",
+    "lines": [
+     26,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "addNewCoverItem",
+    "lines": [
+     167,
+     191
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+    "method": "genKey",
+    "lines": [
+     49,
+     52
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editCoverItem",
+    "lines": [
+     193,
+     217
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+    "method": "getPriceA4",
+    "lines": [
+     33,
+     33
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editCoverItem",
+    "lines": [
+     193,
+     217
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+    "method": "getPriceA3",
+    "lines": [
+     37,
+     37
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editCoverItem",
+    "lines": [
+     193,
+     217
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+    "method": "convertToCoverItems",
+    "lines": [
+     52,
+     67
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editCoverItem",
+    "lines": [
+     193,
+     217
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "addItemPriceTable",
+    "lines": [
+     167,
+     169
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editCoverItem",
+    "lines": [
+     193,
+     217
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+    "method": "getFormat",
+    "lines": [
+     26,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editCoverItem",
+    "lines": [
+     193,
+     217
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+    "method": "genKey",
+    "lines": [
+     49,
+     52
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteCoverItem",
+    "lines": [
+     219,
+     240
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+    "method": "convertToCoverItems",
+    "lines": [
+     52,
+     67
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteCoverItem",
+    "lines": [
+     219,
+     240
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "getPriceTable",
+    "lines": [
+     199,
+     201
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "deleteCoverItem",
+    "lines": [
+     219,
+     240
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+    "method": "genKey",
+    "lines": [
+     49,
+     52
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+    "method": "editStaplingPrice",
+    "lines": [
+     246,
+     264
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "getPriceTable",
+    "lines": [
+     199,
+     201
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "insertPaperTableItemsInPriceTable",
+    "lines": [
+     216,
+     233
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getInfLim",
+    "lines": [
+     37,
+     39
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "insertPaperTableItemsInPriceTable",
+    "lines": [
+     216,
+     233
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getSupLim",
+    "lines": [
+     45,
+     47
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "insertPaperTableItemsInPriceTable",
+    "lines": [
+     216,
+     233
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getPriceA4SIMPLEX",
+    "lines": [
+     53,
+     55
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "insertPaperTableItemsInPriceTable",
+    "lines": [
+     216,
+     233
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getPriceA4DUPLEX",
+    "lines": [
+     61,
+     63
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "insertPaperTableItemsInPriceTable",
+    "lines": [
+     216,
+     233
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getPriceA3SIMPLEX",
+    "lines": [
+     69,
+     71
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "insertPaperTableItemsInPriceTable",
+    "lines": [
+     216,
+     233
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getPriceA3DUPLEX",
+    "lines": [
+     77,
+     79
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "insertPaperTableItemsInPriceTable",
+    "lines": [
+     216,
+     233
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getColors",
+    "lines": [
+     85,
+     85
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "insertPaperTableItemsInPriceTable",
+    "lines": [
+     216,
+     233
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+    "method": "genKey",
+    "lines": [
+     48,
+     51
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+    "method": "convertPaperTableItemToPaperItems",
+    "lines": [
+     235,
+     238
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+    "method": "fromPaperTableItemToPaperItems",
+    "lines": [
+     81,
+     98
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+    "method": "fromPaperTableItemToPaperItems",
+    "lines": [
+     81,
+     98
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getInfLim",
+    "lines": [
+     37,
+     39
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+    "method": "fromPaperTableItemToPaperItems",
+    "lines": [
+     81,
+     98
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getSupLim",
+    "lines": [
+     45,
+     47
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+    "method": "fromPaperTableItemToPaperItems",
+    "lines": [
+     81,
+     98
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getPriceA4SIMPLEX",
+    "lines": [
+     53,
+     55
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+    "method": "fromPaperTableItemToPaperItems",
+    "lines": [
+     81,
+     98
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getPriceA4DUPLEX",
+    "lines": [
+     61,
+     63
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+    "method": "fromPaperTableItemToPaperItems",
+    "lines": [
+     81,
+     98
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getPriceA3SIMPLEX",
+    "lines": [
+     69,
+     71
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+    "method": "fromPaperTableItemToPaperItems",
+    "lines": [
+     81,
+     98
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getPriceA3DUPLEX",
+    "lines": [
+     77,
+     79
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java",
+    "method": "fromPaperTableItemToPaperItems",
+    "lines": [
+     81,
+     98
+    ]
+   },
+   "to": {
+    "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+    "method": "getColors",
+    "lines": [
+     85,
+     85
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/Money.java"
+   ],
+   "kinds": [
+    "embeddable"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u03",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u03"
+   ]
+  },
+  {
+   "id": "u05",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u03"
+   ]
+  },
+  {
+   "id": "u06",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u03"
+   ]
+  },
+  {
+   "id": "u07",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u06"
+   ]
+  },
+  {
+   "id": "u08",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u03",
+    "u06"
+   ]
+  },
+  {
+   "id": "u09",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u03",
+    "u08"
+   ]
+  },
+  {
+   "id": "u10",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u03",
+    "u06"
+   ]
+  },
+  {
+   "id": "u11",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/ItemFactory.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u03",
+    "u06",
+    "u07",
+    "u10"
+   ]
+  },
+  {
+   "id": "u12",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+    "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java"
+   ],
+   "kinds": [
+    "entity"
+   ],
+   "stage": "P2_types",
+   "cycle": true,
+   "depends_on": [
+    "u01",
+    "u02",
+    "u03",
+    "u06",
+    "u07",
+    "u10",
+    "u11"
+   ]
+  },
+  {
+   "id": "u13",
+   "files": [
+    "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u03",
+    "u04",
+    "u05",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u12"
+   ]
+  }
+ ],
+ "entities": {
+  "CoverTableItem": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "coverType",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
+  },
+  "PaperTableItem": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "infLim",
+     "type": "int",
+     "line": 15,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "supLim",
+     "type": "int",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "colors",
+     "type": "String",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "priceA4SIMPLEX",
+     "type": "String",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "priceA4DUPLEX",
+     "type": "String",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "priceA3SIMPLEX",
+     "type": "String",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "priceA3DUPLEX",
+     "type": "String",
+     "line": 21,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "Comparable"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "RingTableItem": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "ringType",
+     "type": "String",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "infLim",
+     "type": "int",
+     "line": 10,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "supLim",
+     "type": "int",
+     "line": 11,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "price",
+     "type": "String",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "Comparable"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "Money": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "kind": "embeddable",
+   "fields": [
+    {
+     "name": "currency",
+     "type": "String",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"balance_currency\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "balance_currency",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "integerPart",
+     "type": "int",
+     "line": 15,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"balance_integer_part\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "balance_integer_part",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "fractionalPart",
+     "type": "int",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"balance_fractional_part\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "balance_fractional_part",
+      "nullable": "false"
+     }
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Embeddable"
+   ]
+  },
+  "PrintRequest": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "Status",
+     "type": "enum",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "id",
+     "type": "long",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "cost",
+     "type": "double",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"cost\""
+      }
+     ],
+     "column": {
+      "name": "cost",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "arrivalTimestamp",
+     "type": "Date",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"arrival\""
+      },
+      {
+       "name": "Temporal",
+       "args": "javax.persistence.TemporalType.TIMESTAMP"
+      }
+     ],
+     "column": {
+      "name": "arrival",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "finishedTimestamp",
+     "type": "Date",
+     "line": 40,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"finished\""
+      },
+      {
+       "name": "Temporal",
+       "args": "TemporalType.TIMESTAMP"
+      }
+     ],
+     "column": {
+      "name": "finished",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "deliveredTimestamp",
+     "type": "Date",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"delivered\""
+      },
+      {
+       "name": "Temporal",
+       "args": "javax.persistence.TemporalType.TIMESTAMP"
+      }
+     ],
+     "column": {
+      "name": "delivered",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "empAttended",
+     "type": "String",
+     "line": 48,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"empattended\""
+      }
+     ],
+     "column": {
+      "name": "empattended",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "empDelivered",
+     "type": "String",
+     "line": 51,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"empdelivered\""
+      }
+     ],
+     "column": {
+      "name": "empdelivered",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "status",
+     "type": "Status",
+     "line": 54,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"status\""
+      },
+      {
+       "name": "Enumerated",
+       "args": "EnumType.STRING"
+      }
+     ],
+     "column": {
+      "name": "status",
+      "nullable": "true"
+     },
+     "jpa": [
+      "Enumerated"
+     ]
+    },
+    {
+     "name": "payPalSaleID",
+     "type": "String",
+     "line": 57,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"paypal_sale_id\""
+      }
+     ],
+     "column": {
+      "name": "paypal_sale_id",
+      "nullable": "true"
+     }
+    },
+    {
+     "name": "printshop",
+     "type": "PrintShop",
+     "line": 59,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "cascade = CascadeType.ALL"
+      },
+      {
+       "name": "Exclude",
+       "args": ""
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "PrintShop",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "consumer",
+     "type": "Consumer",
+     "line": 63,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ManyToOne",
+       "args": "cascade = CascadeType.ALL"
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "Consumer",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "documents",
+     "type": "Set<Document>",
+     "line": 66,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "OneToMany",
+       "args": "cascade = CascadeType.ALL"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"print_request_id\""
+      }
+     ],
+     "join_column": {
+      "name": "print_request_id"
+     },
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Document",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "paymentType",
+     "type": "String",
+     "line": 70,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = true, name = \"payment_type\""
+      }
+     ],
+     "column": {
+      "name": "payment_type",
+      "nullable": "true"
+     }
+    }
+   ],
+   "table": "print_requests",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
+  },
+  "PrintShop": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "long",
+     "line": 28,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "line": 32,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"name\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "name",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "address",
+     "type": "String",
+     "line": 35,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"address\""
+      }
+     ],
+     "column": {
+      "name": "address",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "latitude",
+     "type": "Double",
+     "line": 38,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"latitude\""
+      }
+     ],
+     "column": {
+      "name": "latitude",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "longitude",
+     "type": "Double",
+     "line": 41,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"longitude\""
+      }
+     ],
+     "column": {
+      "name": "longitude",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "nif",
+     "type": "String",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"nif\""
+      }
+     ],
+     "column": {
+      "name": "nif",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "logo",
+     "type": "String",
+     "line": 47,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"logo\""
+      }
+     ],
+     "column": {
+      "name": "logo",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "avgRating",
+     "type": "float",
+     "line": 50,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "nullable = false, name = \"avg_rating\""
+      }
+     ],
+     "column": {
+      "name": "avg_rating",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "priceTable",
+     "type": "Map<String,Float>",
+     "line": 53,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "ElementCollection",
+       "args": ""
+      },
+      {
+       "name": "JoinTable",
+       "args": "name = \"pricetables\", joinColumns = @JoinColumn(name = \"printshop_id\")"
+      },
+      {
+       "name": "MapKeyColumn",
+       "args": "name = \"item\""
+      },
+      {
+       "name": "Column",
+       "args": "name = \"price\""
+      },
+      {
+       "name": "Exclude",
+       "args": ""
+      }
+     ],
+     "column": {
+      "name": "price"
+     },
+     "jpa": [
+      "ElementCollection"
+     ]
+    },
+    {
+     "name": "itemFactory",
+     "type": "ItemFactory",
+     "line": 60,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "Exclude",
+       "args": ""
+      },
+      {
+       "name": "Transient",
+       "args": ""
+      }
+     ],
+     "jpa": [
+      "Transient"
+     ]
+    },
+    {
+     "name": "printrequests",
+     "type": "Set<PrintRequest>",
+     "line": 65,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "Exclude",
+       "args": ""
+      },
+      {
+       "name": "OneToMany",
+       "args": "cascade = CascadeType.ALL"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"printshop\""
+      }
+     ],
+     "join_column": {
+      "name": "printshop"
+     },
+     "relation": {
+      "kind": "OneToMany",
+      "target": "PrintRequest",
+      "cascade": [
+       "ALL"
+      ]
+     }
+    },
+    {
+     "name": "reviews",
+     "type": "Set<Review>",
+     "line": 71,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "Exclude",
+       "args": ""
+      },
+      {
+       "name": "OneToMany",
+       "args": "cascade = CascadeType.ALL, orphanRemoval = true"
+      },
+      {
+       "name": "JoinColumn",
+       "args": "name = \"printshop\""
+      }
+     ],
+     "join_column": {
+      "name": "printshop"
+     },
+     "relation": {
+      "kind": "OneToMany",
+      "target": "Review",
+      "cascade": [
+       "ALL"
+      ],
+      "orphanRemoval": "true"
+     }
+    },
+    {
+     "name": "balance",
+     "type": "Money",
+     "line": 77,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "unique = true"
+      }
+     ],
+     "column": {
+      "unique": "true"
+     }
+    }
+   ],
+   "table": "printshops",
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
+  },
+  "Review": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+   "kind": "entity",
+   "fields": [
+    {
+     "name": "id",
+     "type": "long",
+     "line": 38,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "GeneratedValue",
+       "args": "strategy = GenerationType.IDENTITY"
+      }
+     ],
+     "id": true,
+     "generated": "GenerationType.IDENTITY"
+    },
+    {
+     "name": "description",
+     "type": "String",
+     "line": 42,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"description\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "description",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "rating",
+     "type": "int",
+     "line": 45,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "name = \"rating\", nullable = false"
+      }
+     ],
+     "column": {
+      "name": "rating",
+      "nullable": "false"
+     }
+    },
+    {
+     "name": "consumer",
+     "type": "Consumer",
+     "line": 48,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonIgnore",
+       "args": ""
+      },
+      {
+       "name": "Exclude",
+       "args": ""
+      },
+      {
+       "name": "ManyToOne",
+       "args": ""
+      }
+     ],
+     "relation": {
+      "kind": "ManyToOne",
+      "target": "Consumer"
+     }
+    }
+   ],
+   "table": "reviews",
+   "extends": [
+    "Serializable"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Entity",
+    "Table"
+   ]
+  },
+  "BindingItem": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "ringsType",
+     "type": "RingType",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "ringThicknessInfLim",
+     "type": "int",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "ringThicknessSupLim",
+     "type": "int",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "Item"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "CoverItem": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "coverType",
+     "type": "CoverType",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "format",
+     "type": "PaperItem.Format",
+     "line": 10,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "Item"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "Item": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/Item.java",
+   "kind": "dto",
+   "fields": [],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
+  },
+  "PaperItem": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "format",
+     "type": "Format",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "sides",
+     "type": "Sides",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "colors",
+     "type": "Colors",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "Item"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "RangePaperItem": {
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "infLim",
+     "type": "int",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "supLim",
+     "type": "int",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "PaperItem"
+   ],
+   "generic": false,
+   "class_annotations": []
+  }
+ },
+ "enums": {},
+ "repositories": {},
+ "in_memory_stores": [],
+ "exceptions": {},
+ "exception_handlers": [],
+ "security_configs": [
+  {
+   "file": "src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "class": "WebSecurityConfig",
+   "in_slice": false
+  }
+ ],
+ "oracles": [],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": [
+  "POST /printshops/{id}/pricetable/covers: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "PUT /printshops/{id}/pricetable/covers: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "POST /printshops/{id}/pricetable/deletecover: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "POST /printshops/{id}/pricetable/deletepaper: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "POST /printshops/{id}/pricetable/deletering: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "POST /printshops/{id}/pricetable/papers: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "PUT /printshops/{id}/pricetable/papers: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "POST /printshops/{id}/pricetable/rings: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "PUT /printshops/{id}/pricetable/rings: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "PUT /printshops/{printShopID}/pricetable/editstapling: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "no @ControllerAdvice / ExceptionMapper found in source: exception -> status mapping must come from @ResponseStatus, framework defaults or P3 (record as ASSUMPTION)"
+ ]
+}

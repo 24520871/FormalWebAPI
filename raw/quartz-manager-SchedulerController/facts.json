@@ -1,0 +1,434 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "quartz-manager-SchedulerController",
+ "app": "quartz-manager",
+ "controller_file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/quartz-manager-SchedulerController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:28+00:00",
+ "endpoints": [
+  {
+   "id": "GET /quartz-manager/scheduler/stop",
+   "handler": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+    "method": "stop",
+    "lines": [
+     87,
+     95
+    ]
+   },
+   "slice": {
+    "files": [
+     "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java:87-95",
+     "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java:27-29"
+    ],
+    "loc": 12,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/stop",
+    "params": [],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping",
+     "ResponseStatus(HttpStatus.NO_CONTENT)"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "không rõ (chỉ thấy trong OpenAPI)",
+    "auth_evidence": "OpenAPI security (operation)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "operation_id": "stop",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerControllerTest.java [service.method] ; jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/services/SchedulerServiceIntegrationTest.java [service.method] ; jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/services/SchedulerServiceTest.java [service.method]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "GET /quartz-manager/scheduler/run",
+   "handler": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+    "method": "run",
+    "lines": [
+     76,
+     84
+    ]
+   },
+   "slice": {
+    "files": [
+     "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java:76-84",
+     "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java:24-26"
+    ],
+    "loc": 12,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/run",
+    "params": [],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping",
+     "ResponseStatus(HttpStatus.NO_CONTENT)"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "không rõ (chỉ thấy trong OpenAPI)",
+    "auth_evidence": "OpenAPI security (operation)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "operation_id": "run",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerControllerTest.java [service.method] ; jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/services/SchedulerServiceIntegrationTest.java [service.method] ; jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/services/SchedulerServiceTest.java [service.method]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "GET /quartz-manager/scheduler/resume",
+   "handler": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+    "method": "resume",
+    "lines": [
+     65,
+     73
+    ]
+   },
+   "slice": {
+    "files": [
+     "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java:65-73",
+     "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java:24-26"
+    ],
+    "loc": 12,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/resume",
+    "params": [],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping",
+     "ResponseStatus(HttpStatus.NO_CONTENT)"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "không rõ (chỉ thấy trong OpenAPI)",
+    "auth_evidence": "OpenAPI security (operation)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "operation_id": "resume",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerControllerTest.java [service.method] ; jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/services/SchedulerServiceIntegrationTest.java [service.method] ; jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/services/SchedulerServiceTest.java [service.method]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "GET /quartz-manager/scheduler/pause",
+   "handler": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+    "method": "pause",
+    "lines": [
+     54,
+     62
+    ]
+   },
+   "slice": {
+    "files": [
+     "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java:54-62",
+     "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java:21-23"
+    ],
+    "loc": 12,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/pause",
+    "params": [],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping",
+     "ResponseStatus(HttpStatus.NO_CONTENT)"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "không rõ (chỉ thấy trong OpenAPI)",
+    "auth_evidence": "OpenAPI security (operation)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "operation_id": "pause",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerControllerTest.java [service.method] ; jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/services/SchedulerServiceIntegrationTest.java [service.method] ; jdk_11_maven/cs/rest-gui/quartz-manager/quartz-manager-parent/quartz-manager-starter-api/src/test/java/it/fabioformosa/quartzmanager/api/services/SchedulerServiceTest.java [service.method]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+   "kind": "controller",
+   "type": "SchedulerController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+     "method": "pause",
+     "lines": [
+      54,
+      62
+     ]
+    },
+    {
+     "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+     "method": "resume",
+     "lines": [
+      65,
+      73
+     ]
+    },
+    {
+     "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+     "method": "run",
+     "lines": [
+      76,
+      84
+     ]
+    },
+    {
+     "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+     "method": "stop",
+     "lines": [
+      87,
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java",
+   "kind": "service",
+   "type": "SchedulerService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java",
+     "method": "standby",
+     "lines": [
+      21,
+      23
+     ]
+    },
+    {
+     "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java",
+     "method": "start",
+     "lines": [
+      24,
+      26
+     ]
+    },
+    {
+     "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java",
+     "method": "shutdown",
+     "lines": [
+      27,
+      29
+     ]
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+   "to": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java",
+   "kind": "calls"
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+    "method": "pause",
+    "lines": [
+     54,
+     62
+    ]
+   },
+   "to": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java",
+    "method": "standby",
+    "lines": [
+     21,
+     23
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+    "method": "resume",
+    "lines": [
+     65,
+     73
+    ]
+   },
+   "to": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java",
+    "method": "start",
+    "lines": [
+     24,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+    "method": "run",
+    "lines": [
+     76,
+     84
+    ]
+   },
+   "to": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java",
+    "method": "start",
+    "lines": [
+     24,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java",
+    "method": "stop",
+    "lines": [
+     87,
+     95
+    ]
+   },
+   "to": {
+    "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java",
+    "method": "shutdown",
+    "lines": [
+     27,
+     29
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/services/SchedulerService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/SchedulerController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  }
+ ],
+ "entities": {},
+ "enums": {},
+ "repositories": {},
+ "in_memory_stores": [],
+ "exceptions": {},
+ "exception_handlers": [
+  {
+   "file": "quartz-manager-parent/quartz-manager-starter-api/src/main/java/it/fabioformosa/quartzmanager/api/controllers/advices/ExceptionHandlingController.java",
+   "class": "ExceptionHandlingController",
+   "handlers": [
+    {
+     "method": "resourceConflict",
+     "exceptions": [
+      "ResourceConflictException"
+     ],
+     "statuses": [
+      409
+     ],
+     "line": 16,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "triggerNotFound",
+     "exceptions": [
+      "TriggerNotFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 24,
+     "via": "ExceptionHandler"
+    }
+   ]
+  }
+ ],
+ "security_configs": [
+  {
+   "file": "quartz-manager-parent/quartz-manager-starter-security/src/main/java/it/fabioformosa/quartzmanager/api/security/QuartzManagerSecurityConfig.java",
+   "class": "QuartzManagerSecurityConfig",
+   "in_slice": false
+  }
+ ],
+ "oracles": [],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": [
+  "no entity and no in-memory store found in slice: State shape must be decided in P2/P3"
+ ]
+}

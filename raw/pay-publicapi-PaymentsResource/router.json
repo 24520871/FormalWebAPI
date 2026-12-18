@@ -1,0 +1,91 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "PayPublicapiPaymentsResource",
+ "namespace": "WebApiBench.PayPublicapiPaymentsResource.Impl",
+ "handlers_module": "WebApiBench.PayPublicapiPaymentsResource.Impl.Handlers",
+ "router_module": "WebApiBench.PayPublicapiPaymentsResource.Impl.Router",
+ "signature": "WebApiBench.PayPublicapiPaymentsResource.State → Request → PathParams → WebApiBench.PayPublicapiPaymentsResource.State × Response",
+ "handlers": [
+  {
+   "endpoint": "POST /v1/payments/{paymentId}/cancel",
+   "lean": "cancelPayment",
+   "java_method": "cancelPayment",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/v1/payments/{paymentId}/cancel",
+   "consumes": [],
+   "code_path": "/v1/payments/{paymentId}/cancel",
+   "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "lines": [
+    332,
+    365
+   ],
+   "params": [
+    "paymentId"
+   ]
+  },
+  {
+   "endpoint": "POST /v1/payments/{paymentId}/capture",
+   "lean": "capturePayment",
+   "java_method": "capturePayment",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/v1/payments/{paymentId}/capture",
+   "consumes": [],
+   "code_path": "/v1/payments/{paymentId}/capture",
+   "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "lines": [
+    367,
+    406
+   ],
+   "params": [
+    "paymentId"
+   ]
+  },
+  {
+   "endpoint": "GET /v1/payments/{paymentId}/events",
+   "lean": "getPaymentEvents",
+   "java_method": "getPaymentEvents",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/v1/payments/{paymentId}/events",
+   "consumes": [],
+   "code_path": "/v1/payments/{paymentId}/events",
+   "file": "src/main/java/uk/gov/pay/api/resources/PaymentsResource.java",
+   "lines": [
+    136,
+    173
+   ],
+   "params": [
+    "paymentId"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "verb": "POST",
+   "path": "/v1/payments/{paymentId}/cancel",
+   "consumes": [],
+   "handler": "cancelPayment",
+   "endpoint": "POST /v1/payments/{paymentId}/cancel"
+  },
+  {
+   "verb": "POST",
+   "path": "/v1/payments/{paymentId}/capture",
+   "consumes": [],
+   "handler": "capturePayment",
+   "endpoint": "POST /v1/payments/{paymentId}/capture"
+  },
+  {
+   "verb": "GET",
+   "path": "/v1/payments/{paymentId}/events",
+   "consumes": [],
+   "handler": "getPaymentEvents",
+   "endpoint": "GET /v1/payments/{paymentId}/events"
+  }
+ ],
+ "warnings": []
+}

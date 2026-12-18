@@ -1,0 +1,16 @@
+# Provenance: komga-ClientSettingsController
+- Dataset: WebFuzzing/Dataset (WFD, formerly EMB), https://github.com/WebFuzzing/Dataset.git, commit `88d85509568cf542f3c72dc7a51eb5cbc086b51e`
+- App: `komga`, source dir `jdk_17_gradle/cs/rest/komga` -> `source/` (paths kept relative to the source dir; tests excluded)
+- Module: controller `ClientSettingsController`, 6 endpoints (Kotlin, Spring Boot)
+- Files: 13 copied verbatim, unmodified (996 non-blank lines); upstream git blob id and sha256 (LF-normalised) per file in `manifest.json`
+  - component: 1
+  - controller: 1
+  - dto: 7
+  - enum: 1
+  - exception_handler: 2
+  - security_config: 1
+- Selection of files: union of the endpoints' slices computed by `pipeline/scripts/facts.py` on the full app, plus app-wide exception handlers and security configs
+- OpenAPI: `openapi/komga.json` -> `openapi.json`, restricted to the module's 6 operations and the components they reference
+- Original project license: MIT (upstream `jdk_17_gradle/cs/rest/komga/LICENSE` copied to `LICENSE`)
+- No `description.md` provided.
+- Packaged by `pipeline/scripts/package.py` (package/v1) on 2026-12-18.

@@ -1,0 +1,16 @@
+# Provenance: proxyprint-ManagerController
+- Dataset: WebFuzzing/Dataset (WFD, formerly EMB), https://github.com/WebFuzzing/Dataset.git, commit `88d85509568cf542f3c72dc7a51eb5cbc086b51e`
+- App: `proxyprint`, source dir `jdk_8_maven/cs/rest/original/proxyprint` -> `source/` (paths kept relative to the source dir; tests excluded)
+- Module: controller `ManagerController`, 5 endpoints (Java, Spring Boot)
+- Files: 15 copied verbatim, unmodified (1353 non-blank lines); upstream git blob id and sha256 (LF-normalised) per file in `manifest.json`
+  - controller: 1
+  - dto: 4
+  - embeddable: 1
+  - entity: 6
+  - repository: 2
+  - security_config: 1
+- Selection of files: union of the endpoints' slices computed by `pipeline/scripts/facts.py` on the full app, plus app-wide exception handlers and security configs
+- OpenAPI: `openapi/proxyprint.json` -> `openapi.json`, restricted to the module's 5 operations and the components they reference
+- Original project license: Apache-2.0 (upstream `jdk_8_maven/cs/rest/original/proxyprint/LICENSE` copied to `LICENSE`)
+- No `description.md` provided.
+- Packaged by `pipeline/scripts/package.py` (package/v1) on 2026-12-18.

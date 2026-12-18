@@ -1,0 +1,1651 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "komga-ClientSettingsController",
+ "app": "komga",
+ "controller_file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/komga-ClientSettingsController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:36+00:00",
+ "endpoints": [
+  {
+   "id": "PATCH /api/v1/client-settings/global",
+   "handler": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "saveGlobalSetting",
+    "lines": [
+     53,
+     91
+    ]
+   },
+   "slice": {
+    "files": [
+     "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt:32-43",
+     "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:53-91",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt"
+    ],
+    "loc": 298,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PATCH",
+    "path": "/api/v1/client-settings/global",
+    "params": [
+     {
+      "name": "newSettings",
+      "type": "Map<String,ClientSettingGlobalUpdateDto>",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Pattern",
+       "NotNull",
+       "Valid"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping",
+     "SecurityRequirements",
+     "AuthenticationPrincipal",
+     "GetMapping",
+     "AuthenticationPrincipal",
+     "PatchMapping",
+     "ResponseStatus(HttpStatus.NO_CONTENT)",
+     "PreAuthorize(\"hasRole('ADMIN')\")",
+     "OASRequestBody"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:53 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; annotation validation",
+    "ownership_check": "no",
+    "operation_id": "saveGlobalSetting",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "DELETE /api/v1/client-settings/global",
+   "handler": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "deleteGlobalSettings",
+    "lines": [
+     131,
+     152
+    ]
+   },
+   "slice": {
+    "files": [
+     "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt:63-68",
+     "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:131-152"
+    ],
+    "loc": 27,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "DELETE",
+    "path": "/api/v1/client-settings/global",
+    "params": [
+     {
+      "name": "keysToDelete",
+      "type": "Set<String>",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Pattern"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "DeleteMapping",
+     "ResponseStatus(HttpStatus.NO_CONTENT)",
+     "PreAuthorize(\"hasRole('ADMIN')\")",
+     "OASRequestBody"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:131 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; annotation validation",
+    "ownership_check": "no",
+    "operation_id": "deleteGlobalSettings",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "GET /api/v1/client-settings/global/list",
+   "handler": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getGlobalSettings",
+    "lines": [
+     40,
+     82
+    ]
+   },
+   "slice": {
+    "files": [
+     "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt:18-43",
+     "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:40-91",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt",
+     "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt",
+     "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt"
+    ],
+    "loc": 454,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/api/v1/client-settings/global/list",
+    "params": [
+     {
+      "name": "principal",
+      "type": "KomgaPrincipal?",
+      "source": "AuthenticationPrincipal",
+      "annotations": [
+       "AuthenticationPrincipal"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping",
+     "SecurityRequirements"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:40 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "operation_id": "getGlobalSettings",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "PATCH /api/v1/client-settings/user",
+   "handler": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "saveUserSetting",
+    "lines": [
+     93,
+     129
+    ]
+   },
+   "slice": {
+    "files": [
+     "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt:45-56",
+     "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:93-129",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+     "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt"
+    ],
+    "loc": 164,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PATCH",
+    "path": "/api/v1/client-settings/user",
+    "params": [
+     {
+      "name": "principal",
+      "type": "KomgaPrincipal",
+      "source": "AuthenticationPrincipal",
+      "annotations": [
+       "AuthenticationPrincipal"
+      ]
+     },
+     {
+      "name": "newSettings",
+      "type": "Map<String,ClientSettingUserUpdateDto>",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Pattern",
+       "NotNull",
+       "Valid"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "PatchMapping",
+     "ResponseStatus(HttpStatus.NO_CONTENT)",
+     "OASRequestBody"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:93 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; annotation validation",
+    "ownership_check": "no",
+    "operation_id": "saveUserSetting",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "DELETE /api/v1/client-settings/user",
+   "handler": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "deleteUserSettings",
+    "lines": [
+     154,
+     175
+    ]
+   },
+   "slice": {
+    "files": [
+     "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt:70-79",
+     "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:154-175",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+     "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt"
+    ],
+    "loc": 147,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "DELETE",
+    "path": "/api/v1/client-settings/user",
+    "params": [
+     {
+      "name": "principal",
+      "type": "KomgaPrincipal",
+      "source": "AuthenticationPrincipal",
+      "annotations": [
+       "AuthenticationPrincipal"
+      ]
+     },
+     {
+      "name": "keysToDelete",
+      "type": "Set<String>",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Pattern"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "DeleteMapping",
+     "ResponseStatus(HttpStatus.NO_CONTENT)",
+     "OASRequestBody"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:154 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; annotation validation",
+    "ownership_check": "no",
+    "operation_id": "deleteUserSettings",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "GET /api/v1/client-settings/user/list",
+   "handler": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getUserSettings",
+    "lines": [
+     47,
+     93
+    ]
+   },
+   "slice": {
+    "files": [
+     "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt:25-43",
+     "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:47-93",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+     "komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt",
+     "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt",
+     "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt"
+    ],
+    "loc": 443,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/api/v1/client-settings/user/list",
+    "params": [
+     {
+      "name": "principal",
+      "type": "KomgaPrincipal",
+      "source": "AuthenticationPrincipal",
+      "annotations": [
+       "AuthenticationPrincipal"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping",
+     "SecurityRequirements",
+     "AuthenticationPrincipal",
+     "GetMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_17_gradle/cs/rest/komga/komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt:47 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "operation_id": "getUserSettings",
+    "has_tests": "yes",
+    "test_files": "jdk_17_gradle/cs/rest/komga/komga/src/test/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsControllerTest.kt [path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/AgeRestriction.kt",
+   "kind": "dto",
+   "type": "AgeRestriction",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+   "kind": "dto",
+   "type": "ApiKey",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/ContentRestrictions.kt",
+   "kind": "dto",
+   "type": "ContentRestrictions",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+   "kind": "dto",
+   "type": "KomgaUser",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt",
+   "kind": "dto",
+   "type": "SearchOperator",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/UserRoles.kt",
+   "kind": "enum",
+   "type": "class",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+   "kind": "component",
+   "type": "ClientSettingsDtoDao",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+     "method": "findAllGlobal",
+     "lines": [
+      18,
+      24
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+     "method": "findAllUser",
+     "lines": [
+      25,
+      31
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+     "method": "saveGlobal",
+     "lines": [
+      32,
+      43
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+     "method": "saveForUser",
+     "lines": [
+      45,
+      56
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+     "method": "deleteGlobalByKeys",
+     "lines": [
+      63,
+      68
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+     "method": "deleteByUserIdAndKeys",
+     "lines": [
+      70,
+      79
+     ]
+    }
+   ]
+  },
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt",
+   "kind": "dto",
+   "type": "KomgaPrincipal",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "kind": "controller",
+   "type": "ClientSettingsController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+     "method": "getGlobalSettings",
+     "lines": [
+      40,
+      82
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+     "method": "getUserSettings",
+     "lines": [
+      47,
+      52
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+     "method": "getUserSettings",
+     "lines": [
+      47,
+      93
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+     "method": "saveGlobalSetting",
+     "lines": [
+      53,
+      91
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+     "method": "saveGlobalSetting",
+     "lines": [
+      80,
+      91
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+     "method": "saveUserSetting",
+     "lines": [
+      93,
+      129
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+     "method": "deleteGlobalSettings",
+     "lines": [
+      131,
+      152
+     ]
+    },
+    {
+     "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+     "method": "deleteUserSettings",
+     "lines": [
+      154,
+      175
+     ]
+    }
+   ]
+  },
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt",
+   "kind": "dto",
+   "type": "ClientSettingDto",
+   "stage": "P2_types",
+   "whole_file": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/domain/model/ContentRestrictions.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/domain/model/AgeRestriction.kt",
+   "kind": "uses_type"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/domain/model/ContentRestrictions.kt",
+   "kind": "uses_type"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt",
+   "kind": "uses_type"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/domain/model/UserRoles.kt",
+   "kind": "uses_type"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt",
+   "kind": "uses_type"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt",
+   "kind": "uses_type"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+   "kind": "uses_type"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+   "kind": "uses_type"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+   "kind": "calls"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt",
+   "kind": "uses_type"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt",
+   "kind": "uses_type"
+  },
+  {
+   "from": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt",
+   "to": "komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt",
+   "kind": "uses_type"
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getGlobalSettings",
+    "lines": [
+     40,
+     82
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+    "method": "findAllGlobal",
+    "lines": [
+     18,
+     24
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getGlobalSettings",
+    "lines": [
+     40,
+     82
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+    "method": "findAllUser",
+    "lines": [
+     25,
+     31
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getGlobalSettings",
+    "lines": [
+     40,
+     82
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getUserSettings",
+    "lines": [
+     47,
+     52
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getGlobalSettings",
+    "lines": [
+     40,
+     82
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "saveGlobalSetting",
+    "lines": [
+     80,
+     91
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getUserSettings",
+    "lines": [
+     47,
+     52
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+    "method": "findAllUser",
+    "lines": [
+     25,
+     31
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getUserSettings",
+    "lines": [
+     47,
+     93
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+    "method": "findAllUser",
+    "lines": [
+     25,
+     31
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getUserSettings",
+    "lines": [
+     47,
+     93
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+    "method": "saveGlobal",
+    "lines": [
+     32,
+     43
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "getUserSettings",
+    "lines": [
+     47,
+     93
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "saveGlobalSetting",
+    "lines": [
+     80,
+     91
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "saveGlobalSetting",
+    "lines": [
+     53,
+     91
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+    "method": "saveGlobal",
+    "lines": [
+     32,
+     43
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "saveGlobalSetting",
+    "lines": [
+     80,
+     91
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+    "method": "saveGlobal",
+    "lines": [
+     32,
+     43
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "saveUserSetting",
+    "lines": [
+     93,
+     129
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+    "method": "saveForUser",
+    "lines": [
+     45,
+     56
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "deleteGlobalSettings",
+    "lines": [
+     131,
+     152
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+    "method": "deleteGlobalByKeys",
+    "lines": [
+     63,
+     68
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+    "method": "deleteUserSettings",
+    "lines": [
+     154,
+     175
+    ]
+   },
+   "to": {
+    "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt",
+    "method": "deleteByUserIdAndKeys",
+    "lines": [
+     70,
+     79
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "komga/src/main/kotlin/org/gotson/komga/domain/model/UserRoles.kt"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "komga/src/main/kotlin/org/gotson/komga/domain/model/AgeRestriction.kt"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u03",
+   "files": [
+    "komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "komga/src/main/kotlin/org/gotson/komga/domain/model/ContentRestrictions.kt"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u02"
+   ]
+  },
+  {
+   "id": "u05",
+   "files": [
+    "komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u06",
+   "files": [
+    "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u04",
+    "u05"
+   ]
+  },
+  {
+   "id": "u07",
+   "files": [
+    "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u03",
+    "u06"
+   ]
+  },
+  {
+   "id": "u08",
+   "files": [
+    "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u05"
+   ]
+  },
+  {
+   "id": "u09",
+   "files": [
+    "komga/src/main/kotlin/org/gotson/komga/infrastructure/jooq/main/ClientSettingsDtoDao.kt"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u05",
+    "u08"
+   ]
+  },
+  {
+   "id": "u10",
+   "files": [
+    "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u07",
+    "u08",
+    "u09"
+   ]
+  }
+ ],
+ "entities": {
+  "AgeRestriction": {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/AgeRestriction.kt",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "age",
+     "type": "Int",
+     "line": 3,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "restriction",
+     "type": "AllowExclude",
+     "line": 3,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "Int",
+    "AllowExclude",
+    "AllowExclude"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "ApiKey": {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "String",
+     "line": 6,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "TsidCreator.getTsid256().toString()"
+    },
+    {
+     "name": "userId",
+     "type": "String",
+     "line": 6,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "key",
+     "type": "String",
+     "line": 6,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "comment",
+     "type": "String",
+     "line": 6,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "createdDate",
+     "type": "LocalDateTime",
+     "line": 6,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "LocalDateTime.now()"
+    },
+    {
+     "name": "lastModifiedDate",
+     "type": "LocalDateTime",
+     "line": 6,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "createdDate"
+    }
+   ],
+   "table": null,
+   "extends": [
+    "String",
+    "TsidCreator",
+    "String",
+    "String",
+    "String",
+    "LocalDateTime",
+    "LocalDateTime",
+    "LocalDateTime",
+    "Auditable"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "ContentRestrictions": {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/ContentRestrictions.kt",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "ageRestriction",
+     "type": "AgeRestriction?",
+     "line": 5,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "null"
+    },
+    {
+     "name": "isRestricted",
+     "type": "Booleanbylazy{ageRestriction!",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "delegate",
+       "args": ""
+      }
+     ],
+     "init": "null || labelsAllow.isNotEmpty() || labelsExclude.isNotEmpty() }"
+    }
+   ],
+   "table": null,
+   "extends": [
+    "AgeRestriction",
+    "Set",
+    "Set"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "KomgaUser": {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "email",
+     "type": "String",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Email",
+       "args": "regexp = \".+@.+\\\\..+\""
+      },
+      {
+       "name": "NotBlank",
+       "args": ""
+      }
+     ],
+     "constraints": {
+      "NotBlank": true,
+      "Email": "regexp = \".+@.+\\\\..+\""
+     }
+    },
+    {
+     "name": "password",
+     "type": "String",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": ""
+      }
+     ],
+     "constraints": {
+      "NotBlank": true
+     }
+    },
+    {
+     "name": "roles",
+     "type": "Set<UserRoles>",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "setOf(UserRoles.FILE_DOWNLOAD, UserRoles.PAGE_STREAMING)"
+    },
+    {
+     "name": "sharedLibrariesIds",
+     "type": "Set<String>",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "emptySet()"
+    },
+    {
+     "name": "sharedAllLibraries",
+     "type": "Boolean",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "true"
+    },
+    {
+     "name": "restrictions",
+     "type": "ContentRestrictions",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "ContentRestrictions()"
+    },
+    {
+     "name": "id",
+     "type": "String",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "TsidCreator.getTsid256().toString()"
+    },
+    {
+     "name": "createdDate",
+     "type": "LocalDateTime",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "LocalDateTime.now()"
+    },
+    {
+     "name": "lastModifiedDate",
+     "type": "LocalDateTime",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "createdDate"
+    },
+    {
+     "name": "isAdmin",
+     "type": "Booleanbylazy{",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "delegate",
+       "args": ""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [
+    "Email",
+    "NotBlank",
+    "String",
+    "NotBlank",
+    "String",
+    "Set",
+    "UserRoles",
+    "FILE_DOWNLOAD",
+    "UserRoles",
+    "PAGE_STREAMING",
+    "Set",
+    "Boolean",
+    "ContentRestrictions",
+    "ContentRestrictions",
+    "String",
+    "TsidCreator",
+    "LocalDateTime",
+    "LocalDateTime",
+    "LocalDateTime",
+    "Auditable"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "SearchOperator": {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "value",
+     "type": "T,",
+     "line": 144,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "value",
+     "type": "T,",
+     "line": 154,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "value",
+     "type": "String,",
+     "line": 164,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "value",
+     "type": "String,",
+     "line": 170,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "value",
+     "type": "String,",
+     "line": 176,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "value",
+     "type": "String,",
+     "line": 182,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "value",
+     "type": "String,",
+     "line": 188,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "value",
+     "type": "String,",
+     "line": 194,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "value",
+     "type": "T,",
+     "line": 200,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "value",
+     "type": "T,",
+     "line": 207,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "dateTime",
+     "type": "ZonedDateTime,",
+     "line": 214,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "dateTime",
+     "type": "ZonedDateTime,",
+     "line": 220,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "duration",
+     "type": "Duration,",
+     "line": 226,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "duration",
+     "type": "Duration,",
+     "line": 232,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
+  },
+  "KomgaPrincipal": {
+   "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "user",
+     "type": "KomgaUser",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "oAuth2User",
+     "type": "OAuth2User?",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "null"
+    },
+    {
+     "name": "oidcUser",
+     "type": "OidcUser?",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "null"
+    },
+    {
+     "name": "apiKey",
+     "type": "ApiKey?",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "null"
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "user.email"
+    }
+   ],
+   "table": null,
+   "extends": [
+    "KomgaUser",
+    "OAuth2User",
+    "OidcUser",
+    "ApiKey",
+    "String",
+    "UserDetails",
+    "OAuth2User",
+    "OidcUser"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "ClientSettingDto": {
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "value",
+     "type": "String",
+     "line": 7,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "allowUnauthorized",
+     "type": "Boolean?",
+     "line": 7,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "String",
+    "Boolean",
+    "ClientSettingGlobalUpdateDto",
+    "NotBlank",
+    "String",
+    "Boolean",
+    "ClientSettingUserUpdateDto",
+    "NotBlank",
+    "String"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "JsonInclude"
+   ]
+  }
+ },
+ "enums": {
+  "class": {
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/UserRoles.kt",
+   "constants": [
+    "ADMIN",
+    "FILE_DOWNLOAD",
+    "PAGE_STREAMING",
+    "KOBO_SYNC",
+    "KOREADER_SYNC"
+   ]
+  }
+ },
+ "repositories": {},
+ "in_memory_stores": [],
+ "exceptions": {},
+ "exception_handlers": [
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ErrorHandlingControllerAdvice.kt",
+   "class": "ErrorHandlingControllerAdvice",
+   "handlers": [
+    {
+     "method": "onConstraintValidationException",
+     "exceptions": [
+      "ConstraintViolationException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 14,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "onMethodArgumentNotValidException",
+     "exceptions": [
+      "MethodArgumentNotValidException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 24,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleEntityNotFound",
+     "exceptions": [
+      "EntityNotFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 34,
+     "via": "ExceptionHandler"
+    }
+   ]
+  },
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/mvc/ResourceNotFoundController.kt",
+   "class": "ResourceNotFoundController",
+   "handlers": [
+    {
+     "method": "notFound",
+     "exceptions": [
+      "NoHandlerFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 16,
+     "via": "ExceptionHandler"
+    }
+   ]
+  }
+ ],
+ "security_configs": [
+  {
+   "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/SecurityConfiguration.kt",
+   "class": "SecurityConfiguration",
+   "in_slice": false
+  }
+ ],
+ "oracles": [
+  {
+   "kind": "time",
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+   "line": 11,
+   "text": "override val createdDate: LocalDateTime = LocalDateTime.now(),",
+   "endpoints": [
+    "GET /api/v1/client-settings/global/list",
+    "PATCH /api/v1/client-settings/user",
+    "DELETE /api/v1/client-settings/user",
+    "GET /api/v1/client-settings/user/list"
+   ]
+  },
+  {
+   "kind": "time",
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+   "line": 20,
+   "text": "override val createdDate: LocalDateTime = LocalDateTime.now(),",
+   "endpoints": [
+    "GET /api/v1/client-settings/global/list",
+    "PATCH /api/v1/client-settings/user",
+    "DELETE /api/v1/client-settings/user",
+    "GET /api/v1/client-settings/user/list"
+   ]
+  }
+ ],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": [
+  "PATCH /api/v1/client-settings/global: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "DELETE /api/v1/client-settings/global: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "PATCH /api/v1/client-settings/user: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)",
+  "DELETE /api/v1/client-settings/user: endpoints.csv state_changing=yes but facts writes_state=False (check cascade / framework writes / heuristics)"
+ ]
+}

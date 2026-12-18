@@ -1,0 +1,484 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "tiltaksgjennomforing-FeatureToggleController",
+ "app": "tiltaksgjennomforing",
+ "controller_file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/tiltaksgjennomforing-FeatureToggleController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:37+00:00",
+ "endpoints": [
+  {
+   "id": "GET /feature",
+   "handler": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+    "method": "feature",
+    "lines": [
+     24,
+     27
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java:46-50,73-78,80-83,85-96",
+     "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java:24-27",
+     "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java:26-32,43-45,47-51"
+    ],
+    "loc": 42,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/feature",
+    "params": [
+     {
+      "name": "",
+      "type": "List<String>features",
+      "source": "RequestParam",
+      "annotations": [
+       "RequestParam"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "no",
+    "auth_location": "none",
+    "auth_evidence": "jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java (class-level @Unprotected/@PermitAll)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "query:feature required",
+    "ownership_check": "no",
+    "operation_id": "feature",
+    "has_tests": "yes",
+    "test_files": "jdk_17_maven/cs/rest/tiltaksgjennomforing/src/test/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleServiceTest.java [service.method]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "GET /feature/variant",
+   "handler": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+    "method": "variant",
+    "lines": [
+     29,
+     32
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java:46-50,73-78,80-83,85-96",
+     "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java:29-32",
+     "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java:34-40,47-51"
+    ],
+    "loc": 39,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/feature/variant",
+    "params": [
+     {
+      "name": "",
+      "type": "List<String>features",
+      "source": "RequestParam",
+      "annotations": [
+       "RequestParam"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "no",
+    "auth_location": "none",
+    "auth_evidence": "jdk_17_maven/cs/rest/tiltaksgjennomforing/src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java (class-level @Unprotected/@PermitAll)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "query:feature required",
+    "ownership_check": "no",
+    "operation_id": "variant",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+   "kind": "component",
+   "type": "TokenUtils",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+     "method": "hentBrukerOgIssuer",
+     "lines": [
+      46,
+      50
+     ]
+    },
+    {
+     "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+     "method": "hentClaim",
+     "lines": [
+      73,
+      78
+     ]
+    },
+    {
+     "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+     "method": "innloggingsNivaOK",
+     "lines": [
+      80,
+      83
+     ]
+    },
+    {
+     "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+     "method": "hentClaimSet",
+     "lines": [
+      85,
+      96
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+   "kind": "controller",
+   "type": "FeatureToggleController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+     "method": "feature",
+     "lines": [
+      24,
+      27
+     ]
+    },
+    {
+     "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+     "method": "variant",
+     "lines": [
+      29,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+   "kind": "service",
+   "type": "FeatureToggleService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+     "method": "hentFeatureToggles",
+     "lines": [
+      26,
+      32
+     ]
+    },
+    {
+     "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+     "method": "hentVarianter",
+     "lines": [
+      34,
+      40
+     ]
+    },
+    {
+     "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+     "method": "isEnabled",
+     "lines": [
+      43,
+      45
+     ]
+    },
+    {
+     "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+     "method": "contextMedInnloggetBruker",
+     "lines": [
+      47,
+      51
+     ]
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+   "to": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+   "to": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+   "kind": "calls"
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+    "method": "hentBrukerOgIssuer",
+    "lines": [
+     46,
+     50
+    ]
+   },
+   "to": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+    "method": "hentClaim",
+    "lines": [
+     73,
+     78
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+    "method": "hentClaim",
+    "lines": [
+     73,
+     78
+    ]
+   },
+   "to": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+    "method": "innloggingsNivaOK",
+    "lines": [
+     80,
+     83
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+    "method": "hentClaim",
+    "lines": [
+     73,
+     78
+    ]
+   },
+   "to": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+    "method": "hentClaimSet",
+    "lines": [
+     85,
+     96
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+    "method": "feature",
+    "lines": [
+     24,
+     27
+    ]
+   },
+   "to": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+    "method": "hentFeatureToggles",
+    "lines": [
+     26,
+     32
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java",
+    "method": "variant",
+    "lines": [
+     29,
+     32
+    ]
+   },
+   "to": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+    "method": "hentVarianter",
+    "lines": [
+     34,
+     40
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+    "method": "hentFeatureToggles",
+    "lines": [
+     26,
+     32
+    ]
+   },
+   "to": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+    "method": "isEnabled",
+    "lines": [
+     43,
+     45
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+    "method": "hentVarianter",
+    "lines": [
+     34,
+     40
+    ]
+   },
+   "to": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+    "method": "contextMedInnloggetBruker",
+    "lines": [
+     47,
+     51
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+    "method": "isEnabled",
+    "lines": [
+     43,
+     45
+    ]
+   },
+   "to": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+    "method": "contextMedInnloggetBruker",
+    "lines": [
+     47,
+     51
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java",
+    "method": "contextMedInnloggetBruker",
+    "lines": [
+     47,
+     51
+    ]
+   },
+   "to": {
+    "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java",
+    "method": "hentBrukerOgIssuer",
+    "lines": [
+     46,
+     50
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/no/nav/tag/tiltaksgjennomforing/autorisasjon/TokenUtils.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u03",
+   "files": [
+    "src/main/java/no/nav/tag/tiltaksgjennomforing/featuretoggles/FeatureToggleController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02"
+   ]
+  }
+ ],
+ "entities": {},
+ "enums": {},
+ "repositories": {},
+ "in_memory_stores": [],
+ "exceptions": {},
+ "exception_handlers": [
+  {
+   "file": "src/main/java/no/nav/tag/tiltaksgjennomforing/exceptions/FeilkodeExceptionHandler.java",
+   "class": "FeilkodeExceptionHandler",
+   "handlers": [
+    {
+     "method": "feilkodeException",
+     "exceptions": [
+      "FeilkodeException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 16,
+     "via": "ExceptionHandler"
+    }
+   ]
+  }
+ ],
+ "security_configs": [],
+ "oracles": [],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": [
+  "no entity and no in-memory store found in slice: State shape must be decided in P2/P3"
+ ]
+}
