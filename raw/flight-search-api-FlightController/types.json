@@ -1,0 +1,398 @@
+{
+ "lean_api_id": "FlightSearchApiFlightController",
+ "module": "WebApiBench.FlightSearchApiFlightController.Types",
+ "structures": {
+  "Airport": {
+   "lean": "Airport",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/flight/model/Airport.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "(Option String)"
+    },
+    "name": {
+     "lean": "name",
+     "type": "(Option String)"
+    },
+    "cityName": {
+     "lean": "cityName",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "AirportEntity": {
+   "lean": "AirportEntity",
+   "kind": "document",
+   "file": "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "String",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "(Option String)"
+    },
+    "cityName": {
+     "lean": "cityName",
+     "type": "(Option String)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": false
+   }
+  },
+  "CustomPaging": {
+   "lean": "CustomPaging",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/common/model/CustomPaging.java",
+   "fields": {
+    "pageNumber": {
+     "lean": "pageNumber",
+     "type": "(Option Int)"
+    },
+    "pageSize": {
+     "lean": "pageSize",
+     "type": "(Option Int)"
+    }
+   }
+  },
+  "AirportPagingRequest": {
+   "lean": "AirportPagingRequest",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java",
+   "fields": {
+    "pagination": {
+     "lean": "pagination",
+     "type": "(Option CustomPaging)"
+    }
+   }
+  },
+  "AirportResponse": {
+   "lean": "AirportResponse",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "(Option String)"
+    },
+    "name": {
+     "lean": "name",
+     "type": "(Option String)"
+    },
+    "cityName": {
+     "lean": "cityName",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "BaseDomainModel": {
+   "lean": "BaseDomainModel",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "BaseEntity": {
+   "lean": "BaseEntity",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "CreateFlightRequest": {
+   "lean": "CreateFlightRequest",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "fields": {
+    "fromAirportId": {
+     "lean": "fromAirportId",
+     "type": "String"
+    },
+    "toAirportId": {
+     "lean": "toAirportId",
+     "type": "String"
+    },
+    "departureTime": {
+     "lean": "departureTime",
+     "type": "Nat"
+    },
+    "arrivalTime": {
+     "lean": "arrivalTime",
+     "type": "Nat"
+    },
+    "price": {
+     "lean": "price",
+     "type": "Int"
+    }
+   }
+  },
+  "CustomPagingRequest": {
+   "lean": "CustomPagingRequest",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "fields": {
+    "pagination": {
+     "lean": "pagination",
+     "type": "(Option CustomPaging)"
+    }
+   }
+  },
+  "Flight": {
+   "lean": "Flight",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "(Option String)"
+    },
+    "fromAirport": {
+     "lean": "fromAirport",
+     "type": "(Option Airport)"
+    },
+    "toAirport": {
+     "lean": "toAirport",
+     "type": "(Option Airport)"
+    },
+    "departureTime": {
+     "lean": "departureTime",
+     "type": "(Option Nat)"
+    },
+    "arrivalTime": {
+     "lean": "arrivalTime",
+     "type": "(Option Nat)"
+    },
+    "price": {
+     "lean": "price",
+     "type": "(Option Int)"
+    }
+   }
+  },
+  "FlightEntity": {
+   "lean": "FlightEntity",
+   "kind": "document",
+   "file": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "fields": {
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "createdBy": {
+     "lean": "createdBy",
+     "type": "(Option String)"
+    },
+    "updatedAt": {
+     "lean": "updatedAt",
+     "type": "(Option Nat)"
+    },
+    "updatedBy": {
+     "lean": "updatedBy",
+     "type": "(Option String)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "String",
+     "note": "key"
+    },
+    "fromAirport": {
+     "lean": "fromAirport",
+     "type": "(Option AirportEntity)"
+    },
+    "toAirport": {
+     "lean": "toAirport",
+     "type": "(Option AirportEntity)"
+    },
+    "departureTime": {
+     "lean": "departureTime",
+     "type": "(Option Nat)"
+    },
+    "arrivalTime": {
+     "lean": "arrivalTime",
+     "type": "(Option Nat)"
+    },
+    "price": {
+     "lean": "price",
+     "type": "(Option Int)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": false
+   }
+  },
+  "FlightResponse": {
+   "lean": "FlightResponse",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "(Option String)"
+    },
+    "fromAirport": {
+     "lean": "fromAirport",
+     "type": "(Option AirportResponse)"
+    },
+    "toAirport": {
+     "lean": "toAirport",
+     "type": "(Option AirportResponse)"
+    },
+    "departureTime": {
+     "lean": "departureTime",
+     "type": "(Option Nat)"
+    },
+    "arrivalTime": {
+     "lean": "arrivalTime",
+     "type": "(Option Nat)"
+    },
+    "price": {
+     "lean": "price",
+     "type": "(Option Int)"
+    }
+   }
+  },
+  "UpdateFlightRequest": {
+   "lean": "UpdateFlightRequest",
+   "kind": "dto",
+   "file": "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "fields": {
+    "fromAirportId": {
+     "lean": "fromAirportId",
+     "type": "String"
+    },
+    "toAirportId": {
+     "lean": "toAirportId",
+     "type": "String"
+    },
+    "departureTime": {
+     "lean": "departureTime",
+     "type": "Nat"
+    },
+    "arrivalTime": {
+     "lean": "arrivalTime",
+     "type": "Nat"
+    },
+    "price": {
+     "lean": "price",
+     "type": "Int"
+    }
+   }
+  }
+ },
+ "enums": {},
+ "state": {
+  "airportEntityTable": {
+   "kind": "table",
+   "entity": "AirportEntity",
+   "table": "collection = \"airport-collection"
+  },
+  "flightEntityTable": {
+   "kind": "table",
+   "entity": "FlightEntity",
+   "table": "collection = \"flight-collection"
+  },
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {
+  "CustomPage": "generic class: not generated (use JVal)",
+  "CustomPagingResponse": "generic class: not generated (use JVal)",
+  "CustomResponse": "generic class: not generated (use JVal)"
+ },
+ "assumptions": [
+  "dates and times are Nat (epoch milliseconds)",
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+  "decimal numbers (double, float, BigDecimal) are modelled as Int"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "1e7088b8e347fb2adc1059fb50375e180e4f2eb871f1a918b6f2783518b9bc70"
+}

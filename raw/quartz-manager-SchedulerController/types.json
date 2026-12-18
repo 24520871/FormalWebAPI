@@ -1,0 +1,18 @@
+{
+ "lean_api_id": "QuartzManagerSchedulerController",
+ "module": "WebApiBench.QuartzManagerSchedulerController.Types",
+ "structures": {},
+ "enums": {},
+ "state": {
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {},
+ "assumptions": [],
+ "types_version": "types/v1",
+ "facts_sha256": "b93f65313ea4c694b86325fe02a35972624b1d78b6f14131bef6402b8151f3c1"
+}

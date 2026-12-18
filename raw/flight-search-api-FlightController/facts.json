@@ -1,0 +1,3892 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "flight-search-api-FlightController",
+ "app": "flight-search-api",
+ "controller_file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/flight-search-api-FlightController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:06:09+00:00",
+ "endpoints": [
+  {
+   "id": "GET /api/v1/flights/{id}",
+   "handler": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getFlightById",
+    "lines": [
+     85,
+     95
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/example/demo/flight/controller/FlightController.java:85-95",
+     "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java:18-18",
+     "src/main/java/com/example/demo/flight/service/flight/FlightService.java:28-28",
+     "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java:39-47",
+     "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java:41-44",
+     "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+     "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+     "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+     "src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+     "src/main/java/com/example/demo/flight/model/Airport.java",
+     "src/main/java/com/example/demo/flight/model/Flight.java",
+     "src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+     "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+     "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+     "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+     "src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+     "src/main/java/com/example/demo/flight/model/mapper/flight/FlightToFlightResponseMapper.java",
+     "src/main/java/com/example/demo/flight/repository/FlightRepository.java"
+    ],
+    "loc": 263,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/api/v1/flights/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable",
+       "Valid",
+       "UUID"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping",
+     "PreAuthorize(\"hasAnyAuthority('ADMIN','USER')\")"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:85 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "annotation validation",
+    "ownership_check": "possible",
+    "operation_id": "getFlightById",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/FlightControllerTest.java [controller.method+service.method+path] ; jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/SearchFlightControllerTest.java [path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "FlightRepository",
+     "kind": "repository",
+     "entity": "FlightEntity",
+     "methods": {
+      "findById": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  },
+  {
+   "id": "PUT /api/v1/flights/{id}",
+   "handler": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "updateFlightById",
+    "lines": [
+     143,
+     154
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/example/demo/flight/controller/FlightController.java:143-154",
+     "src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java:27-45",
+     "src/main/java/com/example/demo/flight/service/flight/FlightService.java:45-45",
+     "src/main/java/com/example/demo/flight/service/flight/FlightUpdateService.java:18-18",
+     "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java:64-67",
+     "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java:40-59",
+     "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+     "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+     "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+     "src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java",
+     "src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+     "src/main/java/com/example/demo/flight/model/Airport.java",
+     "src/main/java/com/example/demo/flight/model/Flight.java",
+     "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+     "src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+     "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+     "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+     "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+     "src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+     "src/main/java/com/example/demo/flight/model/mapper/flight/FlightToFlightResponseMapper.java",
+     "src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+     "src/main/java/com/example/demo/flight/repository/FlightRepository.java"
+    ],
+    "loc": 338,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "PUT",
+    "path": "/api/v1/flights/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable",
+       "Valid",
+       "UUID"
+      ]
+     },
+     {
+      "name": "updateFlightRequest",
+      "type": "UpdateFlightRequest",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Valid"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "PutMapping",
+     "PreAuthorize(\"hasAnyAuthority('ADMIN')\")"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:143 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:arrivalTime,departureTime,fromAirportId,price; annotation validation",
+    "ownership_check": "possible",
+    "operation_id": "updateFlightById",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/FlightControllerTest.java [controller.method+service.method+path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "AirportRepository",
+     "kind": "repository",
+     "entity": "AirportEntity",
+     "methods": {
+      "findById": "read"
+     },
+     "mode": "read"
+    },
+    {
+     "target": "FlightRepository",
+     "kind": "repository",
+     "entity": "FlightEntity",
+     "methods": {
+      "findById": "read",
+      "save": "write"
+     },
+     "mode": "read_write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "DELETE /api/v1/flights/{id}",
+   "handler": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "deleteAirportById",
+    "lines": [
+     173,
+     181
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/example/demo/flight/controller/FlightController.java:173-181",
+     "src/main/java/com/example/demo/flight/service/flight/FlightDeleteService.java:13-13",
+     "src/main/java/com/example/demo/flight/service/flight/FlightService.java:52-52",
+     "src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java:24-32",
+     "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java:74-77",
+     "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+     "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+     "src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+     "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+     "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+     "src/main/java/com/example/demo/flight/repository/FlightRepository.java"
+    ],
+    "loc": 148,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "DELETE",
+    "path": "/api/v1/flights/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "String",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable",
+       "Valid",
+       "UUID"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "DeleteMapping",
+     "PreAuthorize(\"hasAnyAuthority('ADMIN')\")"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:173 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "annotation validation",
+    "ownership_check": "possible",
+    "operation_id": "deleteAirportById",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/FlightControllerTest.java [service.method+path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "FlightRepository",
+     "kind": "repository",
+     "entity": "FlightEntity",
+     "methods": {
+      "delete": "write",
+      "findById": "read"
+     },
+     "mode": "read_write"
+    }
+   ],
+   "writes_state": true
+  },
+  {
+   "id": "GET /api/v1/flights",
+   "handler": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getAllFlights",
+    "lines": [
+     114,
+     123
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/example/demo/flight/controller/FlightController.java:114-123",
+     "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java:28-42,50-60",
+     "src/main/java/com/example/demo/flight/model/mapper/flight/ListFlightEntityToListFlightMapper.java:26-36",
+     "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java:26-26",
+     "src/main/java/com/example/demo/flight/service/flight/FlightService.java:36-36",
+     "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java:55-69",
+     "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java:52-55",
+     "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+     "src/main/java/com/example/demo/common/model/CustomPage.java",
+     "src/main/java/com/example/demo/common/model/CustomPaging.java",
+     "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+     "src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java",
+     "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+     "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+     "src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+     "src/main/java/com/example/demo/flight/model/Airport.java",
+     "src/main/java/com/example/demo/flight/model/Flight.java",
+     "src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java",
+     "src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+     "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+     "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+     "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+     "src/main/java/com/example/demo/flight/repository/FlightRepository.java"
+    ],
+    "loc": 374,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/api/v1/flights",
+    "params": [
+     {
+      "name": "request",
+      "type": "AirportPagingRequest",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Valid"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping",
+     "PreAuthorize(\"hasAnyAuthority('ADMIN','USER')\")"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:114 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "query:request required; request.pagination.pageNumber.minimum; request.pagination.pageSize.minimum; annotation validation",
+    "ownership_check": "no",
+    "operation_id": "getAllFlights",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/FlightControllerTest.java [controller.method+service.method+path] ; jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/SearchFlightControllerTest.java [path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "FlightRepository",
+     "kind": "repository",
+     "entity": "FlightEntity",
+     "methods": {
+      "findAll": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  },
+  {
+   "id": "POST /api/v1/flights",
+   "handler": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "createFlight",
+    "lines": [
+     60,
+     66
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/com/example/demo/flight/controller/FlightController.java:60-66",
+     "src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java:30-39",
+     "src/main/java/com/example/demo/flight/service/flight/FlightCreateService.java:17-17",
+     "src/main/java/com/example/demo/flight/service/flight/FlightService.java:20-20",
+     "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java:39-52",
+     "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java:30-33",
+     "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+     "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+     "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+     "src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java",
+     "src/main/java/com/example/demo/flight/model/Airport.java",
+     "src/main/java/com/example/demo/flight/model/Flight.java",
+     "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+     "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+     "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+     "src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+     "src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+     "src/main/java/com/example/demo/flight/repository/FlightRepository.java"
+    ],
+    "loc": 267,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "POST",
+    "path": "/api/v1/flights",
+    "params": [
+     {
+      "name": "createFlightRequest",
+      "type": "CreateFlightRequest",
+      "source": "RequestBody",
+      "annotations": [
+       "RequestBody",
+       "Valid"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "PostMapping",
+     "PreAuthorize(\"hasAuthority('ADMIN')\")"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:60 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:arrivalTime,departureTime,fromAirportId,price; annotation validation",
+    "ownership_check": "no",
+    "operation_id": "createFlight",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/FlightControllerTest.java [controller.method+service.method+path] ; jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/SearchFlightControllerTest.java [path]",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "AirportRepository",
+     "kind": "repository",
+     "entity": "AirportEntity",
+     "methods": {
+      "findById": "read"
+     },
+     "mode": "read"
+    },
+    {
+     "target": "FlightRepository",
+     "kind": "repository",
+     "entity": "FlightEntity",
+     "methods": {
+      "save": "write"
+     },
+     "mode": "write"
+    }
+   ],
+   "writes_state": true
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "kind": "dto",
+   "type": "BaseDomainModel",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/common/model/CustomPage.java",
+   "kind": "dto",
+   "type": "CustomPage",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/common/model/CustomPaging.java",
+   "kind": "dto",
+   "type": "CustomPaging",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "kind": "dto",
+   "type": "CustomPagingRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java",
+   "kind": "dto",
+   "type": "CustomPagingResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "kind": "dto",
+   "type": "CustomResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "kind": "dto",
+   "type": "BaseEntity",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "kind": "controller",
+   "type": "FlightController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+     "method": "createFlight",
+     "lines": [
+      60,
+      66
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+     "method": "getFlightById",
+     "lines": [
+      85,
+      95
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+     "method": "getAllFlights",
+     "lines": [
+      114,
+      123
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+     "method": "updateFlightById",
+     "lines": [
+      143,
+      154
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+     "method": "deleteAirportById",
+     "lines": [
+      173,
+      181
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java",
+   "kind": "exception",
+   "type": "AirportNotFoundException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+   "kind": "exception",
+   "type": "FlightNotFoundException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/Airport.java",
+   "kind": "dto",
+   "type": "Airport",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "dto",
+   "type": "Flight",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java",
+   "kind": "dto",
+   "type": "AirportPagingRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "kind": "dto",
+   "type": "CreateFlightRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "kind": "dto",
+   "type": "UpdateFlightRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+   "kind": "dto",
+   "type": "AirportResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+   "kind": "dto",
+   "type": "FlightResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "kind": "document",
+   "type": "AirportEntity",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "document",
+   "type": "FlightEntity",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java",
+   "kind": "component",
+   "type": "CreateFlightRequestToFlightEntityMapper",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java",
+     "method": "mapForSaving",
+     "lines": [
+      30,
+      39
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+   "kind": "component",
+   "type": "CustomPageFlightToCustomPagingFlightResponseMapper",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+     "method": "toPagingResponse",
+     "lines": [
+      28,
+      42
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+     "method": "toFlightResponseList",
+     "lines": [
+      50,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+   "kind": "component",
+   "type": "FlightEntityToFlightMapper",
+   "stage": "P4_translate",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/mapper/flight/FlightToFlightResponseMapper.java",
+   "kind": "component",
+   "type": "FlightToFlightResponseMapper",
+   "stage": "P4_translate",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/mapper/flight/ListFlightEntityToListFlightMapper.java",
+   "kind": "component",
+   "type": "ListFlightEntityToListFlightMapper",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/model/mapper/flight/ListFlightEntityToListFlightMapper.java",
+     "method": "toFlightList",
+     "lines": [
+      26,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java",
+   "kind": "component",
+   "type": "UpdateFlightRequestToFlightEntityMapper",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java",
+     "method": "updateFlightMapper",
+     "lines": [
+      27,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+   "kind": "repository",
+   "type": "AirportRepository",
+   "stage": "P4_translate",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/repository/FlightRepository.java",
+   "kind": "repository",
+   "type": "FlightRepository",
+   "stage": "P4_translate",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/service/flight/FlightCreateService.java",
+   "kind": "service",
+   "type": "FlightCreateService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/FlightCreateService.java",
+     "method": "createFlight",
+     "lines": [
+      17,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/service/flight/FlightDeleteService.java",
+   "kind": "service",
+   "type": "FlightDeleteService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/FlightDeleteService.java",
+     "method": "deleteFlightById",
+     "lines": [
+      13,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+   "kind": "service",
+   "type": "FlightReadService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+     "method": "getFlightById",
+     "lines": [
+      18,
+      18
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+     "method": "getAllFlights",
+     "lines": [
+      26,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+   "kind": "service",
+   "type": "FlightService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+     "method": "createFlight",
+     "lines": [
+      20,
+      20
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+     "method": "getFlightById",
+     "lines": [
+      28,
+      28
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+     "method": "getAllFlights",
+     "lines": [
+      36,
+      36
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+     "method": "updateFlightById",
+     "lines": [
+      45,
+      45
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+     "method": "deleteFlightById",
+     "lines": [
+      52,
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/service/flight/FlightUpdateService.java",
+   "kind": "service",
+   "type": "FlightUpdateService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/FlightUpdateService.java",
+     "method": "updateFlightById",
+     "lines": [
+      18,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "kind": "service",
+   "type": "FlightCreateServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+     "method": "createFlight",
+     "lines": [
+      39,
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java",
+   "kind": "service",
+   "type": "FlightDeleteServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java",
+     "method": "deleteFlightById",
+     "lines": [
+      24,
+      32
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "kind": "service",
+   "type": "FlightReadServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+     "method": "getFlightById",
+     "lines": [
+      39,
+      47
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+     "method": "getAllFlights",
+     "lines": [
+      55,
+      69
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "kind": "service",
+   "type": "FlightServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+     "method": "createFlight",
+     "lines": [
+      30,
+      33
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+     "method": "getFlightById",
+     "lines": [
+      41,
+      44
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+     "method": "getAllFlights",
+     "lines": [
+      52,
+      55
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+     "method": "updateFlightById",
+     "lines": [
+      64,
+      67
+     ]
+    },
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+     "method": "deleteFlightById",
+     "lines": [
+      74,
+      77
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "kind": "service",
+   "type": "FlightUpdateServiceImpl",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+     "method": "updateFlightById",
+     "lines": [
+      40,
+      59
+     ]
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "to": "src/main/java/com/example/demo/common/model/CustomPaging.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "to": "src/main/java/com/example/demo/common/model/CustomPaging.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java",
+   "to": "src/main/java/com/example/demo/common/model/CustomPage.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/common/model/CustomPage.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/flight/model/mapper/flight/FlightToFlightResponseMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "to": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/Airport.java",
+   "to": "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "to": "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "to": "src/main/java/com/example/demo/flight/model/Airport.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "to": "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "to": "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+   "to": "src/main/java/com/example/demo/common/model/CustomPage.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/FlightToFlightResponseMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/FlightToFlightResponseMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/ListFlightEntityToListFlightMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/ListFlightEntityToListFlightMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/repository/FlightRepository.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightCreateService.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightCreateService.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+   "to": "src/main/java/com/example/demo/common/model/CustomPage.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+   "to": "src/main/java/com/example/demo/common/model/CustomPage.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightUpdateService.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/FlightUpdateService.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findById": "read"
+    },
+    "mode": "read"
+   }
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/repository/FlightRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "save": "write"
+    },
+    "mode": "write"
+   }
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/repository/FlightRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "delete": "write",
+     "findById": "read"
+    },
+    "mode": "read_write"
+   }
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "to": "src/main/java/com/example/demo/common/model/CustomPage.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "to": "src/main/java/com/example/demo/common/model/CustomPage.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/mapper/flight/ListFlightEntityToListFlightMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/repository/FlightRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findAll": "read",
+     "findById": "read"
+    },
+    "mode": "read"
+   }
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/common/model/CustomPage.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/service/flight/FlightCreateService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/service/flight/FlightDeleteService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/service/flight/FlightUpdateService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findById": "read"
+    },
+    "mode": "read"
+   }
+  },
+  {
+   "from": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "to": "src/main/java/com/example/demo/flight/repository/FlightRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findById": "read",
+     "save": "write"
+    },
+    "mode": "read_write"
+   }
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+    "method": "toPageable",
+    "lines": [
+     31,
+     36
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/common/model/CustomPaging.java",
+    "method": "getPageNumber",
+    "lines": [
+     39,
+     41
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "createFlight",
+    "lines": [
+     60,
+     66
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+    "method": "successOf",
+    "lines": [
+     48,
+     54
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "createFlight",
+    "lines": [
+     60,
+     66
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+    "method": "createFlight",
+    "lines": [
+     20,
+     20
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "createFlight",
+    "lines": [
+     60,
+     66
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "createFlight",
+    "lines": [
+     30,
+     33
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getFlightById",
+    "lines": [
+     85,
+     95
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+    "method": "successOf",
+    "lines": [
+     48,
+     54
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getFlightById",
+    "lines": [
+     85,
+     95
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+    "method": "getFlightById",
+    "lines": [
+     28,
+     28
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getFlightById",
+    "lines": [
+     85,
+     95
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "getFlightById",
+    "lines": [
+     41,
+     44
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getAllFlights",
+    "lines": [
+     114,
+     123
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+    "method": "successOf",
+    "lines": [
+     48,
+     54
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getAllFlights",
+    "lines": [
+     114,
+     123
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+    "method": "toPagingResponse",
+    "lines": [
+     28,
+     42
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getAllFlights",
+    "lines": [
+     114,
+     123
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+    "method": "getAllFlights",
+    "lines": [
+     36,
+     36
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getAllFlights",
+    "lines": [
+     114,
+     123
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "getAllFlights",
+    "lines": [
+     52,
+     55
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "updateFlightById",
+    "lines": [
+     143,
+     154
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+    "method": "successOf",
+    "lines": [
+     48,
+     54
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "updateFlightById",
+    "lines": [
+     143,
+     154
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+    "method": "updateFlightById",
+    "lines": [
+     45,
+     45
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "updateFlightById",
+    "lines": [
+     143,
+     154
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "updateFlightById",
+    "lines": [
+     64,
+     67
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "deleteAirportById",
+    "lines": [
+     173,
+     181
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+    "method": "successOf",
+    "lines": [
+     48,
+     54
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "deleteAirportById",
+    "lines": [
+     173,
+     181
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+    "method": "deleteFlightById",
+    "lines": [
+     52,
+     52
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "deleteAirportById",
+    "lines": [
+     173,
+     181
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "deleteFlightById",
+    "lines": [
+     74,
+     77
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+    "method": "toPagingResponse",
+    "lines": [
+     28,
+     42
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+    "method": "toFlightResponseList",
+    "lines": [
+     50,
+     60
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+    "method": "createFlight",
+    "lines": [
+     39,
+     52
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java",
+    "method": "mapForSaving",
+    "lines": [
+     30,
+     39
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+    "method": "getAllFlights",
+    "lines": [
+     55,
+     69
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/common/model/CustomPage.java",
+    "method": "of",
+    "lines": [
+     45,
+     53
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+    "method": "getAllFlights",
+    "lines": [
+     55,
+     69
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+    "method": "toPageable",
+    "lines": [
+     31,
+     36
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+    "method": "getAllFlights",
+    "lines": [
+     55,
+     69
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/model/mapper/flight/ListFlightEntityToListFlightMapper.java",
+    "method": "toFlightList",
+    "lines": [
+     26,
+     36
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "createFlight",
+    "lines": [
+     30,
+     33
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/FlightCreateService.java",
+    "method": "createFlight",
+    "lines": [
+     17,
+     17
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "createFlight",
+    "lines": [
+     30,
+     33
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+    "method": "createFlight",
+    "lines": [
+     39,
+     52
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "getFlightById",
+    "lines": [
+     41,
+     44
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+    "method": "getFlightById",
+    "lines": [
+     18,
+     18
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "getFlightById",
+    "lines": [
+     41,
+     44
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+    "method": "getFlightById",
+    "lines": [
+     39,
+     47
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "getAllFlights",
+    "lines": [
+     52,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+    "method": "getAllFlights",
+    "lines": [
+     26,
+     26
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "getAllFlights",
+    "lines": [
+     52,
+     55
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+    "method": "getAllFlights",
+    "lines": [
+     55,
+     69
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "updateFlightById",
+    "lines": [
+     64,
+     67
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/FlightUpdateService.java",
+    "method": "updateFlightById",
+    "lines": [
+     18,
+     18
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "updateFlightById",
+    "lines": [
+     64,
+     67
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+    "method": "updateFlightById",
+    "lines": [
+     40,
+     59
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "deleteFlightById",
+    "lines": [
+     74,
+     77
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/FlightDeleteService.java",
+    "method": "deleteFlightById",
+    "lines": [
+     13,
+     13
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+    "method": "deleteFlightById",
+    "lines": [
+     74,
+     77
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java",
+    "method": "deleteFlightById",
+    "lines": [
+     24,
+     32
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+    "method": "updateFlightById",
+    "lines": [
+     40,
+     59
+    ]
+   },
+   "to": {
+    "file": "src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java",
+    "method": "updateFlightMapper",
+    "lines": [
+     27,
+     45
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/com/example/demo/common/model/BaseDomainModel.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/com/example/demo/common/model/CustomPage.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u03",
+   "files": [
+    "src/main/java/com/example/demo/common/model/CustomPaging.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u03"
+   ]
+  },
+  {
+   "id": "u05",
+   "files": [
+    "src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u02"
+   ]
+  },
+  {
+   "id": "u06",
+   "files": [
+    "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u07",
+   "files": [
+    "src/main/java/com/example/demo/common/model/entity/BaseEntity.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u08",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java"
+   ],
+   "kinds": [
+    "document"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u07"
+   ]
+  },
+  {
+   "id": "u09",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java"
+   ],
+   "kinds": [
+    "document"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u07",
+    "u08"
+   ]
+  },
+  {
+   "id": "u10",
+   "files": [
+    "src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u11",
+   "files": [
+    "src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u12",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/Airport.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u13",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/Flight.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u12"
+   ]
+  },
+  {
+   "id": "u14",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u04"
+   ]
+  },
+  {
+   "id": "u15",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u16",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u17",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u18",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u17"
+   ]
+  },
+  {
+   "id": "u19",
+   "files": [
+    "src/main/java/com/example/demo/flight/repository/AirportRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u08"
+   ]
+  },
+  {
+   "id": "u20",
+   "files": [
+    "src/main/java/com/example/demo/flight/repository/FlightRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u09"
+   ]
+  },
+  {
+   "id": "u21",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u08",
+    "u09",
+    "u15"
+   ]
+  },
+  {
+   "id": "u22",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u05",
+    "u13",
+    "u18"
+   ]
+  },
+  {
+   "id": "u23",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u09",
+    "u13"
+   ]
+  },
+  {
+   "id": "u24",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/mapper/flight/FlightToFlightResponseMapper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u13",
+    "u18"
+   ]
+  },
+  {
+   "id": "u25",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/mapper/flight/ListFlightEntityToListFlightMapper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u09",
+    "u13"
+   ]
+  },
+  {
+   "id": "u26",
+   "files": [
+    "src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u08",
+    "u09",
+    "u16"
+   ]
+  },
+  {
+   "id": "u27",
+   "files": [
+    "src/main/java/com/example/demo/flight/service/flight/FlightCreateService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u13",
+    "u15"
+   ]
+  },
+  {
+   "id": "u28",
+   "files": [
+    "src/main/java/com/example/demo/flight/service/flight/FlightDeleteService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u29",
+   "files": [
+    "src/main/java/com/example/demo/flight/service/flight/FlightReadService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u04",
+    "u13"
+   ]
+  },
+  {
+   "id": "u30",
+   "files": [
+    "src/main/java/com/example/demo/flight/service/flight/FlightService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u04",
+    "u13",
+    "u15",
+    "u16"
+   ]
+  },
+  {
+   "id": "u31",
+   "files": [
+    "src/main/java/com/example/demo/flight/service/flight/FlightUpdateService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u13",
+    "u16"
+   ]
+  },
+  {
+   "id": "u32",
+   "files": [
+    "src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u08",
+    "u09",
+    "u10",
+    "u13",
+    "u15",
+    "u19",
+    "u20",
+    "u21",
+    "u23"
+   ]
+  },
+  {
+   "id": "u33",
+   "files": [
+    "src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u09",
+    "u11",
+    "u20"
+   ]
+  },
+  {
+   "id": "u34",
+   "files": [
+    "src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u04",
+    "u09",
+    "u11",
+    "u13",
+    "u20",
+    "u23",
+    "u25"
+   ]
+  },
+  {
+   "id": "u35",
+   "files": [
+    "src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u08",
+    "u09",
+    "u10",
+    "u11",
+    "u13",
+    "u16",
+    "u19",
+    "u20",
+    "u23",
+    "u26"
+   ]
+  },
+  {
+   "id": "u36",
+   "files": [
+    "src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u04",
+    "u13",
+    "u15",
+    "u16",
+    "u27",
+    "u28",
+    "u29",
+    "u31",
+    "u32",
+    "u33",
+    "u34",
+    "u35"
+   ]
+  },
+  {
+   "id": "u37",
+   "files": [
+    "src/main/java/com/example/demo/flight/controller/FlightController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u05",
+    "u06",
+    "u13",
+    "u14",
+    "u15",
+    "u16",
+    "u18",
+    "u22",
+    "u24",
+    "u30",
+    "u36"
+   ]
+  }
+ ],
+ "entities": {
+  "BaseDomainModel": {
+   "file": "src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "createdAt",
+     "type": "LocalDateTime",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"createdAt\""
+      }
+     ]
+    },
+    {
+     "name": "createdBy",
+     "type": "String",
+     "line": 28,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"createdBy\""
+      }
+     ]
+    },
+    {
+     "name": "updatedAt",
+     "type": "LocalDateTime",
+     "line": 31,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"updatedAt\""
+      }
+     ]
+    },
+    {
+     "name": "updatedBy",
+     "type": "String",
+     "line": 34,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"updatedBy\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
+  },
+  "CustomPage": {
+   "file": "src/main/java/com/example/demo/common/model/CustomPage.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "content",
+     "type": "List<T>",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "pageNumber",
+     "type": "Integer",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "pageSize",
+     "type": "Integer",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "totalElementCount",
+     "type": "Long",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "totalPageCount",
+     "type": "Integer",
+     "line": 31,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "T"
+   ],
+   "generic": true,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "Builder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
+  },
+  "CustomPaging": {
+   "file": "src/main/java/com/example/demo/common/model/CustomPaging.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "pageNumber",
+     "type": "Integer",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Min",
+       "args": "value = 1, message = \"Page number must be bigger than 0\""
+      }
+     ],
+     "constraints": {
+      "Min": "value = 1, message = \"Page number must be bigger than 0\""
+     }
+    },
+    {
+     "name": "pageSize",
+     "type": "Integer",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Min",
+       "args": "value = 1, message = \"Page size must be bigger than 0\""
+      }
+     ],
+     "constraints": {
+      "Min": "value = 1, message = \"Page size must be bigger than 0\""
+     }
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "SuperBuilder"
+   ]
+  },
+  "CustomPagingRequest": {
+   "file": "src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "pagination",
+     "type": "CustomPaging",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "NoArgsConstructor"
+   ]
+  },
+  "CustomPagingResponse": {
+   "file": "src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "content",
+     "type": "List<T>",
+     "line": 21,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "pageNumber",
+     "type": "Integer",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "pageSize",
+     "type": "Integer",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "totalElementCount",
+     "type": "Long",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "totalPageCount",
+     "type": "Integer",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "T"
+   ],
+   "generic": true,
+   "class_annotations": [
+    "Getter",
+    "Builder"
+   ]
+  },
+  "CustomResponse": {
+   "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "time",
+     "type": "LocalDateTime",
+     "line": 21,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Default",
+       "args": ""
+      }
+     ],
+     "init": "LocalDateTime.now()"
+    },
+    {
+     "name": "httpStatus",
+     "type": "HttpStatus",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "isSuccess",
+     "type": "Boolean",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "response",
+     "type": "T",
+     "line": 28,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonInclude",
+       "args": "JsonInclude.Include.NON_NULL"
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [
+    "T"
+   ],
+   "generic": true,
+   "class_annotations": [
+    "Getter",
+    "Builder"
+   ]
+  },
+  "BaseEntity": {
+   "file": "src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "createdAt",
+     "type": "LocalDateTime",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"createdAt\""
+      }
+     ]
+    },
+    {
+     "name": "createdBy",
+     "type": "String",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"createdBy\""
+      }
+     ]
+    },
+    {
+     "name": "updatedAt",
+     "type": "LocalDateTime",
+     "line": 32,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"updatedAt\""
+      }
+     ]
+    },
+    {
+     "name": "updatedBy",
+     "type": "String",
+     "line": 35,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"updatedBy\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "NoArgsConstructor",
+    "AllArgsConstructor"
+   ]
+  },
+  "Airport": {
+   "file": "src/main/java/com/example/demo/flight/model/Airport.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "String",
+     "line": 21,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "cityName",
+     "type": "String",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "BaseDomainModel"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Getter",
+    "Setter",
+    "SuperBuilder"
+   ]
+  },
+  "Flight": {
+   "file": "src/main/java/com/example/demo/flight/model/Flight.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "String",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "fromAirport",
+     "type": "Airport",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "toAirport",
+     "type": "Airport",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "departureTime",
+     "type": "LocalDateTime",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "arrivalTime",
+     "type": "LocalDateTime",
+     "line": 28,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "price",
+     "type": "Double",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "BaseDomainModel"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Getter",
+    "Setter",
+    "SuperBuilder"
+   ]
+  },
+  "AirportPagingRequest": {
+   "file": "src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java",
+   "kind": "dto",
+   "fields": [],
+   "table": null,
+   "extends": [
+    "CustomPagingRequest"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "NoArgsConstructor"
+   ]
+  },
+  "CreateFlightRequest": {
+   "file": "src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "fromAirportId",
+     "type": "String",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": "message = \"From airport ID field cannot be empty\""
+      }
+     ],
+     "constraints": {
+      "NotBlank": "message = \"From airport ID field cannot be empty\""
+     }
+    },
+    {
+     "name": "toAirportId",
+     "type": "String",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": "message = \"To airport ID field cannot be empty\""
+      }
+     ],
+     "constraints": {
+      "NotBlank": "message = \"To airport ID field cannot be empty\""
+     }
+    },
+    {
+     "name": "departureTime",
+     "type": "LocalDateTime",
+     "line": 30,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotNull",
+       "args": "message = \"Departure time field cannot be null\""
+      }
+     ],
+     "constraints": {
+      "NotNull": "message = \"Departure time field cannot be null\""
+     }
+    },
+    {
+     "name": "arrivalTime",
+     "type": "LocalDateTime",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotNull",
+       "args": "message = \"Arrival time field cannot be null\""
+      }
+     ],
+     "constraints": {
+      "NotNull": "message = \"Arrival time field cannot be null\""
+     }
+    },
+    {
+     "name": "price",
+     "type": "Double",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotNull",
+       "args": "message = \"Price field cannot be null\""
+      },
+      {
+       "name": "Positive",
+       "args": "message = \"Price must be greater than zero\""
+      }
+     ],
+     "constraints": {
+      "NotNull": "message = \"Price field cannot be null\"",
+      "Positive": "message = \"Price must be greater than zero\""
+     }
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Getter",
+    "Setter",
+    "Builder",
+    "ValidArrivalTime"
+   ]
+  },
+  "UpdateFlightRequest": {
+   "file": "src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "fromAirportId",
+     "type": "String",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": "message = \"From airport ID field cannot be empty\""
+      }
+     ],
+     "constraints": {
+      "NotBlank": "message = \"From airport ID field cannot be empty\""
+     }
+    },
+    {
+     "name": "toAirportId",
+     "type": "String",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotBlank",
+       "args": "message = \"To airport ID field cannot be empty\""
+      }
+     ],
+     "constraints": {
+      "NotBlank": "message = \"To airport ID field cannot be empty\""
+     }
+    },
+    {
+     "name": "departureTime",
+     "type": "LocalDateTime",
+     "line": 30,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotNull",
+       "args": "message = \"Departure time field cannot be null\""
+      }
+     ],
+     "constraints": {
+      "NotNull": "message = \"Departure time field cannot be null\""
+     }
+    },
+    {
+     "name": "arrivalTime",
+     "type": "LocalDateTime",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotNull",
+       "args": "message = \"Arrival time field cannot be null\""
+      }
+     ],
+     "constraints": {
+      "NotNull": "message = \"Arrival time field cannot be null\""
+     }
+    },
+    {
+     "name": "price",
+     "type": "Double",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "NotNull",
+       "args": "message = \"Price field cannot be null\""
+      },
+      {
+       "name": "Positive",
+       "args": "message = \"Price must be greater than zero\""
+      }
+     ],
+     "constraints": {
+      "NotNull": "message = \"Price field cannot be null\"",
+      "Positive": "message = \"Price must be greater than zero\""
+     }
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Getter",
+    "Setter",
+    "Builder",
+    "ValidArrivalTime"
+   ]
+  },
+  "AirportResponse": {
+   "file": "src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "cityName",
+     "type": "String",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Getter",
+    "Setter",
+    "Builder"
+   ]
+  },
+  "FlightResponse": {
+   "file": "src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "String",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "fromAirport",
+     "type": "AirportResponse",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "toAirport",
+     "type": "AirportResponse",
+     "line": 26,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "departureTime",
+     "type": "LocalDateTime",
+     "line": 27,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "arrivalTime",
+     "type": "LocalDateTime",
+     "line": 28,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "price",
+     "type": "Double",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Getter",
+    "Setter",
+    "Builder"
+   ]
+  },
+  "AirportEntity": {
+   "file": "src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "kind": "document",
+   "fields": [
+    {
+     "name": "id",
+     "type": "String",
+     "line": 25,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "Indexed",
+       "args": "unique = true"
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "name",
+     "type": "String",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"AIRPORT_NAME\""
+      }
+     ]
+    },
+    {
+     "name": "cityName",
+     "type": "String",
+     "line": 32,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"CITY_NAME\""
+      }
+     ]
+    }
+   ],
+   "table": "collection = \"airport-collection",
+   "extends": [
+    "BaseEntity"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "EqualsAndHashCode",
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Document"
+   ]
+  },
+  "FlightEntity": {
+   "file": "src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "kind": "document",
+   "fields": [
+    {
+     "name": "id",
+     "type": "String",
+     "line": 29,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      },
+      {
+       "name": "Indexed",
+       "args": "unique = true"
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "fromAirport",
+     "type": "AirportEntity",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "DBRef",
+       "args": ""
+      },
+      {
+       "name": "Field",
+       "args": "name = \"FROM_AIRPORT\""
+      }
+     ]
+    },
+    {
+     "name": "toAirport",
+     "type": "AirportEntity",
+     "line": 37,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "DBRef",
+       "args": ""
+      },
+      {
+       "name": "Field",
+       "args": "name = \"TO_AIRPORT\""
+      }
+     ]
+    },
+    {
+     "name": "departureTime",
+     "type": "LocalDateTime",
+     "line": 41,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"DEPARTURE_TIME\""
+      }
+     ]
+    },
+    {
+     "name": "arrivalTime",
+     "type": "LocalDateTime",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"ARRIVAL_TIME\""
+      }
+     ]
+    },
+    {
+     "name": "price",
+     "type": "Double",
+     "line": 47,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Field",
+       "args": "name = \"PRICE\""
+      }
+     ]
+    }
+   ],
+   "table": "collection = \"flight-collection",
+   "extends": [
+    "BaseEntity"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Getter",
+    "Setter",
+    "SuperBuilder",
+    "EqualsAndHashCode",
+    "NoArgsConstructor",
+    "AllArgsConstructor",
+    "Document"
+   ]
+  }
+ },
+ "enums": {},
+ "repositories": {
+  "AirportRepository": {
+   "file": "src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+   "entity": "AirportEntity",
+   "id_type": "String",
+   "bases": [
+    "MongoRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "existsByName",
+     "line": 18,
+     "signature": "boolean existsByName(String name);",
+     "derived": {
+      "op": "exists",
+      "all": false,
+      "props": [
+       "Name"
+      ],
+      "connectives": [],
+      "order_by": null
+     }
+    }
+   ]
+  },
+  "FlightRepository": {
+   "file": "src/main/java/com/example/demo/flight/repository/FlightRepository.java",
+   "entity": "FlightEntity",
+   "id_type": "String",
+   "bases": [
+    "MongoRepository"
+   ],
+   "custom_methods": []
+  }
+ },
+ "in_memory_stores": [],
+ "exceptions": {
+  "AirportNotFoundException": {
+   "file": "src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java",
+   "name": "AirportNotFoundException",
+   "extends": [
+    "RuntimeException"
+   ]
+  },
+  "FlightNotFoundException": {
+   "file": "src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+   "name": "FlightNotFoundException",
+   "extends": [
+    "RuntimeException"
+   ]
+  }
+ },
+ "exception_handlers": [
+  {
+   "file": "src/main/java/com/example/demo/common/exception/GlobalExceptionHandler.java",
+   "class": "GlobalExceptionHandler",
+   "handlers": [
+    {
+     "method": "handleMethodArgumentNotValid",
+     "exceptions": [
+      "MethodArgumentNotValidException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 35,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handlePathVariableErrors",
+     "exceptions": [
+      "ConstraintViolationException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 73,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleRuntimeException",
+     "exceptions": [
+      "RuntimeException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 106,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleAccessDeniedException",
+     "exceptions": [
+      "AccessDeniedException"
+     ],
+     "statuses": [
+      403
+     ],
+     "line": 124,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handlePasswordNotValidException",
+     "exceptions": [
+      "PasswordNotValidException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 142,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleRoleNotFoundException",
+     "exceptions": [
+      "RoleNotFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 161,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleTokenAlreadyInvalidatedException",
+     "exceptions": [
+      "TokenAlreadyInvalidatedException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 181,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleUserAlreadyExistException",
+     "exceptions": [
+      "UserAlreadyExistException"
+     ],
+     "statuses": [
+      409
+     ],
+     "line": 200,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleUserNotFoundException",
+     "exceptions": [
+      "UserNotFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 218,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleUserStatusNotValidException",
+     "exceptions": [
+      "UserStatusNotValidException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 236,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleUnAuthorizeAttempt",
+     "exceptions": [
+      "UnAuthorizeAttemptException"
+     ],
+     "statuses": [
+      401
+     ],
+     "line": 254,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleAirportNotFoundException",
+     "exceptions": [
+      "AirportNotFoundException"
+     ],
+     "statuses": [
+      404
+     ],
+     "line": 273,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleAirportNameAlreadyExistException",
+     "exceptions": [
+      "AirportNameAlreadyExistException"
+     ],
+     "statuses": [],
+     "line": 295,
+     "via": "ExceptionHandler"
+    }
+   ]
+  }
+ ],
+ "security_configs": [
+  {
+   "file": "src/main/java/com/example/demo/auth/config/SecurityConfig.java",
+   "class": "SecurityConfig",
+   "in_slice": false
+  }
+ ],
+ "oracles": [
+  {
+   "kind": "time",
+   "file": "src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "line": 22,
+   "text": "private LocalDateTime time = LocalDateTime.now();",
+   "endpoints": [
+    "GET /api/v1/flights/{id}",
+    "PUT /api/v1/flights/{id}",
+    "DELETE /api/v1/flights/{id}",
+    "GET /api/v1/flights",
+    "POST /api/v1/flights"
+   ]
+  }
+ ],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": []
+}

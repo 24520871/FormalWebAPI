@@ -1,0 +1,273 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "ProxyprintPriceTableController",
+ "namespace": "WebApiBench.ProxyprintPriceTableController.Impl",
+ "handlers_module": "WebApiBench.ProxyprintPriceTableController.Impl.Handlers",
+ "router_module": "WebApiBench.ProxyprintPriceTableController.Impl.Router",
+ "signature": "WebApiBench.ProxyprintPriceTableController.State → Request → PathParams → WebApiBench.ProxyprintPriceTableController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "POST /printshops/{id}/pricetable/covers",
+   "lean": "addNewCoverItem",
+   "java_method": "addNewCoverItem",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/printshops/{id}/pricetable/covers",
+   "consumes": [],
+   "code_path": "/printshops/{id}/pricetable/covers",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "lines": [
+    169,
+    191
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "PUT /printshops/{id}/pricetable/covers",
+   "lean": "editCoverItem",
+   "java_method": "editCoverItem",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/printshops/{id}/pricetable/covers",
+   "consumes": [],
+   "code_path": "/printshops/{id}/pricetable/covers",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "lines": [
+    195,
+    217
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "POST /printshops/{id}/pricetable/deletecover",
+   "lean": "deleteCoverItem",
+   "java_method": "deleteCoverItem",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/printshops/{id}/pricetable/deletecover",
+   "consumes": [],
+   "code_path": "/printshops/{id}/pricetable/deletecover",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "lines": [
+    221,
+    240
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "POST /printshops/{id}/pricetable/deletepaper",
+   "lean": "deletePaperItem",
+   "java_method": "deletePaperItem",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/printshops/{id}/pricetable/deletepaper",
+   "consumes": [],
+   "code_path": "/printshops/{id}/pricetable/deletepaper",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "lines": [
+    76,
+    95
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "POST /printshops/{id}/pricetable/deletering",
+   "lean": "deleteRingItem",
+   "java_method": "deleteRingItem",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/printshops/{id}/pricetable/deletering",
+   "consumes": [],
+   "code_path": "/printshops/{id}/pricetable/deletering",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "lines": [
+    144,
+    161
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "POST /printshops/{id}/pricetable/papers",
+   "lean": "addNewPaperItem",
+   "java_method": "addNewPaperItem",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/printshops/{id}/pricetable/papers",
+   "consumes": [],
+   "code_path": "/printshops/{id}/pricetable/papers",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "lines": [
+    38,
+    53
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "PUT /printshops/{id}/pricetable/papers",
+   "lean": "editPaperItem",
+   "java_method": "editPaperItem",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/printshops/{id}/pricetable/papers",
+   "consumes": [],
+   "code_path": "/printshops/{id}/pricetable/papers",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "lines": [
+    57,
+    72
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "POST /printshops/{id}/pricetable/rings",
+   "lean": "addNewRingsItem",
+   "java_method": "addNewRingsItem",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/printshops/{id}/pricetable/rings",
+   "consumes": [],
+   "code_path": "/printshops/{id}/pricetable/rings",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "lines": [
+    104,
+    120
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "PUT /printshops/{id}/pricetable/rings",
+   "lean": "editRingsItem",
+   "java_method": "editRingsItem",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/printshops/{id}/pricetable/rings",
+   "consumes": [],
+   "code_path": "/printshops/{id}/pricetable/rings",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "lines": [
+    124,
+    140
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "PUT /printshops/{printShopID}/pricetable/editstapling",
+   "lean": "editStaplingPrice",
+   "java_method": "editStaplingPrice",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/printshops/{printShopID}/pricetable/editstapling",
+   "consumes": [],
+   "code_path": "/printshops/{printShopID}/pricetable/editstapling",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/PriceTableController.java",
+   "lines": [
+    248,
+    264
+   ],
+   "params": [
+    "psid"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "verb": "POST",
+   "path": "/printshops/{id}/pricetable/covers",
+   "consumes": [],
+   "handler": "addNewCoverItem",
+   "endpoint": "POST /printshops/{id}/pricetable/covers"
+  },
+  {
+   "verb": "PUT",
+   "path": "/printshops/{id}/pricetable/covers",
+   "consumes": [],
+   "handler": "editCoverItem",
+   "endpoint": "PUT /printshops/{id}/pricetable/covers"
+  },
+  {
+   "verb": "POST",
+   "path": "/printshops/{id}/pricetable/deletecover",
+   "consumes": [],
+   "handler": "deleteCoverItem",
+   "endpoint": "POST /printshops/{id}/pricetable/deletecover"
+  },
+  {
+   "verb": "POST",
+   "path": "/printshops/{id}/pricetable/deletepaper",
+   "consumes": [],
+   "handler": "deletePaperItem",
+   "endpoint": "POST /printshops/{id}/pricetable/deletepaper"
+  },
+  {
+   "verb": "POST",
+   "path": "/printshops/{id}/pricetable/deletering",
+   "consumes": [],
+   "handler": "deleteRingItem",
+   "endpoint": "POST /printshops/{id}/pricetable/deletering"
+  },
+  {
+   "verb": "POST",
+   "path": "/printshops/{id}/pricetable/papers",
+   "consumes": [],
+   "handler": "addNewPaperItem",
+   "endpoint": "POST /printshops/{id}/pricetable/papers"
+  },
+  {
+   "verb": "PUT",
+   "path": "/printshops/{id}/pricetable/papers",
+   "consumes": [],
+   "handler": "editPaperItem",
+   "endpoint": "PUT /printshops/{id}/pricetable/papers"
+  },
+  {
+   "verb": "POST",
+   "path": "/printshops/{id}/pricetable/rings",
+   "consumes": [],
+   "handler": "addNewRingsItem",
+   "endpoint": "POST /printshops/{id}/pricetable/rings"
+  },
+  {
+   "verb": "PUT",
+   "path": "/printshops/{id}/pricetable/rings",
+   "consumes": [],
+   "handler": "editRingsItem",
+   "endpoint": "PUT /printshops/{id}/pricetable/rings"
+  },
+  {
+   "verb": "PUT",
+   "path": "/printshops/{printShopID}/pricetable/editstapling",
+   "consumes": [],
+   "handler": "editStaplingPrice",
+   "endpoint": "PUT /printshops/{printShopID}/pricetable/editstapling"
+  }
+ ],
+ "warnings": []
+}

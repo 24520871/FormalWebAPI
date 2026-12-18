@@ -1,0 +1,61 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "TestingSystemAuthController",
+ "namespace": "WebApiBench.TestingSystemAuthController.Impl",
+ "handlers_module": "WebApiBench.TestingSystemAuthController.Impl.Handlers",
+ "router_module": "WebApiBench.TestingSystemAuthController.Impl.Router",
+ "signature": "WebApiBench.TestingSystemAuthController.State → Request → PathParams → WebApiBench.TestingSystemAuthController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "POST /auth/logout",
+   "lean": "logout",
+   "java_method": "logout",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/auth/logout",
+   "consumes": [],
+   "code_path": "/auth/logout",
+   "file": "src/main/java/dev/mirodil/testing_system/controllers/AuthController.java",
+   "lines": [
+    45,
+    49
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "POST /auth/login",
+   "lean": "login",
+   "java_method": "login",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/auth/login",
+   "consumes": [],
+   "code_path": "/auth/login",
+   "file": "src/main/java/dev/mirodil/testing_system/controllers/AuthController.java",
+   "lines": [
+    34,
+    41
+   ],
+   "params": []
+  }
+ ],
+ "routes": [
+  {
+   "verb": "POST",
+   "path": "/auth/logout",
+   "consumes": [],
+   "handler": "logout",
+   "endpoint": "POST /auth/logout"
+  },
+  {
+   "verb": "POST",
+   "path": "/auth/login",
+   "consumes": [],
+   "handler": "login",
+   "endpoint": "POST /auth/login"
+  }
+ ],
+ "warnings": []
+}

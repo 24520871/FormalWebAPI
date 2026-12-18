@@ -1,0 +1,61 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "ProxyprintAdminController",
+ "namespace": "WebApiBench.ProxyprintAdminController.Impl",
+ "handlers_module": "WebApiBench.ProxyprintAdminController.Impl.Handlers",
+ "router_module": "WebApiBench.ProxyprintAdminController.Impl.Router",
+ "signature": "WebApiBench.ProxyprintAdminController.State → Request → PathParams → WebApiBench.ProxyprintAdminController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /admin/printshops",
+   "lean": "getPrinShopsList",
+   "java_method": "getPrinShopsList",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/admin/printshops",
+   "consumes": [],
+   "code_path": "/admin/printshops",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/admin/AdminController.java",
+   "lines": [
+    56,
+    72
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "POST /admin/register",
+   "lean": "newAdmin",
+   "java_method": "newAdmin",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/admin/register",
+   "consumes": [],
+   "code_path": "/admin/register",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/admin/AdminController.java",
+   "lines": [
+    75,
+    79
+   ],
+   "params": []
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/admin/printshops",
+   "consumes": [],
+   "handler": "getPrinShopsList",
+   "endpoint": "GET /admin/printshops"
+  },
+  {
+   "verb": "POST",
+   "path": "/admin/register",
+   "consumes": [],
+   "handler": "newAdmin",
+   "endpoint": "POST /admin/register"
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,120 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Testing System REST API Documentation",
+    "description": "Welcome to the Testing System REST API! This backend application facilitates the management of testing activities, including test creation, participation, and automatic result evaluation. Designed with scalability, security, and modularity in mind, this API empowers both administrators and test takers to efficiently handle testing processes.\n\nKey Features:\n\n- **User Management**: Admins manage accounts and assign tests, while test takers participate seamlessly with autosave functionality.\n- **Test Management**: Create and manage tests with diverse question types (MCQs, checkboxes, true/false, text-based).\n- **Results Management**: Automated result evaluation with detailed summaries and pass/fail statuses.\n\nExplore the API endpoints interactively via Swagger-UI or use the [Postman collection](https://www.postman.com/mirodil-dev/workspace/testing-system) for pre-configured examples. The source code is accessible through the [GitHub repository.](https://github.com/mirodilkamilov/testing-system)\n\n**_Note: 🚧 This project is a work in progress. Some interruptions may occur in the production environment. 🚧_**",
+    "contact": {
+      "name": "Mirodil Kamilov",
+      "url": "https://www.linkedin.com/in/mirodilkamilov",
+      "email": "mirodilkamilov@gmail.com"
+    },
+    "license": {
+      "name": "MIT licence",
+      "url": "https://github.com/mirodilkamilov/testing-system/blob/main/LICENSE"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://testing.mirodil.dev/api",
+      "description": "PROD ENV"
+    },
+    {
+      "url": "http://localhost:8080/api",
+      "description": "Local ENV"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "operationId": "logout",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "auth-controller"
+        ],
+        "summary": "Login (for all user roles)",
+        "description": "Authenticate using email and password. **Default Admin Credentials: email:** info@mirodil.dev, **password:** 12345",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserLoginRequestDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UserLoginRequestDTO": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 50,
+            "minLength": 5
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 5
+          }
+        },
+        "required": [
+          "password"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "in": "header",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

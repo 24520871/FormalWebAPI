@@ -1,0 +1,526 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "flight-search-api-AuthController",
+ "lean_api_id": "FlightSearchApiAuthController",
+ "app": "flight-search-api",
+ "controller": "AuthController",
+ "language": "Java",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_21_maven/cs/rest/flight-search-api"
+ },
+ "license": {
+  "name": "MIT",
+  "verified": "yes",
+  "file": "jdk_21_maven/cs/rest/flight-search-api/LICENSE.md"
+ },
+ "openapi": {
+  "from": "openapi/flight-search-api.json",
+  "operations": 4,
+  "sha256_lf_upstream": "00f618b23413654f5e4d9a2a7b61e14fc6bc9d27f9b4f754cbe49a39c53830c7",
+  "git_blob": "5ba8aa0ce4fc251bd7b4f09cdf3d925b565574dc"
+ },
+ "endpoints": [
+  {
+   "id": "POST /api/v1/authentication/user/register",
+   "method": "POST",
+   "path": "/api/v1/authentication/user/register",
+   "operation_id": "registerAdmin",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "registerAdmin",
+    "lines": [
+     64,
+     68
+    ]
+   },
+   "slice_loc_upstream": 257,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "POST",
+    "path": "/api/v1/authentication/user/register",
+    "requires_auth": "no",
+    "auth_evidence": "SecurityConfig.java:72",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:firstName,lastName,phoneNumber; body.email.minLength; body.email.maxLength; body.password.minLength; body.password.maxLength",
+    "ownership_check": "no",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/controller/AuthController.java:64-68 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/RegisterService.java:21 | security SecurityConfig.java:72",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; có ràng buộc tham số",
+    "operation_id": "registerAdmin",
+    "handler": "registerAdmin",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "225",
+    "auth_location": "none",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/auth/controller/AuthControllerTest.java [service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "POST /api/v1/authentication/user/refresh-token",
+   "method": "POST",
+   "path": "/api/v1/authentication/user/refresh-token",
+   "operation_id": "refreshToken",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "refreshToken",
+    "lines": [
+     106,
+     111
+    ]
+   },
+   "slice_loc_upstream": 427,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "POST",
+    "path": "/api/v1/authentication/user/refresh-token",
+    "requires_auth": "no",
+    "auth_evidence": "SecurityConfig.java:72",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:refreshToken; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/controller/AuthController.java:106-111 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/RefreshTokenService.java:21 | security SecurityConfig.java:72",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; có ràng buộc tham số",
+    "operation_id": "refreshToken",
+    "handler": "refreshToken",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "334",
+    "auth_location": "none",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/auth/controller/AuthControllerTest.java [controller.method+service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "dùng UUID.randomUUID (không rõ có quyết định logic) | có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "POST /api/v1/authentication/user/logout",
+   "method": "POST",
+   "path": "/api/v1/authentication/user/logout",
+   "operation_id": "logout",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "logout",
+    "lines": [
+     127,
+     131
+    ]
+   },
+   "slice_loc_upstream": 175,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "POST",
+    "path": "/api/v1/authentication/user/logout",
+    "requires_auth": "no",
+    "auth_evidence": "SecurityConfig.java:72",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:accessToken,refreshToken; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/controller/AuthController.java:127-131 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/LogoutService.java:19 | security SecurityConfig.java:72",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; có ràng buộc tham số",
+    "operation_id": "logout",
+    "handler": "logout",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "175",
+    "auth_location": "none",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/auth/controller/AuthControllerTest.java [controller.method+service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "POST /api/v1/authentication/user/login",
+   "method": "POST",
+   "path": "/api/v1/authentication/user/login",
+   "operation_id": "loginAdmin",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/auth/controller/AuthController.java",
+    "method": "loginAdmin",
+    "lines": [
+     84,
+     89
+    ]
+   },
+   "slice_loc_upstream": 414,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "POST",
+    "path": "/api/v1/authentication/user/login",
+    "requires_auth": "no",
+    "auth_evidence": "SecurityConfig.java:72",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:email,password; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/controller/AuthController.java:84-89 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/LoginService.java:21 | security SecurityConfig.java:72",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; có ràng buộc tham số",
+    "operation_id": "loginAdmin",
+    "handler": "loginAdmin",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "321",
+    "auth_location": "none",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/auth/controller/AuthControllerTest.java [service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "dùng UUID.randomUUID (không rõ có quyết định logic) | có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/com/example/demo/auth/config/SecurityConfig.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/config/SecurityConfig.java",
+   "role": "security_config",
+   "sha256_lf": "4b33769cf69e1e92965fbc65603c2bc3c697d85a5c876ab9d3e9094898e6b806",
+   "git_blob": "74cc572c03dd13fdce55f510211c7edd54dda103",
+   "loc": 105
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/controller/AuthController.java",
+   "role": "controller",
+   "sha256_lf": "c1f94c5948dbeafaa84552522e63e565e132dc337d7eb0ef94e4cccecb5d943f",
+   "git_blob": "e0f4bfe3571fe6738d347d9489904c26d4d2a417",
+   "loc": 121
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/exception/PasswordNotValidException.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/exception/PasswordNotValidException.java",
+   "role": "exception",
+   "sha256_lf": "422ac453bd592ee8ce96c30b7528d00271bedb18d0bc8090270afed6299fac35",
+   "git_blob": "b667ae404afd7ada8fba5fec5bab0ddab83b6557",
+   "loc": 31
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/exception/TokenAlreadyInvalidatedException.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/exception/TokenAlreadyInvalidatedException.java",
+   "role": "exception",
+   "sha256_lf": "c82f4d0a3c723f8abad3cc2c6b1e50a4fbbe4e4805b60a924f93395677ec96cb",
+   "git_blob": "be424d01388418b460a55bc351a1190dd73022f4",
+   "loc": 31
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/exception/UserAlreadyExistException.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/exception/UserAlreadyExistException.java",
+   "role": "exception",
+   "sha256_lf": "d8bee5fe8057a84602dcb3babcdd2a85901d62420c516663342605d48f49bc5d",
+   "git_blob": "c82734ab56cc363f46fd83203b6b03dc2b7ecb64",
+   "loc": 31
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/exception/UserNotFoundException.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/exception/UserNotFoundException.java",
+   "role": "exception",
+   "sha256_lf": "58a71cfb33d22477b18a32f9a036ee259951b9f8eaebc3cc0360b0f2d024a8ed",
+   "git_blob": "7683133c61e9d5397ff8c9460919043870c7838a",
+   "loc": 31
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/Token.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/Token.java",
+   "role": "dto",
+   "sha256_lf": "215e5406888f073d8a26180cc818d8664f423cdb729cabbe48e554312f0b6a4f",
+   "git_blob": "c41b432213804093d957876aa0ff32429559d3cd",
+   "loc": 37
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/User.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/User.java",
+   "role": "dto",
+   "sha256_lf": "1c393fe53e5738abcfc3d52bc2485000c981bfe89a18f6c75aedaaf5123795a8",
+   "git_blob": "49871076595d7da1a7ca06e9d3e313bde44c6760",
+   "loc": 27
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/dto/request/LoginRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/dto/request/LoginRequest.java",
+   "role": "dto",
+   "sha256_lf": "7decefb36df424e8f0f0e437c1b0c3cf88c7ab98fcdb319e8fc74c38088b407f",
+   "git_blob": "3c9ac015352ee89137e424bdad0f79050638dbb8",
+   "loc": 19
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/dto/request/RegisterRequest.java",
+   "role": "dto",
+   "sha256_lf": "74e5c062cde3864a969b59b0b3671d4a6b7deed5335cf54f1c655ad37d594263",
+   "git_blob": "bc89eed95f2edb7b3f14d6c6902b990dd4d1060e",
+   "loc": 33
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/dto/request/TokenInvalidateRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/dto/request/TokenInvalidateRequest.java",
+   "role": "dto",
+   "sha256_lf": "a06f91131cc3c13771011c8cc30d9a5ab83044ec0734d64a08aadb55d4bf4981",
+   "git_blob": "f611e48cd6e3d66e18909a3b0710a1b0c110d17c",
+   "loc": 20
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/dto/request/TokenRefreshRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/dto/request/TokenRefreshRequest.java",
+   "role": "dto",
+   "sha256_lf": "e4f726a2c13e23b3c4ddbfe566d08a80b969c092cf975cc2fb973d35b00fea5f",
+   "git_blob": "96174a68834d8ec599140413c9ab242f2818975e",
+   "loc": 17
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/dto/response/TokenResponse.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/dto/response/TokenResponse.java",
+   "role": "dto",
+   "sha256_lf": "6338719348d66911abfbd3c5432e0aa1559e468b8f580cdf379cab5089f3476e",
+   "git_blob": "f24113f1332b54b91a9ad657158e923a489a1ee4",
+   "loc": 17
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/entity/InvalidTokenEntity.java",
+   "role": "document",
+   "sha256_lf": "8465000942f74cfc1144e80d64d5d0fc065cfc3be1b357dd1753d3ba4ba5d108",
+   "git_blob": "2d77f4afe84c82f4e4df0cc957627b04e89a2258",
+   "loc": 27
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/entity/UserEntity.java",
+   "role": "document",
+   "sha256_lf": "2ffca3be9e889518630c48d7df61154bb81da037dcb7c40eaf7f356c00f6e7f0",
+   "git_blob": "082475de1d21d40e84afdff7eff0c464c8ae2b60",
+   "loc": 65
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/enums/ConfigurationParameter.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/enums/ConfigurationParameter.java",
+   "role": "enum",
+   "sha256_lf": "252571fcc70dbbc937d796aad3cb352354d15bf6d7398eae6a032f4b5f2a5549",
+   "git_blob": "fe64138fecd7d2b86fb6e4570473bcd1745d1f2f",
+   "loc": 57
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/enums/TokenClaims.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/enums/TokenClaims.java",
+   "role": "enum",
+   "sha256_lf": "f3bfb7ad6f5d15765f58268c18ad685587307ad058f3e3fb8638a9dcb5c3062c",
+   "git_blob": "25d34641e0af83d89b3245c8662a5403a4830751",
+   "loc": 26
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/enums/TokenType.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/enums/TokenType.java",
+   "role": "enum",
+   "sha256_lf": "8e926a1a635b74ae6e8986c80c7ec8e39e2eac5445e8c332a8ba17aa63505cb1",
+   "git_blob": "a3c7f8299c9e74a7a9fcc083815f9c28abf58e29",
+   "loc": 13
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/enums/UserStatus.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/enums/UserStatus.java",
+   "role": "enum",
+   "sha256_lf": "2a1255f5845ac81c268d60ee8f9ab3535ffc134b132e57883f88761dc38a7f7b",
+   "git_blob": "9bca7043c6691a25b349e065ea3efeb2975a98e4",
+   "loc": 10
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/enums/UserType.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/enums/UserType.java",
+   "role": "enum",
+   "sha256_lf": "2facb1aedd695d7447acbbbda16e6bd165f631f204daac007c8add43b67328f1",
+   "git_blob": "3cd5d80a2d4af96b780914232a3d43bb4a3c5c7a",
+   "loc": 9
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/mapper/RegisterRequestToUserEntityMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/mapper/RegisterRequestToUserEntityMapper.java",
+   "role": "component",
+   "sha256_lf": "911f657f73b868a8fb79b5fdf7b8805addce24b7e123e1ca8401151521882cdd",
+   "git_blob": "8ad742edb9952e3a6250b834e3c26200f598628b",
+   "loc": 40
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/mapper/TokenToTokenResponseMapper.java",
+   "role": "component",
+   "sha256_lf": "eb498d71bad6a4b75f9c724efb3c9381cd72cdf942734eedebb0dbb664aecf0a",
+   "git_blob": "3c182ae2690a37b880624de41c32df068dda46d0",
+   "loc": 33
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/model/mapper/UserEntityToUserMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/model/mapper/UserEntityToUserMapper.java",
+   "role": "component",
+   "sha256_lf": "75e5b472a5bd6c9ea1edba0ef51919241b6673a44d9700a727a62d2348531016",
+   "git_blob": "3420a01d181195fdd67d0fa6e5cee31a190ff7f1",
+   "loc": 31
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/repository/InvalidTokenRepository.java",
+   "role": "repository",
+   "sha256_lf": "afb0a7cdc8b833821544dfc02616817aeebba22729d247026eed8c19bac91140",
+   "git_blob": "c8a0609a456b071650060c804c706aeae1d85397",
+   "loc": 19
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/repository/UserRepository.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/repository/UserRepository.java",
+   "role": "repository",
+   "sha256_lf": "18cdb9e6549578d88f5a13bdbc7d3838f22a25077d46b497cfc23ccf40fb4431",
+   "git_blob": "df7f490c628e49b7f48d3607a1f32616882a05fd",
+   "loc": 27
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/InvalidTokenService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/InvalidTokenService.java",
+   "role": "security_component",
+   "sha256_lf": "f62e41b61e26cac5e5ac88b17c3cd248c6cfcc206c74231b73b39168820b6e58",
+   "git_blob": "637a302021569b814c67a8cc9f45fe178100d9a5",
+   "loc": 25
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/LoginService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/LoginService.java",
+   "role": "service",
+   "sha256_lf": "ea583e303880a78051223a2107637acb84552116250baaa3eb48485fdd37e09d",
+   "git_blob": "3c42339155c33679146b44121528e25d9cae31cd",
+   "loc": 19
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/LogoutService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/LogoutService.java",
+   "role": "service",
+   "sha256_lf": "b3e9b9f6cbfee149f1398243339cb17e0ad494942bd074984c6b2dc20beeeaa7",
+   "git_blob": "8f8503ceb832c3164971fd64948cff51e709e5bb",
+   "loc": 17
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/RefreshTokenService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/RefreshTokenService.java",
+   "role": "security_component",
+   "sha256_lf": "de4a252d239e79ef5b0d213bf0aa2dfa9150b714fc88ceb9dcbd0cbc2b420fb9",
+   "git_blob": "a87a31b7ef2a0e3d34565052520a7bb0c701a217",
+   "loc": 19
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/RegisterService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/RegisterService.java",
+   "role": "service",
+   "sha256_lf": "ac004f36173fea02acdf2cfc1daeff8ba2258b072638dd43fbb8c3f94ebea2fd",
+   "git_blob": "8b6011f9e3f08531b08d9b0bee06856490c9c2fb",
+   "loc": 19
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/TokenService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/TokenService.java",
+   "role": "service",
+   "sha256_lf": "ed591f4f2a02324d4d91f77254412f98bbee1c67aec2c95cd7c28f65861915cc",
+   "git_blob": "a373ffaf6125a479e111fffc2c1da377f39d6c7f",
+   "loc": 84
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/impl/InvalidTokenServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "f47bd38a0d2ff44110843ef552a97d9f11fda36d6159507f6176557579ec359b",
+   "git_blob": "732d6f1cfe9ff5b1f4bea146388a9b5cfbc9709e",
+   "loc": 50
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/impl/LoginServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "8360cccc05ea91f36141352c625bc094f33048df8d0f6c488e43dc3b78ea7b99",
+   "git_blob": "9a4e340a974c4b889bc46c697b53df1482aa9edd",
+   "loc": 45
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/impl/LogoutServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "8eb747a9bd399ab34a881d68cbe1fe02c7f9917283729b3100ba517ee1fb3693",
+   "git_blob": "6f1df25dd2b4327b4e043303c238dc4c24424b92",
+   "loc": 44
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/impl/RefreshTokenServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "4f6445298ca5a285f79e2a723ec5f1a787368451ffdea45e3100d3b731b5097d",
+   "git_blob": "0f3395eefcd53dc2516b12ccb5d29bab1bc0efd3",
+   "loc": 61
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/impl/RegisterServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "50c064c08dbcda7bc224e14638e6891bfd31503fb75fbb805f29b9e6f62ba642",
+   "git_blob": "3254cbc476bd904e4160489464b884c0b96b99cf",
+   "loc": 44
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/service/impl/TokenServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "94e301c8e87d2b486fefd943f60f526aee1283e0e134004cf75321b06a121277",
+   "git_blob": "c5bee482f9db8ec2ac44cc26ef5b7d3293233d20",
+   "loc": 219
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/exception/GlobalExceptionHandler.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/exception/GlobalExceptionHandler.java",
+   "role": "exception_handler",
+   "sha256_lf": "ecd3338fccada7ed1e2cb4b89ff1cf345d17624b06ab10af1cb4fa2e460c3c28",
+   "git_blob": "eabf3848aeae45b40c2176a728223f91fda7e2e5",
+   "loc": 271
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "role": "dto",
+   "sha256_lf": "7e809940afea300028e2fad0ed0a15b86a197da5d4c62b2a4aebd7bdbe0a3595",
+   "git_blob": "a7beb9d6ae9f1bfeeead575e1b415a7553f5db62",
+   "loc": 29
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "role": "dto",
+   "sha256_lf": "e6af2c49541bc039b893b56f9fe42ba42d51a5e417fc0f89519e548b9605fed0",
+   "git_blob": "b03c80a038ef7c5ac21fc8f00aadd07d22f0b4a7",
+   "loc": 45
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "role": "dto",
+   "sha256_lf": "2c10093c306ef585af38248f6854d1f812ae76c6d20a18e2b4325bc6f73b2669",
+   "git_blob": "07cc2584b41d909f90e463ee68fbc6f291a084f6",
+   "loc": 29
+  }
+ ],
+ "total_loc": 1897,
+ "generated_at": "2026-12-18T08:04:25+00:00",
+ "warnings": []
+}

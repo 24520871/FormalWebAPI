@@ -1,0 +1,119 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "ProxyprintPrintingSchemaController",
+ "namespace": "WebApiBench.ProxyprintPrintingSchemaController.Impl",
+ "handlers_module": "WebApiBench.ProxyprintPrintingSchemaController.Impl.Handlers",
+ "router_module": "WebApiBench.ProxyprintPrintingSchemaController.Impl.Router",
+ "signature": "WebApiBench.ProxyprintPrintingSchemaController.State → Request → PathParams → WebApiBench.ProxyprintPrintingSchemaController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /consumer/{consumerID}/printingschemas",
+   "lean": "getConsumerPrintingSchemas",
+   "java_method": "getConsumerPrintingSchemas",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/consumer/{consumerID}/printingschemas",
+   "consumes": [],
+   "code_path": "/consumer/{consumerID}/printingschemas",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java",
+   "lines": [
+    43,
+    55
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "POST /consumer/{consumerID}/printingschemas",
+   "lean": "addNewConsumerPrintingSchema",
+   "java_method": "addNewConsumerPrintingSchema",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/consumer/{consumerID}/printingschemas",
+   "consumes": [],
+   "code_path": "/consumer/{consumerID}/printingschemas",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java",
+   "lines": [
+    67,
+    82
+   ],
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "endpoint": "PUT /consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "lean": "editConsumerPrintingSchema",
+   "java_method": "editConsumerPrintingSchema",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "consumes": [],
+   "code_path": "/consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java",
+   "lines": [
+    118,
+    136
+   ],
+   "params": [
+    "cid",
+    "psid"
+   ]
+  },
+  {
+   "endpoint": "DELETE /consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "lean": "deleteConsumerPrintingSchema",
+   "java_method": "deleteConsumerPrintingSchema",
+   "verbs": [
+    "DELETE"
+   ],
+   "path": "/consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "consumes": [],
+   "code_path": "/consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/consumer/PrintingSchemaController.java",
+   "lines": [
+    94,
+    106
+   ],
+   "params": [
+    "cid",
+    "psid"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/consumer/{consumerID}/printingschemas",
+   "consumes": [],
+   "handler": "getConsumerPrintingSchemas",
+   "endpoint": "GET /consumer/{consumerID}/printingschemas"
+  },
+  {
+   "verb": "POST",
+   "path": "/consumer/{consumerID}/printingschemas",
+   "consumes": [],
+   "handler": "addNewConsumerPrintingSchema",
+   "endpoint": "POST /consumer/{consumerID}/printingschemas"
+  },
+  {
+   "verb": "PUT",
+   "path": "/consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "consumes": [],
+   "handler": "editConsumerPrintingSchema",
+   "endpoint": "PUT /consumer/{consumerID}/printingschemas/{printingSchemaID}"
+  },
+  {
+   "verb": "DELETE",
+   "path": "/consumer/{consumerID}/printingschemas/{printingSchemaID}",
+   "consumes": [],
+   "handler": "deleteConsumerPrintingSchema",
+   "endpoint": "DELETE /consumer/{consumerID}/printingschemas/{printingSchemaID}"
+  }
+ ],
+ "warnings": []
+}

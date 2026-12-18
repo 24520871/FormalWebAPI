@@ -1,0 +1,14 @@
+# Provenance: quartz-manager-SchedulerController
+- Dataset: WebFuzzing/Dataset (WFD, formerly EMB), https://github.com/WebFuzzing/Dataset.git, commit `88d85509568cf542f3c72dc7a51eb5cbc086b51e`
+- App: `quartz-manager`, source dir `jdk_11_maven/cs/rest-gui/quartz-manager` -> `source/` (paths kept relative to the source dir; tests excluded)
+- Module: controller `SchedulerController`, 4 endpoints (Java, Spring Boot)
+- Files: 4 copied verbatim, unmodified (282 non-blank lines); upstream git blob id and sha256 (LF-normalised) per file in `manifest.json`
+  - controller: 1
+  - exception_handler: 1
+  - security_config: 1
+  - service: 1
+- Selection of files: union of the endpoints' slices computed by `pipeline/scripts/facts.py` on the full app, plus app-wide exception handlers and security configs
+- OpenAPI: `openapi/quartz-manager.json` -> `openapi.json`, restricted to the module's 4 operations and the components they reference
+- Original project license: Apache-2.0 (upstream `jdk_11_maven/cs/rest-gui/quartz-manager/LICENSE` copied to `LICENSE`)
+- No `description.md` provided.
+- Packaged by `pipeline/scripts/package.py` (package/v1) on 2026-12-18.

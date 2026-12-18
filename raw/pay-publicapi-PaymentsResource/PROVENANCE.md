@@ -1,0 +1,17 @@
+# Provenance: pay-publicapi-PaymentsResource
+- Dataset: WebFuzzing/Dataset (WFD, formerly EMB), https://github.com/WebFuzzing/Dataset.git, commit `88d85509568cf542f3c72dc7a51eb5cbc086b51e`
+- App: `pay-publicapi`, source dir `jdk_11_maven/cs/rest/pay-publicapi` -> `source/` (paths kept relative to the source dir; tests excluded)
+- Module: controller `PaymentsResource`, 3 endpoints (Java, Dropwizard (JAX-RS/Jersey))
+- Files: 48 copied verbatim, unmodified (2262 non-blank lines); upstream git blob id and sha256 (LF-normalised) per file in `manifest.json`
+  - component: 1
+  - controller: 1
+  - dto: 16
+  - enum: 1
+  - exception: 3
+  - exception_handler: 24
+  - service: 2
+- Selection of files: union of the endpoints' slices computed by `pipeline/scripts/facts.py` on the full app, plus app-wide exception handlers and security configs
+- OpenAPI: `openapi/pay-publicapi.json` -> `openapi.json`, restricted to the module's 3 operations and the components they reference
+- Original project license: MIT (upstream `jdk_11_maven/cs/rest/pay-publicapi/LICENSE` copied to `LICENSE`)
+- No `description.md` provided.
+- Packaged by `pipeline/scripts/package.py` (package/v1) on 2026-12-18.

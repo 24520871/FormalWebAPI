@@ -1,0 +1,1346 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "testing-system-UserManagementController",
+ "app": "testing-system",
+ "controller_file": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/testing-system-UserManagementController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:20+00:00",
+ "endpoints": [
+  {
+   "id": "GET /admin/users/{id}",
+   "handler": {
+    "file": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+    "method": "getUserById",
+    "lines": [
+     50,
+     54
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java:49-54",
+     "src/main/java/dev/mirodil/testing_system/repositories/UserRepository.java:27-27",
+     "src/main/java/dev/mirodil/testing_system/services/UserService.java:83-88",
+     "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+     "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+     "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+     "src/main/java/dev/mirodil/testing_system/models/Role.java",
+     "src/main/java/dev/mirodil/testing_system/models/User.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java"
+    ],
+    "loc": 390,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/admin/users/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "PreAuthorize(\"hasAuthority('MANAGE_ALL_USERS')\")",
+     "GetMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java:50 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "getUserById",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [
+    {
+     "target": "UserRepository",
+     "kind": "repository",
+     "entity": "User",
+     "methods": {
+      "findUserById": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  },
+  {
+   "id": "GET /admin/profile",
+   "handler": {
+    "file": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+    "method": "getProfile",
+    "lines": [
+     30,
+     34
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java:29-34",
+     "src/main/java/dev/mirodil/testing_system/services/UserService.java:49-51",
+     "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java:68-71,73-77,79-86,88-94",
+     "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+     "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+     "src/main/java/dev/mirodil/testing_system/exceptions/UnauthorizedException.java",
+     "src/main/java/dev/mirodil/testing_system/models/Role.java",
+     "src/main/java/dev/mirodil/testing_system/models/User.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/UserRoleDeserializer.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java"
+    ],
+    "loc": 428,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/admin/profile",
+    "params": [],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "PreAuthorize(\"hasAuthority('VIEW_PROFILE')\")",
+     "GetMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation",
+    "auth_evidence": "jdk_21_maven/cs/rest/testing-system/src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java:30 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "operation_id": "getProfile_1",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "state_access": [],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+   "kind": "controller",
+   "type": "UserManagementController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+     "method": "getProfile",
+     "lines": [
+      29,
+      34
+     ]
+    },
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+     "method": "getUserById",
+     "lines": [
+      49,
+      54
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "kind": "dto",
+   "type": "UserResponseDTO",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+   "kind": "dto",
+   "type": "WrapResponseWithContentKey",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+   "kind": "exception",
+   "type": "ResourceNotFoundException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+   "kind": "exception",
+   "type": "ResponseStatusException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/UnauthorizedException.java",
+   "kind": "exception",
+   "type": "UnauthorizedException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "kind": "dto",
+   "type": "Permission",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "kind": "dto",
+   "type": "Role",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "dto",
+   "type": "User",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "kind": "enum",
+   "type": "PermissionType",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+   "kind": "enum",
+   "type": "UserGender",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "kind": "enum",
+   "type": "UserRole",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserRoleDeserializer.java",
+   "kind": "dto",
+   "type": "UserRoleDeserializer",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java",
+   "kind": "enum",
+   "type": "UserStatus",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/repositories/UserRepository.java",
+   "kind": "repository",
+   "type": "UserRepository",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/repositories/UserRepository.java",
+     "method": "findUserById",
+     "lines": [
+      27,
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+   "kind": "security_component",
+   "type": "UserService",
+   "stage": "P3_context",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+     "method": "getProfile",
+     "lines": [
+      49,
+      51
+     ]
+    },
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+     "method": "getUserById",
+     "lines": [
+      83,
+      88
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+   "kind": "component",
+   "type": "AuthUtil",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+     "method": "isUserAuthenticated",
+     "lines": [
+      68,
+      71
+     ]
+    },
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+     "method": "isUserAuthenticated",
+     "lines": [
+      73,
+      77
+     ]
+    },
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+     "method": "getAuthenticatedUserDTO",
+     "lines": [
+      79,
+      86
+     ]
+    },
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+     "method": "getAuthenticatedUser",
+     "lines": [
+      88,
+      94
+     ]
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+   "to": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+   "to": "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/exceptions/UnauthorizedException.java",
+   "to": "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserRoleDeserializer.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/enums/UserRoleDeserializer.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/repositories/UserRepository.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/repositories/UserRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "findUserById": "read"
+    },
+    "mode": "read"
+   }
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+   "to": "src/main/java/dev/mirodil/testing_system/exceptions/UnauthorizedException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "uses_type"
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+    "method": "getProfile",
+    "lines": [
+     29,
+     34
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+    "method": "getProfile",
+    "lines": [
+     49,
+     51
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java",
+    "method": "getUserById",
+    "lines": [
+     49,
+     54
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+    "method": "getUserById",
+    "lines": [
+     83,
+     88
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/models/User.java",
+    "method": "isAdmin",
+    "lines": [
+     142,
+     144
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+    "method": "getName",
+    "lines": [
+     37,
+     39
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+    "method": "getProfile",
+    "lines": [
+     49,
+     51
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+    "method": "getAuthenticatedUserDTO",
+    "lines": [
+     79,
+     86
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/services/UserService.java",
+    "method": "getUserById",
+    "lines": [
+     83,
+     88
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/repositories/UserRepository.java",
+    "method": "findUserById",
+    "lines": [
+     27,
+     27
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+    "method": "isUserAuthenticated",
+    "lines": [
+     68,
+     71
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+    "method": "isUserAuthenticated",
+    "lines": [
+     73,
+     77
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+    "method": "getAuthenticatedUserDTO",
+    "lines": [
+     79,
+     86
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/models/User.java",
+    "method": "isAdmin",
+    "lines": [
+     142,
+     144
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+    "method": "getAuthenticatedUserDTO",
+    "lines": [
+     79,
+     86
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+    "method": "getAuthenticatedUser",
+    "lines": [
+     88,
+     94
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+    "method": "getAuthenticatedUser",
+    "lines": [
+     88,
+     94
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+    "method": "isUserAuthenticated",
+    "lines": [
+     68,
+     71
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+    "method": "getAuthenticatedUser",
+    "lines": [
+     88,
+     94
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java",
+    "method": "isUserAuthenticated",
+    "lines": [
+     73,
+     77
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u03",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+    "src/main/java/dev/mirodil/testing_system/models/enums/UserRoleDeserializer.java"
+   ],
+   "kinds": [
+    "enum",
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": true,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u05",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u06",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u07",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": [
+    "u06"
+   ]
+  },
+  {
+   "id": "u08",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/exceptions/UnauthorizedException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": [
+    "u06"
+   ]
+  },
+  {
+   "id": "u09",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/Permission.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u10",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/Role.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u03",
+    "u09"
+   ]
+  },
+  {
+   "id": "u11",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/User.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u10"
+   ]
+  },
+  {
+   "id": "u12",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u11"
+   ]
+  },
+  {
+   "id": "u13",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/repositories/UserRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u11"
+   ]
+  },
+  {
+   "id": "u14",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/utils/AuthUtil.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u08",
+    "u11",
+    "u12"
+   ]
+  },
+  {
+   "id": "u15",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/services/UserService.java"
+   ],
+   "kinds": [
+    "security_component"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": [
+    "u07",
+    "u11",
+    "u12",
+    "u13",
+    "u14"
+   ]
+  },
+  {
+   "id": "u16",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/controllers/UserManagementController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u05",
+    "u12",
+    "u15"
+   ]
+  }
+ ],
+ "entities": {
+  "UserResponseDTO": {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "kind": "dto",
+   "fields": [],
+   "table": null,
+   "extends": [
+    "Long",
+    "UserRole",
+    "String",
+    "UserGender",
+    "UserStatus",
+    "String",
+    "String",
+    "Boolean",
+    "Instant",
+    "URI",
+    "Set"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "JsonInclude"
+   ]
+  },
+  "WrapResponseWithContentKey": {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "content",
+     "type": "T",
+     "line": 4,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "T"
+   ],
+   "generic": true,
+   "class_annotations": []
+  },
+  "Permission": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "name",
+     "type": "PermissionType",
+     "line": 11,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "description",
+     "type": "String",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Table"
+   ]
+  },
+  "Role": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "name",
+     "type": "UserRole",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "permissions",
+     "type": "Set<Permission>",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Transient",
+       "args": ""
+      }
+     ],
+     "jpa": [
+      "Transient"
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Table"
+   ]
+  },
+  "User": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "email",
+     "type": "String",
+     "line": 38,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "password",
+     "type": "String",
+     "line": 39,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "roleId",
+     "type": "Long",
+     "line": 40,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "fname",
+     "type": "String",
+     "line": 41,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "lname",
+     "type": "String",
+     "line": 42,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "gender",
+     "type": "UserGender",
+     "line": 43,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "status",
+     "type": "UserStatus",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "createdAt",
+     "type": "Instant",
+     "line": 45,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "role",
+     "type": "Role",
+     "line": 47,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Transient",
+       "args": ""
+      }
+     ],
+     "jpa": [
+      "Transient"
+     ]
+    },
+    {
+     "name": "permissionNames",
+     "type": "Set<PermissionType>",
+     "line": 49,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Transient",
+       "args": ""
+      }
+     ],
+     "jpa": [
+      "Transient"
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [
+    "UserDetails"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Table"
+   ]
+  },
+  "UserRoleDeserializer": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserRoleDeserializer.java",
+   "kind": "dto",
+   "fields": [],
+   "table": null,
+   "extends": [
+    "JsonDeserializer"
+   ],
+   "generic": false,
+   "class_annotations": []
+  }
+ },
+ "enums": {
+  "PermissionType": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "constants": [
+    "VIEW_PROFILE",
+    "MANAGE_PROFILE",
+    "VIEW_ASSIGNED_TEST",
+    "VIEW_ASSIGNED_TEST_RESULTS",
+    "VIEW_ASSIGNED_TEST_TAKERS",
+    "VIEW_ALL_TEST_TAKERS",
+    "MANAGE_TEST_TAKERS",
+    "MANAGE_ALL_USERS",
+    "VIEW_ALL_TESTS",
+    "MANAGE_OWN_TESTS",
+    "MANAGE_ALL_TESTS",
+    "VIEW_ALL_TEST_RESULTS",
+    "MANAGE_TEST_EVENTS",
+    "MONITOR_TESTS"
+   ]
+  },
+  "UserGender": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+   "constants": [
+    "MALE",
+    "FEMALE"
+   ]
+  },
+  "UserRole": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "constants": [
+    "TEST_TAKER",
+    "ADMIN"
+   ]
+  },
+  "UserStatus": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java",
+   "constants": [
+    "PENDING",
+    "ACTIVE",
+    "BLOCKED"
+   ]
+  }
+ },
+ "repositories": {
+  "UserRepository": {
+   "file": "src/main/java/dev/mirodil/testing_system/repositories/UserRepository.java",
+   "entity": "User",
+   "id_type": "Long",
+   "bases": [
+    "CrudRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "findUserByEmail",
+     "line": 23,
+     "signature": "Optional<User> findUserByEmail(String email);"
+    },
+    {
+     "name": "findUserById",
+     "line": 27,
+     "signature": "Optional<User> findUserById(Long id);"
+    }
+   ]
+  }
+ },
+ "in_memory_stores": [],
+ "exceptions": {
+  "ResourceNotFoundException": {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+   "name": "ResourceNotFoundException",
+   "extends": [
+    "ResponseStatusException"
+   ]
+  },
+  "ResponseStatusException": {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+   "name": "ResponseStatusException",
+   "extends": [
+    "RuntimeException"
+   ]
+  },
+  "UnauthorizedException": {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/UnauthorizedException.java",
+   "name": "UnauthorizedException",
+   "extends": [
+    "ResponseStatusException"
+   ]
+  }
+ },
+ "exception_handlers": [
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/GlobalControllerExceptionHandler.java",
+   "class": "GlobalControllerExceptionHandler",
+   "handlers": [
+    {
+     "method": "handleResourceNotFound",
+     "exceptions": [
+      "ResourceNotFoundException"
+     ],
+     "statuses": [],
+     "line": 44,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleValidationExceptions",
+     "exceptions": [
+      "MethodArgumentNotValidException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 66,
+     "via": "ExceptionHandler"
+    }
+   ]
+  }
+ ],
+ "security_configs": [
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+   "class": "SecurityConfig",
+   "in_slice": false
+  }
+ ],
+ "oracles": [
+  {
+   "kind": "time",
+   "file": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "line": 86,
+   "text": "this.createdAt = Instant.now().truncatedTo(ChronoUnit.SECONDS);",
+   "endpoints": [
+    "GET /admin/users/{id}",
+    "GET /admin/profile"
+   ]
+  }
+ ],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": []
+}

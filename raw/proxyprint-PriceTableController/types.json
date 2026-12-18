@@ -1,0 +1,376 @@
+{
+ "lean_api_id": "ProxyprintPriceTableController",
+ "module": "WebApiBench.ProxyprintPriceTableController.Types",
+ "structures": {
+  "BindingItem": {
+   "lean": "BindingItem",
+   "kind": "dto",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/BindingItem.java",
+   "fields": {
+    "ringsType": {
+     "lean": "ringsType",
+     "type": "(Option JVal)"
+    },
+    "ringThicknessInfLim": {
+     "lean": "ringThicknessInfLim",
+     "type": "Int"
+    },
+    "ringThicknessSupLim": {
+     "lean": "ringThicknessSupLim",
+     "type": "Int"
+    }
+   }
+  },
+  "PaperItem": {
+   "lean": "PaperItem",
+   "kind": "dto",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/PaperItem.java",
+   "fields": {
+    "format": {
+     "lean": "format",
+     "type": "(Option JVal)"
+    },
+    "sides": {
+     "lean": "sides",
+     "type": "(Option JVal)"
+    },
+    "colors": {
+     "lean": "colors",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "CoverItem": {
+   "lean": "CoverItem",
+   "kind": "dto",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/CoverItem.java",
+   "fields": {
+    "coverType": {
+     "lean": "coverType",
+     "type": "(Option JVal)"
+    },
+    "format": {
+     "lean": "format",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "CoverTableItem": {
+   "lean": "CoverTableItem",
+   "kind": "dto",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/CoverTableItem.java",
+   "fields": {
+    "coverType": {
+     "lean": "coverType",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "Money": {
+   "lean": "Money",
+   "kind": "embeddable",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "fields": {
+    "currency": {
+     "lean": "currency",
+     "type": "String"
+    },
+    "integerPart": {
+     "lean": "integerPart",
+     "type": "Int"
+    },
+    "fractionalPart": {
+     "lean": "fractionalPart",
+     "type": "Int"
+    }
+   }
+  },
+  "PaperTableItem": {
+   "lean": "PaperTableItem",
+   "kind": "dto",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/PaperTableItem.java",
+   "fields": {
+    "infLim": {
+     "lean": "infLim",
+     "type": "Int"
+    },
+    "supLim": {
+     "lean": "supLim",
+     "type": "Int"
+    },
+    "colors": {
+     "lean": "colors",
+     "type": "(Option String)"
+    },
+    "priceA4SIMPLEX": {
+     "lean": "priceA4SIMPLEX",
+     "type": "(Option String)"
+    },
+    "priceA4DUPLEX": {
+     "lean": "priceA4DUPLEX",
+     "type": "(Option String)"
+    },
+    "priceA3SIMPLEX": {
+     "lean": "priceA3SIMPLEX",
+     "type": "(Option String)"
+    },
+    "priceA3DUPLEX": {
+     "lean": "priceA3DUPLEX",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "PrintRequest": {
+   "lean": "PrintRequest",
+   "kind": "entity",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "fields": {
+    "Status": {
+     "lean": "Status",
+     "type": "(Option JVal)"
+    },
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "cost": {
+     "lean": "cost",
+     "type": "Int"
+    },
+    "arrivalTimestamp": {
+     "lean": "arrivalTimestamp",
+     "type": "(Option Nat)"
+    },
+    "finishedTimestamp": {
+     "lean": "finishedTimestamp",
+     "type": "(Option Nat)"
+    },
+    "deliveredTimestamp": {
+     "lean": "deliveredTimestamp",
+     "type": "(Option Nat)"
+    },
+    "empAttended": {
+     "lean": "empAttended",
+     "type": "(Option String)"
+    },
+    "empDelivered": {
+     "lean": "empDelivered",
+     "type": "(Option String)"
+    },
+    "status": {
+     "lean": "status",
+     "type": "(Option JVal)"
+    },
+    "payPalSaleID": {
+     "lean": "payPalSaleID",
+     "type": "(Option String)"
+    },
+    "printshop": {
+     "lean": "printshopId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> PrintShop.id"
+    },
+    "consumer": {
+     "lean": "consumerId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> Consumer"
+    },
+    "documents": {
+     "lean": "documentIds",
+     "type": "(List Nat)",
+     "note": "OneToMany -> Document (join table)"
+    },
+    "paymentType": {
+     "lean": "paymentType",
+     "type": "(Option String)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "PrintShop": {
+   "lean": "PrintShop",
+   "kind": "entity",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/PrintShop.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "String"
+    },
+    "address": {
+     "lean": "address",
+     "type": "String"
+    },
+    "latitude": {
+     "lean": "latitude",
+     "type": "Int"
+    },
+    "longitude": {
+     "lean": "longitude",
+     "type": "Int"
+    },
+    "nif": {
+     "lean": "nif",
+     "type": "String"
+    },
+    "logo": {
+     "lean": "logo",
+     "type": "String"
+    },
+    "avgRating": {
+     "lean": "avgRating",
+     "type": "Int"
+    },
+    "priceTable": {
+     "lean": "priceTable",
+     "type": "(List (String × Int))"
+    },
+    "itemFactory": {
+     "omitted": "@Transient (not persisted)"
+    },
+    "printrequests": {
+     "lean": "printrequestIds",
+     "type": "(List Nat)",
+     "note": "OneToMany -> PrintRequest.id (join table)"
+    },
+    "reviews": {
+     "lean": "reviewIds",
+     "type": "(List Nat)",
+     "note": "OneToMany -> Review.id (join table)"
+    },
+    "balance": {
+     "lean": "balance",
+     "type": "(Option Money)"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "RangePaperItem": {
+   "lean": "RangePaperItem",
+   "kind": "dto",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/pricetable/RangePaperItem.java",
+   "fields": {
+    "format": {
+     "lean": "format",
+     "type": "(Option JVal)"
+    },
+    "sides": {
+     "lean": "sides",
+     "type": "(Option JVal)"
+    },
+    "colors": {
+     "lean": "colors",
+     "type": "(Option JVal)"
+    },
+    "infLim": {
+     "lean": "infLim",
+     "type": "Int"
+    },
+    "supLim": {
+     "lean": "supLim",
+     "type": "Int"
+    }
+   }
+  },
+  "Review": {
+   "lean": "Review",
+   "kind": "entity",
+   "file": "src/main/java/io/github/proxyprint/kitchen/models/printshops/Review.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "description": {
+     "lean": "description",
+     "type": "String"
+    },
+    "rating": {
+     "lean": "rating",
+     "type": "Int"
+    },
+    "consumer": {
+     "lean": "consumerId",
+     "type": "(Option Nat)",
+     "note": "foreign key -> Consumer"
+    }
+   },
+   "key": {
+    "field": "id",
+    "auto": true
+   }
+  },
+  "RingTableItem": {
+   "lean": "RingTableItem",
+   "kind": "dto",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/pricetable/RingTableItem.java",
+   "fields": {
+    "ringType": {
+     "lean": "ringType",
+     "type": "(Option String)"
+    },
+    "infLim": {
+     "lean": "infLim",
+     "type": "Int"
+    },
+    "supLim": {
+     "lean": "supLim",
+     "type": "Int"
+    },
+    "price": {
+     "lean": "price",
+     "type": "(Option String)"
+    }
+   }
+  }
+ },
+ "enums": {},
+ "state": {
+  "printRequestTable": {
+   "kind": "table",
+   "entity": "PrintRequest",
+   "table": "print_requests"
+  },
+  "printShopTable": {
+   "kind": "table",
+   "entity": "PrintShop",
+   "table": "printshops"
+  },
+  "reviewTable": {
+   "kind": "table",
+   "entity": "Review",
+   "table": "reviews"
+  },
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {
+  "Item": "no instance fields"
+ },
+ "assumptions": [
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+  "decimal numbers (double, float, BigDecimal) are modelled as Int",
+  "dates and times are Nat (epoch milliseconds)",
+  "owning @ManyToOne/@OneToOne relations are foreign keys `<field>Id` (or `<field><Column>` when @JoinColumn(referencedColumnName) names another column); inverse sides (mappedBy) are omitted",
+  "owning @ManyToMany / unidirectional @OneToMany are id lists `<field>Ids`",
+  "types not available in the sample are JVal: Colors, CoverType, Format, RingType, Sides, Status, enum"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "b1aa474443d126747810a45614b4bb8dd2aea2eaae0e3b6a90294f4941dacd97"
+}

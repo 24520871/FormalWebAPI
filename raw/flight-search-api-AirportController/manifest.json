@@ -1,0 +1,527 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "flight-search-api-AirportController",
+ "lean_api_id": "FlightSearchApiAirportController",
+ "app": "flight-search-api",
+ "controller": "AirportController",
+ "language": "Java",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_21_maven/cs/rest/flight-search-api"
+ },
+ "license": {
+  "name": "MIT",
+  "verified": "yes",
+  "file": "jdk_21_maven/cs/rest/flight-search-api/LICENSE.md"
+ },
+ "openapi": {
+  "from": "openapi/flight-search-api.json",
+  "operations": 5,
+  "sha256_lf_upstream": "00f618b23413654f5e4d9a2a7b61e14fc6bc9d27f9b4f754cbe49a39c53830c7",
+  "git_blob": "5ba8aa0ce4fc251bd7b4f09cdf3d925b565574dc"
+ },
+ "endpoints": [
+  {
+   "id": "GET /api/v1/airports/{id}",
+   "method": "GET",
+   "path": "/api/v1/airports/{id}",
+   "operation_id": "getAirportById",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/flight/controller/AirportController.java",
+    "method": "getAirportById",
+    "lines": [
+     85,
+     93
+    ]
+   },
+   "slice_loc_upstream": 192,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "GET",
+    "path": "/api/v1/airports/{id}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java:85 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "annotation validation",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java:85-93 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/AirportService.java:28",
+    "decision": "giữ",
+    "reason": "yêu cầu auth; có ràng buộc tham số; truy cập resource theo id (ownership: possible)",
+    "operation_id": "getAirportById",
+    "handler": "getAirportById",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "192",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/AirportControllerTest.java [controller.method+service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "PUT /api/v1/airports/{id}",
+   "method": "PUT",
+   "path": "/api/v1/airports/{id}",
+   "operation_id": "updateAirportById",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/flight/controller/AirportController.java",
+    "method": "updateAirportById",
+    "lines": [
+     141,
+     153
+    ]
+   },
+   "slice_loc_upstream": 245,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "PUT",
+    "path": "/api/v1/airports/{id}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java:141 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:cityName,name; annotation validation",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java:141-153 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/AirportService.java:45",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số; truy cập resource theo id (ownership: possible)",
+    "operation_id": "updateAirportById",
+    "handler": "updateAirportById",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "245",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/AirportControllerTest.java [controller.method+service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "DELETE /api/v1/airports/{id}",
+   "method": "DELETE",
+   "path": "/api/v1/airports/{id}",
+   "operation_id": "deleteAirportById_1",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/flight/controller/AirportController.java",
+    "method": "deleteAirportById",
+    "lines": [
+     172,
+     180
+    ]
+   },
+   "slice_loc_upstream": 115,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "DELETE",
+    "path": "/api/v1/airports/{id}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java:172 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "annotation validation",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java:172-180 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/AirportService.java:52",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số; truy cập resource theo id (ownership: possible)",
+    "operation_id": "deleteAirportById_1",
+    "handler": "deleteAirportById",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "115",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/AirportControllerTest.java [controller.method+service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "GET /api/v1/airports",
+   "method": "GET",
+   "path": "/api/v1/airports",
+   "operation_id": "getAllAirports",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/flight/controller/AirportController.java",
+    "method": "getAllAirports",
+    "lines": [
+     112,
+     121
+    ]
+   },
+   "slice_loc_upstream": 303,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "GET",
+    "path": "/api/v1/airports",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java:112 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "query:request required; request.pagination.pageNumber.minimum; request.pagination.pageSize.minimum; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java:112-121 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/AirportService.java:36",
+    "decision": "giữ",
+    "reason": "yêu cầu auth; có ràng buộc tham số",
+    "operation_id": "getAllAirports",
+    "handler": "getAllAirports",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "303",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/AirportControllerTest.java [controller.method+service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "POST /api/v1/airports",
+   "method": "POST",
+   "path": "/api/v1/airports",
+   "operation_id": "createAirport",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/flight/controller/AirportController.java",
+    "method": "createAirport",
+    "lines": [
+     60,
+     66
+    ]
+   },
+   "slice_loc_upstream": 201,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "POST",
+    "path": "/api/v1/airports",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java:60 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:cityName,name; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java:60-66 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/AirportService.java:20",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số",
+    "operation_id": "createAirport",
+    "handler": "createAirport",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "201",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/AirportControllerTest.java [controller.method+service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/com/example/demo/auth/config/SecurityConfig.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/config/SecurityConfig.java",
+   "role": "security_config",
+   "sha256_lf": "4b33769cf69e1e92965fbc65603c2bc3c697d85a5c876ab9d3e9094898e6b806",
+   "git_blob": "74cc572c03dd13fdce55f510211c7edd54dda103",
+   "loc": 105
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/exception/GlobalExceptionHandler.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/exception/GlobalExceptionHandler.java",
+   "role": "exception_handler",
+   "sha256_lf": "ecd3338fccada7ed1e2cb4b89ff1cf345d17624b06ab10af1cb4fa2e460c3c28",
+   "git_blob": "eabf3848aeae45b40c2176a728223f91fda7e2e5",
+   "loc": 271
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "role": "dto",
+   "sha256_lf": "7e809940afea300028e2fad0ed0a15b86a197da5d4c62b2a4aebd7bdbe0a3595",
+   "git_blob": "a7beb9d6ae9f1bfeeead575e1b415a7553f5db62",
+   "loc": 29
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/CustomPage.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/CustomPage.java",
+   "role": "dto",
+   "sha256_lf": "4a3bbd3cc05b17b56897458d9723de78be25ef5f8f255c8ca3b8748e621cd72d",
+   "git_blob": "f384817a5487bf8babe91e4bda33b1000499e56c",
+   "loc": 46
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/CustomPaging.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/CustomPaging.java",
+   "role": "dto",
+   "sha256_lf": "df1cbf01294307b9f36a1e0cd2b6da5eae3686a3d1b13bdca67bf2e9aff29b7e",
+   "git_blob": "103541894df9ac5ab5fb9d13170b687b96d04274",
+   "loc": 37
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "role": "dto",
+   "sha256_lf": "456cd1cc04227829268a0ed4be3094be011778ba2a5bd87b7e6a14e9d8c12f49",
+   "git_blob": "6cf7c3e16477e1b76a40a0373ebe8b6dd4b57b18",
+   "loc": 33
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java",
+   "role": "dto",
+   "sha256_lf": "488e582bdac218e511dfb7f3335a1e0d99155f4f9672a5c73f611f905b97510b",
+   "git_blob": "232639f3b40e95541413dbd49117eba7129adee0",
+   "loc": 37
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "role": "dto",
+   "sha256_lf": "e6af2c49541bc039b893b56f9fe42ba42d51a5e417fc0f89519e548b9605fed0",
+   "git_blob": "b03c80a038ef7c5ac21fc8f00aadd07d22f0b4a7",
+   "loc": 45
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "role": "dto",
+   "sha256_lf": "2c10093c306ef585af38248f6854d1f812ae76c6d20a18e2b4325bc6f73b2669",
+   "git_blob": "07cc2584b41d909f90e463ee68fbc6f291a084f6",
+   "loc": 29
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/controller/AirportController.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/AirportController.java",
+   "role": "controller",
+   "sha256_lf": "14fd795dbee7461b374898b83bc0a40b26c1436ab0483aea76c3a084a88b4378",
+   "git_blob": "8a0129c8581106c9e972a7ebc6cad40e10027c58",
+   "loc": 159
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/exception/AirportNameAlreadyExistException.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/exception/AirportNameAlreadyExistException.java",
+   "role": "exception",
+   "sha256_lf": "7d2cdf6a6ed4ca4d0288a91c111a763a3e5c99deddd36c6b4bede1c7666d17a2",
+   "git_blob": "e5a79023f3826fb9d47725370da45069da108cdb",
+   "loc": 33
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java",
+   "role": "exception",
+   "sha256_lf": "3fda754b26468ca44b37b90e62a097ed838975aad79739607f7335c8357fe30f",
+   "git_blob": "d70daf220d169a0f93f740399174a2b747c58c87",
+   "loc": 31
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/Airport.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/Airport.java",
+   "role": "dto",
+   "sha256_lf": "8ab91dfa8c7340591f34d605093d4d42b95736ba8e98b27300f6314a4b316a3f",
+   "git_blob": "cecaac2e2ae912917c94560012b96bbb0bf52693",
+   "loc": 21
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java",
+   "role": "dto",
+   "sha256_lf": "f34eca0932e0cdc887b2401c96a17e55bce40cbdf6b90a7746f3848ff03eba92",
+   "git_blob": "2cc169c1e024d997ba8615dbd2c830b9b7fdfada",
+   "loc": 17
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/dto/request/airport/CreateAirportRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/dto/request/airport/CreateAirportRequest.java",
+   "role": "dto",
+   "sha256_lf": "b5810de9daaca64998da2a6fc61c6264a68547cacb6af3364a93bda39eb1f0dc",
+   "git_blob": "fcab50e5b12d1852bfdfe6fd7eaf58cd782c0a07",
+   "loc": 19
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/dto/request/airport/UpdateAirportRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/dto/request/airport/UpdateAirportRequest.java",
+   "role": "dto",
+   "sha256_lf": "eb3d3ea331efeb95fc1ceb59dfef156f50f91d402b50db24a20e1d0006f59960",
+   "git_blob": "1203940d58c1e8edaf801fc7e85a1de8baa46aa3",
+   "loc": 18
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+   "role": "dto",
+   "sha256_lf": "15dc33ed0961ec700426671aedd2d166ff435840a74b246549403101a5ab9e65",
+   "git_blob": "70436e75653c34826bb1747fb3d532a9291e76ed",
+   "loc": 16
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "role": "document",
+   "sha256_lf": "50d8a417ae99b33ff915b00897b63076a9d5fd9b3cf0098a41e679e7d78281ac",
+   "git_blob": "234a3885fe8efcf0c7115e16f30f4ad02078deb6",
+   "loc": 29
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/airport/AirportEntityToAirportMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/airport/AirportEntityToAirportMapper.java",
+   "role": "component",
+   "sha256_lf": "756b439840eba863582fafe5057de36099dcd60ac30f09107ac2c6239b3c2c2a",
+   "git_blob": "a10fda638f423a5551c35293c8cacdb07beafe04",
+   "loc": 22
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/airport/AirportToAirportResponseMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/airport/AirportToAirportResponseMapper.java",
+   "role": "component",
+   "sha256_lf": "5d7f2501f8bd7b505506076f7fc2d868d8ee3da4d71c20e2341f04701ad1ef97",
+   "git_blob": "f1f5a6fd208a2b37dd96cab3f3766029f3aa511b",
+   "loc": 24
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/airport/CreateAirportRequestToAirportEntityMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/airport/CreateAirportRequestToAirportEntityMapper.java",
+   "role": "component",
+   "sha256_lf": "3a5b464b0223dbf767baf8b45a394d98387ed8fad68342f655c6546f553203be",
+   "git_blob": "7b6222bf32c7367e88438961713d65e3d8e60b5f",
+   "loc": 38
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/airport/CustomPageAirportToCustomPagingAirportResponseMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/airport/CustomPageAirportToCustomPagingAirportResponseMapper.java",
+   "role": "component",
+   "sha256_lf": "f5b3f3c47e16dee9b1e5de2d3c93af5b3d9d6cb408d0f944ac2f36e9fcea2d70",
+   "git_blob": "d0f181cc6771a80ce0f17cbde87da99cadca0388",
+   "loc": 57
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/airport/ListAirportEntityToListAirportMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/airport/ListAirportEntityToListAirportMapper.java",
+   "role": "component",
+   "sha256_lf": "20848affa1c52626a653ceff9bec25fea868f887198284b1a4ed66660cac33c9",
+   "git_blob": "46fba51a73b622354153f1e37812415b9b239c6f",
+   "loc": 37
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/airport/UpdateAirportRequestToAirportEntityMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/airport/UpdateAirportRequestToAirportEntityMapper.java",
+   "role": "component",
+   "sha256_lf": "182cc10a0e60e10c9501338c0a7930be1ec83f53ff9bf36a6d504cc9dafec328",
+   "git_blob": "b65bd69246ca9291526660c80102cc72803ee6f5",
+   "loc": 38
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+   "role": "repository",
+   "sha256_lf": "74caf192aa5312e840342347400e4f1a80c52a86c486fbca7495d3fb93d2f2e4",
+   "git_blob": "d1929844679df26ead02cd25ac9c2bed0484c59d",
+   "loc": 16
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/airport/AirportCreateService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/AirportCreateService.java",
+   "role": "service",
+   "sha256_lf": "4be1a2ca914b1d4a6c5e591a4fbcee73030d6e65e97881097293e34deee9ef9f",
+   "git_blob": "a79462c65adad6ee372d53affa69eca6849010cb",
+   "loc": 15
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/airport/AirportDeleteService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/AirportDeleteService.java",
+   "role": "service",
+   "sha256_lf": "09388be94141e5bd01690265cc322b06de1dbd7cfe2f8d540e7f715ad62ba995",
+   "git_blob": "8483d44362ca1505fcd01fe5a09921249e3f78e0",
+   "loc": 12
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/airport/AirportReadService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/AirportReadService.java",
+   "role": "service",
+   "sha256_lf": "e256604a3bf21942b0aa9387bc3015a8a12f251954a437eae75686167762df20",
+   "git_blob": "7f3a9fce999fa7e19a8181114989d69faf030616",
+   "loc": 23
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/airport/AirportService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/AirportService.java",
+   "role": "service",
+   "sha256_lf": "bfc08128a54a1cb8af2408fb0e5a2ec88a7c37ded6182241c1a25186e9543d5d",
+   "git_blob": "e2febaf974b40e46b00fa8caebf9b668e94bf71a",
+   "loc": 46
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/airport/AirportUpdateService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/AirportUpdateService.java",
+   "role": "service",
+   "sha256_lf": "e4d2a6dc54adee5e0e302901439d466419bd5bd14154f6f508ddb02b8fbfe3b9",
+   "git_blob": "cb9d0dde1fe169928fe6e1efee1829d8a25df868",
+   "loc": 16
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/airport/impl/AirportCreateServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/impl/AirportCreateServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "e36ce26398c156d862000e430c08764bc94e383c6d9609896ed470947f8e9258",
+   "git_blob": "c02a86909396a108a13ffaf378bc52f132fc45a5",
+   "loc": 36
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/airport/impl/AirportDeleteServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/impl/AirportDeleteServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "79e39214354032c14e16a3f4ecbf0261c7d82da2a310cc7c19116cbac07f1c2c",
+   "git_blob": "20a190108bb41abbce9ccdbbc54cb1b7103b7e1f",
+   "loc": 26
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/airport/impl/AirportReadServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/impl/AirportReadServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "adb81619e0bc2886ebf7291746dee2ec3f7f75543cc856c8d8671299a3033393",
+   "git_blob": "983150adcfcd9761d1219e309f3026f97401b843",
+   "loc": 54
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/airport/impl/AirportServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/impl/AirportServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "59ac12ac10b05c1d4104498f6d8784c2901a5b380ab11b8223b74d9ad6eeed8c",
+   "git_blob": "52c80fa2dac1c0e0ecabfb8c457ea6b8393e7cfa",
+   "loc": 70
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/airport/impl/AirportUpdateServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/airport/impl/AirportUpdateServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "b604807a957f66078e76921bfabb07c32c2cab920156b58c8a253b7316f0126d",
+   "git_blob": "a3ce6406be27508aee094830459bb2f88f6a258d",
+   "loc": 40
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/utils/AirportUtilityClass.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/utils/AirportUtilityClass.java",
+   "role": "dto",
+   "sha256_lf": "e614a94ed07f2e26343fd9fd80c6391346d19ea12b82e06c94bbf26259e49df0",
+   "git_blob": "52743d0d4d8b088ee832d10c7ff728acd84e5df9",
+   "loc": 19
+  }
+ ],
+ "total_loc": 1564,
+ "generated_at": "2026-12-18T08:04:25+00:00",
+ "warnings": []
+}

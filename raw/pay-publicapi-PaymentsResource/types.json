@@ -1,0 +1,300 @@
+{
+ "lean_api_id": "PayPublicapiPaymentsResource",
+ "module": "WebApiBench.PayPublicapiPaymentsResource.Types",
+ "structures": {
+  "Account": {
+   "lean": "Account",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "fields": {
+    "accountId": {
+     "lean": "accountId",
+     "type": "(Option String)"
+    },
+    "paymentType": {
+     "lean": "paymentType",
+     "type": "(Option TokenPaymentType)"
+    },
+    "tokenLink": {
+     "lean": "tokenLink",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "ApiErrorResponse": {
+   "lean": "ApiErrorResponse",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java",
+   "fields": {
+    "Code": {
+     "lean": "Code",
+     "type": "(Option JVal)"
+    },
+    "code": {
+     "lean": "code",
+     "type": "(Option JVal)"
+    },
+    "description": {
+     "lean": "description",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "ConnectorUriGenerator": {
+   "lean": "ConnectorUriGenerator",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/service/ConnectorUriGenerator.java",
+   "fields": {
+    "configuration": {
+     "lean": "configuration",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "GetPaymentEventsStrategy": {
+   "lean": "GetPaymentEventsStrategy",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/resources/GetPaymentEventsStrategy.java",
+   "fields": {
+    "strategy": {
+     "lean": "strategy",
+     "type": "(Option String)"
+    },
+    "VALID_STRATEGIES": {
+     "lean": "VALID_STRATEGIES",
+     "type": "(List String)"
+    },
+    "account": {
+     "lean": "account",
+     "type": "(Option Account)"
+    },
+    "paymentId": {
+     "lean": "paymentId",
+     "type": "(Option String)"
+    },
+    "getPaymentEventsService": {
+     "lean": "getPaymentEventsService",
+     "type": "(Option JVal)"
+    }
+   }
+  },
+  "Link": {
+   "lean": "Link",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "fields": {
+    "href": {
+     "lean": "href",
+     "type": "(Option String)"
+    },
+    "method": {
+     "lean": "method",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "PaymentState": {
+   "lean": "PaymentState",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentState.java",
+   "fields": {
+    "status": {
+     "lean": "status",
+     "type": "(Option String)"
+    },
+    "finished": {
+     "lean": "finished",
+     "type": "Bool"
+    },
+    "message": {
+     "lean": "message",
+     "type": "(Option String)"
+    },
+    "code": {
+     "lean": "code",
+     "type": "(Option String)"
+    },
+    "canRetry": {
+     "lean": "canRetry",
+     "type": "(Option Bool)"
+    }
+   }
+  },
+  "PaymentEvent": {
+   "lean": "PaymentEvent",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEvent.java",
+   "fields": {
+    "state": {
+     "lean": "state",
+     "type": "(Option PaymentState)"
+    },
+    "updated": {
+     "lean": "updated",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "PaymentEventLink": {
+   "lean": "PaymentEventLink",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/links/PaymentEventLink.java",
+   "fields": {
+    "paymentLink": {
+     "lean": "paymentLink",
+     "type": "(Option Link)"
+    }
+   }
+  },
+  "PaymentEventResponse": {
+   "lean": "PaymentEventResponse",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEventResponse.java",
+   "fields": {
+    "paymentId": {
+     "lean": "paymentId",
+     "type": "(Option String)"
+    },
+    "state": {
+     "lean": "state",
+     "type": "(Option PaymentState)"
+    },
+    "updated": {
+     "lean": "updated",
+     "type": "(Option String)"
+    },
+    "paymentLink": {
+     "lean": "paymentLink",
+     "type": "(Option PaymentEventLink)"
+    }
+   }
+  },
+  "PaymentEvents": {
+   "lean": "PaymentEvents",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEvents.java",
+   "fields": {
+    "chargeId": {
+     "lean": "chargeId",
+     "type": "(Option String)"
+    },
+    "events": {
+     "lean": "events",
+     "type": "(List PaymentEvent)"
+    }
+   }
+  },
+  "PaymentLinksForEvents": {
+   "lean": "PaymentLinksForEvents",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/links/PaymentLinksForEvents.java",
+   "fields": {
+    "self": {
+     "lean": "self",
+     "type": "(Option Link)"
+    }
+   }
+  },
+  "PaymentEventsResponse": {
+   "lean": "PaymentEventsResponse",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/PaymentEventsResponse.java",
+   "fields": {
+    "paymentId": {
+     "lean": "paymentId",
+     "type": "(Option String)"
+    },
+    "events": {
+     "lean": "events",
+     "type": "(List PaymentEventResponse)"
+    },
+    "links": {
+     "lean": "links",
+     "type": "(Option PaymentLinksForEvents)"
+    }
+   }
+  },
+  "RequestError": {
+   "lean": "RequestError",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/RequestError.java",
+   "fields": {
+    "Code": {
+     "lean": "Code",
+     "type": "(Option JVal)"
+    },
+    "field": {
+     "lean": "field",
+     "type": "(Option String)"
+    },
+    "header": {
+     "lean": "header",
+     "type": "(Option String)"
+    },
+    "code": {
+     "lean": "code",
+     "type": "(Option JVal)"
+    },
+    "description": {
+     "lean": "description",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "TransactionEvent": {
+   "lean": "TransactionEvent",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/TransactionEvent.java",
+   "fields": {
+    "state": {
+     "lean": "state",
+     "type": "(Option PaymentState)"
+    },
+    "timestamp": {
+     "lean": "timestamp",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "TransactionEvents": {
+   "lean": "TransactionEvents",
+   "kind": "dto",
+   "file": "src/main/java/uk/gov/pay/api/model/TransactionEvents.java",
+   "fields": {
+    "transactionId": {
+     "lean": "transactionId",
+     "type": "(Option String)"
+    },
+    "events": {
+     "lean": "events",
+     "type": "(List TransactionEvent)"
+    }
+   }
+  }
+ },
+ "enums": {
+  "TokenPaymentType": {
+   "lean": "TokenPaymentType",
+   "constants": [
+    "CARD"
+   ]
+  }
+ },
+ "state": {
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {
+  "LedgerOrConnectorStrategyTemplate": "generic class: not generated (use JVal)"
+ },
+ "assumptions": [
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+  "types not available in the sample are JVal: Code, GetPaymentEventsService, PublicApiConfig, enum"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "c6c1de143c08afcc7719cfab48144bf7084f3447ab672f6a346c3877ffbb1aa3"
+}

@@ -1,0 +1,270 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "proxyprint-ConsumerController",
+ "lean_api_id": "ProxyprintConsumerController",
+ "app": "proxyprint",
+ "controller": "ConsumerController",
+ "language": "Java",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_8_maven/cs/rest/original/proxyprint"
+ },
+ "license": {
+  "name": "Apache-2.0",
+  "verified": "yes",
+  "file": "jdk_8_maven/cs/rest/original/proxyprint/LICENSE"
+ },
+ "openapi": {
+  "from": "openapi/proxyprint.json",
+  "operations": 4,
+  "sha256_lf_upstream": "c616e09081795114abd1fb260459bb16427b7936a2ff4e96927490fbbf3a596b",
+  "git_blob": "a122987a8646ad538eeb1481efee798747d65a78"
+ },
+ "endpoints": [
+  {
+   "id": "GET /consumer/balance",
+   "method": "GET",
+   "path": "/consumer/balance",
+   "operation_id": "getConsumerBalanceUsingGET",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "getConsumerBalance",
+    "lines": [
+     345,
+     357
+    ]
+   },
+   "slice_loc_upstream": 732,
+   "selection": {
+    "app": "proxyprint",
+    "method": "GET",
+    "path": "/consumer/balance",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:345 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:345-357",
+    "decision": "giữ",
+    "reason": "yêu cầu auth",
+    "operation_id": "getConsumerBalanceUsingGET",
+    "handler": "getConsumerBalance",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "732",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "POST /consumer/register",
+   "method": "POST",
+   "path": "/consumer/register",
+   "operation_id": "addUserUsingPOST",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "addUser",
+    "lines": [
+     68,
+     93
+    ]
+   },
+   "slice_loc_upstream": 741,
+   "selection": {
+    "app": "proxyprint",
+    "method": "POST",
+    "path": "/consumer/register",
+    "requires_auth": "no",
+    "auth_evidence": "WebSecurityConfig.java:46-49 (chỉ /api/** bị bảo vệ)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "no",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:68-93 | security WebSecurityConfig.java:46-49 (chỉ /api/** bị bảo vệ)",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái",
+    "operation_id": "addUserUsingPOST",
+    "handler": "addUser",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "741",
+    "auth_location": "none",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_8_maven/cs/rest/original/proxyprint/src/test/java/controllers/ConsumerTests.java [path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "PUT /consumer/{username}/notifications",
+   "method": "PUT",
+   "path": "/consumer/{username}/notifications",
+   "operation_id": "readAllNotificationsUsingPUT",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "readAllNotifications",
+    "lines": [
+     229,
+     239
+    ]
+   },
+   "slice_loc_upstream": 728,
+   "selection": {
+    "app": "proxyprint",
+    "method": "PUT",
+    "path": "/consumer/{username}/notifications",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:229 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:229-239",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "readAllNotificationsUsingPUT",
+    "handler": "readAllNotifications",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "728",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "DELETE /consumer/{username}/notifications",
+   "method": "DELETE",
+   "path": "/consumer/{username}/notifications",
+   "operation_id": "deleteAllNotificationsUsingDELETE",
+   "handler": {
+    "file": "source/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+    "method": "deleteAllNotifications",
+    "lines": [
+     216,
+     225
+    ]
+   },
+   "slice_loc_upstream": 728,
+   "selection": {
+    "app": "proxyprint",
+    "method": "DELETE",
+    "path": "/consumer/{username}/notifications",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:216 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java:216-225",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; truy cập resource theo id (ownership: possible)",
+    "operation_id": "deleteAllNotificationsUsingDELETE",
+    "handler": "deleteAllNotifications",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "728",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "no",
+    "test_files": "",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/config/WebSecurityConfig.java",
+   "role": "security_config",
+   "sha256_lf": "68c4d38129065d2f7c08a2be65cff38c44384babac943f999aebcded62639ef7",
+   "git_blob": "2b6e8738d29c055c69996f5e2a1bf3ff32c69dc2",
+   "loc": 58
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/controllers/consumer/ConsumerController.java",
+   "role": "controller",
+   "sha256_lf": "b7e9d36a0359c03298e988099db0a980f5c5f37ea11c86304f77eb85fe22cc5c",
+   "git_blob": "558e432dfb448088211d016490843f407c76e070",
+   "loc": 303
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/Money.java",
+   "role": "embeddable",
+   "sha256_lf": "5a193f53d0778c4e30887f6739c4f45a2f277c0ffd24db8463fb216de8da00a6",
+   "git_blob": "e57626ce814a340c74951546819d736e32a198b0",
+   "loc": 98
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/User.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/User.java",
+   "role": "entity",
+   "sha256_lf": "70d1aaf996f3556957230fcd7d089f5096460accba0d6981aedc793bbda2ee75",
+   "git_blob": "5f74af235a8aee24a10fce07e1280c1e80b5190f",
+   "loc": 93
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/consumer/Consumer.java",
+   "role": "entity",
+   "sha256_lf": "d2015bcb3362fc12a027fb4f47dc15a5d8677467cb1da9c42020daa7ac3c8859",
+   "git_blob": "78bd06e2b121b7e973716b57534bae023878be33",
+   "loc": 137
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/consumer/PrintingSchema.java",
+   "role": "entity",
+   "sha256_lf": "2d9b3a71b497988bb783d4dd4bce3156775885be755f4344412c89a1b5424ad9",
+   "git_blob": "04cfe49a807fb35871000b9da09ad56a12682063",
+   "loc": 198
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/consumer/printrequest/PrintRequest.java",
+   "role": "entity",
+   "sha256_lf": "52fecaf352611f783fecb4ca3adfa6e3a537362794a3ede3cfe76ba8bcdfdeb7",
+   "git_blob": "97623fe7e26155e3fc6134316de7ca3a2b082c0e",
+   "loc": 187
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/notifications/Notification.java",
+   "role": "entity",
+   "sha256_lf": "f22e6711b2b9e57cb9bf683bd33bae86c97a8572b852497a2af2cad494a02359",
+   "git_blob": "d161ab5b5670c5fd6db515ad47b69146dd497fbb",
+   "loc": 75
+  },
+  {
+   "path": "source/src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+   "from": "jdk_8_maven/cs/rest/original/proxyprint/src/main/java/io/github/proxyprint/kitchen/models/repositories/ConsumerDAO.java",
+   "role": "repository",
+   "sha256_lf": "4b1acb93dbfebad1aa74d50fce3c2b0882f12062bc23860e0fa39cc989db5224",
+   "git_blob": "9427736e318ae28092a20fcd9a46b67d18b60898",
+   "loc": 11
+  }
+ ],
+ "total_loc": 1160,
+ "generated_at": "2026-12-18T08:04:17+00:00",
+ "warnings": []
+}

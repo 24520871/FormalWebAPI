@@ -1,0 +1,341 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "description": "The GOV.UK Pay REST API. Read [our documentation](https://docs.payments.service.gov.uk/) for more details.",
+    "title": "GOV.UK Pay API",
+    "version": "1.0.3"
+  },
+  "servers": [
+    {
+      "url": "https://publicapi.payments.service.gov.uk"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Agreements"
+    },
+    {
+      "name": "Card payments"
+    },
+    {
+      "name": "Refunding card payments"
+    }
+  ],
+  "paths": {
+    "/v1/payments/{paymentId}/refunds": {
+      "get": {
+        "description": "You can use this endpoint to [get a list of refunds for a payment](https://docs.payments.service.gov.uk/refunding_payments/#get-all-refunds-for-a-single-payment).",
+        "operationId": "Get all refunds for a payment",
+        "parameters": [
+          {
+            "description": "The unique `payment_id` of the payment you want a list of refunds for.",
+            "in": "path",
+            "name": "paymentId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefundForSearchResult"
+                }
+              }
+            },
+            "description": "OK - your request was successful."
+          },
+          "401": {
+            "description": "Your API key is missing or invalid. Read more about [authenticating GOV.UK Pay API requests](https://docs.payments.service.gov.uk/api_reference/#authentication)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Downstream system error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get information about a payment’s refunds",
+        "tags": [
+          "Refunding card payments"
+        ]
+      }
+    },
+    "/v1/payments/{paymentId}/refunds/{refundId}": {
+      "get": {
+        "description": "You can use this endpoint to [get details about an individual refund](https://docs.payments.service.gov.uk/refunding_payments/#checking-the-status-of-a-refund).",
+        "operationId": "Get a payment refund",
+        "parameters": [
+          {
+            "description": "The unique `payment_id` of the payment you want to view a refund of.",
+            "in": "path",
+            "name": "paymentId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The unique `refund_id` of the refund you want to view. If one payment has multiple refunds, each refund has a different `refund_id`.",
+            "in": "path",
+            "name": "refundId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Refund"
+                }
+              }
+            },
+            "description": "OK - your request was successful."
+          },
+          "401": {
+            "description": "Your API key is missing or invalid. Read more about [authenticating GOV.UK Pay API requests](https://docs.payments.service.gov.uk/api_reference/#authentication)"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too many requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestError"
+                }
+              }
+            },
+            "description": "Downstream system error"
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Check the status of a refund",
+        "tags": [
+          "Refunding card payments"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EmbeddedRefunds": {
+        "type": "object",
+        "properties": {
+          "refunds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Refund"
+            }
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "description": "An error response",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A GOV.UK Pay API error code. You can [find out more about this code in our documentation](https://docs.payments.service.gov.uk/api_reference/#gov-uk-pay-api-error-codes).",
+            "example": "P0900"
+          },
+          "description": {
+            "type": "string",
+            "description": "Additional details about the error",
+            "example": "Too many requests"
+          }
+        }
+      },
+      "Link": {
+        "type": "object",
+        "description": "A link related to a payment",
+        "properties": {
+          "href": {
+            "type": "string",
+            "description": "A URL that lets you perform additional actions to this payment when combined with the associated `method`.",
+            "example": "https://an.example.link/from/payment/platform",
+            "readOnly": true
+          },
+          "method": {
+            "type": "string",
+            "description": "An API method that lets you perform additional actions to this paymentwhen combined with the associated `href`.",
+            "example": "GET",
+            "readOnly": true
+          }
+        }
+      },
+      "Refund": {
+        "type": "object",
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/RefundLinksForSearch"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The amount refunded to the user in pence.",
+            "example": 120,
+            "readOnly": true
+          },
+          "created_date": {
+            "type": "string",
+            "description": "The date and time you created this refund. This value uses Coordinated Universal Time (UTC) and ISO 8601 format - `YYYY-MM-DDThh:mm:ss.SSSZ`.",
+            "example": "2017-01-10T16:52:07.855Z",
+            "readOnly": true
+          },
+          "refund_id": {
+            "type": "string",
+            "description": "The unique ID GOV.UK Pay automatically associated with this refund when you created it.",
+            "example": "act4c33g40j3edfmi8jknab84x",
+            "readOnly": true
+          },
+          "settlement_summary": {
+            "$ref": "#/components/schemas/RefundSettlementSummary"
+          },
+          "status": {
+            "type": "string",
+            "description": "The [status of the refund](https://docs.payments.service.gov.uk/refunding_payments/#checking-the-status-of-a-refund-status).",
+            "enum": [
+              "submitted",
+              "success",
+              "error"
+            ],
+            "example": "success",
+            "readOnly": true
+          }
+        }
+      },
+      "RefundForSearchResult": {
+        "type": "object",
+        "properties": {
+          "_embedded": {
+            "$ref": "#/components/schemas/EmbeddedRefunds"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/RefundLinksForSearch"
+          },
+          "payment_id": {
+            "type": "string",
+            "description": "The unique ID GOV.UK Pay associated with this payment when you created it.",
+            "example": "hu20sqlact5260q2nanm0q8u93"
+          }
+        }
+      },
+      "RefundLinksForSearch": {
+        "type": "object",
+        "description": "links for search refunds resource",
+        "properties": {
+          "payment": {
+            "$ref": "#/components/schemas/Link"
+          },
+          "self": {
+            "$ref": "#/components/schemas/Link"
+          }
+        }
+      },
+      "RefundSettlementSummary": {
+        "type": "object",
+        "description": "A structure representing information about a settlement for refunds",
+        "properties": {
+          "settled_date": {
+            "type": "string",
+            "description": "The date Stripe took the refund from a payout to your bank account. `settled_date` only appears if Stripe has taken the refund. This value uses Coordinated Universal Time (UTC) and ISO 8601 format - `YYYY-MM-DD`.",
+            "example": "2016-01-21",
+            "readOnly": true
+          }
+        },
+        "readOnly": true
+      },
+      "RequestError": {
+        "type": "object",
+        "description": "A Request Error response",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "An [API error code](https://docs.payments.service.gov.uk/api_reference/#gov-uk-pay-api-error-codes)that explains why the payment failed.<br><br>`code` only appears if the payment failed.",
+            "example": "P0102"
+          },
+          "description": {
+            "type": "string",
+            "description": "Additional details about the error.",
+            "example": "Invalid attribute value: amount. Must be less than or equal to 10000000"
+          },
+          "field": {
+            "type": "string",
+            "description": "The parameter in your request that's causing the error.",
+            "example": "amount"
+          },
+          "header": {
+            "type": "string",
+            "description": "The header in your request that's causing the error.",
+            "example": "Idempotency-Key"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "description": "GOV.UK Pay authenticates API calls with [OAuth2 HTTP bearer tokens](http://tools.ietf.org/html/rfc6750). You need to use an `\"Authorization\"` HTTP header to provide your API key, with a `\"Bearer\"` prefix. For example: `Authorization: Bearer {YOUR_API_KEY_HERE}`",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "PayPublicapiPaymentRefundsResource",
+ "namespace": "WebApiBench.PayPublicapiPaymentRefundsResource.Impl",
+ "handlers_module": "WebApiBench.PayPublicapiPaymentRefundsResource.Impl.Handlers",
+ "router_module": "WebApiBench.PayPublicapiPaymentRefundsResource.Impl.Router",
+ "signature": "WebApiBench.PayPublicapiPaymentRefundsResource.State → Request → PathParams → WebApiBench.PayPublicapiPaymentRefundsResource.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /v1/payments/{paymentId}/refunds",
+   "lean": "getRefunds",
+   "java_method": "getRefunds",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/v1/payments/{paymentId}/refunds",
+   "consumes": [],
+   "code_path": "/v1/payments/{paymentId}/refunds",
+   "file": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "lines": [
+    68,
+    100
+   ],
+   "params": [
+    "paymentId"
+   ]
+  },
+  {
+   "endpoint": "GET /v1/payments/{paymentId}/refunds/{refundId}",
+   "lean": "getRefundById",
+   "java_method": "getRefundById",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/v1/payments/{paymentId}/refunds/{refundId}",
+   "consumes": [],
+   "code_path": "/v1/payments/{paymentId}/refunds/{refundId}",
+   "file": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "lines": [
+    102,
+    140
+   ],
+   "params": [
+    "paymentId",
+    "refundId"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/v1/payments/{paymentId}/refunds",
+   "consumes": [],
+   "handler": "getRefunds",
+   "endpoint": "GET /v1/payments/{paymentId}/refunds"
+  },
+  {
+   "verb": "GET",
+   "path": "/v1/payments/{paymentId}/refunds/{refundId}",
+   "consumes": [],
+   "handler": "getRefundById",
+   "endpoint": "GET /v1/payments/{paymentId}/refunds/{refundId}"
+  }
+ ],
+ "warnings": []
+}

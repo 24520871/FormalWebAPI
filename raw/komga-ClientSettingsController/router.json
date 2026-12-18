@@ -1,0 +1,157 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "KomgaClientSettingsController",
+ "namespace": "WebApiBench.KomgaClientSettingsController.Impl",
+ "handlers_module": "WebApiBench.KomgaClientSettingsController.Impl.Handlers",
+ "router_module": "WebApiBench.KomgaClientSettingsController.Impl.Router",
+ "signature": "WebApiBench.KomgaClientSettingsController.State → Request → PathParams → WebApiBench.KomgaClientSettingsController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "PATCH /api/v1/client-settings/global",
+   "lean": "saveGlobalSetting",
+   "java_method": "saveGlobalSetting",
+   "verbs": [
+    "PATCH"
+   ],
+   "path": "/api/v1/client-settings/global",
+   "consumes": [],
+   "code_path": "/api/v1/client-settings/global",
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "lines": [
+    53,
+    91
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "DELETE /api/v1/client-settings/global",
+   "lean": "deleteGlobalSettings",
+   "java_method": "deleteGlobalSettings",
+   "verbs": [
+    "DELETE"
+   ],
+   "path": "/api/v1/client-settings/global",
+   "consumes": [],
+   "code_path": "/api/v1/client-settings/global",
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "lines": [
+    131,
+    152
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "GET /api/v1/client-settings/global/list",
+   "lean": "getGlobalSettings",
+   "java_method": "getGlobalSettings",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/api/v1/client-settings/global/list",
+   "consumes": [],
+   "code_path": "/api/v1/client-settings/global/list",
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "lines": [
+    40,
+    82
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "PATCH /api/v1/client-settings/user",
+   "lean": "saveUserSetting",
+   "java_method": "saveUserSetting",
+   "verbs": [
+    "PATCH"
+   ],
+   "path": "/api/v1/client-settings/user",
+   "consumes": [],
+   "code_path": "/api/v1/client-settings/user",
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "lines": [
+    93,
+    129
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "DELETE /api/v1/client-settings/user",
+   "lean": "deleteUserSettings",
+   "java_method": "deleteUserSettings",
+   "verbs": [
+    "DELETE"
+   ],
+   "path": "/api/v1/client-settings/user",
+   "consumes": [],
+   "code_path": "/api/v1/client-settings/user",
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "lines": [
+    154,
+    175
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "GET /api/v1/client-settings/user/list",
+   "lean": "getUserSettings",
+   "java_method": "getUserSettings",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/api/v1/client-settings/user/list",
+   "consumes": [],
+   "code_path": "/api/v1/client-settings/user/list",
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/ClientSettingsController.kt",
+   "lines": [
+    47,
+    93
+   ],
+   "params": []
+  }
+ ],
+ "routes": [
+  {
+   "verb": "PATCH",
+   "path": "/api/v1/client-settings/global",
+   "consumes": [],
+   "handler": "saveGlobalSetting",
+   "endpoint": "PATCH /api/v1/client-settings/global"
+  },
+  {
+   "verb": "DELETE",
+   "path": "/api/v1/client-settings/global",
+   "consumes": [],
+   "handler": "deleteGlobalSettings",
+   "endpoint": "DELETE /api/v1/client-settings/global"
+  },
+  {
+   "verb": "PATCH",
+   "path": "/api/v1/client-settings/user",
+   "consumes": [],
+   "handler": "saveUserSetting",
+   "endpoint": "PATCH /api/v1/client-settings/user"
+  },
+  {
+   "verb": "DELETE",
+   "path": "/api/v1/client-settings/user",
+   "consumes": [],
+   "handler": "deleteUserSettings",
+   "endpoint": "DELETE /api/v1/client-settings/user"
+  },
+  {
+   "verb": "GET",
+   "path": "/api/v1/client-settings/global/list",
+   "consumes": [],
+   "handler": "getGlobalSettings",
+   "endpoint": "GET /api/v1/client-settings/global/list"
+  },
+  {
+   "verb": "GET",
+   "path": "/api/v1/client-settings/user/list",
+   "consumes": [],
+   "handler": "getUserSettings",
+   "endpoint": "GET /api/v1/client-settings/user/list"
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,1971 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "testing-system-TestEventController",
+ "app": "testing-system",
+ "controller_file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/testing-system-TestEventController/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:20+00:00",
+ "endpoints": [
+  {
+   "id": "GET /admin/test-events",
+   "handler": {
+    "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+    "method": "getAllTestEvents",
+    "lines": [
+     25,
+     29
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java:25-29",
+     "src/main/java/dev/mirodil/testing_system/services/TestEventService.java:23-33",
+     "src/main/java/dev/mirodil/testing_system/utils/AppUtil.java:6-13",
+     "src/main/java/dev/mirodil/testing_system/configs/JwtAuthenticationFilter.java",
+     "src/main/java/dev/mirodil/testing_system/configs/PageableWithFilterResolver.java",
+     "src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/PagedResponse.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/TestResponseDTO.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+     "src/main/java/dev/mirodil/testing_system/exceptions/ExceptionHandlerFilter.java",
+     "src/main/java/dev/mirodil/testing_system/models/TestAttempt.java",
+     "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+     "src/main/java/dev/mirodil/testing_system/models/User.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/TestEventStatus.java",
+     "src/main/java/dev/mirodil/testing_system/repositories/CustomTestEventRepository.java",
+     "src/main/java/dev/mirodil/testing_system/repositories/TestEventRepository.java",
+     "src/main/java/dev/mirodil/testing_system/utils/FilterCriteria.java",
+     "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java"
+    ],
+    "loc": 966,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/admin/test-events",
+    "params": [
+     {
+      "name": "pageable",
+      "type": "PageWithFilterRequest",
+      "source": null,
+      "annotations": [
+       "ValidTestEventPageRequest"
+      ]
+     },
+     {
+      "name": "request",
+      "type": "HttpServletRequest",
+      "source": null,
+      "annotations": []
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "framework_config",
+    "auth_evidence": "SecurityConfig.java:81 anyRequest authenticated",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "query:pageable required",
+    "ownership_check": "no",
+    "operation_id": "getAllTestEvents",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": "auth chỉ ở cấu hình framework (SecurityConfig.java); filter/provider tên *Filter/*Provider được tính nếu tìm thấy | có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "notes": [
+    "security config attached: SecurityConfig.java"
+   ],
+   "state_access": [
+    {
+     "target": "TestEventRepository",
+     "kind": "repository",
+     "entity": "TestEvent",
+     "methods": {
+      "countFilteredTestEvents": "read",
+      "findAndSortTestEventsWithPagination": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  },
+  {
+   "id": "GET /admin/test-events/{id}",
+   "handler": {
+    "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+    "method": "getTestEventById",
+    "lines": [
+     31,
+     35
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java:31-35",
+     "src/main/java/dev/mirodil/testing_system/repositories/TestEventRepository.java:14-14",
+     "src/main/java/dev/mirodil/testing_system/services/TestEventService.java:35-40",
+     "src/main/java/dev/mirodil/testing_system/configs/JwtAuthenticationFilter.java",
+     "src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/TestResponseDTO.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+     "src/main/java/dev/mirodil/testing_system/exceptions/ExceptionHandlerFilter.java",
+     "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+     "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+     "src/main/java/dev/mirodil/testing_system/models/TestAttempt.java",
+     "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+     "src/main/java/dev/mirodil/testing_system/models/User.java",
+     "src/main/java/dev/mirodil/testing_system/models/enums/TestEventStatus.java"
+    ],
+    "loc": 704,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/admin/test-events/{id}",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "framework_config",
+    "auth_evidence": "SecurityConfig.java:81 anyRequest authenticated",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "getTestEventById",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": "auth chỉ ở cấu hình framework (SecurityConfig.java); filter/provider tên *Filter/*Provider được tính nếu tìm thấy | có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   },
+   "notes": [
+    "security config attached: SecurityConfig.java"
+   ],
+   "state_access": [
+    {
+     "target": "TestEventRepository",
+     "kind": "repository",
+     "entity": "TestEvent",
+     "methods": {
+      "getTestEventsById": "read"
+     },
+     "mode": "read"
+    }
+   ],
+   "writes_state": false
+  },
+  {
+   "id": "GET /admin/test-events/{id}/test-attempt",
+   "handler": {
+    "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+    "method": "getTestAttempt",
+    "lines": [
+     37,
+     41
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java:37-41",
+     "src/main/java/dev/mirodil/testing_system/configs/JwtAuthenticationFilter.java",
+     "src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+     "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+     "src/main/java/dev/mirodil/testing_system/exceptions/ExceptionHandlerFilter.java"
+    ],
+    "loc": 190,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/admin/test-events/{id}/test-attempt",
+    "params": [
+     {
+      "name": "id",
+      "type": "Long",
+      "source": "PathVariable",
+      "annotations": [
+       "PathVariable"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [],
+    "annotations": [
+     "GetMapping"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "framework_config",
+    "auth_evidence": "SecurityConfig.java:81 anyRequest authenticated",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "possible",
+    "operation_id": "getTestAttempt",
+    "has_tests": "no",
+    "test_files": "",
+    "ghi_chu": "auth chỉ ở cấu hình framework (SecurityConfig.java); filter/provider tên *Filter/*Provider được tính nếu tìm thấy"
+   },
+   "notes": [
+    "security config attached: SecurityConfig.java"
+   ],
+   "state_access": [],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/configs/JwtAuthenticationFilter.java",
+   "kind": "security_component",
+   "type": "JwtAuthenticationFilter",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/configs/PageableWithFilterResolver.java",
+   "kind": "component",
+   "type": "PageableWithFilterResolver",
+   "stage": "P4_translate",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+   "kind": "security_config",
+   "type": "SecurityConfig",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "kind": "controller",
+   "type": "TestEventController",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+     "method": "getAllTestEvents",
+     "lines": [
+      25,
+      29
+     ]
+    },
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+     "method": "getTestEventById",
+     "lines": [
+      31,
+      35
+     ]
+    },
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+     "method": "getTestAttempt",
+     "lines": [
+      37,
+      41
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/PagedResponse.java",
+   "kind": "dto",
+   "type": "PagedResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java",
+   "kind": "dto",
+   "type": "TestEventResponseDTO",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/TestResponseDTO.java",
+   "kind": "dto",
+   "type": "TestResponseDTO",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "kind": "dto",
+   "type": "UserResponseDTO",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+   "kind": "dto",
+   "type": "WrapResponseWithContentKey",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/ExceptionHandlerFilter.java",
+   "kind": "security_component",
+   "type": "ExceptionHandlerFilter",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+   "kind": "exception",
+   "type": "ResourceNotFoundException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+   "kind": "exception",
+   "type": "ResponseStatusException",
+   "stage": "P3_context",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "kind": "dto",
+   "type": "Permission",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "kind": "dto",
+   "type": "Role",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/TestAttempt.java",
+   "kind": "dto",
+   "type": "TestAttempt",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "kind": "dto",
+   "type": "TestEvent",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "dto",
+   "type": "User",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "kind": "enum",
+   "type": "PermissionType",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/TestEventStatus.java",
+   "kind": "enum",
+   "type": "TestEventStatus",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+   "kind": "enum",
+   "type": "UserGender",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "kind": "enum",
+   "type": "UserRole",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java",
+   "kind": "enum",
+   "type": "UserStatus",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/repositories/CustomTestEventRepository.java",
+   "kind": "other",
+   "type": "CustomTestEventRepository",
+   "stage": "P4_translate",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/repositories/TestEventRepository.java",
+   "kind": "repository",
+   "type": "TestEventRepository",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/repositories/TestEventRepository.java",
+     "method": "getTestEventsById",
+     "lines": [
+      14,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+   "kind": "service",
+   "type": "TestEventService",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+     "method": "getTestEvents",
+     "lines": [
+      23,
+      33
+     ]
+    },
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+     "method": "getTestEventById",
+     "lines": [
+      35,
+      40
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/utils/AppUtil.java",
+   "kind": "component",
+   "type": "AppUtil",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/dev/mirodil/testing_system/utils/AppUtil.java",
+     "method": "getUrlWithQueryParams",
+     "lines": [
+      6,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/utils/FilterCriteria.java",
+   "kind": "dto",
+   "type": "FilterCriteria",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java",
+   "kind": "dto",
+   "type": "PageWithFilterRequest",
+   "stage": "P2_types",
+   "whole_file": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/configs/PageableWithFilterResolver.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/configs/PageableWithFilterResolver.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/configs/PageableWithFilterResolver.java",
+   "to": "src/main/java/dev/mirodil/testing_system/utils/FilterCriteria.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/configs/PageableWithFilterResolver.java",
+   "to": "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+   "to": "src/main/java/dev/mirodil/testing_system/configs/JwtAuthenticationFilter.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+   "to": "src/main/java/dev/mirodil/testing_system/exceptions/ExceptionHandlerFilter.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "to": "src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+   "kind": "secured_by"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/PagedResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "to": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "to": "src/main/java/dev/mirodil/testing_system/utils/AppUtil.java",
+   "kind": "calls"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+   "to": "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/TestResponseDTO.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/TestEventStatus.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+   "to": "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/TestAttempt.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/TestEventStatus.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/repositories/CustomTestEventRepository.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/repositories/CustomTestEventRepository.java",
+   "to": "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/repositories/TestEventRepository.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/repositories/TestEventRepository.java",
+   "to": "src/main/java/dev/mirodil/testing_system/repositories/CustomTestEventRepository.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/PagedResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/repositories/TestEventRepository.java",
+   "kind": "calls",
+   "access": {
+    "methods": {
+     "countFilteredTestEvents": "read",
+     "findAndSortTestEventsWithPagination": "read",
+     "getTestEventsById": "read"
+    },
+    "mode": "read"
+   }
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+   "to": "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java",
+   "to": "src/main/java/dev/mirodil/testing_system/configs/PageableWithFilterResolver.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java",
+   "to": "src/main/java/dev/mirodil/testing_system/utils/FilterCriteria.java",
+   "kind": "uses_type"
+  }
+ ],
+ "method_edges": [
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+    "method": "getAllTestEvents",
+    "lines": [
+     25,
+     29
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+    "method": "getTestEvents",
+    "lines": [
+     23,
+     33
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+    "method": "getAllTestEvents",
+    "lines": [
+     25,
+     29
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/utils/AppUtil.java",
+    "method": "getUrlWithQueryParams",
+    "lines": [
+     6,
+     13
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java",
+    "method": "getTestEventById",
+    "lines": [
+     31,
+     35
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+    "method": "getTestEventById",
+    "lines": [
+     35,
+     40
+    ]
+   }
+  },
+  {
+   "from": {
+    "file": "src/main/java/dev/mirodil/testing_system/services/TestEventService.java",
+    "method": "getTestEventById",
+    "lines": [
+     35,
+     40
+    ]
+   },
+   "to": {
+    "file": "src/main/java/dev/mirodil/testing_system/repositories/TestEventRepository.java",
+    "method": "getTestEventsById",
+    "lines": [
+     14,
+     14
+    ]
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/enums/TestEventStatus.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u03",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u05",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u06",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/dtos/PagedResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u07",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/dtos/TestResponseDTO.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u08",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u09",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u10",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java"
+   ],
+   "kinds": [
+    "exception"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": [
+    "u09"
+   ]
+  },
+  {
+   "id": "u11",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/Permission.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u12",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/Role.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u04",
+    "u11"
+   ]
+  },
+  {
+   "id": "u13",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/TestAttempt.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u14",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/User.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u03",
+    "u04",
+    "u05",
+    "u12"
+   ]
+  },
+  {
+   "id": "u15",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01",
+    "u03",
+    "u04",
+    "u05",
+    "u14"
+   ]
+  },
+  {
+   "id": "u16",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/models/TestEvent.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u13",
+    "u14"
+   ]
+  },
+  {
+   "id": "u17",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u07",
+    "u15",
+    "u16"
+   ]
+  },
+  {
+   "id": "u18",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/utils/FilterCriteria.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u19",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/configs/PageableWithFilterResolver.java",
+    "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java"
+   ],
+   "kinds": [
+    "dto",
+    "component"
+   ],
+   "stage": [
+    "P2_types",
+    "P4_translate"
+   ],
+   "cycle": true,
+   "depends_on": [
+    "u14",
+    "u16",
+    "u18"
+   ]
+  },
+  {
+   "id": "u20",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/configs/JwtAuthenticationFilter.java"
+   ],
+   "kinds": [
+    "security_component"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u21",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/exceptions/ExceptionHandlerFilter.java"
+   ],
+   "kinds": [
+    "security_component"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u22",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java"
+   ],
+   "kinds": [
+    "security_config"
+   ],
+   "stage": "P3_context",
+   "cycle": false,
+   "depends_on": [
+    "u20",
+    "u21"
+   ]
+  },
+  {
+   "id": "u23",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/utils/AppUtil.java"
+   ],
+   "kinds": [
+    "component"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u24",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/repositories/CustomTestEventRepository.java"
+   ],
+   "kinds": [
+    "other"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u16",
+    "u19"
+   ]
+  },
+  {
+   "id": "u25",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/repositories/TestEventRepository.java"
+   ],
+   "kinds": [
+    "repository"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u16",
+    "u24"
+   ]
+  },
+  {
+   "id": "u26",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/services/TestEventService.java"
+   ],
+   "kinds": [
+    "service"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u06",
+    "u10",
+    "u16",
+    "u17",
+    "u19",
+    "u25"
+   ]
+  },
+  {
+   "id": "u27",
+   "files": [
+    "src/main/java/dev/mirodil/testing_system/controllers/TestEventController.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u06",
+    "u08",
+    "u17",
+    "u19",
+    "u22",
+    "u23",
+    "u26"
+   ]
+  }
+ ],
+ "entities": {
+  "PagedResponse": {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/PagedResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "size",
+     "type": "int",
+     "line": 10,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "pageNumber",
+     "type": "int",
+     "line": 11,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "totalElements",
+     "type": "long",
+     "line": 12,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "totalPages",
+     "type": "int",
+     "line": 13,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "content",
+     "type": "List<T>",
+     "line": 15,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "page",
+     "type": "Map<String,Object>",
+     "line": 16,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "links",
+     "type": "Map<String,String>",
+     "line": 17,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "T"
+   ],
+   "generic": true,
+   "class_annotations": []
+  },
+  "TestEventResponseDTO": {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/TestEventResponseDTO.java",
+   "kind": "dto",
+   "fields": [],
+   "table": null,
+   "extends": [
+    "Long",
+    "UserResponseDTO",
+    "TestResponseDTO",
+    "Instant",
+    "TestEventStatus",
+    "Float",
+    "Integer",
+    "Boolean",
+    "Instant",
+    "Instant",
+    "Instant",
+    "URI"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "TestResponseDTO": {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/TestResponseDTO.java",
+   "kind": "dto",
+   "fields": [],
+   "table": null,
+   "extends": [
+    "Long",
+    "String",
+    "String",
+    "Boolean",
+    "Boolean",
+    "Instant"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "JsonInclude"
+   ]
+  },
+  "UserResponseDTO": {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/UserResponseDTO.java",
+   "kind": "dto",
+   "fields": [],
+   "table": null,
+   "extends": [
+    "Long",
+    "UserRole",
+    "String",
+    "UserGender",
+    "UserStatus",
+    "String",
+    "String",
+    "Boolean",
+    "Instant",
+    "URI",
+    "Set"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "JsonInclude"
+   ]
+  },
+  "WrapResponseWithContentKey": {
+   "file": "src/main/java/dev/mirodil/testing_system/dtos/WrapResponseWithContentKey.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "content",
+     "type": "T",
+     "line": 4,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "T"
+   ],
+   "generic": true,
+   "class_annotations": []
+  },
+  "Permission": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "name",
+     "type": "PermissionType",
+     "line": 11,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "description",
+     "type": "String",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Table"
+   ]
+  },
+  "Role": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "name",
+     "type": "UserRole",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "permissions",
+     "type": "Set<Permission>",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Transient",
+       "args": ""
+      }
+     ],
+     "jpa": [
+      "Transient"
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Table"
+   ]
+  },
+  "TestAttempt": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/TestAttempt.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "questionId",
+     "type": "Long",
+     "line": 6,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"question_id\""
+      }
+     ]
+    },
+    {
+     "name": "selectedOptionId",
+     "type": "Long",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"selected_option_id\""
+      }
+     ]
+    },
+    {
+     "name": "isCorrect",
+     "type": "boolean",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"is_correct\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
+  },
+  "TestEvent": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 31,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "testTakerId",
+     "type": "Long",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "testId",
+     "type": "Long",
+     "line": 34,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "eventDateTime",
+     "type": "Instant",
+     "line": 35,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Column",
+       "args": "\"event_datetime\""
+      }
+     ],
+     "column": {}
+    },
+    {
+     "name": "status",
+     "type": "TestEventStatus",
+     "line": 37,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "scorePoints",
+     "type": "Float",
+     "line": 38,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "null"
+    },
+    {
+     "name": "scorePercentage",
+     "type": "Integer",
+     "line": 39,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "null"
+    },
+    {
+     "name": "isPassed",
+     "type": "Boolean",
+     "line": 40,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "null"
+    },
+    {
+     "name": "startedAt",
+     "type": "Instant",
+     "line": 41,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "finishedAt",
+     "type": "Instant",
+     "line": 42,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "createdAt",
+     "type": "Instant",
+     "line": 43,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "testAttempt",
+     "type": "List<TestAttempt>",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "testTaker",
+     "type": "User",
+     "line": 45,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Transient",
+       "args": ""
+      }
+     ],
+     "jpa": [
+      "Transient"
+     ]
+    },
+    {
+     "name": "test",
+     "type": "Test",
+     "line": 47,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Transient",
+       "args": ""
+      }
+     ],
+     "jpa": [
+      "Transient"
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Table"
+   ]
+  },
+  "User": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Long",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Id",
+       "args": ""
+      }
+     ],
+     "id": true
+    },
+    {
+     "name": "email",
+     "type": "String",
+     "line": 38,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "password",
+     "type": "String",
+     "line": 39,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "roleId",
+     "type": "Long",
+     "line": 40,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "fname",
+     "type": "String",
+     "line": 41,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "lname",
+     "type": "String",
+     "line": 42,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "gender",
+     "type": "UserGender",
+     "line": 43,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "status",
+     "type": "UserStatus",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "createdAt",
+     "type": "Instant",
+     "line": 45,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "role",
+     "type": "Role",
+     "line": 47,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Transient",
+       "args": ""
+      }
+     ],
+     "jpa": [
+      "Transient"
+     ]
+    },
+    {
+     "name": "permissionNames",
+     "type": "Set<PermissionType>",
+     "line": 49,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Transient",
+       "args": ""
+      }
+     ],
+     "jpa": [
+      "Transient"
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [
+    "UserDetails"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Table"
+   ]
+  },
+  "FilterCriteria": {
+   "file": "src/main/java/dev/mirodil/testing_system/utils/FilterCriteria.java",
+   "kind": "dto",
+   "fields": [],
+   "table": null,
+   "extends": [
+    "T",
+    "String",
+    "List",
+    "List"
+   ],
+   "generic": true,
+   "class_annotations": []
+  },
+  "PageWithFilterRequest": {
+   "file": "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "filters",
+     "type": "List<FilterCriteria<?>>",
+     "line": 35,
+     "static": false,
+     "final": true,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "description = \"Map of filter criteria. Add as query parameters (e.g., ?scorePercentage>=70&scorePercentage<=90&isPassed=true,false).\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [
+    "PageRequest"
+   ],
+   "generic": false,
+   "class_annotations": [
+    "Schema"
+   ]
+  }
+ },
+ "enums": {
+  "PermissionType": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/PermissionType.java",
+   "constants": [
+    "VIEW_PROFILE",
+    "MANAGE_PROFILE",
+    "VIEW_ASSIGNED_TEST",
+    "VIEW_ASSIGNED_TEST_RESULTS",
+    "VIEW_ASSIGNED_TEST_TAKERS",
+    "VIEW_ALL_TEST_TAKERS",
+    "MANAGE_TEST_TAKERS",
+    "MANAGE_ALL_USERS",
+    "VIEW_ALL_TESTS",
+    "MANAGE_OWN_TESTS",
+    "MANAGE_ALL_TESTS",
+    "VIEW_ALL_TEST_RESULTS",
+    "MANAGE_TEST_EVENTS",
+    "MONITOR_TESTS"
+   ]
+  },
+  "TestEventStatus": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/TestEventStatus.java",
+   "constants": [
+    "PENDING_APPROVAL",
+    "SCHEDULED",
+    "RESCHEDULED",
+    "CANCELLED",
+    "COMPLETED",
+    "IN_PROGRESS",
+    "POSTPONED",
+    "EXPIRED",
+    "TECHNICAL_ERROR_OCCURRED"
+   ]
+  },
+  "UserGender": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserGender.java",
+   "constants": [
+    "MALE",
+    "FEMALE"
+   ]
+  },
+  "UserRole": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserRole.java",
+   "constants": [
+    "TEST_TAKER",
+    "ADMIN"
+   ]
+  },
+  "UserStatus": {
+   "file": "src/main/java/dev/mirodil/testing_system/models/enums/UserStatus.java",
+   "constants": [
+    "PENDING",
+    "ACTIVE",
+    "BLOCKED"
+   ]
+  }
+ },
+ "repositories": {
+  "TestEventRepository": {
+   "file": "src/main/java/dev/mirodil/testing_system/repositories/TestEventRepository.java",
+   "entity": "TestEvent",
+   "id_type": "Long",
+   "bases": [
+    "CrudRepository"
+   ],
+   "custom_methods": [
+    {
+     "name": "getTestEventsById",
+     "line": 14,
+     "signature": "Optional<TestEvent> getTestEventsById(Long id);"
+    }
+   ]
+  }
+ },
+ "in_memory_stores": [],
+ "exceptions": {
+  "ResourceNotFoundException": {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/ResourceNotFoundException.java",
+   "name": "ResourceNotFoundException",
+   "extends": [
+    "ResponseStatusException"
+   ]
+  },
+  "ResponseStatusException": {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/ResponseStatusException.java",
+   "name": "ResponseStatusException",
+   "extends": [
+    "RuntimeException"
+   ]
+  }
+ },
+ "exception_handlers": [
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/exceptions/GlobalControllerExceptionHandler.java",
+   "class": "GlobalControllerExceptionHandler",
+   "handlers": [
+    {
+     "method": "handleResourceNotFound",
+     "exceptions": [
+      "ResourceNotFoundException"
+     ],
+     "statuses": [],
+     "line": 44,
+     "via": "ExceptionHandler"
+    },
+    {
+     "method": "handleValidationExceptions",
+     "exceptions": [
+      "MethodArgumentNotValidException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 66,
+     "via": "ExceptionHandler"
+    }
+   ]
+  }
+ ],
+ "security_configs": [
+  {
+   "file": "src/main/java/dev/mirodil/testing_system/configs/SecurityConfig.java",
+   "class": "SecurityConfig",
+   "in_slice": true
+  }
+ ],
+ "oracles": [
+  {
+   "kind": "time",
+   "file": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "line": 86,
+   "text": "this.createdAt = Instant.now().truncatedTo(ChronoUnit.SECONDS);",
+   "endpoints": [
+    "GET /admin/test-events",
+    "GET /admin/test-events/{id}"
+   ]
+  }
+ ],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": []
+}

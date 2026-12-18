@@ -1,0 +1,551 @@
+{
+ "p0_version": "package/v1",
+ "sample_id": "flight-search-api-FlightController",
+ "lean_api_id": "FlightSearchApiFlightController",
+ "app": "flight-search-api",
+ "controller": "FlightController",
+ "language": "Java",
+ "framework": "Spring Boot",
+ "source": {
+  "dataset": "WebFuzzing/Dataset (WFD, formerly EMB)",
+  "repo_url": "https://github.com/WebFuzzing/Dataset.git",
+  "commit": "88d85509568cf542f3c72dc7a51eb5cbc086b51e",
+  "dirty": false,
+  "source_dir": "jdk_21_maven/cs/rest/flight-search-api"
+ },
+ "license": {
+  "name": "MIT",
+  "verified": "yes",
+  "file": "jdk_21_maven/cs/rest/flight-search-api/LICENSE.md"
+ },
+ "openapi": {
+  "from": "openapi/flight-search-api.json",
+  "operations": 5,
+  "sha256_lf_upstream": "00f618b23413654f5e4d9a2a7b61e14fc6bc9d27f9b4f754cbe49a39c53830c7",
+  "git_blob": "5ba8aa0ce4fc251bd7b4f09cdf3d925b565574dc"
+ },
+ "endpoints": [
+  {
+   "id": "GET /api/v1/flights/{id}",
+   "method": "GET",
+   "path": "/api/v1/flights/{id}",
+   "operation_id": "getFlightById",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getFlightById",
+    "lines": [
+     85,
+     95
+    ]
+   },
+   "slice_loc_upstream": 263,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "GET",
+    "path": "/api/v1/flights/{id}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:85 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "annotation validation",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:85-95 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/FlightService.java:28",
+    "decision": "giữ",
+    "reason": "yêu cầu auth; có ràng buộc tham số; truy cập resource theo id (ownership: possible)",
+    "operation_id": "getFlightById",
+    "handler": "getFlightById",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "263",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/FlightControllerTest.java [controller.method+service.method+path] ; jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/SearchFlightControllerTest.java [path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "PUT /api/v1/flights/{id}",
+   "method": "PUT",
+   "path": "/api/v1/flights/{id}",
+   "operation_id": "updateFlightById",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "updateFlightById",
+    "lines": [
+     143,
+     154
+    ]
+   },
+   "slice_loc_upstream": 338,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "PUT",
+    "path": "/api/v1/flights/{id}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:143 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:arrivalTime,departureTime,fromAirportId,price; annotation validation",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:143-154 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/FlightService.java:45",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số; truy cập resource theo id (ownership: possible)",
+    "operation_id": "updateFlightById",
+    "handler": "updateFlightById",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "338",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/FlightControllerTest.java [controller.method+service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "DELETE /api/v1/flights/{id}",
+   "method": "DELETE",
+   "path": "/api/v1/flights/{id}",
+   "operation_id": "deleteAirportById",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "deleteAirportById",
+    "lines": [
+     173,
+     181
+    ]
+   },
+   "slice_loc_upstream": 148,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "DELETE",
+    "path": "/api/v1/flights/{id}",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:173 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "annotation validation",
+    "ownership_check": "possible",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:173-181 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/FlightService.java:52",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số; truy cập resource theo id (ownership: possible)",
+    "operation_id": "deleteAirportById",
+    "handler": "deleteAirportById",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "148",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/FlightControllerTest.java [service.method+path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "GET /api/v1/flights",
+   "method": "GET",
+   "path": "/api/v1/flights",
+   "operation_id": "getAllFlights",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "getAllFlights",
+    "lines": [
+     114,
+     123
+    ]
+   },
+   "slice_loc_upstream": 374,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "GET",
+    "path": "/api/v1/flights",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:114 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "yes",
+    "constraints": "query:request required; request.pagination.pageNumber.minimum; request.pagination.pageSize.minimum; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:114-123 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/FlightService.java:36",
+    "decision": "giữ",
+    "reason": "yêu cầu auth; có ràng buộc tham số",
+    "operation_id": "getAllFlights",
+    "handler": "getAllFlights",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "374",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/FlightControllerTest.java [controller.method+service.method+path] ; jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/SearchFlightControllerTest.java [path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  },
+  {
+   "id": "POST /api/v1/flights",
+   "method": "POST",
+   "path": "/api/v1/flights",
+   "operation_id": "createFlight",
+   "handler": {
+    "file": "source/src/main/java/com/example/demo/flight/controller/FlightController.java",
+    "method": "createFlight",
+    "lines": [
+     60,
+     66
+    ]
+   },
+   "slice_loc_upstream": 267,
+   "selection": {
+    "app": "flight-search-api",
+    "method": "POST",
+    "path": "/api/v1/flights",
+    "requires_auth": "yes",
+    "auth_evidence": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:60 (annotation/param auth)",
+    "state_changing": "yes",
+    "has_constraints": "yes",
+    "constraints": "body required; body.required:arrivalTime,departureTime,fromAirportId,price; annotation validation",
+    "ownership_check": "no",
+    "source_files": "controller jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java:60-66 | service jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/FlightService.java:20",
+    "decision": "giữ",
+    "reason": "thay đổi trạng thái; yêu cầu auth; có ràng buộc tham số",
+    "operation_id": "createFlight",
+    "handler": "createFlight",
+    "language": "Java",
+    "framework": "Spring Boot",
+    "slice_loc": "267",
+    "auth_location": "annotation",
+    "translatable": "yes",
+    "hard_reasons": "",
+    "has_tests": "yes",
+    "test_files": "jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/FlightControllerTest.java [controller.method+service.method+path] ; jdk_21_maven/cs/rest/flight-search-api/src/test/java/com/example/demo/flight/controller/SearchFlightControllerTest.java [path]",
+    "runnable": "yes",
+    "ghi_chu": "có dùng thời gian hiện tại (không thấy dùng trong điều kiện so sánh)"
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "source/src/main/java/com/example/demo/auth/config/SecurityConfig.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/auth/config/SecurityConfig.java",
+   "role": "security_config",
+   "sha256_lf": "4b33769cf69e1e92965fbc65603c2bc3c697d85a5c876ab9d3e9094898e6b806",
+   "git_blob": "74cc572c03dd13fdce55f510211c7edd54dda103",
+   "loc": 105
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/exception/GlobalExceptionHandler.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/exception/GlobalExceptionHandler.java",
+   "role": "exception_handler",
+   "sha256_lf": "ecd3338fccada7ed1e2cb4b89ff1cf345d17624b06ab10af1cb4fa2e460c3c28",
+   "git_blob": "eabf3848aeae45b40c2176a728223f91fda7e2e5",
+   "loc": 271
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/BaseDomainModel.java",
+   "role": "dto",
+   "sha256_lf": "7e809940afea300028e2fad0ed0a15b86a197da5d4c62b2a4aebd7bdbe0a3595",
+   "git_blob": "a7beb9d6ae9f1bfeeead575e1b415a7553f5db62",
+   "loc": 29
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/CustomPage.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/CustomPage.java",
+   "role": "dto",
+   "sha256_lf": "4a3bbd3cc05b17b56897458d9723de78be25ef5f8f255c8ca3b8748e621cd72d",
+   "git_blob": "f384817a5487bf8babe91e4bda33b1000499e56c",
+   "loc": 46
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/CustomPaging.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/CustomPaging.java",
+   "role": "dto",
+   "sha256_lf": "df1cbf01294307b9f36a1e0cd2b6da5eae3686a3d1b13bdca67bf2e9aff29b7e",
+   "git_blob": "103541894df9ac5ab5fb9d13170b687b96d04274",
+   "loc": 37
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/dto/request/CustomPagingRequest.java",
+   "role": "dto",
+   "sha256_lf": "456cd1cc04227829268a0ed4be3094be011778ba2a5bd87b7e6a14e9d8c12f49",
+   "git_blob": "6cf7c3e16477e1b76a40a0373ebe8b6dd4b57b18",
+   "loc": 33
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/dto/response/CustomPagingResponse.java",
+   "role": "dto",
+   "sha256_lf": "488e582bdac218e511dfb7f3335a1e0d99155f4f9672a5c73f611f905b97510b",
+   "git_blob": "232639f3b40e95541413dbd49117eba7129adee0",
+   "loc": 37
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/dto/response/CustomResponse.java",
+   "role": "dto",
+   "sha256_lf": "e6af2c49541bc039b893b56f9fe42ba42d51a5e417fc0f89519e548b9605fed0",
+   "git_blob": "b03c80a038ef7c5ac21fc8f00aadd07d22f0b4a7",
+   "loc": 45
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/common/model/entity/BaseEntity.java",
+   "role": "dto",
+   "sha256_lf": "2c10093c306ef585af38248f6854d1f812ae76c6d20a18e2b4325bc6f73b2669",
+   "git_blob": "07cc2584b41d909f90e463ee68fbc6f291a084f6",
+   "loc": 29
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/controller/FlightController.java",
+   "role": "controller",
+   "sha256_lf": "03f1b8b12aac69f587464cacc977111880f9e99bdf83fc41d8afdf7627f6467c",
+   "git_blob": "3d6cb38860df79a867e7095ebe6ec131b28e9499",
+   "loc": 158
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/exception/AirportNotFoundException.java",
+   "role": "exception",
+   "sha256_lf": "3fda754b26468ca44b37b90e62a097ed838975aad79739607f7335c8357fe30f",
+   "git_blob": "d70daf220d169a0f93f740399174a2b747c58c87",
+   "loc": 31
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/exception/FlightNotFoundException.java",
+   "role": "exception",
+   "sha256_lf": "52192b8c63eb5705cc5db972c7ef4c9a93c585f8c9f4e331e28806c65f8a0e66",
+   "git_blob": "f19bd333f398824a6c08ed7140c054eecfc2fcbe",
+   "loc": 31
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/Airport.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/Airport.java",
+   "role": "dto",
+   "sha256_lf": "8ab91dfa8c7340591f34d605093d4d42b95736ba8e98b27300f6314a4b316a3f",
+   "git_blob": "cecaac2e2ae912917c94560012b96bbb0bf52693",
+   "loc": 21
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/Flight.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/Flight.java",
+   "role": "dto",
+   "sha256_lf": "61c4559a33e0e5e8c4362f22e38b2da3f8585fd557d26bbfbe1462ee0ef89c26",
+   "git_blob": "960575e4f710746a8375b1b5e37233decb5a856c",
+   "loc": 26
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/dto/request/airport/AirportPagingRequest.java",
+   "role": "dto",
+   "sha256_lf": "f34eca0932e0cdc887b2401c96a17e55bce40cbdf6b90a7746f3848ff03eba92",
+   "git_blob": "2cc169c1e024d997ba8615dbd2c830b9b7fdfada",
+   "loc": 17
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/dto/request/flight/CreateFlightRequest.java",
+   "role": "dto",
+   "sha256_lf": "1e9fc13ccded5bd887a4d5d498c8b48c98b9143b936419d750e18e5d79cc68e3",
+   "git_blob": "9b835c351584675f10630bba91971d93e4de1c20",
+   "loc": 31
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/dto/request/flight/UpdateFlightRequest.java",
+   "role": "dto",
+   "sha256_lf": "2ee81907d91a25fa9d5eba4aae59b31024cff6be1988960c9288b5c99456129e",
+   "git_blob": "595e19e025ccbe723d6fff34be1883abc5e68883",
+   "loc": 31
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/dto/response/airport/AirportResponse.java",
+   "role": "dto",
+   "sha256_lf": "15dc33ed0961ec700426671aedd2d166ff435840a74b246549403101a5ab9e65",
+   "git_blob": "70436e75653c34826bb1747fb3d532a9291e76ed",
+   "loc": 16
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/dto/response/flight/FlightResponse.java",
+   "role": "dto",
+   "sha256_lf": "941e7a48455b89b8809d185bea41677c2ebd4ba061b2f263139ccb501cb0cd93",
+   "git_blob": "48ccf842866f5cfd815e9c415e2430e98948b13c",
+   "loc": 26
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/entity/AirportEntity.java",
+   "role": "document",
+   "sha256_lf": "50d8a417ae99b33ff915b00897b63076a9d5fd9b3cf0098a41e679e7d78281ac",
+   "git_blob": "234a3885fe8efcf0c7115e16f30f4ad02078deb6",
+   "loc": 29
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/entity/FlightEntity.java",
+   "role": "document",
+   "sha256_lf": "3ce4762c9d49b4778b08f19f709fc9c2474920dd73548bf14fb1becb2cae23cc",
+   "git_blob": "2a42aa0c4c0cb795d36874821f164f28779cd39b",
+   "loc": 40
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/flight/CreateFlightRequestToFlightEntityMapper.java",
+   "role": "component",
+   "sha256_lf": "2c365c5ad6d687a3cbc27fe127e5561802153cd00f5740780bf6c5851ffe7f1d",
+   "git_blob": "aadfe706ddbeeb1c3b06989da38cbb7d6f27e4e3",
+   "loc": 45
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/flight/CustomPageFlightToCustomPagingFlightResponseMapper.java",
+   "role": "component",
+   "sha256_lf": "497913ccf993958f6934af9244bd6e15ba2f08502808b37e7db9c584af6a6f89",
+   "git_blob": "303324e45ae4be13f910c7d3537ba5a019e9e4f7",
+   "loc": 57
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/flight/FlightEntityToFlightMapper.java",
+   "role": "component",
+   "sha256_lf": "8e1eef6c0c873ff91e9a90394dd44470a68c237f3e21a0c6148c91175c7efe8f",
+   "git_blob": "2c6ce71217d6525ab7aa4925249b88bba85f5ad0",
+   "loc": 22
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/flight/FlightToFlightResponseMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/flight/FlightToFlightResponseMapper.java",
+   "role": "component",
+   "sha256_lf": "9a7421ddb9b1dd37bb990e422f672fb1595ea73a3260f9abf17198260c946907",
+   "git_blob": "d818b5d35bcc5539554c7e43e13f66769f0e2898",
+   "loc": 24
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/flight/ListFlightEntityToListFlightMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/flight/ListFlightEntityToListFlightMapper.java",
+   "role": "component",
+   "sha256_lf": "0b71010076e7fc54a5d3fa4281010508a000c3382c015d7fb4cdc0f6a55f9ba4",
+   "git_blob": "de4ffbfc44741e02aaceaf89f9e6ca3d650fb942",
+   "loc": 37
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/model/mapper/flight/UpdateFlightRequestToFlightEntityMapper.java",
+   "role": "component",
+   "sha256_lf": "4175d531587fe77836e0c6be1a941996ccb1cde41ed777b8fed800d368d0c032",
+   "git_blob": "519ec1a67351977f73bb254751ffb604bde2450e",
+   "loc": 51
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/repository/AirportRepository.java",
+   "role": "repository",
+   "sha256_lf": "74caf192aa5312e840342347400e4f1a80c52a86c486fbca7495d3fb93d2f2e4",
+   "git_blob": "d1929844679df26ead02cd25ac9c2bed0484c59d",
+   "loc": 16
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/repository/FlightRepository.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/repository/FlightRepository.java",
+   "role": "repository",
+   "sha256_lf": "9fc90efd0133e6b5636be6c6d0553dcbb756a850bd14ed57d5e61d93c81f214a",
+   "git_blob": "c827ddc14bbf3a09c5dd346a1934738e94e91d57",
+   "loc": 9
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/flight/FlightCreateService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/FlightCreateService.java",
+   "role": "service",
+   "sha256_lf": "9aa54984262bc44e55b20e41ce7b48dc736faed2c73c348dcfbbb482d6bcd02a",
+   "git_blob": "53f2281c5ee8e05c401e9326c6bedd70c71bf211",
+   "loc": 15
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/flight/FlightDeleteService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/FlightDeleteService.java",
+   "role": "service",
+   "sha256_lf": "6ac34beb1d9fd941f0741b57ba39bfdde3d231d2f4efab07d96d5fb592b8ef71",
+   "git_blob": "98d34b37212faf3e38005abc7df05faa3881d888",
+   "loc": 12
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/FlightReadService.java",
+   "role": "service",
+   "sha256_lf": "b365ba3d959366bc608a3462a4ecfd61622ae85e1be6efda691cf778bb616b50",
+   "git_blob": "904bcfcaa73499e1cf8f2e18b9ee7da072d30e29",
+   "loc": 23
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/FlightService.java",
+   "role": "service",
+   "sha256_lf": "cef2ea51ea2aad4e2175657a2be81b66200532334f7763f991462de42e4d7256",
+   "git_blob": "f002a668302146f9a61f75692ac3627f0547f841",
+   "loc": 46
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/flight/FlightUpdateService.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/FlightUpdateService.java",
+   "role": "service",
+   "sha256_lf": "ef4236d3f8531db5470933ed61db864e41a87438cba2d7975d38e9929177fded",
+   "git_blob": "3f23db0962ec7263fa4a4c64e9c3586bb1e1e36b",
+   "loc": 16
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/impl/FlightCreateServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "bd3e72853666a75bcd05cae255e04cc152c32e06bfa933e3add91772df56901d",
+   "git_blob": "91677f960ca47ce60b612da89a9c8f74ef26e9e1",
+   "loc": 42
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/impl/FlightDeleteServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "c0f812a262a0689c23e82f42153cb39268847a067086f586ccdf8a3672e608de",
+   "git_blob": "c08a2a4a85f06ffa43091aebd4dca4854f5f97ca",
+   "loc": 26
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/impl/FlightReadServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "81bdb15ca1c8c6824a8c7ea9456fb8096d70669fd4b782db5b99ace4b821a298",
+   "git_blob": "6747ec0c19f4789f5c42914731bd138ee3604355",
+   "loc": 54
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/impl/FlightServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "067b32b31677efd14e55d1b5d280e5813393ff2c20ca1d96fc65817e7e7fbd99",
+   "git_blob": "0c30930dd0a86bd5e275e824adb908c4819c4067",
+   "loc": 70
+  },
+  {
+   "path": "source/src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "from": "jdk_21_maven/cs/rest/flight-search-api/src/main/java/com/example/demo/flight/service/flight/impl/FlightUpdateServiceImpl.java",
+   "role": "service",
+   "sha256_lf": "0d335eeca376cf5418f59fde5baffad0c63e55489c3056984c9ca55cf9c06003",
+   "git_blob": "4fbc333589169a76d5253f15b61caf6dfc6a2e61",
+   "loc": 47
+  }
+ ],
+ "total_loc": 1701,
+ "generated_at": "2026-12-18T08:06:09+00:00",
+ "warnings": []
+}

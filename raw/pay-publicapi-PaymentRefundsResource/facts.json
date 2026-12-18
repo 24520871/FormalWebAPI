@@ -1,0 +1,2069 @@
+{
+ "facts_version": "facts/v4",
+ "sample_id": "pay-publicapi-PaymentRefundsResource",
+ "app": "pay-publicapi",
+ "controller_file": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+ "source": {
+  "mode": "raw+manifest",
+  "base": "raw/pay-publicapi-PaymentRefundsResource/source",
+  "index_root": "."
+ },
+ "generated_at": "2026-12-18T08:04:24+00:00",
+ "endpoints": [
+  {
+   "id": "GET /v1/payments/{paymentId}/refunds",
+   "handler": {
+    "file": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+    "method": "getRefunds",
+    "lines": [
+     68,
+     100
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java:68-100",
+     "src/main/java/uk/gov/pay/api/auth/Account.java",
+     "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+     "src/main/java/uk/gov/pay/api/model/RefundsResponse.java",
+     "src/main/java/uk/gov/pay/api/model/RequestError.java",
+     "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+     "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+     "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchResult.java",
+     "src/main/java/uk/gov/pay/api/model/search/card/RefundResult.java",
+     "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundsStrategy.java",
+     "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+     "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java"
+    ],
+    "loc": 555,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/v1/payments/{paymentId}/refunds",
+    "params": [
+     {
+      "name": "account",
+      "type": "Account",
+      "source": "Auth",
+      "annotations": [
+       "Parameter",
+       "Auth"
+      ]
+     },
+     {
+      "name": "paymentId",
+      "type": "String",
+      "source": "PathParam",
+      "annotations": [
+       "PathParam",
+       "Parameter"
+      ]
+     },
+     {
+      "name": "strategyName",
+      "type": "String",
+      "source": "HeaderParam",
+      "annotations": [
+       "Parameter",
+       "HeaderParam"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json"
+    ],
+    "annotations": [
+     "GET",
+     "Timed",
+     "Produces"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation+code",
+    "auth_evidence": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java:68 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "yes",
+    "operation_id": "Get all refunds for a payment",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/AuthorizationValidationFilterTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/RateLimiterKeyTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/AuthorisationIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/CachingAuthenticatorIT.java [path]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  },
+  {
+   "id": "GET /v1/payments/{paymentId}/refunds/{refundId}",
+   "handler": {
+    "file": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+    "method": "getRefundById",
+    "lines": [
+     102,
+     140
+    ]
+   },
+   "slice": {
+    "files": [
+     "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java:102-140",
+     "src/main/java/uk/gov/pay/api/auth/Account.java",
+     "src/main/java/uk/gov/pay/api/model/RefundFromConnector.java",
+     "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+     "src/main/java/uk/gov/pay/api/model/RefundSettlementSummary.java",
+     "src/main/java/uk/gov/pay/api/model/RequestError.java",
+     "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+     "src/main/java/uk/gov/pay/api/model/ledger/RefundTransactionFromLedger.java",
+     "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+     "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchRefundsResult.java",
+     "src/main/java/uk/gov/pay/api/model/search/card/RefundResult.java",
+     "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundStrategy.java",
+     "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+     "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java"
+    ],
+    "loc": 689,
+    "capped": false
+   },
+   "hard_reasons": [],
+   "mapping": {
+    "verb": "GET",
+    "path": "/v1/payments/{paymentId}/refunds/{refundId}",
+    "params": [
+     {
+      "name": "account",
+      "type": "Account",
+      "source": "Auth",
+      "annotations": [
+       "Parameter",
+       "Auth"
+      ]
+     },
+     {
+      "name": "paymentId",
+      "type": "String",
+      "source": "PathParam",
+      "annotations": [
+       "PathParam",
+       "Parameter"
+      ]
+     },
+     {
+      "name": "refundId",
+      "type": "String",
+      "source": "PathParam",
+      "annotations": [
+       "PathParam",
+       "Parameter"
+      ]
+     },
+     {
+      "name": "strategyName",
+      "type": "String",
+      "source": "HeaderParam",
+      "annotations": [
+       "Parameter",
+       "HeaderParam"
+      ]
+     }
+    ],
+    "consumes": [],
+    "produces": [
+     "application/json"
+    ],
+    "annotations": [
+     "GET",
+     "Timed",
+     "Path",
+     "Produces"
+    ]
+   },
+   "selection": {
+    "requires_auth": "yes",
+    "auth_location": "annotation+code",
+    "auth_evidence": "jdk_11_maven/cs/rest/pay-publicapi/src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java:102 (annotation/param auth)",
+    "state_changing": "no",
+    "has_constraints": "no",
+    "constraints": "",
+    "ownership_check": "yes",
+    "operation_id": "Get a payment refund",
+    "has_tests": "yes",
+    "test_files": "jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/AuthorizationValidationFilterTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/filter/RateLimiterKeyTest.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/AuthorisationIT.java [path] ; jdk_11_maven/cs/rest/pay-publicapi/src/test/java/uk/gov/pay/api/it/CachingAuthenticatorIT.java [path]",
+    "ghi_chu": ""
+   },
+   "state_access": [],
+   "writes_state": false
+  }
+ ],
+ "nodes": [
+  {
+   "file": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "dto",
+   "type": "Account",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/RefundFromConnector.java",
+   "kind": "dto",
+   "type": "RefundFromConnector",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+   "kind": "dto",
+   "type": "RefundResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/RefundSettlementSummary.java",
+   "kind": "dto",
+   "type": "RefundSettlementSummary",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/RefundsResponse.java",
+   "kind": "dto",
+   "type": "RefundsResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/RequestError.java",
+   "kind": "dto",
+   "type": "RequestError",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+   "kind": "enum",
+   "type": "TokenPaymentType",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/ledger/RefundTransactionFromLedger.java",
+   "kind": "dto",
+   "type": "RefundTransactionFromLedger",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/ledger/TransactionState.java",
+   "kind": "dto",
+   "type": "TransactionState",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "kind": "dto",
+   "type": "Link",
+   "stage": "P2_types",
+   "added_by": "data_closure",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+   "kind": "dto",
+   "type": "RefundLinksForSearch",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchRefundsResult.java",
+   "kind": "dto",
+   "type": "RefundForSearchRefundsResult",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchResult.java",
+   "kind": "dto",
+   "type": "RefundForSearchResult",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/model/search/card/RefundResult.java",
+   "kind": "dto",
+   "type": "RefundResult",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundStrategy.java",
+   "kind": "dto",
+   "type": "GetPaymentRefundStrategy",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundsStrategy.java",
+   "kind": "dto",
+   "type": "GetPaymentRefundsStrategy",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+   "kind": "dto",
+   "type": "LedgerOrConnectorStrategyTemplate",
+   "stage": "P2_types",
+   "whole_file": true
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "kind": "controller",
+   "type": "PaymentRefundsResource",
+   "stage": "P4_translate",
+   "methods_in_slice": [
+    {
+     "file": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+     "method": "getRefunds",
+     "lines": [
+      68,
+      100
+     ]
+    },
+    {
+     "file": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+     "method": "getRefundById",
+     "lines": [
+      102,
+      140
+     ]
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java",
+   "kind": "dto",
+   "type": "ApiErrorResponse",
+   "stage": "P2_types",
+   "whole_file": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "to": "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RefundFromConnector.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RefundSettlementSummary.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/ledger/RefundTransactionFromLedger.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/RefundsResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/RefundsResponse.java",
+   "to": "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/ledger/RefundTransactionFromLedger.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RefundSettlementSummary.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/ledger/RefundTransactionFromLedger.java",
+   "to": "src/main/java/uk/gov/pay/api/model/ledger/TransactionState.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+   "to": "src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchRefundsResult.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RefundSettlementSummary.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchRefundsResult.java",
+   "to": "src/main/java/uk/gov/pay/api/model/ledger/RefundTransactionFromLedger.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchRefundsResult.java",
+   "to": "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchResult.java",
+   "to": "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchResult.java",
+   "to": "src/main/java/uk/gov/pay/api/model/search/card/RefundResult.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/search/card/RefundResult.java",
+   "to": "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/model/search/card/RefundResult.java",
+   "to": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchRefundsResult.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundStrategy.java",
+   "to": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundStrategy.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundStrategy.java",
+   "to": "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundsStrategy.java",
+   "to": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundsStrategy.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RefundsResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundsStrategy.java",
+   "to": "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RefundsResponse.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/model/RequestError.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchResult.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/model/search/card/RefundResult.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundStrategy.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundsStrategy.java",
+   "kind": "uses_type"
+  },
+  {
+   "from": "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java",
+   "to": "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java",
+   "kind": "uses_type"
+  }
+ ],
+ "method_edges": [],
+ "units": [
+  {
+   "id": "u01",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java"
+   ],
+   "kinds": [
+    "enum"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u02",
+   "files": [
+    "src/main/java/uk/gov/pay/api/auth/Account.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u01"
+   ]
+  },
+  {
+   "id": "u03",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/RefundFromConnector.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u04",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/RefundSettlementSummary.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u05",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/RequestError.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u06",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/ledger/TransactionState.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u07",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/ledger/RefundTransactionFromLedger.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u04",
+    "u06"
+   ]
+  },
+  {
+   "id": "u08",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/links/Link.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u09",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u08"
+   ]
+  },
+  {
+   "id": "u10",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/RefundResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u03",
+    "u04",
+    "u07",
+    "u09"
+   ]
+  },
+  {
+   "id": "u11",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/RefundsResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u09",
+    "u10"
+   ]
+  },
+  {
+   "id": "u12",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchRefundsResult.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u04",
+    "u07",
+    "u09"
+   ]
+  },
+  {
+   "id": "u13",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/search/card/RefundResult.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u09",
+    "u12"
+   ]
+  },
+  {
+   "id": "u14",
+   "files": [
+    "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchResult.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u09",
+    "u13"
+   ]
+  },
+  {
+   "id": "u15",
+   "files": [
+    "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u16",
+   "files": [
+    "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundStrategy.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u10",
+    "u15"
+   ]
+  },
+  {
+   "id": "u17",
+   "files": [
+    "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundsStrategy.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u11",
+    "u15"
+   ]
+  },
+  {
+   "id": "u18",
+   "files": [
+    "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java"
+   ],
+   "kinds": [
+    "dto"
+   ],
+   "stage": "P2_types",
+   "cycle": false,
+   "depends_on": []
+  },
+  {
+   "id": "u19",
+   "files": [
+    "src/main/java/uk/gov/pay/api/resources/PaymentRefundsResource.java"
+   ],
+   "kinds": [
+    "controller"
+   ],
+   "stage": "P4_translate",
+   "cycle": false,
+   "depends_on": [
+    "u02",
+    "u05",
+    "u10",
+    "u11",
+    "u13",
+    "u14",
+    "u16",
+    "u17",
+    "u18"
+   ]
+  }
+ ],
+ "entities": {
+  "Account": {
+   "file": "src/main/java/uk/gov/pay/api/auth/Account.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "accountId",
+     "type": "String",
+     "line": 9,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "paymentType",
+     "type": "TokenPaymentType",
+     "line": 10,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "tokenLink",
+     "type": "String",
+     "line": 11,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "Principal"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "RefundFromConnector": {
+   "file": "src/main/java/uk/gov/pay/api/model/RefundFromConnector.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "refundId",
+     "type": "String",
+     "line": 9,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "value = \"refund_id\""
+      }
+     ]
+    },
+    {
+     "name": "createdDate",
+     "type": "String",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "value = \"created_date\""
+      }
+     ]
+    },
+    {
+     "name": "amount",
+     "type": "Long",
+     "line": 15,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "status",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonIgnoreProperties"
+   ]
+  },
+  "RefundResponse": {
+   "file": "src/main/java/uk/gov/pay/api/model/RefundResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "refundId",
+     "type": "String",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "example = \"act4c33g40j3edfmi8jknab84x\", \n            description = \"The unique ID GOV.UK Pay automatically associated with this refund when you created it.\",\n            accessMode = READ_ONLY"
+      }
+     ]
+    },
+    {
+     "name": "createdDate",
+     "type": "String",
+     "line": 23,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "example = \"2017-01-10T16:52:07.855Z\", \n            description = \"The date and time you created this refund. \" + \n                    \"This value uses Coordinated Universal Time (UTC) and ISO 8601 format - `YYYY-MM-DDThh:mm:ss.SSSZ`\", \n            accessMode = READ_ONLY"
+      }
+     ]
+    },
+    {
+     "name": "amount",
+     "type": "Long",
+     "line": 28,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "example = \"120\", description = \"The amount refunded to the user in pence.\", accessMode = READ_ONLY"
+      }
+     ]
+    },
+    {
+     "name": "links",
+     "type": "RefundLinksForSearch",
+     "line": 30,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"_links\""
+      }
+     ]
+    },
+    {
+     "name": "settlementSummary",
+     "type": "RefundSettlementSummary",
+     "line": 36,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "accessMode = READ_ONLY"
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonNaming",
+    "Schema"
+   ]
+  },
+  "RefundSettlementSummary": {
+   "file": "src/main/java/uk/gov/pay/api/model/RefundSettlementSummary.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "settledDate",
+     "type": "String",
+     "line": 15,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"settled_date\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonInclude",
+    "JsonIgnoreProperties",
+    "Schema"
+   ]
+  },
+  "RefundsResponse": {
+   "file": "src/main/java/uk/gov/pay/api/model/RefundsResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "paymentId",
+     "type": "String",
+     "line": 11,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"payment_id\""
+      },
+      {
+       "name": "Schema",
+       "args": "example = \"hu20sqlact5260q2nanm0q8u93\", description = \"The unique ID GOV.UK Pay associated with this payment when you created it.\""
+      }
+     ]
+    },
+    {
+     "name": "links",
+     "type": "RefundLinksForSearch",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"_links\""
+      }
+     ]
+    },
+    {
+     "name": "embedded",
+     "type": "EmbeddedRefunds",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"_embedded\""
+      },
+      {
+       "name": "Schema",
+       "args": "name = \"_embedded\""
+      }
+     ]
+    },
+    {
+     "name": "EmbeddedRefunds",
+     "type": "class",
+     "line": 51,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "hidden = true"
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
+  },
+  "RequestError": {
+   "file": "src/main/java/uk/gov/pay/api/model/RequestError.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "Code",
+     "type": "enum",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "field",
+     "type": "String",
+     "line": 124,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "header",
+     "type": "String",
+     "line": 125,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "code",
+     "type": "Code",
+     "line": 126,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "description",
+     "type": "String",
+     "line": 127,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema",
+    "JsonInclude"
+   ]
+  },
+  "RefundTransactionFromLedger": {
+   "file": "src/main/java/uk/gov/pay/api/model/ledger/RefundTransactionFromLedger.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "amount",
+     "type": "Long",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "description",
+     "type": "String",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "reference",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "createdDate",
+     "type": "String",
+     "line": 15,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "refundedBy",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "transactionId",
+     "type": "String",
+     "line": 17,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "parentTransactionId",
+     "type": "String",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "state",
+     "type": "TransactionState",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "settlementSummary",
+     "type": "RefundSettlementSummary",
+     "line": 20,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonNaming",
+    "JsonIgnoreProperties"
+   ]
+  },
+  "TransactionState": {
+   "file": "src/main/java/uk/gov/pay/api/model/ledger/TransactionState.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "status",
+     "type": "String",
+     "line": 11,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "finished",
+     "type": "boolean",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "message",
+     "type": "String",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "code",
+     "type": "String",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonNaming",
+    "JsonIgnoreProperties"
+   ]
+  },
+  "Link": {
+   "file": "src/main/java/uk/gov/pay/api/model/links/Link.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "href",
+     "type": "String",
+     "line": 16,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "value = \"href\""
+      },
+      {
+       "name": "Schema",
+       "args": "example = \"https://an.example.link/from/payment/platform\", \n            description = \"A URL that lets you perform additional actions to this payment \" +\n                    \"when combined with the associated `method`.\",\n            accessMode = READ_ONLY"
+      }
+     ]
+    },
+    {
+     "name": "method",
+     "type": "String",
+     "line": 22,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "value = \"method\""
+      },
+      {
+       "name": "Schema",
+       "args": "example = \"GET\", \n            description = \"An API method that lets you perform additional actions to this payment\" +\n                    \"when combined with the associated `href`.\",\n            accessMode = READ_ONLY"
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema",
+    "JsonInclude"
+   ]
+  },
+  "RefundLinksForSearch": {
+   "file": "src/main/java/uk/gov/pay/api/model/links/RefundLinksForSearch.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "self",
+     "type": "Link",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "payment",
+     "type": "Link",
+     "line": 15,
+     "static": false,
+     "final": false,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema"
+   ]
+  },
+  "RefundForSearchRefundsResult": {
+   "file": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchRefundsResult.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "refundId",
+     "type": "String",
+     "line": 18,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"refund_id\""
+      },
+      {
+       "name": "Schema",
+       "args": "example = \"act4c33g40j3edfmi8jknab84x\", \n            description = \"The unique ID GOV.UK Pay automatically associated with this refund when you created it.\", \n            accessMode = READ_ONLY"
+      }
+     ]
+    },
+    {
+     "name": "createdDate",
+     "type": "String",
+     "line": 24,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "\"created_date\""
+      },
+      {
+       "name": "Schema",
+       "args": "example = \"2017-01-10T16:52:07.855Z\",\n            description = \"The date and time you created this refund. \" +\n                    \"This value uses Coordinated Universal Time (UTC) and ISO 8601 format - `YYYY-MM-DDThh:mm:ss.SSSZ`.\",\n            accessMode = READ_ONLY"
+      }
+     ]
+    },
+    {
+     "name": "chargeId",
+     "type": "String",
+     "line": 31,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "amount",
+     "type": "Long",
+     "line": 33,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "links",
+     "type": "RefundLinksForSearch",
+     "line": 35,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "new RefundLinksForSearch()"
+    },
+    {
+     "name": "settlementSummary",
+     "type": "RefundSettlementSummary",
+     "line": 44,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "accessMode = READ_ONLY"
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "JsonIgnoreProperties",
+    "Schema"
+   ]
+  },
+  "RefundForSearchResult": {
+   "file": "src/main/java/uk/gov/pay/api/model/search/card/RefundForSearchResult.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "paymentId",
+     "type": "String",
+     "line": 11,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "name = \"payment_id\", example = \"hu20sqlact5260q2nanm0q8u93\", description = \"The unique ID GOV.UK Pay associated with this payment when you created it.\""
+      }
+     ]
+    },
+    {
+     "name": "links",
+     "type": "RefundLinksForSearch",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "name = \"_links\""
+      }
+     ]
+    },
+    {
+     "name": "embedded",
+     "type": "Embedded",
+     "line": 15,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonProperty",
+       "args": "value = \"_embedded\""
+      },
+      {
+       "name": "Schema",
+       "args": "name = \"_embedded\""
+      }
+     ]
+    },
+    {
+     "name": "Embedded",
+     "type": "class",
+     "line": 19,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "name = \"EmbeddedRefunds\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": []
+  },
+  "RefundResult": {
+   "file": "src/main/java/uk/gov/pay/api/model/search/card/RefundResult.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "refunds",
+     "type": "RefundForSearchRefundsResult",
+     "line": 10,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "JsonUnwrapped",
+       "args": ""
+      }
+     ]
+    },
+    {
+     "name": "links",
+     "type": "RefundLinksForSearch",
+     "line": 12,
+     "static": false,
+     "final": false,
+     "annotations": [
+      {
+       "name": "Schema",
+       "args": "name = \"_links\""
+      }
+     ]
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema"
+   ]
+  },
+  "GetPaymentRefundStrategy": {
+   "file": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundStrategy.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "account",
+     "type": "Account",
+     "line": 9,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "paymentId",
+     "type": "String",
+     "line": 10,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "refundId",
+     "type": "String",
+     "line": 11,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "getPaymentRefundsService",
+     "type": "GetPaymentRefundService",
+     "line": 12,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "LedgerOrConnectorStrategyTemplate"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "GetPaymentRefundsStrategy": {
+   "file": "src/main/java/uk/gov/pay/api/resources/GetPaymentRefundsStrategy.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "account",
+     "type": "Account",
+     "line": 9,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "paymentId",
+     "type": "String",
+     "line": 10,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "getPaymentRefundsService",
+     "type": "GetPaymentRefundsService",
+     "line": 11,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [
+    "LedgerOrConnectorStrategyTemplate"
+   ],
+   "generic": false,
+   "class_annotations": []
+  },
+  "LedgerOrConnectorStrategyTemplate": {
+   "file": "src/main/java/uk/gov/pay/api/resources/LedgerOrConnectorStrategyTemplate.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "strategy",
+     "type": "String",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "VALID_STRATEGIES",
+     "type": "List<String>",
+     "line": 14,
+     "static": false,
+     "final": false,
+     "annotations": [],
+     "init": "ImmutableList.of(\"ledger-only\", \"connector-only\")"
+    }
+   ],
+   "table": null,
+   "extends": [
+    "T"
+   ],
+   "generic": true,
+   "class_annotations": []
+  },
+  "ApiErrorResponse": {
+   "file": "src/main/java/uk/gov/pay/api/resources/error/ApiErrorResponse.java",
+   "kind": "dto",
+   "fields": [
+    {
+     "name": "Code",
+     "type": "enum",
+     "line": 13,
+     "static": false,
+     "final": false,
+     "annotations": []
+    },
+    {
+     "name": "code",
+     "type": "Code",
+     "line": 34,
+     "static": false,
+     "final": true,
+     "annotations": []
+    },
+    {
+     "name": "description",
+     "type": "String",
+     "line": 35,
+     "static": false,
+     "final": true,
+     "annotations": []
+    }
+   ],
+   "table": null,
+   "extends": [],
+   "generic": false,
+   "class_annotations": [
+    "Schema",
+    "JsonInclude"
+   ]
+  }
+ },
+ "enums": {
+  "TokenPaymentType": {
+   "file": "src/main/java/uk/gov/pay/api/model/TokenPaymentType.java",
+   "constants": [
+    "CARD"
+   ]
+  }
+ },
+ "repositories": {},
+ "in_memory_stores": [],
+ "exceptions": {},
+ "exception_handlers": [
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/AgreementValidationExceptionMapper.java",
+   "class": "AgreementValidationExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "AgreementValidationException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/AuthorisationRequestExceptionMapper.java",
+   "class": "AuthorisationRequestExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "AuthorisationRequestException"
+     ],
+     "statuses": [
+      400,
+      402,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/BadRefundsRequestExceptionMapper.java",
+   "class": "BadRefundsRequestExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "BadRefundsRequestException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/BadRequestExceptionMapper.java",
+   "class": "BadRequestExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "BadRequestException"
+     ],
+     "statuses": [
+      400
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CancelAgreementExceptionMapper.java",
+   "class": "CancelAgreementExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CancelAgreementException"
+     ],
+     "statuses": [
+      400,
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CancelChargeExceptionMapper.java",
+   "class": "CancelChargeExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CancelChargeException"
+     ],
+     "statuses": [
+      400,
+      404,
+      409,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CaptureChargeExceptionMapper.java",
+   "class": "CaptureChargeExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CaptureChargeException"
+     ],
+     "statuses": [
+      400,
+      404,
+      409,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CreateAgreementExceptionMapper.java",
+   "class": "CreateAgreementExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CreateAgreementException"
+     ],
+     "statuses": [
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CreateChargeExceptionMapper.java",
+   "class": "CreateChargeExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CreateChargeException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/CreateRefundExceptionMapper.java",
+   "class": "CreateRefundExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "CreateRefundException"
+     ],
+     "statuses": [
+      400,
+      403,
+      404,
+      412,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/DisputeValidationExceptionMapper.java",
+   "class": "DisputeValidationExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "DisputesValidationException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/GetAgreementExceptionMapper.java",
+   "class": "GetAgreementExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "GetAgreementException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/GetChargeExceptionMapper.java",
+   "class": "GetChargeExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "GetChargeException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/GetEventsExceptionMapper.java",
+   "class": "GetEventsExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "GetEventsException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/GetRefundExceptionMapper.java",
+   "class": "GetRefundExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "GetRefundException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/GetRefundsExceptionMapper.java",
+   "class": "GetRefundsExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "GetRefundsException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/InternalServerExceptionMapper.java",
+   "class": "InternalServerExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "InternalServerException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/PaymentValidationExceptionMapper.java",
+   "class": "PaymentValidationExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "PaymentValidationException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/RefundsValidationExceptionMapper.java",
+   "class": "RefundsValidationExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "RefundsValidationException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/SearchAgreementsExceptionMapper.java",
+   "class": "SearchAgreementsExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "SearchAgreementsException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/SearchChargesExceptionMapper.java",
+   "class": "SearchChargesExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "SearchPaymentsException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/SearchDisputesExceptionMapper.java",
+   "class": "SearchDisputesExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "SearchDisputesException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/SearchRefundsExceptionMapper.java",
+   "class": "SearchRefundsExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "SearchRefundsException"
+     ],
+     "statuses": [
+      404,
+      500
+     ],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  },
+  {
+   "file": "src/main/java/uk/gov/pay/api/exception/mapper/ViolationExceptionMapper.java",
+   "class": "ViolationExceptionMapper",
+   "handlers": [
+    {
+     "exceptions": [
+      "JerseyViolationException"
+     ],
+     "statuses": [],
+     "line": 1,
+     "via": "ExceptionMapper"
+    }
+   ]
+  }
+ ],
+ "security_configs": [],
+ "oracles": [],
+ "slicer": {
+  "module": "pipeline/scripts/jslice.py",
+  "lower_types": true,
+  "skip_signature": true,
+  "stop_at": 5000,
+  "depth_types": 2
+ },
+ "warnings": []
+}

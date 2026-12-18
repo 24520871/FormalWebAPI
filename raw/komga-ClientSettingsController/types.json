@@ -1,0 +1,295 @@
+{
+ "lean_api_id": "KomgaClientSettingsController",
+ "module": "WebApiBench.KomgaClientSettingsController.Types",
+ "structures": {
+  "AgeRestriction": {
+   "lean": "AgeRestriction",
+   "kind": "dto",
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/AgeRestriction.kt",
+   "fields": {
+    "age": {
+     "lean": "age",
+     "type": "Int"
+    },
+    "restriction": {
+     "lean": "restriction",
+     "type": "JVal"
+    }
+   }
+  },
+  "ApiKey": {
+   "lean": "ApiKey",
+   "kind": "dto",
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/ApiKey.kt",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "String"
+    },
+    "userId": {
+     "lean": "userId",
+     "type": "String"
+    },
+    "key": {
+     "lean": "key",
+     "type": "String"
+    },
+    "comment": {
+     "lean": "comment",
+     "type": "String"
+    },
+    "createdDate": {
+     "lean": "createdDate",
+     "type": "Nat"
+    },
+    "lastModifiedDate": {
+     "lean": "lastModifiedDate",
+     "type": "Nat"
+    }
+   }
+  },
+  "ClientSettingDto": {
+   "lean": "ClientSettingDto",
+   "kind": "dto",
+   "file": "komga/src/main/kotlin/org/gotson/komga/interfaces/api/rest/dto/ClientSettingDto.kt",
+   "fields": {
+    "value": {
+     "lean": "value",
+     "type": "String"
+    },
+    "allowUnauthorized": {
+     "lean": "allowUnauthorized",
+     "type": "(Option Bool)"
+    }
+   }
+  },
+  "ContentRestrictions": {
+   "lean": "ContentRestrictions",
+   "kind": "dto",
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/ContentRestrictions.kt",
+   "fields": {
+    "age": {
+     "lean": "age",
+     "type": "Int"
+    },
+    "restriction": {
+     "lean": "restriction",
+     "type": "JVal"
+    },
+    "ageRestriction": {
+     "lean": "ageRestriction",
+     "type": "(Option AgeRestriction)"
+    },
+    "isRestricted": {
+     "lean": "isRestricted",
+     "type": "JVal"
+    }
+   }
+  },
+  "KomgaUser": {
+   "lean": "KomgaUser",
+   "kind": "dto",
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/KomgaUser.kt",
+   "fields": {
+    "age": {
+     "lean": "age",
+     "type": "Int"
+    },
+    "restriction": {
+     "lean": "restriction",
+     "type": "JVal"
+    },
+    "ageRestriction": {
+     "lean": "ageRestriction",
+     "type": "(Option AgeRestriction)"
+    },
+    "isRestricted": {
+     "lean": "isRestricted",
+     "type": "JVal"
+    },
+    "email": {
+     "lean": "email",
+     "type": "String"
+    },
+    "password": {
+     "lean": "password",
+     "type": "String"
+    },
+    "roles": {
+     "lean": "roles",
+     "type": "(List JVal)"
+    },
+    "sharedLibrariesIds": {
+     "lean": "sharedLibrariesIds",
+     "type": "(List String)"
+    },
+    "sharedAllLibraries": {
+     "lean": "sharedAllLibraries",
+     "type": "Bool"
+    },
+    "restrictions": {
+     "lean": "restrictions",
+     "type": "ContentRestrictions"
+    },
+    "id": {
+     "lean": "id",
+     "type": "String"
+    },
+    "createdDate": {
+     "lean": "createdDate",
+     "type": "Nat"
+    },
+    "lastModifiedDate": {
+     "lean": "lastModifiedDate",
+     "type": "Nat"
+    },
+    "isAdmin": {
+     "lean": "isAdmin",
+     "type": "JVal"
+    }
+   }
+  },
+  "KomgaPrincipal": {
+   "lean": "KomgaPrincipal",
+   "kind": "dto",
+   "file": "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/KomgaPrincipal.kt",
+   "fields": {
+    "age": {
+     "lean": "age",
+     "type": "Int"
+    },
+    "restriction": {
+     "lean": "restriction",
+     "type": "JVal"
+    },
+    "ageRestriction": {
+     "lean": "ageRestriction",
+     "type": "(Option AgeRestriction)"
+    },
+    "isRestricted": {
+     "lean": "isRestricted",
+     "type": "JVal"
+    },
+    "email": {
+     "lean": "email",
+     "type": "String"
+    },
+    "password": {
+     "lean": "password",
+     "type": "String"
+    },
+    "roles": {
+     "lean": "roles",
+     "type": "(List JVal)"
+    },
+    "sharedLibrariesIds": {
+     "lean": "sharedLibrariesIds",
+     "type": "(List String)"
+    },
+    "sharedAllLibraries": {
+     "lean": "sharedAllLibraries",
+     "type": "Bool"
+    },
+    "restrictions": {
+     "lean": "restrictions",
+     "type": "ContentRestrictions"
+    },
+    "id": {
+     "lean": "idRef",
+     "type": "String"
+    },
+    "createdDate": {
+     "lean": "createdDateRef",
+     "type": "Nat"
+    },
+    "lastModifiedDate": {
+     "lean": "lastModifiedDateRef",
+     "type": "Nat"
+    },
+    "isAdmin": {
+     "lean": "isAdmin",
+     "type": "JVal"
+    },
+    "userId": {
+     "lean": "userId",
+     "type": "String"
+    },
+    "key": {
+     "lean": "key",
+     "type": "String"
+    },
+    "comment": {
+     "lean": "comment",
+     "type": "String"
+    },
+    "user": {
+     "lean": "user",
+     "type": "KomgaUser"
+    },
+    "oAuth2User": {
+     "lean": "oAuth2User",
+     "type": "(Option JVal)"
+    },
+    "oidcUser": {
+     "lean": "oidcUser",
+     "type": "(Option JVal)"
+    },
+    "apiKey": {
+     "lean": "apiKey",
+     "type": "(Option ApiKey)"
+    },
+    "name": {
+     "lean": "name",
+     "type": "String"
+    }
+   }
+  },
+  "SearchOperator": {
+   "lean": "SearchOperator",
+   "kind": "dto",
+   "file": "komga/src/main/kotlin/org/gotson/komga/domain/model/SearchOperator.kt",
+   "fields": {
+    "value": {
+     "lean": "valueRefRefRefRefRefRefRefRefRef",
+     "type": "JVal"
+    },
+    "dateTime": {
+     "lean": "dateTimeRef",
+     "type": "JVal"
+    },
+    "duration": {
+     "lean": "durationRef",
+     "type": "JVal"
+    }
+   }
+  }
+ },
+ "enums": {
+  "class": {
+   "lean": "Class",
+   "constants": [
+    "ADMIN",
+    "FILE_DOWNLOAD",
+    "PAGE_STREAMING",
+    "KOBO_SYNC",
+    "KOREADER_SYNC"
+   ]
+  }
+ },
+ "state": {
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {},
+ "assumptions": [
+  "dates and times are Nat (epoch milliseconds)",
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+  "types not available in the sample are JVal: AllowExclude, Booleanbylazy{, Booleanbylazy{ageRestriction!, Duration,, OAuth2User, OidcUser, String,, T,, UserRoles, ZonedDateTime,"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "c35c65ebd0a77e515503e1057e5765a2cadb1b3d67a73866428baea003a952a9"
+}

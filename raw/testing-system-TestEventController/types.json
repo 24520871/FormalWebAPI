@@ -1,0 +1,273 @@
+{
+ "lean_api_id": "TestingSystemTestEventController",
+ "module": "WebApiBench.TestingSystemTestEventController.Types",
+ "structures": {
+  "PageWithFilterRequest": {
+   "lean": "PageWithFilterRequest",
+   "kind": "dto",
+   "file": "src/main/java/dev/mirodil/testing_system/utils/PageWithFilterRequest.java",
+   "fields": {
+    "filters": {
+     "lean": "filters",
+     "type": "(List JVal)"
+    }
+   }
+  },
+  "Permission": {
+   "lean": "Permission",
+   "kind": "dto",
+   "file": "src/main/java/dev/mirodil/testing_system/models/Permission.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "(Option PermissionType)"
+    },
+    "description": {
+     "lean": "description",
+     "type": "(Option String)"
+    }
+   }
+  },
+  "Role": {
+   "lean": "Role",
+   "kind": "dto",
+   "file": "src/main/java/dev/mirodil/testing_system/models/Role.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "name": {
+     "lean": "name",
+     "type": "(Option UserRole)"
+    },
+    "permissions": {
+     "lean": "permissions",
+     "type": "(List Permission)"
+    }
+   }
+  },
+  "TestAttempt": {
+   "lean": "TestAttempt",
+   "kind": "dto",
+   "file": "src/main/java/dev/mirodil/testing_system/models/TestAttempt.java",
+   "fields": {
+    "questionId": {
+     "lean": "questionId",
+     "type": "(Option Int)"
+    },
+    "selectedOptionId": {
+     "lean": "selectedOptionId",
+     "type": "(Option Int)"
+    },
+    "isCorrect": {
+     "lean": "isCorrect",
+     "type": "Bool"
+    }
+   }
+  },
+  "User": {
+   "lean": "User",
+   "kind": "dto",
+   "file": "src/main/java/dev/mirodil/testing_system/models/User.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "email": {
+     "lean": "email",
+     "type": "(Option String)"
+    },
+    "password": {
+     "lean": "password",
+     "type": "(Option String)"
+    },
+    "roleId": {
+     "lean": "roleId",
+     "type": "(Option Int)"
+    },
+    "fname": {
+     "lean": "fname",
+     "type": "(Option String)"
+    },
+    "lname": {
+     "lean": "lname",
+     "type": "(Option String)"
+    },
+    "gender": {
+     "lean": "gender",
+     "type": "(Option UserGender)"
+    },
+    "status": {
+     "lean": "status",
+     "type": "(Option UserStatus)"
+    },
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "role": {
+     "lean": "role",
+     "type": "(Option Role)"
+    },
+    "permissionNames": {
+     "lean": "permissionNames",
+     "type": "(List PermissionType)"
+    }
+   }
+  },
+  "TestEvent": {
+   "lean": "TestEvent",
+   "kind": "dto",
+   "file": "src/main/java/dev/mirodil/testing_system/models/TestEvent.java",
+   "fields": {
+    "id": {
+     "lean": "id",
+     "type": "Nat",
+     "note": "key"
+    },
+    "testTakerId": {
+     "lean": "testTakerId",
+     "type": "(Option Int)"
+    },
+    "testId": {
+     "lean": "testId",
+     "type": "(Option Int)"
+    },
+    "eventDateTime": {
+     "lean": "eventDateTime",
+     "type": "(Option Nat)"
+    },
+    "status": {
+     "lean": "status",
+     "type": "(Option TestEventStatus)"
+    },
+    "scorePoints": {
+     "lean": "scorePoints",
+     "type": "(Option Int)"
+    },
+    "scorePercentage": {
+     "lean": "scorePercentage",
+     "type": "(Option Int)"
+    },
+    "isPassed": {
+     "lean": "isPassed",
+     "type": "(Option Bool)"
+    },
+    "startedAt": {
+     "lean": "startedAt",
+     "type": "(Option Nat)"
+    },
+    "finishedAt": {
+     "lean": "finishedAt",
+     "type": "(Option Nat)"
+    },
+    "createdAt": {
+     "lean": "createdAt",
+     "type": "(Option Nat)"
+    },
+    "testAttempt": {
+     "lean": "testAttempt",
+     "type": "(List TestAttempt)"
+    },
+    "testTaker": {
+     "lean": "testTaker",
+     "type": "(Option User)"
+    },
+    "test": {
+     "lean": "test",
+     "type": "(Option JVal)"
+    }
+   }
+  }
+ },
+ "enums": {
+  "PermissionType": {
+   "lean": "PermissionType",
+   "constants": [
+    "VIEW_PROFILE",
+    "MANAGE_PROFILE",
+    "VIEW_ASSIGNED_TEST",
+    "VIEW_ASSIGNED_TEST_RESULTS",
+    "VIEW_ASSIGNED_TEST_TAKERS",
+    "VIEW_ALL_TEST_TAKERS",
+    "MANAGE_TEST_TAKERS",
+    "MANAGE_ALL_USERS",
+    "VIEW_ALL_TESTS",
+    "MANAGE_OWN_TESTS",
+    "MANAGE_ALL_TESTS",
+    "VIEW_ALL_TEST_RESULTS",
+    "MANAGE_TEST_EVENTS",
+    "MONITOR_TESTS"
+   ]
+  },
+  "TestEventStatus": {
+   "lean": "TestEventStatus",
+   "constants": [
+    "PENDING_APPROVAL",
+    "SCHEDULED",
+    "RESCHEDULED",
+    "CANCELLED",
+    "COMPLETED",
+    "IN_PROGRESS",
+    "POSTPONED",
+    "EXPIRED",
+    "TECHNICAL_ERROR_OCCURRED"
+   ]
+  },
+  "UserGender": {
+   "lean": "UserGender",
+   "constants": [
+    "MALE",
+    "FEMALE"
+   ]
+  },
+  "UserRole": {
+   "lean": "UserRole",
+   "constants": [
+    "TEST_TAKER",
+    "ADMIN"
+   ]
+  },
+  "UserStatus": {
+   "lean": "UserStatus",
+   "constants": [
+    "PENDING",
+    "ACTIVE",
+    "BLOCKED"
+   ]
+  }
+ },
+ "state": {
+  "sessions": {
+   "kind": "sessions"
+  },
+  "oracle": {
+   "kind": "oracle"
+  }
+ },
+ "skipped": {
+  "FilterCriteria": "generic class: not generated (use JVal)",
+  "PagedResponse": "generic class: not generated (use JVal)",
+  "TestEventResponseDTO": "no instance fields",
+  "TestResponseDTO": "no instance fields",
+  "UserResponseDTO": "no instance fields",
+  "WrapResponseWithContentKey": "generic class: not generated (use JVal)"
+ },
+ "assumptions": [
+  "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+  "dates and times are Nat (epoch milliseconds)",
+  "decimal numbers (double, float, BigDecimal) are modelled as Int",
+  "types not available in the sample are JVal: FilterCriteria, Test"
+ ],
+ "types_version": "types/v1",
+ "facts_sha256": "09df344b41b08389fe38e37a1f56d1eab291a4dc8d6e4e24bdf4875d590d30cf"
+}

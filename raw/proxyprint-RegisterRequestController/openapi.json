@@ -1,0 +1,185 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "Api Documentation",
+    "version": "1.0",
+    "title": "Api Documentation",
+    "termsOfService": "urn:tos",
+    "contact": {},
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "host": "localhost:8080",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "register-request-controller",
+      "description": "Register Request Controller"
+    },
+    {
+      "name": "notifications-controller",
+      "description": "Notifications Controller"
+    },
+    {
+      "name": "admin-controller",
+      "description": "Admin Controller"
+    },
+    {
+      "name": "endpoint-mvc-adapter",
+      "description": "Endpoint Mvc Adapter"
+    },
+    {
+      "name": "print-request-controller",
+      "description": "Print Request Controller"
+    },
+    {
+      "name": "printing-schema-controller",
+      "description": "Printing Schema Controller"
+    },
+    {
+      "name": "consumer-controller",
+      "description": "Consumer Controller"
+    },
+    {
+      "name": "manager-controller",
+      "description": "Manager Controller"
+    },
+    {
+      "name": "metrics-mvc-endpoint",
+      "description": "Metrics Mvc Endpoint"
+    },
+    {
+      "name": "print-shop-controller",
+      "description": "Print Shop Controller"
+    },
+    {
+      "name": "default-controller",
+      "description": "Default Controller"
+    },
+    {
+      "name": "employee-controller",
+      "description": "Employee Controller"
+    },
+    {
+      "name": "basic-error-controller",
+      "description": "Basic Error Controller"
+    },
+    {
+      "name": "pay-pal-controller",
+      "description": "Pay Pal Controller"
+    },
+    {
+      "name": "review-controller",
+      "description": "Review Controller"
+    },
+    {
+      "name": "environment-mvc-endpoint",
+      "description": "Environment Mvc Endpoint"
+    },
+    {
+      "name": "health-mvc-endpoint",
+      "description": "Health Mvc Endpoint"
+    },
+    {
+      "name": "price-table-controller",
+      "description": "Price Table Controller"
+    }
+  ],
+  "paths": {
+    "/request/register": {
+      "post": {
+        "tags": [
+          "register-request-controller"
+        ],
+        "summary": "Returns success.",
+        "description": "This method allows to add a register request to a new printshop.",
+        "operationId": "registerRequestUsingPOST",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "registerRequest",
+            "description": "registerRequest",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RegisterRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/RegisterRequest"
+            }
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "RegisterRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "managerEmail": {
+          "type": "string"
+        },
+        "managerName": {
+          "type": "string"
+        },
+        "managerPassword": {
+          "type": "string"
+        },
+        "managerUsername": {
+          "type": "string"
+        },
+        "pShopAddress": {
+          "type": "string"
+        },
+        "pShopDateRequest": {
+          "type": "string"
+        },
+        "pShopDateRequestAccepted": {
+          "type": "string"
+        },
+        "pShopLatitude": {
+          "type": "number",
+          "format": "double"
+        },
+        "pShopLongitude": {
+          "type": "number",
+          "format": "double"
+        },
+        "pShopNIF": {
+          "type": "string"
+        },
+        "pShopName": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

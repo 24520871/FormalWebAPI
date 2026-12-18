@@ -1,0 +1,142 @@
+{
+ "router_version": "router/v1",
+ "lean_api_id": "ProxyprintManagerController",
+ "namespace": "WebApiBench.ProxyprintManagerController.Impl",
+ "handlers_module": "WebApiBench.ProxyprintManagerController.Impl.Handlers",
+ "router_module": "WebApiBench.ProxyprintManagerController.Impl.Router",
+ "signature": "WebApiBench.ProxyprintManagerController.State → Request → PathParams → WebApiBench.ProxyprintManagerController.State × Response",
+ "handlers": [
+  {
+   "endpoint": "GET /printshop",
+   "lean": "getManagerPrintShop",
+   "java_method": "getManagerPrintShop",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/printshop",
+   "consumes": [],
+   "code_path": "/printshop",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/ManagerController.java",
+   "lines": [
+    208,
+    223
+   ],
+   "params": []
+  },
+  {
+   "endpoint": "GET /printshops/{printShopID}/employees",
+   "lean": "getEmployees",
+   "java_method": "getEmployees",
+   "verbs": [
+    "GET"
+   ],
+   "path": "/printshops/{printShopID}/employees",
+   "consumes": [],
+   "code_path": "/printshops/{printShopID}/employees",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/ManagerController.java",
+   "lines": [
+    52,
+    67
+   ],
+   "params": [
+    "psid"
+   ]
+  },
+  {
+   "endpoint": "POST /printshops/{printShopID}/employees",
+   "lean": "addEmployee",
+   "java_method": "addEmployee",
+   "verbs": [
+    "POST"
+   ],
+   "path": "/printshops/{printShopID}/employees",
+   "consumes": [],
+   "code_path": "/printshops/{printShopID}/employees",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/ManagerController.java",
+   "lines": [
+    71,
+    104
+   ],
+   "params": [
+    "psid"
+   ]
+  },
+  {
+   "endpoint": "PUT /printshops/{printShopID}/employees",
+   "lean": "editEmployee",
+   "java_method": "editEmployee",
+   "verbs": [
+    "PUT"
+   ],
+   "path": "/printshops/{printShopID}/employees",
+   "consumes": [],
+   "code_path": "/printshops/{printShopID}/employees",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/ManagerController.java",
+   "lines": [
+    108,
+    142
+   ],
+   "params": [
+    "psid"
+   ]
+  },
+  {
+   "endpoint": "DELETE /printshops/{printShopID}/employees/{employeeID}",
+   "lean": "deleteEmployee",
+   "java_method": "deleteEmployee",
+   "verbs": [
+    "DELETE"
+   ],
+   "path": "/printshops/{printShopID}/employees/{employeeID}",
+   "consumes": [],
+   "code_path": "/printshops/{printShopID}/employees/{employeeID}",
+   "file": "src/main/java/io/github/proxyprint/kitchen/controllers/printshops/ManagerController.java",
+   "lines": [
+    146,
+    160
+   ],
+   "params": [
+    "psid",
+    "eid"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "verb": "GET",
+   "path": "/printshop",
+   "consumes": [],
+   "handler": "getManagerPrintShop",
+   "endpoint": "GET /printshop"
+  },
+  {
+   "verb": "GET",
+   "path": "/printshops/{printShopID}/employees",
+   "consumes": [],
+   "handler": "getEmployees",
+   "endpoint": "GET /printshops/{printShopID}/employees"
+  },
+  {
+   "verb": "POST",
+   "path": "/printshops/{printShopID}/employees",
+   "consumes": [],
+   "handler": "addEmployee",
+   "endpoint": "POST /printshops/{printShopID}/employees"
+  },
+  {
+   "verb": "PUT",
+   "path": "/printshops/{printShopID}/employees",
+   "consumes": [],
+   "handler": "editEmployee",
+   "endpoint": "PUT /printshops/{printShopID}/employees"
+  },
+  {
+   "verb": "DELETE",
+   "path": "/printshops/{printShopID}/employees/{employeeID}",
+   "consumes": [],
+   "handler": "deleteEmployee",
+   "endpoint": "DELETE /printshops/{printShopID}/employees/{employeeID}"
+  }
+ ],
+ "warnings": []
+}
