@@ -1,21 +1,29 @@
-# Tổng hợp kết quả thử nghiệm WFD → Lean ngày 18/12/2026
+# Tổng hợp kết quả kiểm tra Web API → Lean ngày 18/12/2026
 
 Ngày tổng hợp: 18/12/2026
 
 ## Phạm vi
 
-Báo cáo gom **4 bản result** chạy ngày 18/12/2026 bằng Qwen4 AGX trong `sbx`:
+Báo cáo gom kết quả kiểm tra **4 web API** ngày 18/12/2026 bằng Qwen4 AGX trong `sbx`: VAmPI và 3 mẫu WFD.
 
 | # | Result root | Nội dung | Số endpoint |
 | --- | --- | --- | ---: |
-| 1 | `results/raw_outputs/wfd_all_endpoints_qwen/run-20261218T053036Z-b44c36/` | `http-patch-spring`, lần đầu với `max_tokens=8192` (6 endpoint; `findContact` chạy riêng ở `wfd_endpoint_qwen/run-20261218T052012Z-a90101/`) | 6 (+1 riêng) |
-| 2 | `results/raw_outputs/wfd_retry16k_qwen/run-20261218T065522Z-aa3b45/` | Retry 4 endpoint `http-patch-spring` với `max_tokens=16384`, `reasoning_effort=off` | 4 |
-| 3 | `results/raw_outputs/wfd_spring_rest_qwen/run-20261218T072326Z-345ebe/` | `spring-rest-example`, 16k + reasoning off | 9 |
-| 4 | `results/raw_outputs/wfd_blogapi_qwen/run-20261218T074933Z-205aff/` | `blogapi-AlbumController`, 16k + reasoning off | 5 |
+| 1 | `results/raw_outputs/vampi_translate/postmerge-home-20261218T035913Z-3a7274/` | VAmPI — `home`, `--raw-handler`, kiểm tra biên dịch + hợp đồng + đối chiếu dev | 1 |
+| 2 | `results/raw_outputs/wfd_all_endpoints_qwen/run-20261218T053036Z-b44c36/` | `http-patch-spring`, lần đầu với `max_tokens=8192` (6 endpoint; `findContact` chạy riêng ở `wfd_endpoint_qwen/run-20261218T052012Z-a90101/`) | 6 (+1 riêng) |
+| 3 | `results/raw_outputs/wfd_retry16k_qwen/run-20261218T065522Z-aa3b45/` | Retry 4 endpoint `http-patch-spring` với `max_tokens=16384`, `reasoning_effort=off` | 4 |
+| 4 | `results/raw_outputs/wfd_spring_rest_qwen/run-20261218T072326Z-345ebe/` | `spring-rest-example`, 16k + reasoning off | 9 |
+| 5 | `results/raw_outputs/wfd_blogapi_qwen/run-20261218T074933Z-205aff/` | `blogapi-AlbumController`, 16k + reasoning off | 5 |
 
-Tất cả chỉ kiểm tra **sinh mã Lean + `lake build` + đúng chữ ký handler + không dùng từ khóa cấm**. Chưa chạy P3 hidden behavior, spec checker hay differential oracle cho WFD.
+Với WFD, kết quả chỉ kiểm tra **sinh mã Lean + `lake build` + đúng chữ ký handler + không dùng từ khóa cấm**; chưa chạy P3 hidden behavior, spec checker hay differential oracle cho WFD.
 
-## Tổng hợp trạng thái cuối
+## VAmPI (bản đầu)
+
+- Endpoint `GET /` (`home`, handler `basic`): **PASS** sinh mã + biên dịch + hợp đồng, 1 vòng, **189s**, `lake_ok=True`, `interface_ok=True`, không có từ khóa cấm.
+- Kiểm thử đối chiếu dev `handwritten`: **PASS 1/1 case** (2 biến thể clock/commit) khi replay `Impl.lean` mới qua đường so sánh Lean với oracle record VAmPI tin cậy.
+- Health check `home` trước đó: PASS 684s; lượt `stream-agx-home` trước khi API ổn định bị HTTP 503 `upstream_unavailable`.
+- Chi tiết: `docs/reports/2026-12-18/VAmPI.md`.
+
+## Tổng hợp trạng thái cuối (WFD)
 
 Sau khi lấy kết quả retry 16k cho 4 endpoint `http-patch-spring` từng FAIL ở lần 8k:
 
@@ -40,6 +48,7 @@ Thời gian dưới đây là tổng `seconds` của các vòng trong `result.js
 
 | Result | Endpoint | PASS | FAIL | Tổng thời gian | TB / endpoint | Min | Max |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| VAmPI `home` (`postmerge-home`) | 1 | 1 | 0 | 189s (3m09s) | 189,0s | — | — |
 | `wfd_all_endpoints_qwen` (8k) | 6 | 2 | 4 | 2.430s (40m30s) | 405,0s | 105s (`deleteContact`) | 746s (`updateContact_patch`) |
 | `wfd_retry16k_qwen` | 4 | 2 | 2 | 1.214s (20m14s) | 303,5s | 116s (`updateContact_put`) | 510s (`updateContact_patch`) |
 | `wfd_spring_rest_qwen` | 9 | 9 | 0 | 926s (15m26s) | 102,9s | 54s (`deleteProblem`) | 231s (`createProject`) |
@@ -48,26 +57,30 @@ Thời gian dưới đây là tổng `seconds` của các vòng trong `result.js
 
 Nếu cộng **tất cả các lần thử**, kể cả các endpoint đã FAIL ở lần 8k rồi retry thành công:
 
-- Tổng 4 result + `findContact`: **5.629s ≈ 1h33m49s**.
-- Riêng các kết quả cuối cùng (không tính các lần FAIL cũ của `http-patch-spring`): **3.416s ≈ 56m56s**.
+- Tổng 4 result WFD + `findContact`: **5.629s ≈ 1h33m49s**.
+- Riêng các kết quả cuối cùng của WFD (không tính các lần FAIL cũ của `http-patch-spring`): **3.416s ≈ 56m56s**.
+- Cộng thêm VAmPI `home` thành công (189s): **3.605s ≈ 1h00m05s** cho 22 endpoint cuối cùng.
 
 ### Theo mẫu sau khi chốt kết quả cuối
 
 | Mẫu | Endpoint | PASS | FAIL | Tổng thời gian cuối | TB / endpoint |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| VAmPI (`home`) | 1 | 1 | 0 | 189s (3m09s) | 189,0s |
 | `http-patch-spring` | 7 | 5 | 2 | 1.687s (28m07s) | 241,0s |
 | `spring-rest-example` | 9 | 9 | 0 | 926s (15m26s) | 102,9s |
 | `blogapi-AlbumController` | 5 | 4 | 1 | 803s (13m23s) | 160,6s |
-| **Tổng** | **21** | **18** | **3** | **3.416s (56m56s)** | **162,7s** |
+| **Tổng WFD** | **21** | **18** | **3** | **3.416s (56m56s)** | **162,7s** |
+| **Tổng gồm VAmPI `home`** | **22** | **19** | **3** | **3.605s (1h00m05s)** | **163,9s** |
 
-- Thời gian trung bình endpoint **PASS**: 125,4s.
-- Thời gian trung bình endpoint **FAIL**: 386,3s.
-- Phân bố số vòng: 14 endpoint xong ở vòng 1; 2 endpoint cần 2 vòng; 5 endpoint cần 3 vòng.
+- Thời gian trung bình endpoint WFD **PASS**: 125,4s.
+- Thời gian trung bình endpoint WFD **FAIL**: 386,3s.
+- Phân bố số vòng WFD: 14 endpoint xong ở vòng 1; 2 endpoint cần 2 vòng; 5 endpoint cần 3 vòng.
 
 ## Chi tiết endpoint cuối cùng
 
 | Mẫu | Endpoint | Handler | Kết quả | Vòng | Thời gian | Prompt |
 | --- | --- | --- | --- | ---: | ---: | ---: |
+| VAmPI | `GET /` | `basic` (`home`) | PASS | 1 | 189s | — |
 | `http-patch-spring` | `GET /contacts/{id}` | `findContact` | PASS | 1 | 256s | 27.349 |
 | `http-patch-spring` | `GET /contacts` | `findContacts` | PASS | 1 | 112s | 30.693 |
 | `http-patch-spring` | `POST /contacts` | `updateContact` | PASS | 2 | 190s | 31.759 |
@@ -101,6 +114,9 @@ Nếu cộng **tất cả các lần thử**, kể cả các endpoint đã FAIL 
 
 ## Nguồn dữ liệu
 
+- `results/raw_outputs/vampi_translate/postmerge-home-20261218T035913Z-3a7274/`
+- `results/raw_outputs/vampi_translate/api-health-home-20261218T032618Z-a9d5a3/`
+- `results/raw_outputs/vampi_translate/stream-agx-home-20261218T042536Z-17a79e/`
 - `results/raw_outputs/wfd_all_endpoints_qwen/run-20261218T053036Z-b44c36/`
 - `results/raw_outputs/wfd_retry16k_qwen/run-20261218T065522Z-aa3b45/`
 - `results/raw_outputs/wfd_spring_rest_qwen/run-20261218T072326Z-345ebe/`
@@ -109,6 +125,7 @@ Nếu cộng **tất cả các lần thử**, kể cả các endpoint đã FAIL 
 
 Báo cáo chi tiết từng mẫu:
 
-- `docs/reports/2026-12-18/wfd-http-patch-spring-pilot.md`
-- `docs/reports/2026-12-18/wfd-spring-rest-example-pilot.md`
-- `docs/reports/2026-12-18/wfd-blogapi-album-controller-pilot.md`
+- `docs/reports/2026-12-18/VAmPI.md`
+- `docs/reports/2026-12-18/http-patch-spring.md`
+- `docs/reports/2026-12-18/spring-rest-example.md`
+- `docs/reports/2026-12-18/blogapi-AlbumController.md`
