@@ -15,6 +15,46 @@ Báo cáo gom **4 bản result** chạy ngày 18/12/2026 bằng Qwen4 AGX trong 
 
 Tất cả chỉ kiểm tra **sinh mã Lean + `lake build` + đúng chữ ký handler + không dùng từ khóa cấm**. Chưa chạy P3 hidden behavior, spec checker hay differential oracle cho WFD.
 
+## Cập nhật đối chiếu VAmPI (17/12/2026)
+
+Đối chiếu trực tiếp hai report JSON VAmPI:
+
+- `results/raw_outputs/vampi_diff/report-handwritten-20261217.json`
+- `results/raw_outputs/vampi_diff/report-fuzz-seed0-20261217.json`
+
+cho thấy **11/14 endpoint không có FAIL trên cả hai bộ dev**, không phải 6/14 như bảng cũ trong weekly report 15/12 (bảng đó không khớp với report JSON hiện tại).
+
+| Bộ | PASS | FAIL | Connexion chặn |
+| --- | ---: | ---: | ---: |
+| Handwritten | 72 | 9 | 17 |
+| Fuzz | 954 | 79 | 202 |
+| **Tổng** | **1.026** | **88** | **219** |
+
+Trong **1.114 case được chấm**, có **1.026 PASS (92,1%)**; 219 case bị Connexion chặn trước handler không được tính.
+
+11 endpoint sạch: `home`, `user_list`, `user_debug`, `book_list`, `auth_register`, `auth_login`, `user_me`, `user_get_details`, `user_delete`, `user_update_password`, `book_get_details`.
+
+3 endpoint còn FAIL:
+
+| Endpoint | Handwritten (PASS/FAIL) | Fuzz (PASS/FAIL) | Lỗi chính |
+| --- | ---: | ---: | --- |
+| `database_populate` | 2/2 | 28/71 | Python 500 → Lean 200, DB khác |
+| `user_update_email` | 1/6 | 39/8 | Lean trả `external`, Python trả 204/400/500 |
+| `book_create` | 5/1 | 47/0 | Python 500 → Lean 200, DB khác |
+
+### Cảnh báo false positive của verifier
+
+Chưa thấy false positive rõ ràng trong cách đếm endpoint, nhưng verifier vẫn có các điểm có thể che khác biệt:
+
+1. Body của response **500** không được so — chỉ so status và state.
+2. Body của response **204** không được so.
+3. Không so response **headers** (ví dụ `Location`, `Content-Type`).
+4. Token login được chuẩn hóa thành claims (`sub`, `exp-iat`, thuật toán, secret), không so chuỗi token thô.
+5. Bộ test hiện tại là **dev**, chưa phải frozen; PASS trên dev chưa đảm bảo đúng trên input mới.
+6. **219 case bị Connexion chặn** chưa được kiểm tra (nhiều ở `book_create` 39, `user_update_email` 38, `user_delete` 34).
+
+Vì vậy **11/14 là đúng theo report hiện tại**, nhưng nên hiểu là 11/14 endpoint không có FAIL trên bộ dev hiện có, không phải chứng minh không có false positive tuyệt đối.
+
 ## Tổng hợp trạng thái cuối
 
 Sau khi lấy kết quả retry 16k cho 4 endpoint `http-patch-spring` từng FAIL ở lần 8k:
