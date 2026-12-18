@@ -1,7 +1,12 @@
-"""Hand-written VAmPI cases (a small baseline next to the fuzz cases). Writes inputs/handwritten.jsonl."""
+"""Hand-written VAmPI cases. Writes inputs/dev/handwritten.jsonl.
+
+DEV SET: written after the author had read the model translations, so it is biased toward their bugs.
+Use it to develop the verifier only; never to score a translation (scored inputs live in inputs/frozen).
+"""
 from __future__ import annotations
 
-from inputs import HERE, jwt_auth, write
+from inputs import DEV, jwt_auth, write
+from routes import endpoints, path_params
 
 
 def user(i, name, password, email, admin=False):
@@ -36,9 +41,11 @@ AUTH_VARIANTS = [
 def build() -> list[dict]:
     cases: list[dict] = []
 
-    def add(endpoint, name, method, path, fixture=STANDARD, **rest):
-        cases.append({"api": "vampi", "endpoint": endpoint, "name": f"{endpoint}/{name}", "method": method,
-                      "path": path, "fixture": fixture, **rest})
+    def add(endpoint, name, method, _path, fixture=STANDARD, params=(), **rest):
+        route = endpoints()[endpoint]
+        cases.append({"endpoint": endpoint, "name": f"{endpoint}/{name}", "method": route["method"],
+                      "path": route["path"], "params": dict(zip(path_params(route["path"]), params)),
+                      "fixture": fixture, **rest})
 
     add("home", "home", "GET", "/")
     for label, fixture in (("standard", STANDARD), ("empty", EMPTY), ("orphans", ORPHANS)):
@@ -131,6 +138,6 @@ def build() -> list[dict]:
 
 
 if __name__ == "__main__":
-    out = HERE / "inputs/handwritten.jsonl"
+    out = DEV / "handwritten.jsonl"
     write(out, build())
     print(f"{out}: {len(build())} cases")

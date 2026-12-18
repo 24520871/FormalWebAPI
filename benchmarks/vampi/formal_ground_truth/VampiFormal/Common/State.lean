@@ -38,7 +38,11 @@ structure Environment where
   tokenLifetime : Int := 60
   decodeJwt : String → JwtObservation
   encodeJwt : Token → Option (Except String String)
+  /-- Argument: the subject string being tested, not the regex pattern.
+  Result: whether the source's regex search finds a match in it. -/
   regexSearch : String → Option Bool
+  /-- Argument: the complete SQL text exactly as the source sends it to the
+  database, not a single value used in it. Result: the first row fetched. -/
   sqlLookup : String → Option SqlResult
   validationError : SchemaName → Value → Option String
   bindPassword : Value → Option (Except String String)

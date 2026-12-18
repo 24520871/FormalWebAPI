@@ -20,13 +20,6 @@ LIFETIME = 60
 # Copied from api_views/users.py (vulnerable branch); `check_sources` fails if the app no longer has them.
 EMAIL_REGEX = (r"^([0-9a-zA-Z]([-.\w]*[0-9a-zA-Z])*@{1}([0-9a-zA-Z][-\w]*[0-9a-zA-Z]\.)+[a-zA-Z]{2,9})$")
 SQL_QUERY = "SELECT * FROM users WHERE username = '{}'"
-# endpoint -> the view function connexion calls (to tell whether a request reached the handler)
-HANDLERS = {
-    "home": "basic", "database_populate": "populate_db", "user_list": "get_all_users", "user_debug": "debug",
-    "book_list": "get_all_books", "auth_register": "register_user", "auth_login": "login_user", "user_me": "me",
-    "user_get_details": "get_by_username", "user_delete": "delete_user", "user_update_email": "update_email",
-    "user_update_password": "update_password", "book_create": "add_new_book", "book_get_details": "get_by_title",
-}
 
 
 def check_sources() -> None:
@@ -88,21 +81,21 @@ class App:
         connection.close()
         return out
 
-    def request(self, case: dict) -> dict:
+    def request(self, case: dict, route: dict) -> dict:
         """Run one case. `reached` is False when connexion answered before the handler ran."""
         self.load(case["fixture"])
         choices = list(case.get("choices") or [])
         if choices:
             import models.user_model as user_model
             user_model.randrange = lambda _n: choices.pop(0) if choices else random.randrange(_n)
-        path = case["path"].format(*[quote(p, safe="") for p in case.get("params", [])])
+        path = route["path"].format(**{k: quote(v, safe="") for k, v in (case.get("params") or {}).items()})
         headers = {} if case.get("authorization") is None else {"Authorization": case["authorization"]}
         options = {"json": case["body"]} if "body" in case else {}
         reached = []
 
         def profile(frame, event, _arg):
             code = frame.f_code
-            if event == "call" and "api_views" in code.co_filename and code.co_name == HANDLERS[case["endpoint"]]:
+            if event == "call" and "api_views" in code.co_filename and code.co_name == route["function"]:
                 reached.append(True)
 
         sys.setprofile(profile)
@@ -114,7 +107,7 @@ class App:
                 "reached": bool(reached), "state": self.dump()}
 
 
-def observe(app: App, case: dict) -> dict:
+def observe(app: App, case: dict, route: dict) -> dict:
     """What the Python libraries answer for this case's inputs; becomes the Lean `Environment`."""
     import jsonschema
     import jwt
@@ -153,8 +146,8 @@ def observe(app: App, case: dict) -> dict:
                 jsonschema.validate(body, schema)
             except jsonschema.exceptions.ValidationError as error:
                 facts["schema"].append((name, error.message))
-    if case["endpoint"] == "user_get_details":
-        query = SQL_QUERY.format(case["params"][0])
+    if route["function"] == "get_by_username":
+        query = SQL_QUERY.format(case["params"]["username"])
         app.load(case["fixture"])
         with app.flask.app_context():
             try:

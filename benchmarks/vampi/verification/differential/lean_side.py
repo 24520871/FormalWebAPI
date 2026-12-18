@@ -6,21 +6,10 @@ import os
 import subprocess
 from pathlib import Path
 
+from routes import REQUEST_TYPES
+
 ROOT = Path(__file__).resolve().parents[4]
 C = "VampiFormal.Common."
-
-# endpoint -> (handler, request type or None for Unit)
-ENDPOINTS = {
-    "home": ("handleHome", None), "database_populate": ("handlePopulate", None),
-    "user_list": ("handleListUsers", None), "user_debug": ("handleDebug", None),
-    "book_list": ("handleListBooks", None),
-    "auth_register": ("handleRegister", "BodyRequest"), "auth_login": ("handleLogin", "BodyRequest"),
-    "user_me": ("handleMe", "AuthorizedRequest"), "user_get_details": ("handleGetUser", "UserRequest"),
-    "user_delete": ("handleDeleteUser", "UserRequest"),
-    "user_update_email": ("handleUpdateEmail", "UpdateRequest"),
-    "user_update_password": ("handleUpdatePassword", "UpdateRequest"),
-    "book_create": ("handleAddBook", "AddBookRequest"), "book_get_details": ("handleGetBook", "BookRequest"),
-}
 
 SUPPORT = r'''
 namespace Differential
@@ -154,32 +143,29 @@ def environment(case: dict, facts: dict, now: int, commit: bool) -> str:
     ]) + " }")
 
 
-def request(case: dict) -> str:
-    kind = ENDPOINTS[case["endpoint"]][1]
-    if kind is None:
+def request(case: dict, kind: str) -> str:
+    if kind == "Unit":
         return "()"
+    from_params, authorized, has_body = REQUEST_TYPES[kind]
     fields = []
-    if kind != "BodyRequest":
+    if authorized:
         fields.append(f"authorization := {option(case.get('authorization'), string)}")
-    if kind in ("UserRequest", "UpdateRequest"):
-        fields.append(f"username := {string(case['params'][0])}")
-    if kind == "BookRequest":
-        fields.append(f"title := {string(case['params'][0])}")
-    if kind in ("BodyRequest", "UpdateRequest", "AddBookRequest"):
+    fields += [f"{field} := {string(case['params'][param])}" for field, param in from_params.items()]
+    if has_body:
         fields.append(f"body := {value(case.get('body'))}")
     return f"({{ {', '.join(fields)} }} : {C}{kind})"
 
 
-def run(implementation: Path, evaluations: list[tuple[dict, dict, int, bool]], workdir: Path,
+def run(implementation: Path, route: dict, evaluations: list[tuple[dict, dict, int, bool]], workdir: Path,
         timeout: float = 600) -> tuple[dict[int, dict], str]:
     """evaluations: (case, facts, now, commit). Returns {index: output} and the compiler's other messages."""
-    handler = "VampiFormal.V1." + ENDPOINTS[evaluations[0][0]["endpoint"]][0]
+    handler, kind = route["declaration"], route["request_type"]
     blocks = [implementation.read_text(encoding="utf-8"), SUPPORT]
     for index, (case, facts, now, commit) in enumerate(evaluations):
         blocks.append(f"def Differential.case{index} : {C}State :=\n  "
                       f"{state(case['fixture'], environment(case, facts, now, commit))}\n"
-                      f"#eval Differential.emit {index} ({handler} {request(case)} Differential.case{index})")
-    program = workdir / f"{evaluations[0][0]['endpoint']}.lean"
+                      f"#eval Differential.emit {index} ({handler} {request(case, kind)} Differential.case{index})")
+    program = workdir / f"{route['endpoint']}.lean"
     program.write_text("\n".join(blocks) + "\n", encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if not any(w in k.upper() for w in ("KEY", "TOKEN", "SECRET"))}
     done = subprocess.run(["lake", "env", "lean", str(program)], cwd=ROOT, env=env, capture_output=True,
