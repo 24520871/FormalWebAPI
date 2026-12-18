@@ -55,7 +55,8 @@ benchmarks/vampi/.venv/Scripts/python benchmarks/vampi/verification/differential
 | `validationError` | tên schema và body |
 | `bindPassword` | giá trị JSON không phải chuỗi; kết quả `CAST(? AS TEXT)` của SQLite, lỗi nếu không bind được |
 
-`Common/State.lean` chưa ghi quy ước cho `regexSearch` và `sqlLookup`, nên model dịch phải đoán.
+Quy ước của `regexSearch` và `sqlLookup` được ghi ngay tại khai báo trong `Common/State.lean`, file này nằm trong prompt dịch.
+Các bản dịch sinh trước khi có chú thích đó phải đoán quy ước, nên cần dịch lại trước khi chấm.
 
 ## Giới hạn
 
