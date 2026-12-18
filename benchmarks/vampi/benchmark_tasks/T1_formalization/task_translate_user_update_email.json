@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "target_api": "vampi",
+  "lean_toolchain": "leanprover/lean4:v4.15.0",
+  "path_base": "benchmarks/vampi",
+  "split": "translation_batch",
+  "task_id": "T1_translate_user_update_email",
+  "task_type": "T1_formalization",
+  "name": "Faithful translation of PUT /users/v1/{username}/email",
+  "endpoint": "user_update_email",
+  "inputs": {
+    "openapi_spec": "data/processed/vampi/endpoints/user_update_email/spec.yaml",
+    "source_code": "data/processed/vampi/endpoints/user_update_email/handler.py",
+    "provenance": "data/processed/vampi/endpoints/user_update_email/provenance.json",
+    "database_schema": "data/processed/vampi/schema/schema.json"
+  },
+  "natural_language_requirement": "Formalize validation before authentication, vulnerable regex, subject-based update and HTTP 204. Do not invent URL-target BOLA.",
+  "expected_output": {
+    "kind": "lean_model",
+    "declarations": ["VampiFormal.V1.handleUpdateEmail"],
+    "signature": "Common.UpdateRequest → Common.State → Common.ApiResponse × Common.State"
+  }
+}

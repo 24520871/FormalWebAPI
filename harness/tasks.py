@@ -44,7 +44,12 @@ def export_inputs(task: dict, base: Path, workspace: Path) -> dict[str, str]:
         if relative in hashes:
             continue
         source = inside(base, relative)
-        if task["task_type"] == "T1_formalization" and source.suffix == ".lean":
+        # Translation-batch tasks may read the shared public type library,
+        # never an endpoint implementation or reference solution.
+        is_shared_common = (task["task_id"].startswith("T1_translate_")
+                            and relative.startswith("formal_ground_truth/VampiFormal/Common/")
+                            and source.suffix == ".lean")
+        if task["task_type"] == "T1_formalization" and source.suffix == ".lean" and not is_shared_common:
             raise ValueError(f"T1 cannot import pre-existing Lean models: {relative}")
         if source.suffix == ".lean" and (
             source.name in {"Proofs.lean", "Fixtures.lean", "Validation.lean", "VampiFormal.lean"}

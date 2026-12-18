@@ -232,6 +232,24 @@ Probe cho thấy `medium` trả trường `reasoning` và dùng 164 completion t
 cho câu đáp 1 ký tự (thay vì 2 với `none`), nhưng **không bảo đảm chất lượng
 formalization**. Tham số hiệu dụng được ghi trong manifest; không ghi
 nguyên nội dung reasoning. Không đặt `api_key` trong tài liệu hoặc CLI.
+Tất cả lượt phản hồi model trong ReAct (kể cả action hợp lệ, sai định dạng
+hoặc content rỗng) đều ghi metadata allowlist trong `react-events.jsonl`:
+model yêu cầu, model gateway báo đã trả lời (nếu có), số token,
+`finish_reason`, effort và **độ dài** reasoning; không ghi prompt hay
+nguyên văn reasoning. Request lỗi HTTP chỉ ghi loại lỗi, không gán
+nhầm usage của lượt trước. Controller version 23.
+Qwen4 cần `--reasoning-effort off|low|high|xhigh` (hoặc bỏ qua để
+gateway chọn mặc định); `none` của Qwen 9B bị từ chối sớm cho Qwen4.
+Hạn mức 16k/8192 quan sát được chỉ áp dụng alias `qwen3.5-9b`, không
+suy ra context thực của Qwen4 từ model card.
+Để dùng Qwen4 qua nhà cung cấp OpenAI-compatible khác: copy
+`harness/config.qwen4.example.yaml` thành `harness/config.qwen4.yaml`
+(đã ignore), điền **base URL `/v1` và model ID chính xác do nhà cung cấp
+cấp**, rồi nạp `QWEN4_API_KEY` vào môi trường của sandbox; không ghi key
+vào template, CLI hoặc log. Kiểm tra nhà cung cấp hỗ trợ
+`/chat/completions` và `max_tokens`; `/models` chỉ cần khi dùng model
+`auto`. Chỉ bật `reasoning_effort: low` hoặc `off` sau khi kiểm tra provider
+có hỗ trợ, và đo context/output thực trước khi nâng ngân sách.
 `read_file` T1 trả tối đa 4000 ký tự mỗi lần kèm `next_line` và `total_lines`:
 đọc tiếp từ `next_line`, không yêu cầu toàn bộ file lặp lại. Mọi đường dẫn
 tool là **tương đối** với workspace (`task.json`, `.`, `data/...`), không

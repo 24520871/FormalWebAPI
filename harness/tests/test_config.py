@@ -65,11 +65,23 @@ class ConfigTests(unittest.TestCase):
     def test_reasoning_effort_is_loaded_and_invalid_values_are_rejected(self):
         self.data["endpoint"]["reasoning_effort"] = "medium"
         self.assertEqual(self.load().endpoint.reasoning_effort, "medium")
+        self.data["endpoint"]["reasoning_effort"] = "off"
+        self.assertEqual(self.load().endpoint.reasoning_effort, "off")
         for value in ("", "unknown", 123, False):
             with self.subTest(value=value):
                 self.data["endpoint"]["reasoning_effort"] = value
                 with self.assertRaisesRegex(ValueError, "reasoning_effort"):
                     self.load()
+
+    def test_qwen4_template_loads_without_embedding_a_key(self):
+        template = ROOT / "harness/config.qwen4.example.yaml"
+        with patch.dict(os.environ, {}, clear=True):
+            settings = load_settings(template)
+            self.assertEqual(settings.endpoint.api_key_env, "QWEN4_API_KEY")
+            self.assertEqual(settings.endpoint.reasoning_effort, None)
+            self.assertEqual(settings.budget.max_output_tokens, 8192)
+            self.assertNotIn("QWEN4_API_KEY", os.environ)
+        self.assertNotIn("api_key:", template.read_text())
 
     def test_invalid_config_does_not_load_key(self):
         self.data["endpoint"].update(api_key="fake-secret", api_key_env="not-an-env-name")

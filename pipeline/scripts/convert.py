@@ -127,26 +127,46 @@ class Usage:
 class LLM:
     def __init__(self, cfg: dict, log_path: Path):
         import os
-        from openai import OpenAI
         key = os.environ.get(cfg["gateway"]["api_key_env"])
         if not key:
             sys.exit(f"env var {cfg['gateway']['api_key_env']} is not set")
-        self.client = OpenAI(base_url=cfg["gateway"]["base_url"], api_key=key)
+        self.stream = cfg["generation"].get("stream", False)
+        if self.stream:
+            from harness.llm_client import ChatClient
+            self.client = ChatClient(cfg["gateway"]["base_url"], cfg["models"]["model1"], key,
+                                     temperature=cfg["generation"]["temperature"],
+                                     max_tokens=cfg["generation"]["max_tokens"],
+                                     timeout=cfg["generation"].get("wall_seconds", 900), stream=True)
+        else:
+            from openai import OpenAI
+            self.client = OpenAI(base_url=cfg["gateway"]["base_url"], api_key=key)
         self.temperature = cfg["generation"]["temperature"]
         self.max_tokens = cfg["generation"]["max_tokens"]
         self.log_path = log_path
         log_path.parent.mkdir(parents=True, exist_ok=True)
 
     def chat(self, model: str, messages: list[dict], usage: Usage, tag: str) -> str:
-        resp = self.client.chat.completions.create(
-            model=model, messages=messages,
-            temperature=self.temperature, max_tokens=self.max_tokens)
-        usage.add(resp)
-        text = resp.choices[0].message.content or ""
+        if self.stream:
+            if model != self.client.model:
+                raise ValueError("Streaming client is pinned to model1; use the default client for model2")
+            self.client.max_tokens = self.max_tokens
+            text = self.client.complete(messages)
+            meta = self.client.last_completion
+            usage.prompt += meta.get("prompt_tokens") or 0
+            usage.completion += meta.get("completion_tokens") or 0
+            usage.models.add(meta.get("model_reported") or "unknown")
+            answered = meta.get("model_reported")
+        else:
+            resp = self.client.chat.completions.create(
+                model=model, messages=messages,
+                temperature=self.temperature, max_tokens=self.max_tokens)
+            usage.add(resp)
+            text = resp.choices[0].message.content or ""
+            answered = getattr(resp, "model", None)
         with open(self.log_path, "a", encoding="utf-8") as f:
             f.write(json.dumps({
                 "ts": dt.datetime.now(dt.timezone.utc).isoformat(), "tag": tag,
-                "requested_model": model, "answered_model": getattr(resp, "model", None),
+                "requested_model": model, "answered_model": answered,
                 "messages": messages, "response": text}, ensure_ascii=False) + "\n")
         return text
 

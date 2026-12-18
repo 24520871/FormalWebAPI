@@ -99,6 +99,48 @@ class ReActTests(unittest.TestCase):
         self.assertNotIn("sensitive", json.dumps(events))
         self.assertNotIn("secret", json.dumps(events))
 
+    def test_every_model_response_logs_allowlisted_completion_metadata(self):
+        client = ScriptedClient("not json", reply("finish", answer="Done."))
+        client.model = "qwen4-35b-a3b"
+        client.reasoning_effort = "off"
+        client.max_tokens = 4096
+        client.last_completion = {
+            "model_reported": "served-qwen4", "finish_reason": "stop",
+            "prompt_tokens": 48, "completion_tokens": 12, "reasoning_chars": 19,
+            "reasoning": "private thought", "api_key": "sensitive",
+        }
+        events = []
+        result = run_agent(client, self.tools, "Finish.", log=events.append)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual([e["action"] for e in events],
+                         ["invalid_model_output", "finish"])
+        self.assertEqual([e["completion"]["request_index"] for e in events], [1, 2])
+        for event in events:
+            completion = event["completion"]
+            self.assertEqual(completion["requested_model"], "qwen4-35b-a3b")
+            self.assertEqual(completion["model_reported"], "served-qwen4")
+            self.assertEqual(completion["reasoning_effort"], "off")
+            self.assertEqual(completion["completion_tokens"], 12)
+            self.assertEqual(completion["reasoning_chars"], 19)
+        self.assertNotIn("private thought", json.dumps(events))
+        self.assertNotIn("sensitive", json.dumps(events))
+
+    def test_empty_model_response_logs_attempt_metadata_without_body(self):
+        client = ScriptedClient()
+        client.model = "qwen4-35b-a3b"
+        client.reasoning_effort = "low"
+        client.last_completion = {"model_reported": "served-qwen4",
+                                  "finish_reason": "length",
+                                  "prompt_tokens": 80, "completion_tokens": 256}
+        client.complete = Mock(side_effect=EmptyContentError("Model returned no content"))
+        events = []
+        result = run_agent(client, self.tools, "Finish.", log=events.append)
+        self.assertEqual(result["status"], "empty_response")
+        self.assertEqual(len(events), 3)
+        self.assertEqual([e["completion"]["request_index"] for e in events], [1, 2, 3])
+        self.assertTrue(all(e["action"] == "model_empty_response" for e in events))
+        self.assertTrue(all(e["completion"]["finish_reason"] == "length" for e in events))
+
     def test_t1_accepts_only_standalone_lean_fence_for_writing(self):
         lean = "def handle (input : String) : String := input\n"
         fence = "```lean\n" + lean + "```"
@@ -777,6 +819,16 @@ class ReActTests(unittest.TestCase):
         self.assertEqual(client.reasoning_effort, "none")
         self.assertIs(configure_qwen_runtime(client, settings, "other-model",
                                              "T1_formalization", None), settings)
+        qwen4 = ChatClient("http://127.0.0.1/v1", "qwen4-35b-a3b", "dummy",
+                           max_tokens=16384, reasoning_effort="off")
+        self.assertIs(configure_qwen_runtime(qwen4, settings, "qwen4-35b-a3b",
+                                             "T1_formalization", "off"), settings)
+        self.assertEqual(qwen4.max_tokens, 16384)
+        self.assertEqual(qwen4.reasoning_effort, "off")
+        qwen4.reasoning_effort = "none"
+        with self.assertRaisesRegex(ValueError, "reasoning_effort off/low/high/xhigh"):
+            configure_qwen_runtime(qwen4, settings, "qwen4-35b-a3b",
+                                   "T1_formalization", "none")
 
     def test_t1_compaction_preserves_inline_source_and_current_candidate(self):
         request = "source_code (handler.py):\nAUTH_BEFORE_UPDATE\nopenapi_spec (spec.yaml):\n204"

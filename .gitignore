@@ -4,6 +4,9 @@
 !.env.example
 pipeline/config.yaml
 harness/config.yaml
+harness/config.*.yaml
+!harness/config.example.yaml
+!harness/config.*.example.yaml
 *.key
 *.pem
 *.p12

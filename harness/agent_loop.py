@@ -124,6 +124,27 @@ def model_compile_observation(observation: dict) -> dict:
     return summary
 
 
+def completion_metadata(client, request_index: int) -> dict:
+    """Allowlist-only request metadata; never record a prompt or private reasoning."""
+    diagnostic = getattr(client, "last_completion", None)
+    metadata = {
+        "request_index": request_index,
+        "requested_model": getattr(client, "model", None),
+        "reasoning_effort": getattr(client, "reasoning_effort", None),
+        "max_tokens": getattr(client, "max_tokens", None),
+        "model_reported": None, "finish_reason": None,
+        "prompt_tokens": None, "completion_tokens": None,
+        "reasoning_chars": None,
+    }
+    if isinstance(diagnostic, dict):
+        for name in ("model_reported", "finish_reason", "prompt_tokens",
+                     "completion_tokens", "reasoning_chars"):
+            value = diagnostic.get(name)
+            if isinstance(value, (str, int)) and not isinstance(value, bool):
+                metadata[name] = value
+    return metadata
+
+
 def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 15,
                log: Callable[[dict], None] | None = None,
                wall_seconds: float | None = None, max_rounds: int = 1,
@@ -217,6 +238,15 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
     forbidden_write_warnings = 0
     edited = False
     checked = False
+    request_index = 0
+    if log is not None:
+        event_sink = log
+
+        def log(event: dict) -> None:
+            if event["action"] != "model_retry":
+                event = {**event, "completion": completion_metadata(client, request_index)}
+            event_sink(event)
+
     deadline = time.monotonic() + wall_seconds if wall_seconds is not None else None
     for step in range(1, total_steps + 1):
         if step > 1 and (step - 1) % max_steps == 0:
@@ -234,6 +264,7 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                                     "answer": "Trajectory deadline exceeded."}
                         client.timeout = min(client.timeout, remaining)
                     try:
+                        request_index += 1
                         raw = client.complete(messages)
                         break
                     except TransientModelError:
@@ -253,6 +284,10 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
                             delay = min(delay, remaining)
                         time.sleep(delay)
             except EmptyContentError as error:
+                if log:
+                    log({"step": step, "thought": "Model returned no actionable content",
+                         "action": "model_empty_response",
+                         "observation": {"ok": False, "error_type": type(error).__name__}})
                 messages.append({"role": "user", "content":
                                  f"{error}. Respond with one short JSON action, "
                                  "with no markdown or reasoning outside the JSON."})
@@ -262,6 +297,10 @@ def run_agent(client, tools: WorkspaceTools, request: str, *, max_steps: int = 1
             except RuntimeError as error:
                 # Authentication, context overflow and transport errors need
                 # intervention; repeating the same request can loop forever.
+                if log:
+                    log({"step": step, "thought": "Model request failed",
+                         "action": "model_request_failed",
+                         "observation": {"ok": False, "error_type": type(error).__name__}})
                 return {"status": "failed", "steps": history, "answer": str(error)}
             try:
                 item = decision(raw, allow_lean=allow_lean_response,

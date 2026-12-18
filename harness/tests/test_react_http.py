@@ -11,7 +11,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from harness.llm_client import ChatClient, EmptyContentError
+from harness.llm_client import ChatClient, EmptyContentError, MalformedCompletionError, TransientModelError
 from harness.tasks import ROOT
 
 
@@ -36,6 +36,30 @@ class ChatHTTPTests(unittest.TestCase):
                     return
                 if body.get("model") == "auth-rejected":
                     self.send_error(401)
+                    return
+                if body.get("model") == "stream-json-error":
+                    self.respond({"error": {"code": "upstream_timeout", "type": "server_error",
+                                           "message": "private prompt fake-private-key"}})
+                    return
+                if body.get("model", "").startswith("stream-") or body.get("model") == "qwen4-35b-a3b-agx":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.end_headers()
+                    def event(data):
+                        self.wfile.write(("data: " + json.dumps(data) + "\n\n").encode())
+                    event({"model": "served-model", "choices": [
+                        {"delta": {"content": "def handle"}, "finish_reason": None}]})
+                    if body["model"] == "stream-error":
+                        event({"error": {"code": "upstream_timeout", "type": "server_error",
+                                         "message": "private prompt fake-private-key"}})
+                    else:
+                        event({"choices": [{"delta": {"content": "Home := 1"},
+                                            "finish_reason": "length" if body["model"] == "stream-length" else "stop"}]})
+                        if body["model"] == "stream-good":
+                            event({"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 6}})
+                        if body["model"] != "stream-interrupted":
+                            self.wfile.write(b"data: [DONE]\n\n")
+                    self.wfile.flush()
                     return
                 if count == 1:
                     decision = {"thought": "Inspect", "action": "list_dir", "args": {"path": "."}}
@@ -72,6 +96,14 @@ class ChatHTTPTests(unittest.TestCase):
         self.assertEqual(auth, "Bearer fake-private-key")
         self.assertEqual(client.last_completion["finish_reason"], None)
 
+    def test_translation_can_request_plain_lean_without_json_mode(self):
+        client = ChatClient(self.base, "mock-one", "fake-private-key")
+        client.complete([{"role": "user", "content": "Translate"}], json_mode=False)
+        self.assertNotIn("response_format", self.requests[0][1])
+        client.complete([{"role": "user", "content": "JSON"}], json_mode=True)
+        self.assertEqual(self.requests[1][1]["response_format"], {"type": "json_object"})
+        self.assertEqual(client.last_meta["usage"], {})
+
     def test_react_reasoning_effort_is_forwarded_only_when_selected(self):
         client = ChatClient(self.base, "mock-one", "fake-private-key", reasoning_effort="none")
         client.complete([{"role": "user", "content": "Hello"}])
@@ -79,6 +111,9 @@ class ChatHTTPTests(unittest.TestCase):
         ChatClient(self.base, "mock-one", "fake-private-key").complete(
             [{"role": "user", "content": "Hello"}])
         self.assertNotIn("reasoning_effort", self.requests[1][1])
+        ChatClient(self.base, "qwen4-35b-a3b", "fake-private-key",
+                   reasoning_effort="off").complete([{"role": "user", "content": "Hello"}])
+        self.assertEqual(self.requests[2][1]["reasoning_effort"], "off")
 
     def test_http_502_is_transient_but_401_is_not(self):
         from harness.llm_client import TransientModelError
@@ -109,6 +144,127 @@ class ChatHTTPTests(unittest.TestCase):
         self.assertIn("completion_tokens=99", str(error.exception))
         self.assertNotIn("fake-private-key", str(error.exception))
 
+    def test_malformed_completion_reports_only_safe_structure(self):
+        client = ChatClient(self.base, "mock-one", "fake-private-key")
+        for response, shape in (
+            ({"error": {"message": "private prompt fake-private-key"}, "status": 503},
+             "choices=missing, error_present=True, status=503"),
+            ({"choices": []}, "choices=empty, error_present=False"),
+            ({"choices": [{"message": {"reasoning": "private reasoning"}}]},
+             "choices=missing content, error_present=False"),
+            ({"choices": "private prompt fake-private-key"},
+             "choices=str, error_present=False"),
+        ):
+            with self.subTest(shape=shape):
+                client._request = lambda *args: response
+                with self.assertRaises(MalformedCompletionError) as error:
+                    client.complete([{"role": "user", "content": "private prompt"}])
+                self.assertIn(shape, str(error.exception))
+                self.assertNotIn("fake-private-key", str(error.exception))
+                self.assertNotIn("private prompt", str(error.exception))
+                self.assertNotIn("private reasoning", str(error.exception))
+                self.assertEqual(client.last_meta, {})
+
+    def test_gateway_error_codes_are_allowlisted_without_leaking_response(self):
+        client = ChatClient(self.base, "mock-one", "fake-private-key")
+        for response, expected in (
+            ({"error": {"status": 503, "code": "upstream_unavailable", "type": "server_error",
+                        "message": "private prompt fake-private-key"}},
+             ("status=503", "error_code=upstream_unavailable", "error_type=server_error")),
+            ({"status": 429, "error": {"code": "rate_limit_exceeded"}},
+             ("status=429", "error_code=rate_limit_exceeded")),
+            ({"error": {"status": "fake-private-key", "code": "fake-private-key",
+                        "type": "private prompt", "message": "private reasoning"}},
+             ("error_code=unrecognized", "error_type=unrecognized")),
+        ):
+            with self.subTest(expected=expected):
+                client._request = lambda *args: response
+                with self.assertRaises(MalformedCompletionError) as error:
+                    client.complete([{"role": "user", "content": "private prompt"}])
+                for field in expected:
+                    self.assertIn(field, str(error.exception))
+                self.assertNotIn("fake-private-key", str(error.exception))
+                self.assertNotIn("private prompt", str(error.exception))
+                self.assertNotIn("private reasoning", str(error.exception))
+
+    def test_stream_http_error_does_not_include_gateway_message(self):
+        import io
+        import urllib.error
+        from unittest.mock import patch
+        body = (b'{"error":{"type":"invalid_request_error","code":"private-code",'
+                b'"message":"private prompt fake-private-key"}}')
+        response = urllib.error.HTTPError(
+            self.base + "/chat/completions", 400, "bad request", {}, io.BytesIO(body))
+        client = ChatClient(self.base, "mock-one", "fake-private-key", stream=True)
+        with patch("urllib.request.urlopen", side_effect=response):
+            with self.assertRaises(RuntimeError) as error:
+                client.complete([{"role": "user", "content": "private prompt"}])
+        self.assertIn("HTTP 400", str(error.exception))
+        self.assertIn("error_code=unrecognized", str(error.exception))
+        self.assertNotIn("private prompt", str(error.exception))
+        self.assertNotIn("fake-private-key", str(error.exception))
+
+    def test_agx_defaults_to_stream_and_explicit_false_is_respected(self):
+        client = ChatClient(self.base, "qwen4-35b-a3b-agx", "fake-private-key")
+        self.assertTrue(client.stream)
+        self.assertEqual(client.complete([{"role": "user", "content": "Translate"}]),
+                         "def handleHome := 1")
+        self.assertTrue(self.requests[-1][1]["stream"])
+        explicit = ChatClient(self.base, "qwen4-35b-a3b-agx", "fake-private-key", stream=False)
+        self.assertFalse(explicit.stream)
+        other = ChatClient(self.base, "mock-one", "fake-private-key")
+        self.assertFalse(other.stream)
+
+    def test_stream_assembles_deltas_only_after_done(self):
+        client = ChatClient(self.base, "stream-good", "fake-private-key", stream=True)
+        self.assertEqual(client.complete([{"role": "user", "content": "Translate"}]),
+                         "def handleHome := 1")
+        self.assertTrue(self.requests[0][1]["stream"])
+        self.assertEqual(self.requests[0][1]["model"], "stream-good")
+        self.assertEqual(client.last_meta["usage"], {"prompt_tokens": 5, "completion_tokens": 6})
+        self.assertEqual(client.last_completion["model_reported"], "served-model")
+        self.assertEqual(client.last_completion["finish_reason"], "stop")
+
+    def test_stream_rejects_truncated_partial_and_gateway_error(self):
+        messages = [{"role": "user", "content": "private prompt"}]
+        for model, kind, text in (
+            ("stream-length", EmptyContentError, "finish_reason=length"),
+            ("stream-interrupted", TransientModelError, "before [DONE]"),
+            ("stream-error", MalformedCompletionError, "error_code=upstream_timeout"),
+            ("stream-json-error", MalformedCompletionError, "error_code=upstream_timeout"),
+        ):
+            with self.subTest(model=model):
+                client = ChatClient(self.base, model, "fake-private-key", stream=True)
+                with self.assertRaises(kind) as error:
+                    client.complete(messages)
+                self.assertIn(text, str(error.exception))
+                self.assertNotIn("fake-private-key", str(error.exception))
+                self.assertNotIn("private prompt", str(error.exception))
+                self.assertEqual(client.last_meta, {})
+
+    def test_stream_cloudflare_fallback_still_requires_done(self):
+        from unittest.mock import patch
+        import urllib.error
+        client = ChatClient(self.base, "stream-good", "fake-private-key", stream=True)
+        challenge = urllib.error.HTTPError(self.base, 403, "forbidden", {"Server": "cloudflare"}, None)
+        with patch("harness.llm_client.urllib.request.urlopen", side_effect=challenge), patch(
+                "harness.llm_client.shutil.which", return_value="/usr/bin/curl"), patch.object(
+                    client, "_curl_stream",
+                    return_value=("ok", {"finish_reason": "stop", "usage": {}, "model_reported": None})) as fallback:
+            self.assertEqual(client.complete([{"role": "user", "content": "Translate"}]), "ok")
+            self.assertTrue(fallback.called)
+
+    def test_incremental_curl_fallback_parses_sse(self):
+        import shutil
+        if not shutil.which("curl"):
+            self.skipTest("curl not installed")
+        client = ChatClient(self.base, "stream-good", "fake-private-key", stream=True, timeout=10)
+        payload = {"model": "stream-good", "stream": True,
+                   "messages": [{"role": "user", "content": "Translate"}]}
+        content, meta = client._curl_stream(self.base + "/chat/completions", json.dumps(payload).encode())
+        self.assertEqual(content, "def handleHome := 1")
+        self.assertEqual(meta["finish_reason"], "stop")
+
     def test_qwen_reasoning_metadata_is_counted_without_storing_thoughts(self):
         client = ChatClient(self.base, "qwen3.5-9b", "fake-private-key",
                             reasoning_effort="medium")
@@ -129,6 +285,15 @@ class ChatHTTPTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(RuntimeError, "truncated Qwen prompt"):
             client.complete([{"role": "user", "content": "long prompt"}])
+
+    def test_http_failure_clears_previous_completion_metadata(self):
+        client = ChatClient(self.base, "mock-one", "fake-private-key")
+        client.complete([{"role": "user", "content": "Hello"}])
+        self.assertTrue(client.last_completion)
+        client._request = lambda *args: (_ for _ in ()).throw(RuntimeError("upstream unavailable"))
+        with self.assertRaises(RuntimeError):
+            client.complete([{"role": "user", "content": "Hello again"}])
+        self.assertEqual(client.last_completion, {})
 
     def test_cli_agent_stays_separate_from_sdk(self):
         with tempfile.TemporaryDirectory() as directory:

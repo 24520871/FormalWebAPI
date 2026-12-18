@@ -50,6 +50,13 @@ def public_t1_sources(workspace: Path, task: dict) -> str:
 def configure_qwen_runtime(client: ChatClient, settings, model: str,
                            task_type: str, requested_effort: str | None):
     """Bound this gateway deployment; do not confuse it with upstream Qwen weights."""
+    if model.lower().startswith("qwen4"):
+        if client.reasoning_effort not in (None, "off", "low", "high", "xhigh"):
+            raise ValueError("Qwen4 expects reasoning_effort off/low/high/xhigh; "
+                             "use --reasoning-effort off to disable thinking. "
+                             "Verify the actual gateway supports this parameter.")
+        # Qwen4's published context is not evidence of the served deployment's limit.
+        return settings
     if model != "qwen3.5-9b":
         return settings
     # Observed gateway response model: qwen3.5:9b-16k; 18k-word probe
@@ -94,7 +101,7 @@ def main(args) -> int:
         required_outputs.append("Counterexample.json")
     elif task["task_type"] == "T5_api_evolution":
         required_outputs.append("UpdatedOpenAPI.yaml")
-    run.manifest["controller"] = {"name": "react", "version": 22, "max_steps": args.max_steps,
+    run.manifest["controller"] = {"name": "react", "version": 23, "max_steps": args.max_steps,
                                     "max_rounds": args.max_rounds,
                                     "max_model_retries": args.max_model_retries,
                                     "max_transport_retries": args.max_transport_retries,
