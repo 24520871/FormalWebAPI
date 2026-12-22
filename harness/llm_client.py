@@ -95,7 +95,8 @@ class ChatClient:
             **({"response_format": {"type": "json_object"}} if json_mode else {}),
         })
         self.last_meta = {"finish_reason": (response.get("choices") or [{}])[0].get("finish_reason"),
-                          "usage": response.get("usage")}
+                          "usage": response.get("usage"),
+                          "model": response.get("model")}     # the ID the endpoint says it served
         try:
             choice = response["choices"][0]
             content = choice["message"]["content"]

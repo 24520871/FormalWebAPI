@@ -26,7 +26,8 @@ partial def value : Value → Json
 def response (r : ApiResponse) : Json :=
   match r.onWire with
   | .external op => Json.mkObj [("external", Json.str op)]
-  | .http status body => Json.mkObj ([("status", toJson status.code)] ++
+  | .http status contentType body => Json.mkObj ([("status", toJson status.code),
+      ("content_type", (contentType.map Json.str).getD Json.null)] ++
       match body with
       | none => []
       | some (.json v) => [("json", value v)]
