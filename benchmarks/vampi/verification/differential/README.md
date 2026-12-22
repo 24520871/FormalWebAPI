@@ -17,7 +17,8 @@ inputs/frozen/*.jsonl ──> oracle.py (app thật)            ─┐
 | `oracle.py` | Chạy app Python thật, đọc DB, ghi kết quả thư viện (JWT, regex, SQL, jsonschema, binding) |
 | `lean_side.py` | Dựng `State`/`Environment` và `#eval` hàm Lean |
 | `run.py` | Ghép, so sánh, nhóm lỗi theo mẫu. Mặc định chỉ chạy `inputs/frozen` và kiểm hash |
-| `coverage_check.py` | Chỉ chạy app Python: bao nhiêu input tới được hàm xử lý, coverage dòng/nhánh |
+| `coverage_check.py` | Chỉ chạy app Python: bao nhiêu input tới được hàm xử lý, coverage dòng/nhánh của hàm xử lý và các hàm app nó gọi |
+| `scope.py` | Hàm nào thuộc phạm vi một endpoint (dùng cho coverage và `benchmarks/complexity.py`) |
 | `handoff/` | `BRIEF.md` và `package.py`: gói zip cho phiên độc lập viết bộ sinh input được chấm |
 | `fuzz.py`, `inputs/dev/` | **Bộ dev**: viết sau khi đã đọc bản dịch, thiên về lỗi của nó. Chỉ để phát triển verifier, không dùng để chấm |
 
@@ -65,6 +66,6 @@ Các bản dịch sinh trước khi có chú thích đó phải đoán quy ướ
   handler VAmPI không đặt header nào khác, còn `Content-Length` phụ thuộc cách viết JSON. Token đăng nhập được so theo claim.
 - Coverage không thấy exception trong biểu thức (vd. đọc thuộc tính của dòng không tồn tại): đủ
   coverage vẫn cần suy luận riêng cho những đường đó.
-- Bộ dev (`fuzz.jsonl`) chưa có case đăng nhập thành công và case admin xóa user. Quy ước cho bộ sinh mới:
+- Bộ dev (`fuzz.jsonl`) chưa có case đăng nhập thành công, admin xóa user, hay xem sách thành công. Quy ước cho bộ sinh mới:
   mục "Generation rules" trong `handoff/BRIEF.md`.
 - Lean `#eval` chạy code do model sinh ngay trên máy, chưa có sandbox.

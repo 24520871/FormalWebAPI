@@ -100,7 +100,7 @@ Lean 4.15.0, chưa dùng Mathlib. Một `lakefile.lean` ở root; chạy `lake b
 - [ ] "Qwen 35B" chính xác là bản nào?
 - [ ] Repeated Generation: sinh k lần độc lập rồi tính pass@k, cùng ngân sách gọi model?
 - [ ] Nguồn và người giữ bộ held-out cho WFD.
-- [ ] Tiêu chí phân loại độ phức tạp của endpoint.
+- [x] Độ phức tạp của endpoint (chốt 22/12/2026): thấp ≤ 2, vừa 3–6, cao > 6; cách đếm ở `benchmarks/complexity.py`.
 
 ## 8. Lưu ý khi làm việc
 

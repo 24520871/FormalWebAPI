@@ -20,7 +20,7 @@ DIFF = "benchmarks/vampi/verification/differential/"
 TRACKED_TREES = ["benchmarks/vampi/data/raw/vampi/VAmPI/", "benchmarks/vampi/data/processed/vampi/endpoints/",
                  "benchmarks/vampi/data/processed/vampi/schema/"]
 FILES = ["benchmarks/vampi/data/processed/vampi/manifest.json"] + [
-    DIFF + name for name in ("inputs.py", "oracle.py", "routes.py", "coverage_check.py", "requirements.txt")]
+    DIFF + name for name in ("inputs.py", "oracle.py", "routes.py", "coverage_check.py", "scope.py", "requirements.txt")]
 
 
 def members() -> list[str]:

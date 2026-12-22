@@ -18,13 +18,14 @@ behaviour, all of it.
 | `benchmarks/vampi/verification/differential/inputs.py` | **The input format** (read its docstring) and helpers (`jwt_auth`, `write`, `freeze`) |
 | `.../differential/oracle.py` | Runs one input on the real app: loads the fixture into SQLite, sends the request, dumps the DB |
 | `.../differential/routes.py` | Maps `method` + `path` to an endpoint (from `manifest.json`) |
-| `.../differential/coverage_check.py` | Runs input files on the real app; per endpoint: how many reached the view, and line/branch coverage |
+| `.../differential/coverage_check.py` | Runs input files on the real app; per endpoint: how many reached the view, and line/branch coverage of the view and the app functions it calls |
+| `.../differential/scope.py` | Which app functions belong to an endpoint (used by `coverage_check.py`) |
 | `.../differential/requirements.txt` | Pinned environment (Python 3.11) |
 
 ## Facts about the setup
 
 - The app runs with `vulnerable=1`, `tokentimetolive=60`, JWT secret `random` (see `config.py`).
-  Branches under `if vuln: ... else:` are unreachable; ignore them in coverage.
+  Branches under `if vuln: ... else:` are unreachable; `coverage_check.py` leaves them out.
 - Each input brings its **own whole database** (`fixture`, rows by real column names). It must be
   loadable: NOT NULL and UNIQUE constraints hold; SQLite does not enforce foreign keys.
 - The app draws `randrange(100)` when it creates users (`/createdb`, registration). `choices` in an input
@@ -48,9 +49,9 @@ behaviour, all of it.
    title, missing field, ...), and keep a share of fully random inputs for what you did not think of.
 3. **Every outcome of a view gets at least 5 inputs** that reach it. An outcome is a distinct `return`
    statement or an uncaught exception (HTTP 500), seen on the real app, not assumed from the generator.
-4. **Coverage gate:** in `coverage_check.py`, every reachable line and branch of the 14 views is taken. The only
-   exemption by default is the `else` side of `if vuln`. Explain any other gap in the notes with the reason it
-   cannot be reached.
+4. **Coverage gate:** in `coverage_check.py`, every reachable line and branch is taken, per endpoint, in the view
+   and in the app functions it calls. The `else` side of `if vuln` is already left out. Explain any other gap in
+   the notes with the reason that endpoint cannot reach it (e.g. connexion rejects the request first).
 5. **Few wasted inputs:** keep those answered by connexion under about 10% per endpoint.
 6. **No duplicates:** no two inputs of an endpoint are equal apart from `name`.
 7. `generate.py` takes `--seed` and `--out`, so another, separate set can be made without editing it.

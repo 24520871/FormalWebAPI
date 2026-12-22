@@ -45,6 +45,7 @@ lake-manifest.json       shared Lean dependencies (currently core/Std only)
 benchmarks/<api_id>/     per-API source, metadata, proofs, tools, and reports
 benchmarks/vampi/        VampiFormal library and VAmPI data
 benchmarks/wfd/          WFD (WebFuzzing/Dataset) data and the WebApiBench library
+benchmarks/complexity.*  complexity of the 65 dataset endpoints: script and its CSV output
 harness/                 T1 translation, verify loop, and agent runner
 docs/, sandbox/, skills/ documentation, isolated execution, agent skill
 ```
