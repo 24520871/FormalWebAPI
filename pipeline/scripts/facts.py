@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """P1 — extract machine-checkable facts for one sample (one controller module) -> facts.json.
 
-Deterministic, regex-based, no LLM. Facts are *hints*: the P3 model step may confirm or correct them.
+Deterministic, regex-based, no LLM. Facts are *hints*: a translator may confirm or correct them.
 Uses the shared slicer (jslice.py, same code as dataset_selection tier 2b) and additionally records:
   * nodes (one per source file) classified as controller / service / repository / entity / ...
   * dependency edges between files and a topological order of translation units (SCCs merged)
@@ -159,7 +159,7 @@ REPO_BASE = re.compile(r'^(JpaRepository|CrudRepository|PagingAndSortingReposito
 KIND_RANK = {"enum": 0, "embeddable": 1, "mapped_superclass": 1, "entity": 1, "document": 1, "dto": 2, "exception": 2, "repository": 3,
              "security_component": 4, "security_config": 4, "component": 5, "service": 6,
              "exception_handler": 7, "controller": 8, "other": 9}
-# Which pipeline stage consumes a node kind (see docs/translation-design.md).
+# Role of a node kind in a translation (labels kept from the removed WFD pipeline).
 STAGE = {"enum": "P2_types", "embeddable": "P2_types", "mapped_superclass": "P2_types", "entity": "P2_types",
          "document": "P2_types", "dto": "P2_types",
          "exception": "P3_context", "exception_handler": "P3_context", "security_config": "P3_context",
