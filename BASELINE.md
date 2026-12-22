@@ -23,7 +23,7 @@ abstraction khi semantics thực sự giống nhau.
 
 VAmPI hiện giữ module `VampiFormal` dưới
 `benchmarks/vampi/formal_ground_truth/`; Lake đăng ký `srcDir` này ở root.
-`WebApiBench/Common/` vẫn phục vụ pipeline hiện có. Hai namespace cùng dùng một
+`WebApiBench/Common/` là thư viện dùng chung cho các API WFD. Hai namespace cùng dùng một
 compiler/lockfile, không cần đổi tên declaration hay sửa provenance nguồn để
 đạt tính công bằng của môi trường Lean.
 

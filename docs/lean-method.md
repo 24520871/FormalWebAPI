@@ -78,12 +78,6 @@ con người/LLM và không dùng review của LLM làm proof. Chỉ chuyển le
 tra sang context chứng minh tiếp theo, kèm statement và assumptions. Trong
 benchmark, không tự thêm lời giải của task test vào corpus chung.
 
-Pipeline sinh dataset hiện có yêu cầu session spec, session implementation và
-spec checker cách ly. Không chia sẻ dependency notes hay diagnostics của Impl
-sang session spec/checker nếu làm lộ phần bị cấm. Skill này không được nối vào
-`pipeline/scripts/convert.py` như một prompt chung: pipeline tạo dataset và
-harness giải benchmark có hợp đồng đầu ra khác nhau.
-
 ## Đọc đúng kết quả Stage 3
 
 Không chứng minh được `P` → **unresolved**. Chứng minh được `¬P`, hoặc một

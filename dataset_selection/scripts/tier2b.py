@@ -9,8 +9,8 @@ rows = json.load(open(f'{OUT}/_endpoints.json', encoding='utf-8'))
 apps = {a['app']: a for a in json.load(open(f'{OUT}/_apps.json', encoding='utf-8')) if a['status'] != 'loại'}
 rel = lambda p: os.path.relpath(p, EMB).replace(chr(92), '/')
 
-# Bộ cắt slice dùng chung với pipeline (P1): pipeline/scripts/jslice.py
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'pipeline', 'scripts'))
+# Bộ cắt slice: jslice.py cùng thư mục
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import jslice as J
 from jslice import F, Slice, build_index, pick, detect_hard, fmt_ranges, slice_text, STOP_AT, TIME_RX, UUID_RX
 F.base = EMB

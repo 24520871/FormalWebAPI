@@ -1,8 +1,6 @@
 """Static slicer for Java/Kotlin web apps (Spring / JAX-RS). Regex-based: no build, no execution.
 
-Extracted from dataset_selection/scripts/tier2b.py so that dataset selection (tier 2b) and the
-phase-1 pipeline (P1, pipeline/scripts/facts.py) share one slicer. Traversal is unchanged from
-tier2b; the only addition is that `Slice` records the dependency edges it follows:
+Used by tier2b.py. Traversal is unchanged from the original tier2b code; the only addition is that `Slice` records the dependency edges it follows:
   * `edges`  : {(from_file, to_file, kind)}, kind in {"calls", "uses_type", "secured_by"}
   * `mcalls` : {((rp, s, e), (rp2, s2, e2))} method-level call edges
 
