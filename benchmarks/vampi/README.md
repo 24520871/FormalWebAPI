@@ -57,7 +57,7 @@ dependency audit và exit code phù hợp evaluator; xem
 
 Các artifact path trong metadata tương đối với `path_base: benchmarks/vampi`;
 lệnh compile chạy tại root theo `evaluation.working_directory`. Xem
-[baseline chung](../../BASELINE.md) trước khi thêm API hoặc đổi dependency Lean.
+[baseline chung](../../docs/BASELINE.md) trước khi thêm API hoặc đổi dependency Lean.
 
 `Properties/Invariants.lean` chỉ import `Common.Views`, không nạp mô hình V1/V2
 hoặc proof tham chiếu. `tools/check_property_boundary.lean` kiểm tra dependency

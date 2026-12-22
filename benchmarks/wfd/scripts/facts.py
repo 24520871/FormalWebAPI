@@ -2,17 +2,17 @@
 """P1 — extract machine-checkable facts for one sample (one controller module) -> facts.json.
 
 Deterministic, regex-based, no LLM. Facts are *hints*: a translator may confirm or correct them.
-Uses the shared slicer (jslice.py, same code as dataset_selection tier 2b) and additionally records:
+Uses the shared slicer (jslice.py, same code as selection tier 2b) and additionally records:
   * nodes (one per source file) classified as controller / service / repository / entity / ...
   * dependency edges between files and a topological order of translation units (SCCs merged)
   * entities (fields + JPA/validation annotations), repositories (custom methods, @Query, derived queries)
   * in-memory stores (static collections, id counters), exceptions + @ResponseStatus,
     exception handlers (@ControllerAdvice / ExceptionMapper), security config, oracles (time/random/UUID)
-  * endpoint mappings (verb, path, params) joined with dataset_selection/endpoints.csv when available
+  * endpoint mappings (verb, path, params) joined with selection/endpoints.csv when available
 
 Usage:
-  python pipeline/scripts/facts.py --module blogapi:AlbumController [--emb D:/.../EMB] [--out FILE]
-  python pipeline/scripts/facts.py --raw spring-rest-example [--controller ProjectController] [--out FILE]
+  python benchmarks/wfd/scripts/facts.py --module blogapi:AlbumController [--emb D:/.../EMB] [--out FILE]
+  python benchmarks/wfd/scripts/facts.py --raw spring-rest-example [--controller ProjectController] [--out FILE]
 """
 from __future__ import annotations
 
@@ -28,15 +28,15 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+WFD = HERE.parent
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(ROOT / "dataset_selection" / "scripts"))
 import jslice as J                     # noqa: E402
 from jslice import F                   # noqa: E402
-import scan_sources                    # noqa: E402  (controller mapping scanner, dataset_selection)
+import scan_sources                    # noqa: E402  (controller mapping scanner)
 
 FACTS_VERSION = "facts/v4"
-DS = ROOT / "dataset_selection"
+DS = WFD / "selection"
 
 # ---------------------------------------------------------------- small helpers
 
@@ -734,19 +734,19 @@ def build(args) -> dict:
             F.base = os.path.abspath(args.emb)
             source_mode = "emb"
         else:
-            F.base = str(DS / "raw_slices" / app)
+            F.base = str(WFD / "raw_slices" / app)
             source_mode = "raw_slices"
-            warnings.append("source = dataset_selection/raw_slices (only sliced files): exception handlers / "
+            warnings.append("source = benchmarks/wfd/raw_slices (only sliced files): exception handlers / "
                             "security config outside the slices are not visible; use --emb for the full app")
         index_root = os.path.join(F.base, sdir)
         csv_rows = [r for r in load_endpoint_rows(app)
                     if re.search(r'controller \S*/' + re.escape(controller) + r'\.(java|kt):', r["source_files"])]
         if not csv_rows:
-            sys.exit(f"no endpoints for {args.module} in dataset_selection/endpoints.csv")
+            sys.exit(f"no endpoints for {args.module} in selection/endpoints.csv")
         sample_id = f"{app}-{controller}"
         ctrl_rp = re.search(r'controller (\S+):\d+-\d+', csv_rows[0]["source_files"]).group(1)
     else:
-        raw_root = Path(getattr(args, "raw_root", None) or ROOT / "raw")
+        raw_root = Path(getattr(args, "raw_root", None) or WFD / "samples")
         F.base = str(raw_root / args.raw / "source")
         index_root, source_mode, app = F.base, "raw", args.raw
         sample_id = args.raw
@@ -943,7 +943,7 @@ def build(args) -> dict:
         "exception_handlers": exc_handlers,
         "security_configs": sec_configs,
         "oracles": sorted(oracles.values(), key=lambda o: (o["file"], o["line"])),
-        "slicer": {"module": "pipeline/scripts/jslice.py", "lower_types": True, "skip_signature": True, "stop_at": J.STOP_AT,
+        "slicer": {"module": "benchmarks/wfd/scripts/jslice.py", "lower_types": True, "skip_signature": True, "stop_at": J.STOP_AT,
                    "depth_types": J.DEPTH_TYPES},
         "warnings": warnings,
     }
@@ -958,19 +958,19 @@ def main() -> None:
         sys.exit(subprocess.run([sys.executable, "-X", "utf8", *sys.argv], env=env).returncode)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--module", help="<app>:<ControllerClass> from dataset_selection/modules.csv")
-    g.add_argument("--raw", help="<api_id> under raw/ (uses raw/<api_id>/source)")
+    g.add_argument("--module", help="<app>:<ControllerClass> from selection/modules.csv")
+    g.add_argument("--raw", help="<api_id> under samples/ (uses samples/<api_id>/source)")
     ap.add_argument("--controller", help="with --raw: keep only this controller class")
     ap.add_argument("--emb", help="with --module: EMB checkout, to read the full app instead of raw_slices")
-    ap.add_argument("--out", help="output file (default: raw/<api_id>/facts.json or pipeline/out/<sample>/facts.json)")
+    ap.add_argument("--out", help="output file (default: samples/<api_id>/facts.json or out/<sample>/facts.json)")
     args = ap.parse_args()
     facts = build(args)
     if args.out:
         out = Path(args.out)
     elif args.raw:
-        out = ROOT / "raw" / args.raw / "facts.json"
+        out = WFD / "samples" / args.raw / "facts.json"
     else:
-        out = ROOT / "pipeline" / "out" / facts["sample_id"] / "facts.json"
+        out = WFD / "out" / facts["sample_id"] / "facts.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(facts, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{facts['sample_id']}: {len(facts['endpoints'])} endpoints, {len(facts['nodes'])} files, "

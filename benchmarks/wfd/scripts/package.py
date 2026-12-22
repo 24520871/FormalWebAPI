@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""P0 — package one controller module from WFD/EMB into a self-contained sample raw/<app>-<Controller>/.
+"""P0 — package one controller module from WFD/EMB into a self-contained sample samples/<app>-<Controller>/.
 
 Deterministic, no LLM. Files are copied verbatim (no edits), so line numbers match upstream.
 
-  raw/<sample>/
+  samples/<sample>/
     source/<path relative to the app's source_dir>   slice files of the module's endpoints (whole files)
                                                      + app-wide exception handlers and security configs
     openapi.json        upstream OpenAPI restricted to the module's operations (+ referenced components)
     LICENSE             upstream license file, if found
-    manifest.json       machine-readable: endpoints (+ dataset_selection metadata), files + sha256, source commit
+    manifest.json       machine-readable: endpoints (+ selection metadata), files + sha256, source commit
     PROVENANCE.md       human-readable provenance
-    facts.json          P1 run on the packaged sample (pipeline/scripts/facts.py)
+    facts.json          P1 run on the packaged sample (benchmarks/wfd/scripts/facts.py)
 
 Which files to include is decided by P1 (facts.py) run on the full EMB app: every file in the union of the
 endpoints' slices, plus exception handlers / security configs found anywhere in the app (they are global
-and usually missing from dataset_selection/raw_slices).
+and usually missing from raw_slices).
 
 Usage:
-  python pipeline/scripts/package.py --module blogapi:AlbumController --emb D:/.../EMB [--force]
+  python benchmarks/wfd/scripts/package.py --module blogapi:AlbumController --emb D:/.../EMB [--force]
 """
 from __future__ import annotations
 
@@ -35,13 +35,14 @@ from pathlib import Path
 from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+WFD = HERE.parent
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 import facts as P1          # noqa: E402
 import jslice as J          # noqa: E402
 
 P0_VERSION = "package/v1"
-DS = ROOT / "dataset_selection"
+DS = WFD / "selection"
 HTTP_METHODS = ("get", "put", "post", "delete", "options", "head", "patch", "trace")
 SELECTION_DROP = {"slice_files"}      # long and recomputed by P1; everything else is kept
 
@@ -140,7 +141,7 @@ def package(module: str, emb: str, force: bool, out_dir: Path | None = None) -> 
     sdir = app_all[app]["source_dir"].rstrip("/")
     lic = apps.get(app, {})
     sample = f"{app}-{controller}"
-    out = (out_dir or ROOT / "raw") / sample
+    out = (out_dir or WFD / "samples") / sample
     if out.exists():
         if not force:
             sys.exit(f"{out} exists; pass --force to rebuild it")
@@ -242,13 +243,13 @@ def package(module: str, emb: str, force: bool, out_dir: Path | None = None) -> 
         f"- Files: {len(files)} copied verbatim, unmodified ({manifest['total_loc']} non-blank lines); upstream git blob id "
         "and sha256 (LF-normalised) per file in `manifest.json`",
         *[f"  - {role}: {len(fs)}" for role, fs in sorted(by_role.items())],
-        "- Selection of files: union of the endpoints' slices computed by `pipeline/scripts/facts.py` on the full app, "
+        "- Selection of files: union of the endpoints' slices computed by `benchmarks/wfd/scripts/facts.py` on the full app, "
         "plus app-wide exception handlers and security configs",
         (f"- OpenAPI: `{oas_info['from']}` -> `openapi.json`, restricted to the module's {oas_info['operations']} operations "
          "and the components they reference" if oas_info else "- OpenAPI: not available"),
         f"- Original project license: {lic.get('license') or 'unknown'}" + (f" (upstream `{lic_path}` copied to `LICENSE`)" if (out / 'LICENSE').exists() else ""),
         "- No `description.md` provided.",
-        f"- Packaged by `pipeline/scripts/package.py` ({P0_VERSION}) on {manifest['generated_at'][:10]}.",
+        f"- Packaged by `benchmarks/wfd/scripts/package.py` ({P0_VERSION}) on {manifest['generated_at'][:10]}.",
     ]
     if warnings:
         lines += ["", "## Warnings", *[f"- {w}" for w in warnings]]
@@ -270,8 +271,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--module", required=True, action="append", help="<app>:<ControllerClass> (repeatable)")
     ap.add_argument("--emb", default=os.environ.get("EMB_DIR"), help="WFD/EMB checkout (or env EMB_DIR)")
-    ap.add_argument("--force", action="store_true", help="delete and rebuild raw/<sample>/ if it exists")
-    ap.add_argument("--out-dir", help="parent directory for samples (default: raw/)")
+    ap.add_argument("--force", action="store_true", help="delete and rebuild samples/<sample>/ if it exists")
+    ap.add_argument("--out-dir", help="parent directory for samples (default: samples/)")
     args = ap.parse_args()
     if not args.emb:
         sys.exit("--emb (or EMB_DIR) is required: OpenAPI, exception handlers and security configs come from the full app")

@@ -3,7 +3,7 @@
 Research repository for benchmarks on LLM modeling and verification of Web APIs in Lean 4.
 Benchmarks are organized by API under `benchmarks/<api_id>/` and share **Lean 4.15.0**,
 one Lake workspace, and a dependency lockfile at the repository root. See
-[BASELINE.md](BASELINE.md) for shared environment rules and how to add an API.
+[BASELINE.md](docs/BASELINE.md) for shared environment rules and how to add an API.
 
 ## Agent harness interface
 
@@ -44,10 +44,9 @@ lakefile.lean            registers all benchmark libraries as default targets
 lake-manifest.json       shared Lean dependencies (currently core/Std only)
 benchmarks/<api_id>/     per-API source, metadata, proofs, tools, and reports
 benchmarks/vampi/        VampiFormal library and VAmPI data
-WebApiBench/Common/      shared Lean library for WFD APIs (request, response, tables, auth, routing)
-pipeline/scripts/        WFD data preparation: package a sample, extract facts
+benchmarks/wfd/          WFD (WebFuzzing/Dataset) data and the WebApiBench library
 harness/                 T1 translation, verify loop, and agent runner
-dataset_selection/, raw/ WFD (WebFuzzing/Dataset) endpoint selection and packaged samples
+docs/, sandbox/, skills/ documentation, isolated execution, agent skill
 ```
 
 Run `lake build` **at the repository root** to build both `WebApiBench` and
@@ -58,12 +57,21 @@ pinned separately to preserve the original source.
 
 ## WFD data
 
-`dataset_selection/` holds the endpoints selected from WFD (WebFuzzing/Dataset) and their raw source slices;
-`raw/<sample>/` holds packaged samples (source, `openapi.json`, `PROVENANCE.md`, `facts.json`). No model is called:
+Everything from WFD (WebFuzzing/Dataset) is under `benchmarks/wfd/`:
+
+| Folder | Contents |
+|---|---|
+| `selection/` | selected endpoints, apps, workflows; `archive_full/` keeps the rejected ones |
+| `raw_slices/` | source slices of the 16 selected apps |
+| `samples/<sample>/` | packaged samples: source, `openapi.json`, `PROVENANCE.md`, `facts.json` |
+| `scripts/` | selection (`tier*.py`) and packaging (`package.py`, `facts.py`) |
+| `lean/` | `WebApiBench`, the shared Lean library (request, response, tables, auth, routing) |
+
+No model is called:
 
 ```powershell
 # package one controller (needs a WFD/EMB checkout)
-python pipeline/scripts/package.py --module blogapi:AlbumController --emb <EMB>
+python benchmarks/wfd/scripts/package.py --module blogapi:AlbumController --emb <EMB>
 # recompute the facts of a packaged sample
-python pipeline/scripts/facts.py --raw blogapi-AlbumController
+python benchmarks/wfd/scripts/facts.py --raw blogapi-AlbumController
 ```

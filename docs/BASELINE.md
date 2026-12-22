@@ -23,7 +23,7 @@ abstraction khi semantics thực sự giống nhau.
 
 VAmPI hiện giữ module `VampiFormal` dưới
 `benchmarks/vampi/formal_ground_truth/`; Lake đăng ký `srcDir` này ở root.
-`WebApiBench/Common/` là thư viện dùng chung cho các API WFD. Hai namespace cùng dùng một
+`benchmarks/wfd/lean/WebApiBench/Common/` là thư viện dùng chung cho các API WFD. Hai namespace cùng dùng một
 compiler/lockfile, không cần đổi tên declaration hay sửa provenance nguồn để
 đạt tính công bằng của môi trường Lean.
 
@@ -74,7 +74,7 @@ elaborate source và audit các declaration/dependency mới. Checker không d�
 regex tìm `sorry`; `sorryAx` và axiom ngoài policy bị từ chối, kể cả qua helper
 hoặc import. CLI trả `0` khi PASS, `1` khi proof/tool thất bại, `2` khi sai usage.
 24 integration tests gọi Lean thực tế và được CI chạy. Xem
-[hướng dẫn evaluator](benchmarks/vampi/verification/evaluators/README.md).
+[hướng dẫn evaluator](../benchmarks/vampi/verification/evaluators/README.md).
 
 Việc so sánh theorem type với property cố định, hạn chế import/reference answers
 và sandbox candidate là trách nhiệm của task runner, tách khỏi dependency audit.
@@ -85,4 +85,4 @@ splitter** đều PASS. Parser được đối chiếu với Python `split` th�
 không thêm giả định xác thực hoặc dùng `native_decide` để vượt qua lỗi port.
 
 Chi tiết phạm vi và cách tái lập:
-[VAmPI VERIFICATION.md](benchmarks/vampi/VERIFICATION.md).
+[VAmPI VERIFICATION.md](../benchmarks/vampi/VERIFICATION.md).
