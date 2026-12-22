@@ -365,13 +365,10 @@ agent khi bổ sung bước đó.
 
 ```bash
 python -m unittest discover -s harness/tests -v
-RUN_DSH_INTEGRATION=1 python -m unittest discover -s harness/tests -v
 ```
 
-Integration test chạy **SDK và bundled runtime thật**, với HTTP endpoint giả lập
-trên localhost. Nó kiểm tra custom model ID, OpenAI request/output cap, native
-bash tool loop, artifacts và credential redaction; không gọi model bên ngoài.
-Code Lean trong test chỉ là fixture, không phải dataset hay kết quả benchmark.
+Bộ test không gọi model bên ngoài. Trên Windows, 5 test trong `test_react` lỗi do
+cần `/bin/sh` và quyền tạo symlink; chạy trên Linux/WSL.
 CI có job riêng chạy bộ test này.
 
 ## Tài liệu upstream

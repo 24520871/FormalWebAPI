@@ -150,7 +150,6 @@ T1/T2/T4/T5 vẫn cần review ngữ nghĩa; **chỉ T3** có thể tự nhận
 
 ```bash
 python -m unittest harness.tests.test_react harness.tests.test_react_http -v
-RUN_DSH_INTEGRATION=1 python -m unittest harness.tests.test_sdk_integration -v
 ```
 
 - **Thiếu key:** kiểm tra tên `endpoint.api_key_env` và `export` trong đúng

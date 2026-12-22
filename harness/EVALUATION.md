@@ -85,7 +85,7 @@ OpenAPI/test chức năng, không lấy compile hoặc similarity giả làm đi
 ## Test
 
 ```bash
-python -m unittest harness.tests.test_evaluate harness.tests.test_rq1 -v
+python -m unittest harness.tests.test_rq1 -v
 ```
 
 Test chạy Lean 4.15 trong workspace tạm; dùng reference fragments **chỉ

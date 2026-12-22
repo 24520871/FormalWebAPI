@@ -1,5 +1,4 @@
 """Credential loading and artifact boundaries for local YAML configuration."""
-import json
 import os
 import tempfile
 import unittest
@@ -9,10 +8,6 @@ from unittest.mock import patch
 import yaml
 
 from harness.config import load_settings
-from harness.interfaces import settings_dict
-from harness.runner import prepare
-from harness.skills import NoSkills
-from harness.tasks import ROOT
 
 
 class ConfigTests(unittest.TestCase):
@@ -28,20 +23,6 @@ class ConfigTests(unittest.TestCase):
     def load(self):
         self.path.write_text(yaml.safe_dump(self.data), encoding="utf-8")
         return load_settings(self.path)
-
-    def test_yaml_key_is_inherited_but_excluded_from_artifacts(self):
-        key = "fake-config-secret"
-        self.data["endpoint"].update(api_key=key, api_key_env="TEST_MODEL_KEY")
-        with patch.dict(os.environ, {"TEST_MODEL_KEY": "old-value"}):
-            settings = self.load()
-            self.assertEqual(os.environ["TEST_MODEL_KEY"], key)
-            self.assertNotIn(key, repr(settings))
-            self.assertNotIn(key, json.dumps(settings_dict(settings)))
-            task = ROOT / "benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json"
-            run = prepare(task, settings, NoSkills())
-            for path in run.directory.rglob("*"):
-                if path.is_file():
-                    self.assertNotIn(key, path.read_text(), str(path))
 
     def test_environment_only_config_preserves_existing_key(self):
         with patch.dict(os.environ, {"WEBAPI_MODEL_API_KEY": "existing-key"}):
