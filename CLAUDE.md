@@ -64,13 +64,17 @@ benchmarks/vampi/           VAmPI: source, task T1–T5, thư viện Lean VampiF
     inputs/dev/               input để phát triển và làm feedback
     inputs/frozen/            input để chấm (chưa có dữ liệu)
   verification/evaluators/    proof checker
-WebApiBench/Common/         thư viện Lean chung cho API của WFD (request, response, table, auth, route)
-dataset_selection/          endpoint đã chọn từ WFD (517 endpoint, 16 app) và code cắt lát
-raw/<sample>/               mẫu WFD đã đóng gói: source, openapi.json, PROVENANCE.md, facts.json
-pipeline/scripts/           chuẩn bị dữ liệu WFD, không gọi LLM: package.py, facts.py
+benchmarks/wfd/             dữ liệu WFD (Java/Kotlin)
+  selection/                  endpoint đã chọn (517 endpoint, 16 app)
+  raw_slices/                 code cắt lát của 16 app
+  samples/<sample>/           mẫu đã đóng gói: source, openapi.json, PROVENANCE.md, facts.json
+  scripts/                    chọn và đóng gói dữ liệu, không gọi LLM (package.py, facts.py, tier*.py)
+  lean/WebApiBench/Common/    thư viện Lean chung cho API của WFD (request, response, table, auth, route)
+docs/                       tài liệu, báo cáo, BASELINE.md
+sandbox/, skills/           môi trường chạy cách ly; skill cho agent
 ```
 
-Lean 4.15.0, chưa dùng Mathlib. Một `lakefile.lean` ở root; chạy `lake build` tại root. Xem `BASELINE.md`.
+Lean 4.15.0, chưa dùng Mathlib. Một `lakefile.lean` ở root; chạy `lake build` tại root. Xem `docs/BASELINE.md`.
 
 **Không commit:** API key, `.env`, `harness/config.yaml`, `.lake/`, `build/`.
 **Giữ private:** chứng minh tham khảo.
