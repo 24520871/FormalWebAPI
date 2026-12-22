@@ -36,7 +36,7 @@ thời gian chạy, token, số lần gọi LLM. Phân tích thêm nguyên nhân
 và mức cải thiện so với chi phí.
 
 **Verifier so 4 thứ:** HTTP status, response body, headers, trạng thái database sau request.
-(Verifier VAmPI hiện so status, body và database; **chưa so headers**.)
+(Verifier VAmPI so đủ 4 thứ; header chỉ có `Content-Type`, vì handler không đặt header nào khác.)
 
 ## 4. Quy tắc bắt buộc
 
@@ -44,7 +44,7 @@ và mức cải thiện so với chi phí.
    Đóng băng (sha256 trong `MANIFEST.json`) và commit **trước** khi chấm bản dịch nào.
 2. **Input đã dùng làm feedback thì không dùng để chấm.** Bộ 1033 case (viết tay + fuzz do Opus 5.5 sinh) là bộ
    **dev**; kết quả 1033/1033 không phải bằng chứng tổng quát hóa.
-   Repo hiện có 1255 case fuzz + 98 case viết tay, chưa rõ 1033 được đếm thế nào: phải đối chiếu trước khi báo cáo.
+   Repo hiện chỉ còn 1255 case fuzz (98 case viết tay đã xóa 22/12/2026), chưa rõ 1033 được đếm thế nào: phải đối chiếu trước khi báo cáo.
 3. **Feedback ngữ nghĩa chỉ nêu loại sai lệch** (status, tên trường, tên bảng, số lượng), không lộ request, fixture
    hay giá trị trong response/database.
 4. **Không cho model thấy đáp án:** không đưa bản dịch tham khảo, bảng ánh xạ tên Java → Lean, hay kết quả của lần

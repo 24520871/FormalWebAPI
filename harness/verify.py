@@ -4,7 +4,7 @@ remains -> translate again, until every dev case passes or --rounds is used up.
 Separate from the compile-repair loop inside harness.translate, which still runs within each verify round.
 
 What the model sees after a failed round: its own last translation, and per kind of mismatch the number of
-cases, the status codes, which response fields differ and which tables differ. It never sees a case name, a
+cases, the status codes, whether Content-Type differs, which response fields differ and which tables differ. It never sees a case name, a
 request, a fixture, or any value from a response or the database: `describe` builds the message only from
 statuses, counts and names that occur in the app's source. The full reports stay on disk.
 
@@ -78,14 +78,17 @@ def describe(difference, source: str) -> str:
         elif python["status"] != lean["status"]:
             parts.append(f"Python returns status {python['status']}, Lean returns {lean['status']}")
         else:
+            if python.get("content_type") != lean.get("content_type"):
+                parts.append(f"both return status {python['status']} but the Content-Type headers differ")
             a, b = python.get("body"), lean.get("body")
-            if a is None or b is None:
-                what = "one side has no body"
-            elif a[0] != b[0]:
-                what = f"Python's body is {a[0]}, Lean's is {b[0]}"
-            else:
-                what = "differing fields: " + ", ".join(sorted(differing_fields(a[1], b[1], source)))
-            parts.append(f"both return status {python['status']} but the bodies differ ({what})")
+            if a != b or parts == []:       # `==` on bodies equates 1, 1.0 and true; the verifier does not
+                if a is None or b is None:
+                    what = "one side has no body"
+                elif a[0] != b[0]:
+                    what = f"Python's body is {a[0]}, Lean's is {b[0]}"
+                else:
+                    what = "differing fields: " + ", ".join(sorted(differing_fields(a[1], b[1], source)))
+                parts.append(f"both return status {python['status']} but the bodies differ ({what})")
     tables = sorted(t for t in difference if t != "response")
     if tables:
         parts.append(f"the database afterwards differs in: {', '.join(tables)}")

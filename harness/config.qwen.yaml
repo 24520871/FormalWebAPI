@@ -1,0 +1,12 @@
+# Qwen on the UIT Hacking proxy. No key here: it is read from the LLMPROXY_API_KEY environment variable.
+endpoint:
+  model: qwen4-35b-a3b-agx
+  base_url: https://llm.uithacking.club/v1
+  api_key_env: LLMPROXY_API_KEY
+  context_window: 32768
+
+budget:
+  wall_seconds: 360
+  max_output_tokens: 16384
+
+output_dir: results/raw_outputs/harness
