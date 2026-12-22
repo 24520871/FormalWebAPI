@@ -25,6 +25,14 @@
 
 ## 3. Thiết kế thực nghiệm
 
+**Dataset (chốt 22/12/2026): 65 endpoint, 3 hệ thống.**
+
+| App | Endpoint | Database | Danh sách endpoint |
+|---|---|---|---|
+| VAmPI (Python/Flask) | 14 | SQLite | `benchmarks/vampi/data/processed/vampi/manifest.json` |
+| spring-rest-example (Java/Spring) | 9 | MySQL | `benchmarks/wfd/samples/spring-rest-example/facts.json` |
+| blogapi (Java/Spring, AGPL) | 42 | MySQL | `benchmarks/wfd/selection/endpoints.csv`, `app = blogapi` |
+
 **4 phương pháp:** Direct Generation; Compiler Feedback; Compiler + Semantic Feedback; Repeated Generation.
 
 **Model:** ưu tiên Qwen3.5-9B và bản Qwen 35B đang dùng. Ghi đúng model ID mà endpoint phục vụ.

@@ -63,6 +63,8 @@ Các bản dịch sinh trước khi có chú thích đó phải đoán quy ướ
 - connexion tự trả lời một số request trước hàm xử lý; các case đó được đếm là "stopped by connexion", không chấm.
 - Lỗi 500 do framework trả lời nên chỉ so status; 204 không so body. Header chỉ so `Content-Type`:
   handler VAmPI không đặt header nào khác, còn `Content-Length` phụ thuộc cách viết JSON. Token đăng nhập được so theo claim.
-- Coverage không thấy exception trong biểu thức (vd. đọc thuộc tính của dòng không tồn tại): bộ dev đạt đủ
-  coverage các nhánh tới được mà vẫn cần suy luận riêng cho những đường đó.
+- Coverage không thấy exception trong biểu thức (vd. đọc thuộc tính của dòng không tồn tại): đủ
+  coverage vẫn cần suy luận riêng cho những đường đó.
+- Bộ dev (`fuzz.jsonl`) chưa có case đăng nhập thành công và case admin xóa user. Quy ước cho bộ sinh mới:
+  mục "Generation rules" trong `handoff/BRIEF.md`.
 - Lean `#eval` chạy code do model sinh ngay trên máy, chưa có sandbox.

@@ -37,6 +37,24 @@ behaviour, all of it.
   and the model functions it calls can behave: each response, each uncaught exception (HTTP 500), each
   database effect, including partial writes.
 
+## Generation rules
+
+1. **Build joint conditions on purpose.** Drawing every field independently almost never makes several
+   conditions hold together. For each endpoint, reserve a share of the inputs for its complete success path,
+   taking the values from the fixture: e.g. a login with the username *and* password of an existing user; a
+   valid token of an existing *admin* deleting an existing user, and a missing one; a valid token with a valid
+   e-mail address; an existing book whose owner exists.
+2. **Then break one condition at a time** (wrong password, expired token, actor deleted, orphan book, duplicate
+   title, missing field, ...), and keep a share of fully random inputs for what you did not think of.
+3. **Every outcome of a view gets at least 5 inputs** that reach it. An outcome is a distinct `return`
+   statement or an uncaught exception (HTTP 500), seen on the real app, not assumed from the generator.
+4. **Coverage gate:** in `coverage_check.py`, every reachable line and branch of the 14 views is taken. The only
+   exemption by default is the `else` side of `if vuln`. Explain any other gap in the notes with the reason it
+   cannot be reached.
+5. **Few wasted inputs:** keep those answered by connexion under about 10% per endpoint.
+6. **No duplicates:** no two inputs of an endpoint are equal apart from `name`.
+7. `generate.py` takes `--seed` and `--out`, so another, separate set can be made without editing it.
+
 ## Deliverables
 
 1. `benchmarks/vampi/verification/differential/generate.py`: a generator with a fixed seed, built on a
@@ -46,7 +64,7 @@ behaviour, all of it.
    format. Roughly 100 to 200 inputs per endpoint that reach the view, at most about 3000 in total.
    Then run `python inputs.py freeze inputs/frozen` to write `MANIFEST.json` (sha256 of each file).
 3. `benchmarks/vampi/verification/differential/GENERATOR_NOTES.md`: for each endpoint, the behaviours
-   you targeted and how the generator reaches them; the `coverage_check.py` output; known gaps.
+   you targeted, how the generator reaches them and how many inputs reach each outcome (rule 3); the `coverage_check.py` output; known gaps.
 
 ## Running
 
