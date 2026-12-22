@@ -57,6 +57,10 @@ pinned separately to preserve the original source.
 
 ## Existing WebApiBench pipeline
 
+For the independent [Java → Lean transpiler](pipeline/transpiler/README.md), run
+`python3 pipeline/scripts/transpile.py --raw http-patch-spring`. It generates a partial
+candidate and runs P6 in a separate workspace under `pipeline/out/transpiler/`.
+
 Benchmark for LLM formal verification of Web APIs (with SkillNet as an experimental condition).
 Phase 1 (this repo today): turn raw Web API code into Lean 4 `Spec` + `Impl` + `Theorem` (with `sorry`) using two
 DeepSeek models through a local 9router gateway. Phase 2: self-hosted models prove the theorems.

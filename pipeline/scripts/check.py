@@ -383,7 +383,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raw", required=True, action="append", help="sample id under raw/ (repeatable)")
     ap.add_argument("--timeout", type=int, default=TIMEOUT, help="seconds per Lean run (build, meta+smoke)")
+    ap.add_argument("--workspace", type=Path, help="isolated Lake root containing raw/ and WebApiBench/")
     args = ap.parse_args()
+    if args.workspace:
+        globals()["ROOT"] = args.workspace.resolve()
     globals()["TIMEOUT"] = args.timeout
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
