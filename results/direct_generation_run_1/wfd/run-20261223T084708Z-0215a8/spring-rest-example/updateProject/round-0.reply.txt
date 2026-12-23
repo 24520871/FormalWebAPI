@@ -1,0 +1,35 @@
+```lean
+def updateProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "code"
+  match ps.get? "code" with
+  | none =>
+    -- Path variable is required; Spring would return 400 for missing path variable
+    (s, Response.empty badRequest)
+  | some code =>
+    -- Check: if(code.length() < 6 || code.equals("")) throw new DataFormatException("Please Check your code")
+    if code.length < 6 || code = "" then
+      (s, Response.empty badRequest)
+    else
+      -- Project pjt = projectService.findProjectByCode(code).orElseThrow(() -> new ResourceNotFoundException(...))
+      match s.projectTable.findFirstBy? (fun p => p.code = code) with
+      | none =>
+        (s, Response.empty notFound)
+      | some pjt =>
+        -- Extract title from request body
+        let titleOpt : Option String :=
+          match r.body with
+          | some b => b.fieldStr? "title"
+          | none => none
+        match titleOpt with
+        | none =>
+          -- ASSUMPTION: @RequestBody with missing required field "title" causes 400 Bad Request
+          (s, Response.empty badRequest)
+        | some title =>
+          -- pjt.setTitle(project.getTitle())
+          let updatedPjt : Project := { pjt with title := title }
+          -- projectService.updateProject(pjt) -> projectRepository.saveAndFlush(project)
+          -- saveAndFlush returns non-null for existing entity, so updateProject returns true
+          let s' : State := { s with projectTable := s.projectTable.update updatedPjt }
+          -- return new ResponseEntity<>(HttpStatus.OK)
+          (s', Response.empty ok)
+```

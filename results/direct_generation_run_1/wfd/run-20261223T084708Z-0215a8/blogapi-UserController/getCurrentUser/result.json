@@ -1,0 +1,49 @@
+{
+  "endpoint": "GET /api/users/me",
+  "handler": "getCurrentUser",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getCurrentUser/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getCurrentUser/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-Use",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 58.79,
+          "finish_reason": "stop",
+          "prompt_tokens": 8195,
+          "completion_tokens": 286,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8195,
+  "completion_tokens": 286,
+  "model_calls": 1,
+  "llm_seconds": 58.79,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getCurrentUser/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getCurrentUser/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-Use",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 58.79,
+          "finish_reason": "stop",
+          "prompt_tokens": 8195,
+          "completion_tokens": 286,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

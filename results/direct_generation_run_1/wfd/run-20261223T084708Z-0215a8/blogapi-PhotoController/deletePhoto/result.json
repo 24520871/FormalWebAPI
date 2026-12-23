@@ -1,0 +1,49 @@
+{
+  "endpoint": "DELETE /api/photos/{id}",
+  "handler": "deletePhoto",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-PhotoController/deletePhoto/Check.lean:24:26: error: function expected at\n  s.albumTable.findByKey? photo.albumId.getD\nterm has type\n  Option Album\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-PhotoController/deletePhoto/Check.lean:25:42: error: invalid field notation, type is not of the form (C ...) where C is a constant\n  albumOpt\nhas",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 63.036,
+          "finish_reason": "stop",
+          "prompt_tokens": 8103,
+          "completion_tokens": 380,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8103,
+  "completion_tokens": 380,
+  "model_calls": 1,
+  "llm_seconds": 63.036,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-PhotoController/deletePhoto/Check.lean:24:26: error: function expected at\n  s.albumTable.findByKey? photo.albumId.getD\nterm has type\n  Option Album\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-PhotoController/deletePhoto/Check.lean:25:42: error: invalid field notation, type is not of the form (C ...) where C is a constant\n  albumOpt\nhas",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 63.036,
+          "finish_reason": "stop",
+          "prompt_tokens": 8103,
+          "completion_tokens": 380,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

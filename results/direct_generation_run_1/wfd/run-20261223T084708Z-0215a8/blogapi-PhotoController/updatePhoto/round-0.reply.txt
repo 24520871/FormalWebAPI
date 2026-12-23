@@ -1,0 +1,87 @@
+```lean
+def updatePhoto (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Authenticate the current user
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    -- @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty 403)
+    else
+      -- Extract path variable id
+      match ps.getNat? "id" with
+      | none => (s, Response.empty 400)
+      | some photoId =>
+        -- Parse request body as PhotoRequest
+        match r.body with
+        | none => (s, Response.empty 400)
+        | some body =>
+          let title := match body.fieldStr? "title" with
+                       | some t => t
+                       | none => ""
+          let url := match body.fieldStr? "url" with
+                     | some u => u
+                     | none => ""
+          let thumbnailUrl := match body.fieldStr? "thumbnailUrl" with
+                              | some t => t
+                              | none => ""
+          let albumId := match body.fieldInt? "albumId" with
+                         | some a => a
+                         | none => 0
+          -- Step 1: albumRepository.findById(photoRequest.getAlbumId())
+          let albumIdNat := if albumId >= 0 then albumId.toNat else 0
+          match s.albumTable.findByKey? albumIdNat with
+          | none =>
+            -- ResourceNotFoundException(ALBUM, ID, photoRequest.getAlbumId()) → 404
+            let msg := s!"Album not found with id: '{albumId}'"
+            let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+            (s, Response.json 404 respBody)
+          | some _album =>
+            -- Step 2: photoRepository.findById(id)
+            match s.photoTable.findByKey? photoId with
+            | none =>
+              -- ResourceNotFoundException(PHOTO, ID, id) → 404
+              let msg := s!"Photo not found with id: '{photoId}'"
+              let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+              (s, Response.json 404 respBody)
+            | some photo =>
+              -- Step 3: Check ownership or admin role
+              -- photo.getAlbum().getUser().getId().equals(currentUser.getId())
+              -- || currentUser.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_ADMIN"))
+              let isOwner := match photo.albumId with
+                | some aid =>
+                  match s.albumTable.findByKey? aid with
+                  | some alb => match alb.userId with
+                    | some uid => uid == principal.id
+                    | none => false
+                  | none => false
+                | none => false
+              let isAdmin := principal.hasRole "ADMIN"
+              if isOwner || isAdmin then
+                -- Update photo fields
+                let updatedPhoto := { photo with
+                  title := title
+                  thumbnailUrl := thumbnailUrl
+                  albumId := some albumIdNat
+                }
+                -- photoRepository.save(photo)
+                let (s', savedPhoto) := Table.save s.photoTable updatedPhoto
+                -- Build PhotoResponse
+                let respBody := JVal.obj [
+                  ("id", JVal.num (Int.ofNat savedPhoto.id)),
+                  ("title", JVal.str savedPhoto.title),
+                  ("url", JVal.str savedPhoto.url),
+                  ("thumbnailUrl", JVal.str savedPhoto.thumbnailUrl),
+                  ("albumId", match savedPhoto.albumId with
+                    | some aid => JVal.num (Int.ofNat aid)
+                    | none => JVal.null)
+                ]
+                (s', Response.json 200 respBody)
+              else
+                -- UnauthorizedException with ApiResponse(false, "You don't have permission to update this photo")
+                let respBody := JVal.obj [
+                  ("success", JVal.bool false),
+                  ("message", JVal.str "You don't have permission to update this photo")
+                ]
+                (s, Response.json 401 respBody)
+```

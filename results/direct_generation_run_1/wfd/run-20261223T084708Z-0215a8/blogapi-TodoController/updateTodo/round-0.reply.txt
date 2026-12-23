@@ -1,0 +1,75 @@
+```lean
+def updateTodo (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- Authenticate and check role
+  | match authenticate s.sessions r with
+    | none => (s, Response.empty WebApiBench.unauthorized)
+    | some principal =>
+      if !principal.hasRole "USER" then
+        (s, Response.empty WebApiBench.unauthorized)
+      else
+        -- Extract path variable id
+        match ps.getNat? "id" with
+        | none => (s, Response.empty WebApiBench.badRequest)
+        | some todoId =>
+          -- Look up user by principal name (getUserByName)
+          match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+          | none =>
+            -- ResourceNotFoundException("User", "username", username) -> 404
+            (s, Response.empty WebApiBench.notFound)
+          | some user =>
+            -- Look up todo by id
+            match s.todoTable.findByKey? todoId with
+            | none =>
+              -- ResourceNotFoundException(TODO, ID, id) -> 404
+              (s, Response.empty WebApiBench.notFound)
+            | some todo =>
+              -- Check ownership: todo.getUser().getId().equals(user.getId())
+              match todo.userId with
+              | none =>
+                -- UnauthorizedException -> 401
+                (s, Response.empty WebApiBench.unauthorized)
+              | some tUid =>
+                if tUid != user.id then
+                  -- UnauthorizedException -> 401
+                  (s, Response.empty WebApiBench.unauthorized)
+                else
+                  -- Parse request body for title and completed
+                  let body := r.body
+                  let newTitle := match body with
+                    | some b => match b.fieldStr? "title" with
+                      | some t => t
+                      | none => todo.title
+                    | none => todo.title
+                  let newCompleted := match body with
+                    | some b => match b.fieldBool? "completed" with
+                      | some c => some c
+                      | none => todo.completed
+                    | none => todo.completed
+                  -- Update todo fields
+                  let updatedTodo := { todo with title := newTitle, completed := newCompleted }
+                  -- Save (upsert) and return
+                  let (s', savedTodo) := Table.save s.todoTable updatedTodo
+                  (s', Response.json WebApiBench.ok (todoToJson savedTodo))
+  where
+    todoToJson (t : Todo) : JVal :=
+      JVal.obj
+        [ ("id", JVal.num (Int.ofNat t.id))
+        , ("title", JVal.str t.title)
+        , ("completed", match t.completed with
+            | some b => JVal.bool b
+            | none => JVal.null)
+        , ("userId", match t.userId with
+            | some uid => JVal.num (Int.ofNat uid)
+            | none => JVal.null)
+        , ("createdBy", match t.createdBy with
+            | some cb => JVal.num (Int.ofNat cb)
+            | none => JVal.null)
+        , ("updatedBy", match t.updatedBy with
+            | some ub => JVal.num (Int.ofNat ub)
+            | none => JVal.null)
+        , ("createdAt", JVal.num (Int.ofNat t.createdAt))
+        , ("updatedAt", JVal.num (Int.ofNat t.updatedAt))
+        ]
+
+end WebApiBench.BlogapiTodoController.Impl
+```

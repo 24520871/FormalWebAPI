@@ -1,0 +1,33 @@
+Looking at the Java source, the handler:
+
+1. Extracts `code` from path variable
+2. Validates `code.length() < 6 || code.equals("")` → throws `DataFormatException` (400)
+3. Calls `deleteAllProblemAndSubWithCode(code)` which deletes sub-problems (by `problemIdx` matching problems with that code), then deletes problems with that code, wrapped in try/catch returning `true`/`false`
+4. If `false` → throws `ResourceNotFoundException` (404)
+5. Returns 200 OK with no body
+
+The service always returns `true` in practice (the native queries don't throw even if no rows match), so the 404 path is unreachable but preserved for faithfulness.
+
+```lean
+def deleteAllProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.get? "code" with
+  | none =>
+    -- ASSUMPTION: Spring returns 400 when a required @PathVariable is missing
+    (s, Response.empty badRequest)
+  | some code =>
+    if code.length < 6 || code = "" then
+      (s, Response.empty badRequest)
+    else
+      -- Collect problem indices matching the code for sub-problem deletion
+      let problemIdxs : List Nat :=
+        (s.problemTable.findBy (fun p => p.projectCode = code)).map (fun p => p.idx)
+      -- deleteAllSubProblemByCodeInQuery: DELETE FROM subproblem WHERE pro_idx = (SELECT idx FROM problem WHERE code=?1)
+      let s' : State :=
+        { s with subProblemTable := s.subProblemTable.deleteBy (fun sp => problemIdxs.contains sp.problemIdx) }
+      -- deleteAllProblemByCodeInQuery: DELETE FROM problem WHERE code=?1
+      let s'' : State :=
+        { s' with problemTable := s'.problemTable.deleteBy (fun p => p.projectCode = code) }
+      -- deleteAllProblemAndSubWithCode always returns true (native queries don't throw on empty results)
+      -- ASSUMPTION: the Java try/catch always succeeds, so the ResourceNotFoundException (404) branch is unreachable
+      (s'', Response.empty ok)
+```

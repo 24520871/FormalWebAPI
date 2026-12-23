@@ -1,0 +1,38 @@
+```lean
+def getProblemByCode (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- ASSUMPTION: `code` is always present as a path variable; if missing, Spring would return 404 before entering the handler.
+  match ps.get? "code" with
+  | none => (s, Response.empty notFound)
+  | some code =>
+    -- ASSUMPTION: DataFormatException maps to 400 Bad Request via @ResponseStatus(HttpStatus.BAD_REQUEST).
+    if code.length < 6 || code == "" then
+      (s, Response.empty badRequest)
+    else
+      -- Native query: SELECT * FROM problem WHERE code=?1
+      let matching := s.problemTable.findBy (fun p => p.projectCode == code)
+      -- ASSUMPTION: ElementNullException maps to 501 Not Implemented via @ResponseStatus(HttpStatus.NOT_IMPLEMENTED).
+      if matching.isEmpty then
+        (s, Response.empty notImplemented)
+      else
+        -- Build JSON array of Problem objects as Jackson would serialize them.
+        -- ASSUMPTION: Jackson serializes Problem with fields idx, title, and project (nested object with its fields).
+        -- ASSUMPTION: The `project` field is serialized as a nested Project object since it's a @ManyToOne relation.
+        let problemsJson := matching.map (fun p =>
+          let projectOpt := s.projectTable.findByKey? p.projectCode
+          let projectJson := match projectOpt with
+            | some proj => JVal.obj [
+                ("idx", JVal.num (Int.ofNat proj.idx)),
+                ("code", JVal.str proj.code),
+                ("title", JVal.str proj.title)
+              ]
+            | none => JVal.null
+          JVal.obj [
+            ("idx", JVal.num (Int.ofNat p.idx)),
+            ("title", match p.title with
+                      | some t => JVal.str t
+                      | none => JVal.null),
+            ("project", projectJson)
+          ]
+        )
+        (s, Response.json ok (JVal.arr problemsJson))
+```

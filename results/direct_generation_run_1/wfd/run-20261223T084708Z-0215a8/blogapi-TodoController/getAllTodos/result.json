@@ -1,0 +1,49 @@
+{
+  "endpoint": "GET /api/todos",
+  "handler": "getAllTodos",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-TodoController/getAllTodos/Check.lean:54:28: error: invalid field 'toNat64', the environment does not contain 'Int.toNat64'\n  page\nhas type\n  Int\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-TodoController/getAllTodos/Check.lean:55:28: error: invalid field 'toNat64', the environment does not contain 'Int.toNat64'\n  size\nhas type\n  Int\n/",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 80.021,
+          "finish_reason": "stop",
+          "prompt_tokens": 8333,
+          "completion_tokens": 708,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8333,
+  "completion_tokens": 708,
+  "model_calls": 1,
+  "llm_seconds": 80.021,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-TodoController/getAllTodos/Check.lean:54:28: error: invalid field 'toNat64', the environment does not contain 'Int.toNat64'\n  page\nhas type\n  Int\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-TodoController/getAllTodos/Check.lean:55:28: error: invalid field 'toNat64', the environment does not contain 'Int.toNat64'\n  size\nhas type\n  Int\n/",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 80.021,
+          "finish_reason": "stop",
+          "prompt_tokens": 8333,
+          "completion_tokens": 708,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

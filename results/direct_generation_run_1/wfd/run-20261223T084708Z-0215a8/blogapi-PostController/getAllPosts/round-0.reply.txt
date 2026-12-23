@@ -1,0 +1,54 @@
+```lean
+def getAllPosts (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let page : Int := match r.query? "page" with
+    | some qs => match parseInt? qs with
+      | some n => n
+      | none => 0
+    | none => 0
+  let size : Int := match r.query? "size" with
+    | some qs => match parseInt? qs with
+      | some n => n
+      | none => 30
+    | none => 30
+  if page < 0 then
+    (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+  else if size < 0 then
+    (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+  else if size > 30 then
+    (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    let allPosts := s.postTable.all
+    -- ASSUMPTION: Java sorts by createdAt DESC; we sort by id descending as a proxy since createdAt may have duplicates
+    let sortedPosts := allPosts.mergeSort (fun (a b : Post) => a.id > b.id)
+    let totalElements := sortedPosts.length
+    let sizeNat := size.toNat
+    let pageNat := page.toNat
+    -- ASSUMPTION: Spring Data PageRequest.of(page, size) skips page*size elements and takes size
+    let startIndex := pageNat * sizeNat
+    let pageContent := if startIndex >= totalElements then [] else sortedPosts.drop startIndex |>.take sizeNat
+    let totalPages := if totalElements == 0 then 0 else (totalElements + sizeNat - 1) / sizeNat
+    let isLast := pageNat + 1 >= totalPages
+    let contentJVal := JVal.arr (pageContent.map postToJsonVal)
+    let body := JVal.obj [
+      ("content", contentJVal),
+      ("page", JVal.num page),
+      ("size", JVal.num size),
+      ("totalElements", JVal.num (Int.ofNat totalElements)),
+      ("totalPages", JVal.num (Int.ofNat totalPages)),
+      ("last", JVal.bool isLast)
+    ]
+    (s, Response.json Status.ok body)
+where
+  postToJsonVal (p : Post) : JVal :=
+    JVal.obj [
+      ("id", JVal.num (Int.ofNat p.id)),
+      ("title", match p.title with | some t => JVal.str t | none => JVal.null),
+      ("body", match p.body with | some b => JVal.str b | none => JVal.null),
+      ("createdAt", JVal.num (Int.ofNat p.createdAt)),
+      ("updatedAt", JVal.num (Int.ofNat p.updatedAt)),
+      ("createdBy", match p.createdBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+      ("updatedBy", match p.updatedBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+      ("userId", match p.userId with | some u => JVal.num (Int.ofNat u) | none => JVal.null),
+      ("categoryId", match p.categoryId with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+      ("tagIds", JVal.arr (p.tagIds.map (fun t => JVal.num (Int.ofNat t))))
+    ]

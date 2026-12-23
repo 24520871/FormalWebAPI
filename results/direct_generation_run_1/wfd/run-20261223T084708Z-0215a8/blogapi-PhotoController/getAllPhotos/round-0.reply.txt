@@ -1,0 +1,60 @@
+```lean
+def getAllPhotos (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Parse page parameter with default 0
+  let page : Int := match r.query? "page" with
+    | some v => match parseInt? v with | some n => n | none => 0
+    | none => 0
+  -- Parse size parameter with default 30
+  let size : Int := match r.query? "size" with
+    | some v => match parseInt? v with | some n => n | none => 30
+    | none => 30
+  -- Validate page number (page < 0)
+  if page < 0 then
+    (s, Response.json Status.badRequest
+      (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+  -- Validate size (size < 0)
+  else if size < 0 then
+    (s, Response.json Status.badRequest
+      (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+  -- Validate size (size > MAX_PAGE_SIZE = 30)
+  else if size > 30 then
+    (s, Response.json Status.badRequest
+      (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    -- Get all photos from the table
+    let allPhotos : List Photo := Table.all s.photoTable
+    let totalElements : Nat := allPhotos.length
+    -- Sort by createdAt descending (Sort.Direction.DESC, "createdAt")
+    let sortedPhotos : List Photo := allPhotos.mergeSort (fun a b => a.createdAt > b.createdAt)
+    -- Paginate: skip page * size elements, take size elements
+    let skipCount : Nat := Int.toNat page * Int.toNat size
+    let pagedPhotos : List Photo := (sortedPhotos.drop skipCount).take (Int.toNat size)
+    -- Compute totalPages = ceil(totalElements / size)
+    let sizeNat : Nat := Int.toNat size
+    let totalPages : Nat :=
+      if sizeNat = 0 then 0
+      else (totalElements + sizeNat - 1) / sizeNat
+    -- Compute last = (page + 1 >= totalPages)
+    let last : Bool := Int.toNat page + 1 >= totalPages
+    -- Build PhotoResponse list
+    let photoResponses : List JVal := pagedPhotos.map fun p =>
+      JVal.obj [
+        ("id", JVal.num (Int.ofNat p.id)),
+        ("title", JVal.str p.title),
+        ("url", JVal.str p.url),
+        ("thumbnailUrl", JVal.str p.thumbnailUrl),
+        ("albumId", match p.albumId with
+          | some aid => JVal.num (Int.ofNat aid)
+          | none => JVal.null)
+      ]
+    -- Build PagedResponse
+    let body : JVal := JVal.obj [
+      ("content", JVal.arr photoResponses),
+      ("page", JVal.num page),
+      ("size", JVal.num size),
+      ("totalElements", JVal.num (Int.ofNat totalElements)),
+      ("totalPages", JVal.num (Int.ofNat totalPages)),
+      ("last", JVal.bool last)
+    ]
+    (s, Response.json Status.ok body)
+```

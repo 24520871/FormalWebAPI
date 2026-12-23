@@ -1,0 +1,49 @@
+{
+  "endpoint": "GET /api/todos/{id}",
+  "handler": "getTodo",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-TodoController/getTodo/Check.lean:8:74: error: unexpected token 'let'; expected ':=', 'where' or '|'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 81.555,
+          "finish_reason": "stop",
+          "prompt_tokens": 8215,
+          "completion_tokens": 753,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8215,
+  "completion_tokens": 753,
+  "model_calls": 1,
+  "llm_seconds": 81.555,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-TodoController/getTodo/Check.lean:8:74: error: unexpected token 'let'; expected ':=', 'where' or '|'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 81.555,
+          "finish_reason": "stop",
+          "prompt_tokens": 8215,
+          "completion_tokens": 753,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

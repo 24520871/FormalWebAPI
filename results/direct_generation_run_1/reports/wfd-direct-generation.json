@@ -1,0 +1,743 @@
+{
+  "date": "2026-12-23",
+  "method": "Direct Generation",
+  "repairs": 0,
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "config": "harness/config.qwen4.yaml",
+  "run_dir": "results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8",
+  "scope": "compile + signature/keyword check only; not behavioral oracle or frozen proof",
+  "completed": 51,
+  "ok": 11,
+  "fail": 40,
+  "prompt_tokens": 392201,
+  "completion_tokens": 38849,
+  "total_tokens": 431050,
+  "model_calls": 51,
+  "llm_seconds": 4040.531,
+  "failures": {
+    "lean_compile_failed": 39,
+    "no_lean_block": 1,
+    "other": 0,
+    "forbidden_rounds": 0
+  },
+  "samples": [
+    {
+      "sample": "spring-rest-example",
+      "completed": 9,
+      "ok": 1,
+      "fail": 8,
+      "prompt_tokens": 52079,
+      "completion_tokens": 7722,
+      "total_tokens": 59801,
+      "model_calls": 9,
+      "llm_seconds": 650.753,
+      "endpoints": [
+        {
+          "handler": "getProblemByCode",
+          "endpoint": "GET /api/problem/{code}",
+          "ok": false,
+          "prompt_tokens": 6123,
+          "completion_tokens": 461,
+          "total_tokens": 6584,
+          "model_calls": 1,
+          "llm_seconds": 58.331,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "saveProblem",
+          "endpoint": "POST /api/problem/{code}",
+          "ok": false,
+          "prompt_tokens": 6607,
+          "completion_tokens": 870,
+          "total_tokens": 7477,
+          "model_calls": 1,
+          "llm_seconds": 80.895,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "deleteProblem",
+          "endpoint": "DELETE /api/problem/{code}",
+          "ok": false,
+          "prompt_tokens": 5112,
+          "completion_tokens": 181,
+          "total_tokens": 5293,
+          "model_calls": 1,
+          "llm_seconds": 34.419,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "deleteAllProblem",
+          "endpoint": "DELETE /api/problem/{code}/all",
+          "ok": false,
+          "prompt_tokens": 5312,
+          "completion_tokens": 501,
+          "total_tokens": 5813,
+          "model_calls": 1,
+          "llm_seconds": 51.229,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "getProject",
+          "endpoint": "GET /api/project/{code}",
+          "ok": true,
+          "prompt_tokens": 5919,
+          "completion_tokens": 253,
+          "total_tokens": 6172,
+          "model_calls": 1,
+          "llm_seconds": 43.202,
+          "failure_type": null
+        },
+        {
+          "handler": "createProject",
+          "endpoint": "POST /api/project",
+          "ok": false,
+          "prompt_tokens": 5852,
+          "completion_tokens": 856,
+          "total_tokens": 6708,
+          "model_calls": 1,
+          "llm_seconds": 72.06,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "deleteProject",
+          "endpoint": "DELETE /api/project/{code}",
+          "ok": false,
+          "prompt_tokens": 5024,
+          "completion_tokens": 180,
+          "total_tokens": 5204,
+          "model_calls": 1,
+          "llm_seconds": 34.318,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "updateProject",
+          "endpoint": "PUT /api/project/{code}",
+          "ok": false,
+          "prompt_tokens": 6106,
+          "completion_tokens": 402,
+          "total_tokens": 6508,
+          "model_calls": 1,
+          "llm_seconds": 51.021,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "saveSubProblem",
+          "endpoint": "POST /api/subproblem",
+          "ok": false,
+          "prompt_tokens": 6024,
+          "completion_tokens": 4018,
+          "total_tokens": 10042,
+          "model_calls": 1,
+          "llm_seconds": 225.278,
+          "failure_type": "lean_compile_failed"
+        }
+      ]
+    },
+    {
+      "sample": "blogapi-AlbumController",
+      "completed": 5,
+      "ok": 3,
+      "fail": 2,
+      "prompt_tokens": 41455,
+      "completion_tokens": 4200,
+      "total_tokens": 45655,
+      "model_calls": 5,
+      "llm_seconds": 441.075,
+      "endpoints": [
+        {
+          "handler": "getAllAlbums",
+          "endpoint": "GET /api/albums",
+          "ok": false,
+          "prompt_tokens": 7945,
+          "completion_tokens": 1032,
+          "total_tokens": 8977,
+          "model_calls": 1,
+          "llm_seconds": 97.889,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "addAlbum",
+          "endpoint": "POST /api/albums",
+          "ok": true,
+          "prompt_tokens": 8161,
+          "completion_tokens": 571,
+          "total_tokens": 8732,
+          "model_calls": 1,
+          "llm_seconds": 76.478,
+          "failure_type": null
+        },
+        {
+          "handler": "updateAlbum",
+          "endpoint": "PUT /api/albums/{id}",
+          "ok": false,
+          "prompt_tokens": 8621,
+          "completion_tokens": 1182,
+          "total_tokens": 9803,
+          "model_calls": 1,
+          "llm_seconds": 105.182,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "deleteAlbum",
+          "endpoint": "DELETE /api/albums/{id}",
+          "ok": true,
+          "prompt_tokens": 8646,
+          "completion_tokens": 669,
+          "total_tokens": 9315,
+          "model_calls": 1,
+          "llm_seconds": 80.704,
+          "failure_type": null
+        },
+        {
+          "handler": "getAllPhotosByAlbum",
+          "endpoint": "GET /api/albums/{id}/photos",
+          "ok": true,
+          "prompt_tokens": 8082,
+          "completion_tokens": 746,
+          "total_tokens": 8828,
+          "model_calls": 1,
+          "llm_seconds": 80.822,
+          "failure_type": null
+        }
+      ]
+    },
+    {
+      "sample": "blogapi-CategoryController",
+      "completed": 4,
+      "ok": 1,
+      "fail": 3,
+      "prompt_tokens": 26099,
+      "completion_tokens": 2124,
+      "total_tokens": 28223,
+      "model_calls": 4,
+      "llm_seconds": 240.5,
+      "endpoints": [
+        {
+          "handler": "getAllCategories",
+          "endpoint": "GET /api/categories",
+          "ok": false,
+          "prompt_tokens": 6406,
+          "completion_tokens": 680,
+          "total_tokens": 7086,
+          "model_calls": 1,
+          "llm_seconds": 67.019,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "addCategory",
+          "endpoint": "POST /api/categories",
+          "ok": true,
+          "prompt_tokens": 6084,
+          "completion_tokens": 490,
+          "total_tokens": 6574,
+          "model_calls": 1,
+          "llm_seconds": 55.467,
+          "failure_type": null
+        },
+        {
+          "handler": "updateCategory",
+          "endpoint": "PUT /api/categories/{id}",
+          "ok": false,
+          "prompt_tokens": 6764,
+          "completion_tokens": 603,
+          "total_tokens": 7367,
+          "model_calls": 1,
+          "llm_seconds": 64.721,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "deleteCategory",
+          "endpoint": "DELETE /api/categories/{id}",
+          "ok": false,
+          "prompt_tokens": 6845,
+          "completion_tokens": 351,
+          "total_tokens": 7196,
+          "model_calls": 1,
+          "llm_seconds": 53.293,
+          "failure_type": "lean_compile_failed"
+        }
+      ]
+    },
+    {
+      "sample": "blogapi-CommentController",
+      "completed": 4,
+      "ok": 1,
+      "fail": 3,
+      "prompt_tokens": 33495,
+      "completion_tokens": 3229,
+      "total_tokens": 36724,
+      "model_calls": 4,
+      "llm_seconds": 344.875,
+      "endpoints": [
+        {
+          "handler": "getAllComments",
+          "endpoint": "GET /api/posts/{postId}/comments",
+          "ok": false,
+          "prompt_tokens": 7914,
+          "completion_tokens": 944,
+          "total_tokens": 8858,
+          "model_calls": 1,
+          "llm_seconds": 89.54,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "addComment",
+          "endpoint": "POST /api/posts/{postId}/comments",
+          "ok": false,
+          "prompt_tokens": 8273,
+          "completion_tokens": 803,
+          "total_tokens": 9076,
+          "model_calls": 1,
+          "llm_seconds": 84.023,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "updateComment",
+          "endpoint": "PUT /api/posts/{postId}/comments/{id}",
+          "ok": false,
+          "prompt_tokens": 8526,
+          "completion_tokens": 969,
+          "total_tokens": 9495,
+          "model_calls": 1,
+          "llm_seconds": 94.529,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "deleteComment",
+          "endpoint": "DELETE /api/posts/{postId}/comments/{id}",
+          "ok": true,
+          "prompt_tokens": 8782,
+          "completion_tokens": 513,
+          "total_tokens": 9295,
+          "model_calls": 1,
+          "llm_seconds": 76.783,
+          "failure_type": null
+        }
+      ]
+    },
+    {
+      "sample": "blogapi-PhotoController",
+      "completed": 4,
+      "ok": 1,
+      "fail": 3,
+      "prompt_tokens": 32175,
+      "completion_tokens": 2711,
+      "total_tokens": 34886,
+      "model_calls": 4,
+      "llm_seconds": 307.468,
+      "endpoints": [
+        {
+          "handler": "getAllPhotos",
+          "endpoint": "GET /api/photos",
+          "ok": true,
+          "prompt_tokens": 7754,
+          "completion_tokens": 780,
+          "total_tokens": 8534,
+          "model_calls": 1,
+          "llm_seconds": 79.885,
+          "failure_type": null
+        },
+        {
+          "handler": "addPhoto",
+          "endpoint": "POST /api/photos",
+          "ok": false,
+          "prompt_tokens": 8137,
+          "completion_tokens": 599,
+          "total_tokens": 8736,
+          "model_calls": 1,
+          "llm_seconds": 73.758,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "updatePhoto",
+          "endpoint": "PUT /api/photos/{id}",
+          "ok": false,
+          "prompt_tokens": 8181,
+          "completion_tokens": 952,
+          "total_tokens": 9133,
+          "model_calls": 1,
+          "llm_seconds": 90.789,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "deletePhoto",
+          "endpoint": "DELETE /api/photos/{id}",
+          "ok": false,
+          "prompt_tokens": 8103,
+          "completion_tokens": 380,
+          "total_tokens": 8483,
+          "model_calls": 1,
+          "llm_seconds": 63.036,
+          "failure_type": "lean_compile_failed"
+        }
+      ]
+    },
+    {
+      "sample": "blogapi-PostController",
+      "completed": 6,
+      "ok": 1,
+      "fail": 5,
+      "prompt_tokens": 51206,
+      "completion_tokens": 5901,
+      "total_tokens": 57107,
+      "model_calls": 6,
+      "llm_seconds": 570.517,
+      "endpoints": [
+        {
+          "handler": "getAllPosts",
+          "endpoint": "GET /api/posts",
+          "ok": false,
+          "prompt_tokens": 8002,
+          "completion_tokens": 844,
+          "total_tokens": 8846,
+          "model_calls": 1,
+          "llm_seconds": 85.058,
+          "failure_type": "no_lean_block"
+        },
+        {
+          "handler": "addPost",
+          "endpoint": "POST /api/posts",
+          "ok": false,
+          "prompt_tokens": 8762,
+          "completion_tokens": 1115,
+          "total_tokens": 9877,
+          "model_calls": 1,
+          "llm_seconds": 102.473,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "getPostsByCategory",
+          "endpoint": "GET /api/posts/category/{id}",
+          "ok": false,
+          "prompt_tokens": 8545,
+          "completion_tokens": 1088,
+          "total_tokens": 9633,
+          "model_calls": 1,
+          "llm_seconds": 100.217,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "getPostsByTag",
+          "endpoint": "GET /api/posts/tag/{id}",
+          "ok": true,
+          "prompt_tokens": 8553,
+          "completion_tokens": 1196,
+          "total_tokens": 9749,
+          "model_calls": 1,
+          "llm_seconds": 105.961,
+          "failure_type": null
+        },
+        {
+          "handler": "updatePost",
+          "endpoint": "PUT /api/posts/{id}",
+          "ok": false,
+          "prompt_tokens": 8684,
+          "completion_tokens": 1001,
+          "total_tokens": 9685,
+          "model_calls": 1,
+          "llm_seconds": 96.811,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "deletePost",
+          "endpoint": "DELETE /api/posts/{id}",
+          "ok": false,
+          "prompt_tokens": 8660,
+          "completion_tokens": 657,
+          "total_tokens": 9317,
+          "model_calls": 1,
+          "llm_seconds": 79.997,
+          "failure_type": "lean_compile_failed"
+        }
+      ]
+    },
+    {
+      "sample": "blogapi-TagController",
+      "completed": 4,
+      "ok": 1,
+      "fail": 3,
+      "prompt_tokens": 26342,
+      "completion_tokens": 2562,
+      "total_tokens": 28904,
+      "model_calls": 4,
+      "llm_seconds": 263.401,
+      "endpoints": [
+        {
+          "handler": "getAllTags",
+          "endpoint": "GET /api/tags",
+          "ok": false,
+          "prompt_tokens": 6475,
+          "completion_tokens": 808,
+          "total_tokens": 7283,
+          "model_calls": 1,
+          "llm_seconds": 73.492,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "addTag",
+          "endpoint": "POST /api/tags",
+          "ok": false,
+          "prompt_tokens": 6135,
+          "completion_tokens": 525,
+          "total_tokens": 6660,
+          "model_calls": 1,
+          "llm_seconds": 57.161,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "updateTag",
+          "endpoint": "PUT /api/tags/{id}",
+          "ok": true,
+          "prompt_tokens": 6822,
+          "completion_tokens": 779,
+          "total_tokens": 7601,
+          "model_calls": 1,
+          "llm_seconds": 73.726,
+          "failure_type": null
+        },
+        {
+          "handler": "deleteTag",
+          "endpoint": "DELETE /api/tags/{id}",
+          "ok": false,
+          "prompt_tokens": 6910,
+          "completion_tokens": 450,
+          "total_tokens": 7360,
+          "model_calls": 1,
+          "llm_seconds": 59.022,
+          "failure_type": "lean_compile_failed"
+        }
+      ]
+    },
+    {
+      "sample": "blogapi-TodoController",
+      "completed": 7,
+      "ok": 0,
+      "fail": 7,
+      "prompt_tokens": 56943,
+      "completion_tokens": 4846,
+      "total_tokens": 61789,
+      "model_calls": 7,
+      "llm_seconds": 546.638,
+      "endpoints": [
+        {
+          "handler": "getAllTodos",
+          "endpoint": "GET /api/todos",
+          "ok": false,
+          "prompt_tokens": 8333,
+          "completion_tokens": 708,
+          "total_tokens": 9041,
+          "model_calls": 1,
+          "llm_seconds": 80.021,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "addTodo",
+          "endpoint": "POST /api/todos",
+          "ok": false,
+          "prompt_tokens": 7739,
+          "completion_tokens": 479,
+          "total_tokens": 8218,
+          "model_calls": 1,
+          "llm_seconds": 64.969,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "getTodo",
+          "endpoint": "GET /api/todos/{id}",
+          "ok": false,
+          "prompt_tokens": 8215,
+          "completion_tokens": 753,
+          "total_tokens": 8968,
+          "model_calls": 1,
+          "llm_seconds": 81.555,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "updateTodo",
+          "endpoint": "PUT /api/todos/{id}",
+          "ok": false,
+          "prompt_tokens": 8182,
+          "completion_tokens": 781,
+          "total_tokens": 8963,
+          "model_calls": 1,
+          "llm_seconds": 82.661,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "deleteTodo",
+          "endpoint": "DELETE /api/todos/{id}",
+          "ok": false,
+          "prompt_tokens": 8242,
+          "completion_tokens": 589,
+          "total_tokens": 8831,
+          "model_calls": 1,
+          "llm_seconds": 73.776,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "completeTodo",
+          "endpoint": "PUT /api/todos/{id}/complete",
+          "ok": false,
+          "prompt_tokens": 8109,
+          "completion_tokens": 737,
+          "total_tokens": 8846,
+          "model_calls": 1,
+          "llm_seconds": 80.332,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "unCompleteTodo",
+          "endpoint": "PUT /api/todos/{id}/unComplete",
+          "ok": false,
+          "prompt_tokens": 8123,
+          "completion_tokens": 799,
+          "total_tokens": 8922,
+          "model_calls": 1,
+          "llm_seconds": 83.324,
+          "failure_type": "lean_compile_failed"
+        }
+      ]
+    },
+    {
+      "sample": "blogapi-UserController",
+      "completed": 8,
+      "ok": 2,
+      "fail": 6,
+      "prompt_tokens": 72407,
+      "completion_tokens": 5554,
+      "total_tokens": 77961,
+      "model_calls": 8,
+      "llm_seconds": 675.304,
+      "endpoints": [
+        {
+          "handler": "addUser",
+          "endpoint": "POST /api/users",
+          "ok": true,
+          "prompt_tokens": 9291,
+          "completion_tokens": 677,
+          "total_tokens": 9968,
+          "model_calls": 1,
+          "llm_seconds": 85.17,
+          "failure_type": null
+        },
+        {
+          "handler": "getCurrentUser",
+          "endpoint": "GET /api/users/me",
+          "ok": false,
+          "prompt_tokens": 8195,
+          "completion_tokens": 286,
+          "total_tokens": 8481,
+          "model_calls": 1,
+          "llm_seconds": 58.79,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "setAddress",
+          "endpoint": "PUT /api/users/setOrUpdateInfo",
+          "ok": false,
+          "prompt_tokens": 9451,
+          "completion_tokens": 1049,
+          "total_tokens": 10500,
+          "model_calls": 1,
+          "llm_seconds": 104.957,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "updateUser",
+          "endpoint": "PUT /api/users/{username}",
+          "ok": true,
+          "prompt_tokens": 9330,
+          "completion_tokens": 998,
+          "total_tokens": 10328,
+          "model_calls": 1,
+          "llm_seconds": 100.88,
+          "failure_type": null
+        },
+        {
+          "handler": "deleteUser",
+          "endpoint": "DELETE /api/users/{username}",
+          "ok": false,
+          "prompt_tokens": 9230,
+          "completion_tokens": 375,
+          "total_tokens": 9605,
+          "model_calls": 1,
+          "llm_seconds": 70.212,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "giveAdmin",
+          "endpoint": "PUT /api/users/{username}/giveAdmin",
+          "ok": false,
+          "prompt_tokens": 8837,
+          "completion_tokens": 613,
+          "total_tokens": 9450,
+          "model_calls": 1,
+          "llm_seconds": 78.685,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "getPostsCreatedBy",
+          "endpoint": "GET /api/users/{username}/posts",
+          "ok": false,
+          "prompt_tokens": 9264,
+          "completion_tokens": 1098,
+          "total_tokens": 10362,
+          "model_calls": 1,
+          "llm_seconds": 105.603,
+          "failure_type": "lean_compile_failed"
+        },
+        {
+          "handler": "takeAdmin",
+          "endpoint": "PUT /api/users/{username}/takeAdmin",
+          "ok": false,
+          "prompt_tokens": 8809,
+          "completion_tokens": 458,
+          "total_tokens": 9267,
+          "model_calls": 1,
+          "llm_seconds": 71.007,
+          "failure_type": "lean_compile_failed"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "sample": "spring-rest-example",
+      "exit_code": 1
+    },
+    {
+      "sample": "blogapi-AlbumController",
+      "exit_code": 1
+    },
+    {
+      "sample": "blogapi-CategoryController",
+      "exit_code": 1
+    },
+    {
+      "sample": "blogapi-CommentController",
+      "exit_code": 1
+    },
+    {
+      "sample": "blogapi-PhotoController",
+      "exit_code": 1
+    },
+    {
+      "sample": "blogapi-PostController",
+      "exit_code": 1
+    },
+    {
+      "sample": "blogapi-TagController",
+      "exit_code": 1
+    },
+    {
+      "sample": "blogapi-TodoController",
+      "exit_code": 1
+    },
+    {
+      "sample": "blogapi-UserController",
+      "exit_code": 1
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "endpoint": "PUT /api/categories/{id}",
+  "handler": "updateCategory",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCategoryController.State → Request → PathParams → WebApiBench.BlogapiCategoryController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CategoryController/updateCategory/Check.lean:32:47: error: type mismatch\n  principal.id\nhas type\n  Nat : Type\nbut is expected to have type\n  Option Int : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 64.721,
+          "finish_reason": "stop",
+          "prompt_tokens": 6764,
+          "completion_tokens": 603,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 6764,
+  "completion_tokens": 603,
+  "model_calls": 1,
+  "llm_seconds": 64.721,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CategoryController/updateCategory/Check.lean:32:47: error: type mismatch\n  principal.id\nhas type\n  Nat : Type\nbut is expected to have type\n  Option Int : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 64.721,
+          "finish_reason": "stop",
+          "prompt_tokens": 6764,
+          "completion_tokens": 603,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

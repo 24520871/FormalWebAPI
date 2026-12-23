@@ -1,0 +1,413 @@
+{
+  "started_at": "2026-12-23T09:44:45.973715+00:00",
+  "sample": "blogapi-UserController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "addUser",
+    "getCurrentUser",
+    "setAddress",
+    "updateUser",
+    "deleteUser",
+    "giveAdmin",
+    "getPostsCreatedBy",
+    "takeAdmin"
+  ],
+  "results": [
+    {
+      "endpoint": "POST /api/users",
+      "handler": "addUser",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 85.17,
+              "finish_reason": "stop",
+              "prompt_tokens": 9291,
+              "completion_tokens": 677,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 9291,
+      "completion_tokens": 677,
+      "model_calls": 1,
+      "llm_seconds": 85.17,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 85.17,
+              "finish_reason": "stop",
+              "prompt_tokens": 9291,
+              "completion_tokens": 677,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/users/me",
+      "handler": "getCurrentUser",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getCurrentUser/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getCurrentUser/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-Use",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 58.79,
+              "finish_reason": "stop",
+              "prompt_tokens": 8195,
+              "completion_tokens": 286,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8195,
+      "completion_tokens": 286,
+      "model_calls": 1,
+      "llm_seconds": 58.79,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getCurrentUser/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getCurrentUser/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-Use",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 58.79,
+              "finish_reason": "stop",
+              "prompt_tokens": 8195,
+              "completion_tokens": 286,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/setOrUpdateInfo",
+      "handler": "setAddress",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/setAddress/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/setAddress/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserControl",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 104.957,
+              "finish_reason": "stop",
+              "prompt_tokens": 9451,
+              "completion_tokens": 1049,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 9451,
+      "completion_tokens": 1049,
+      "model_calls": 1,
+      "llm_seconds": 104.957,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/setAddress/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/setAddress/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserControl",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 104.957,
+              "finish_reason": "stop",
+              "prompt_tokens": 9451,
+              "completion_tokens": 1049,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/{username}",
+      "handler": "updateUser",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 100.88,
+              "finish_reason": "stop",
+              "prompt_tokens": 9330,
+              "completion_tokens": 998,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 9330,
+      "completion_tokens": 998,
+      "model_calls": 1,
+      "llm_seconds": 100.88,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 100.88,
+              "finish_reason": "stop",
+              "prompt_tokens": 9330,
+              "completion_tokens": 998,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/users/{username}",
+      "handler": "deleteUser",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/deleteUser/Check.lean:20:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 70.212,
+              "finish_reason": "stop",
+              "prompt_tokens": 9230,
+              "completion_tokens": 375,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 9230,
+      "completion_tokens": 375,
+      "model_calls": 1,
+      "llm_seconds": 70.212,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/deleteUser/Check.lean:20:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 70.212,
+              "finish_reason": "stop",
+              "prompt_tokens": 9230,
+              "completion_tokens": 375,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/{username}/giveAdmin",
+      "handler": "giveAdmin",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/giveAdmin/Check.lean:49:15: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table User : Type\nbut is expected to have type\n  State : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 78.685,
+              "finish_reason": "stop",
+              "prompt_tokens": 8837,
+              "completion_tokens": 613,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8837,
+      "completion_tokens": 613,
+      "model_calls": 1,
+      "llm_seconds": 78.685,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/giveAdmin/Check.lean:49:15: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table User : Type\nbut is expected to have type\n  State : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 78.685,
+              "finish_reason": "stop",
+              "prompt_tokens": 8837,
+              "completion_tokens": 613,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/users/{username}/posts",
+      "handler": "getPostsCreatedBy",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getPostsCreatedBy/Check.lean:18:31: error: unexpected token 'end'; expected term\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getPostsCreatedBy/Check.lean:19:20: error: invalid 'end', name is missing (expected Impl)\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-U",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 105.603,
+              "finish_reason": "stop",
+              "prompt_tokens": 9264,
+              "completion_tokens": 1098,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 9264,
+      "completion_tokens": 1098,
+      "model_calls": 1,
+      "llm_seconds": 105.603,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getPostsCreatedBy/Check.lean:18:31: error: unexpected token 'end'; expected term\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/getPostsCreatedBy/Check.lean:19:20: error: invalid 'end', name is missing (expected Impl)\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-U",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 105.603,
+              "finish_reason": "stop",
+              "prompt_tokens": 9264,
+              "completion_tokens": 1098,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/{username}/takeAdmin",
+      "handler": "takeAdmin",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/takeAdmin/Check.lean:11:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/takeAdmin/Check.lean:14:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserControlle",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 71.007,
+              "finish_reason": "stop",
+              "prompt_tokens": 8809,
+              "completion_tokens": 458,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8809,
+      "completion_tokens": 458,
+      "model_calls": 1,
+      "llm_seconds": 71.007,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/takeAdmin/Check.lean:11:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/takeAdmin/Check.lean:14:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserControlle",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 71.007,
+              "finish_reason": "stop",
+              "prompt_tokens": 8809,
+              "completion_tokens": 458,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-23T09:56:13.789009+00:00",
+  "ok_count": 2
+}

@@ -1,0 +1,55 @@
+```lean
+def addPhoto (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(principal.hasRole "USER") then
+      (s, Response.empty 403)
+    else
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        match body.fieldStr? "title", body.fieldStr? "url", body.fieldStr? "thumbnailUrl", body.fieldInt? "albumId" with
+        | some title, some url, some thumbnailUrl, some albumIdInt =>
+          let albumIdNat := albumIdInt.toNat
+          match s.albumTable.findByKey? albumIdNat with
+          | none =>
+            let msg := s!"Album not found with id: '{albumIdInt}'"
+            let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+            (s, Response.json 404 apiResp)
+          | some album =>
+            let albumOwnerId := album.userId
+            let principalIdNat := principal.id
+            let isOwner := match albumOwnerId with
+              | some oid => oid == principalIdNat
+              | none => false
+            if isOwner then
+              let now := s.oracle.now
+              let (newTable, savedPhoto) := s.photoTable.save {
+                createdAt := now
+                updatedAt := now
+                createdBy := some principal.id
+                updatedBy := some principal.id
+                id := 0
+                title := title
+                url := url
+                thumbnailUrl := thumbnailUrl
+                albumId := some albumIdNat
+              }
+              let s' := { s with photoTable := newTable }
+              let respBody := JVal.obj [
+                ("id", JVal.num (savedPhoto.id).toNat),
+                ("title", JVal.str savedPhoto.title),
+                ("url", JVal.str savedPhoto.url),
+                ("thumbnailUrl", JVal.str savedPhoto.thumbnailUrl),
+                ("albumId", match savedPhoto.albumId with
+                  | some aid => JVal.num aid.toNat
+                  | none => JVal.null)
+              ]
+              (s', Response.json 200 respBody)
+            else
+              let msg := "You don't have permission to add photo in this album"
+              let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+              (s, Response.json 401 apiResp)
+        | _, _, _, _ => (s, Response.empty 400)
+```

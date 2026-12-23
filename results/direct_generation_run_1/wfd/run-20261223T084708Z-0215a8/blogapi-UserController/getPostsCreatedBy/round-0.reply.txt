@@ -1,0 +1,75 @@
+```lean
+def getPostsCreatedBy (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "username"
+  match ps.get? "username" with
+  | none => (s, Response.json 400 (JVal.obj [("success", .bool false), ("message", .str "Required path variable 'username' is not present.")]))
+  | some username =>
+    -- Extract query param "page" with default 0
+    let page : Int :=
+      match r.query? "page" with
+      | some qs => match parseInt? qs with
+                    | some n => n
+                    | none => 0  -- ASSUMPTION: Spring throws MethodArgumentTypeMismatchException (400) for non-integer, but we default to 0
+                    end
+      | none => 0
+    -- Extract query param "size" with default 30
+    let size : Int :=
+      match r.query? "size" with
+      | some qs => match parseInt? qs with
+                    | some n => n
+                    | none => 30  -- ASSUMPTION: Spring throws MethodArgumentTypeMismatchException (400) for non-integer, but we default to 30
+                    end
+      | none => 30
+    -- validatePageNumberAndSize: page < 0
+    if page < 0 then
+      (s, Response.json 400 (JVal.obj [("success", .bool false), ("message", .str "Page number cannot be less than zero.")]))
+    else if size < 0 then
+      (s, Response.json 400 (JVal.obj [("success", .bool false), ("message", .str "Size number cannot be less than zero.")]))
+    else if size > 30 then
+      (s, Response.json 400 (JVal.obj [("success", .bool false), ("message", .str "Page size must not be greater than 30")]))
+    else
+      -- userRepository.getUserByName(username) — throws ResourceNotFoundException if not found
+      match s.userTable.findFirstBy? (fun u => u.username == username) with
+      | none =>
+        let msg := s!"User not found with username: '{username}'"
+        (s, Response.json 404 (JVal.obj [("success", .bool false), ("message", .str msg)]))
+      | some user =>
+        let userId := user.id
+        -- postRepository.findByCreatedBy(user.getId(), pageable)
+        -- PageRequest.of(page, size, Sort.Direction.DESC, "createdAt")
+        let allPosts := s.postTable.findBy (fun p => p.createdBy == some userId)
+        let sortedPosts := allPosts.mergeSort (fun a b => a.createdAt > b.createdAt)
+        let totalElements := sortedPosts.length
+        let pageNat := page.toNat
+        let sizeNat := size.toNat
+        let startIdx := pageNat * sizeNat
+        let endIdx := startIdx + sizeNat
+        let pageContent := sortedPosts.drop startIdx |>.take sizeNat
+        let totalPages := if totalElements == 0 then 0 else (totalElements + sizeNat - 1) / sizeNat
+        let isLast := pageNat + 1 >= totalPages
+        -- Build content list as JVal array of Post objects
+        let contentJVal : JVal :=
+          .arr (pageContent.map (fun p =>
+            .obj [
+              ("id", .num (Int.ofNat p.id)),
+              ("title", match p.title with | some t => .str t | none => .null),
+              ("body", match p.body with | some b => .str b | none => .null),
+              ("createdAt", .num (Int.ofNat p.createdAt)),
+              ("updatedAt", .num (Int.ofNat p.updatedAt)),
+              ("createdBy", match p.createdBy with | some c => .num (Int.ofNat c) | none => .null),
+              ("updatedBy", match p.updatedBy with | some c => .num (Int.ofNat c) | none => .null),
+              ("userId", match p.userId with | some u => .num (Int.ofNat u) | none => .null),
+              ("categoryId", match p.categoryId with | some c => .num (Int.ofNat c) | none => .null),
+              ("tagIds", .arr (p.tagIds.map (fun t => .num (Int.ofNat t))))
+            ]))
+        -- Build PagedResponse as JVal
+        let pagedResponse := JVal.obj [
+          ("content", contentJVal),
+          ("page", .num page),
+          ("size", .num size),
+          ("totalElements", .num (Int.ofNat totalElements)),
+          ("totalPages", .num (Int.ofNat totalPages)),
+          ("last", .bool isLast)
+        ]
+        (s, Response.json 200 pagedResponse)
+```

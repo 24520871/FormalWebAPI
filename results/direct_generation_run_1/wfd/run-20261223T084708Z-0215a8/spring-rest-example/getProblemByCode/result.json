@@ -1,0 +1,49 @@
+{
+  "endpoint": "GET /api/problem/{code}",
+  "handler": "getProblemByCode",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/spring-rest-example/getProblemByCode/Check.lean:8:83: error: unexpected token 'match'; expected ':=', 'where' or '|'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 58.331,
+          "finish_reason": "stop",
+          "prompt_tokens": 6123,
+          "completion_tokens": 461,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 6123,
+  "completion_tokens": 461,
+  "model_calls": 1,
+  "llm_seconds": 58.331,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/spring-rest-example/getProblemByCode/Check.lean:8:83: error: unexpected token 'match'; expected ':=', 'where' or '|'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 58.331,
+          "finish_reason": "stop",
+          "prompt_tokens": 6123,
+          "completion_tokens": 461,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

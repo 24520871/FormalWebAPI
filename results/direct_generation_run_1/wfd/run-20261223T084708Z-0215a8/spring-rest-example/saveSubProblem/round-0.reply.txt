@@ -1,0 +1,277 @@
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract request body as SubProblemBody
+  match r.body with
+  | none => (s, Response.json badRequest (JVal.str "Required request body is missing"))
+  | some body =>
+    let pro_idx : Option Int := JVal.fieldInt? body "pro_idx"
+    let content : Option String := JVal.fieldStr? body "content"
+    -- Validate content: length < 10 or equals "" → DataFormatException (400)
+    match content with
+    | none => (s, Response.json badRequest (JVal.str "Please check your content, content must be more than 10 length"))
+    | some c =>
+      if c.length < 10 || c == "" then
+        (s, Response.json badRequest (JVal.str "Please check your content, content must be more than 10 length"))
+      else
+        -- Look up problem by pro_idx
+        match pro_idx with
+        | none => (s, Response.json notFound (JVal.str "Cannot found problem with that idx"))
+        | some pi =>
+          match s.problemTable.findByKey? (Nat.ofInt pi) with
+          | none => (s, Response.json notFound (JVal.str "Cannot found problem with that idx"))
+          | some problem =>
+            -- Create new subProblem with content and problem
+            let newSub : SubProblem := {
+              idx := 0
+              problemIdx := problem.idx
+              content := c
+              count := 0
+            }
+            -- saveAndFlush: insert into table (always succeeds in our model)
+            let (s', savedSub) := s.subProblemTable.insertAuto newSub
+            -- problem.addSubProblem(subproblem) — no persistent effect in our model
+            -- Return 201 Created with Location header
+            let location := "/api/subproblem/" ++ toString savedSub.idx
+            (s', Response.empty created |>.setField "Location" (JVal.str location))
+```
+
+Wait, I need to reconsider. The `Response.empty` returns a `Response`, and I need to set the Location header. Let me check the API - `Response` has a `headers` field. Let me fix this.
+
+Also, I need to reconsider the `pro_idx` lookup. The Java code uses `problemBody.getPro_idx()` which returns a `Long`, and `problemService.getProblemById(Long idx)` which calls `problemRepository.getProblem(Long idx)`. The `Problem.idx` is a `Long` in Java, mapped to `Nat` in Lean. The `pro_idx` in `SubProblemBody` is `Option Int` in Lean. I need to convert properly.
+
+Also, the `DataFormatException` is annotated with `@ResponseStatus(HttpStatus.BAD_REQUEST)` which is 400, and `ResourceNotFoundException` with `@ResponseStatus(HttpStatus.NOT_FOUND)` which is 404.
+
+Let me also reconsider: in Java, `problemBody.getContent()` could be null if not provided. The `@Valid` annotation on the body doesn't have any validation annotations on the fields of `subProblemBody`, so null content would pass validation but then `problemBody.getContent().length()` would throw a NullPointerException. However, since we're modeling the observable behavior, if content is null, calling `.length()` on null would cause a 500 error in Java. But let me think about what's more faithful...
+
+Actually, in the Java code, `subProblemBody` has no `@NotNull` or `@NotBlank` on its fields, so `@Valid` won't reject null content. If content is null, `problemBody.getContent().length()` throws NPE → 500. But the `@Size(max=200)` is on the entity field, not the DTO. So null content → NPE → 500.
+
+Let me also reconsider the `pro_idx` being null - `problemBody.getPro_idx()` returns null, then `problemService.getProblemById(null)` - this would pass null to the repository query. In Spring Data JPA with a native query, passing null would likely return null, so `Optional.ofNullable(null)` → `Optional.empty()` → `ResourceNotFoundException` → 404.
+
+Let me rewrite more carefully:
+
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none => (s, Response.json badRequest (JVal.str "Required request body is missing"))
+  | some body =>
+    let pro_idx : Option Int := JVal.fieldInt? body "pro_idx"
+    let content : Option String := JVal.fieldStr? body "content"
+    -- Java: problemBody.getContent().length() < 10 || problemBody.getContent().equals("")
+    -- If content is null, NPE → 500
+    match content with
+    | none => (s, Response.empty internalServerError)
+    | some c =>
+      if c.length < 10 || c == "" then
+        (s, Response.json badRequest (JVal.str "Please check your content, content must be more than 10 length"))
+      else
+        -- Look up problem by pro_idx
+        -- If pro_idx is null, getProblem(null) returns null → Optional.empty → 404
+        match pro_idx with
+        | none => (s, Response.json notFound (JVal.str "Cannot found problem with that idx"))
+        | some pi =>
+          -- Convert Int to Nat for table lookup (problem idx is Nat in Lean)
+          if pi < 0 then
+            (s, Response.json notFound (JVal.str "Cannot found problem with that idx"))
+          else
+            match s.problemTable.findByKey? pi.toNat with
+            | none => (s, Response.json notFound (JVal.str "Cannot found problem with that idx"))
+            | some problem =>
+              let newSub : SubProblem := {
+                idx := 0
+                problemIdx := problem.idx
+                content := c
+                count := 0
+              }
+              let (s', savedSub) := s.subProblemTable.insertAuto newSub
+              let location := "/api/subproblem/" ++ toString savedSub.idx
+              (s', { status := created, body := none, headers := [("Location", location)] })
+```
+
+Hmm, but I need to think about whether the `DataFormatException` and `ResourceNotFoundException` responses include the message in the body. In Spring Boot, `@ResponseStatus` exceptions typically return the status code with a default error body (or the message). The default Spring Boot error response includes `timestamp`, `status`, `error`, `message`, `path`. But since we're modeling this simply, let me just use the status code. Actually, looking at the OpenAPI spec, the 200 response is just `type: object`. The error responses aren't specified in the OpenAPI slice. Let me keep it simple with just the status.
+
+Actually, let me reconsider. The `@ResponseStatus` annotation in Spring means the exception maps to that HTTP status. The response body would typically be the default Spring Boot error response. But since we don't have exact details, I'll just return the status with no body or a simple message.
+
+Let me also reconsider: the `Response.json` creates a JSON response. For error cases, Spring Boot's default error handling would produce a JSON body. But since we don't know the exact format, let me just use `Response.empty` for errors or a simple JSON.
+
+Actually, I think the simplest and most faithful approach is to just return the status codes without worrying about the exact error body format, since the OpenAPI spec doesn't specify error response bodies.
+
+Let me also reconsider the `pro_idx` type. In Java, `subProblemBody.pro_idx` is `Long`. In the Lean types, it's `Option Int`. The `Problem.idx` in Lean is `Nat`. So I need to convert `Int` to `Nat`. If the value is negative, it won't match any problem (since `Nat` is non-negative), so it would result in a 404.
+
+Let me finalize:
+
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none => (s, Response.empty badRequest)
+  | some body =>
+    let pro_idx : Option Int := JVal.fieldInt? body "pro_idx"
+    let content : Option String := JVal.fieldStr? body "content"
+    match content with
+    | none => (s, Response.empty internalServerError)
+    | some c =>
+      if c.length < 10 || c == "" then
+        (s, Response.empty badRequest)
+      else
+        match pro_idx with
+        | none => (s, Response.empty notFound)
+        | some pi =>
+          if pi < 0 then
+            (s, Response.empty notFound)
+          else
+            match s.problemTable.findByKey? pi.toNat with
+            | none => (s, Response.empty notFound)
+            | some problem =>
+              let newSub : SubProblem := {
+                idx := 0
+                problemIdx := problem.idx
+                content := c
+                count := 0
+              }
+              let (s', savedSub) := s.subProblemTable.insertAuto newSub
+              let location := "/api/subproblem/" ++ toString savedSub.idx
+              (s', { status := created, body := none, headers := [("Location", location)] })
+```
+
+Wait, I should double-check: `Table.findByKey?` uses `HasKey` and `BEq`. For `Problem`, `HasKey Problem Nat` is derived from `AutoId Problem` which has `key := Problem.idx`. So `findByKey?` takes a `Nat` key. Good.
+
+Also, `Table.insertAuto` uses `AutoId` to assign the next ID. This should work correctly.
+
+One more thing: in the Java code, `problem.addSubProblem(subproblem)` is called after saving. This adds the subproblem to the problem's `subProblems` set. In our model, this is just a derived relationship (the `SubProblem` has `problemIdx` pointing to the `Problem`), so there's no additional state change needed.
+
+Let me also think about whether `saveAndFlush` could fail. In the Java code, it's wrapped in a try-catch that returns false on exception. In our model, `insertAuto` always succeeds, so we always get `true` from `saveSubProblem`. This means we always take the success path (201 Created).
+
+I think this is correct. Let me write the final version.
+
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none => (s, Response.empty badRequest)
+  | some body =>
+    let pro_idx : Option Int := JVal.fieldInt? body "pro_idx"
+    let content : Option String := JVal.fieldStr? body "content"
+    match content with
+    | none => (s, Response.empty internalServerError)
+    | some c =>
+      if c.length < 10 || c == "" then
+        (s, Response.empty badRequest)
+      else
+        match pro_idx with
+        | none => (s, Response.empty notFound)
+        | some pi =>
+          if pi < 0 then
+            (s, Response.empty notFound)
+          else
+            match s.problemTable.findByKey? pi.toNat with
+            | none => (s, Response.empty notFound)
+            | some problem =>
+              let newSub : SubProblem := {
+                idx := 0
+                problemIdx := problem.idx
+                content := c
+                count := 0
+              }
+              let (s', savedSub) := s.subProblemTable.insertAuto newSub
+              let location := "/api/subproblem/" ++ toString savedSub.idx
+              (s', { status := created, body := none, headers := [("Location", location)] })
+```
+
+Hmm, actually I realize I should double check - does `Response.empty` exist? Yes, it's defined as `def Response.empty (status : Nat) : Response`. Good.
+
+And the `Response` structure has `status`, `body`, and `headers` fields. So `{ status := created, body := none, headers := [("Location", location)] }` should work.
+
+Let me also reconsider: should I use `Response.json` for error responses? In Spring Boot, when an exception with `@ResponseStatus` is thrown, the default error response is a JSON object with fields like `timestamp`, `status`, `error`, `message`, `path`. But since we don't have the exact format specified, and the OpenAPI spec doesn't define error response schemas, I'll keep it simple with `Response.empty`.
+
+Actually, wait. Let me reconsider the `none` body case. In Spring, if the request body is missing for a `@RequestBody` parameter, Spring throws `MissingServletRequestBodyException` which maps to 400 Bad Request. But actually, `@RequestBody` is required by default, so a missing body would result in a 400. Let me keep that.
+
+I'm satisfied with this implementation. Let me write the final clean version.
+
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none => (s, Response.empty badRequest)
+  | some body =>
+    let pro_idx : Option Int := JVal.fieldInt? body "pro_idx"
+    let content : Option String := JVal.fieldStr? body "content"
+    match content with
+    | none => (s, Response.empty internalServerError)
+    | some c =>
+      if c.length < 10 || c == "" then
+        (s, Response.empty badRequest)
+      else
+        match pro_idx with
+        | none => (s, Response.empty notFound)
+        | some pi =>
+          if pi < 0 then
+            (s, Response.empty notFound)
+          else
+            match s.problemTable.findByKey? pi.toNat with
+            | none => (s, Response.empty notFound)
+            | some problem =>
+              let newSub : SubProblem := {
+                idx := 0
+                problemIdx := problem.idx
+                content := c
+                count := 0
+              }
+              let (s', savedSub) := s.subProblemTable.insertAuto newSub
+              let location := "/api/subproblem/" ++ toString savedSub.idx
+              (s', { status := created, body := none, headers := [("Location", location)] })
+```
+
+This looks good. Let me verify once more against the Java code:
+
+1. ✅ Check content length < 10 or equals "" → 400 (DataFormatException)
+2. ✅ Look up problem by pro_idx → 404 if not found (ResourceNotFoundException)
+3. ✅ Create new subProblem with content and problem
+4. ✅ Save subProblem (saveAndFlush) → always succeeds in our model
+5. ✅ Add subProblem to problem (no persistent effect in our model)
+6. ✅ Return 201 Created with Location header
+
+The order of checks is preserved. The status codes match the exception annotations. The state changes are correct.
+
+One thing I want to verify: in the Java code, the `DataFormatException` check happens before the problem lookup. ✅ Yes, that's what we do.
+
+Also, I should note: in Java, `problemBody.getContent()` could return null if the field is not set. The `@Valid` annotation on `subProblemBody` doesn't have any validation constraints on the fields (no `@NotNull`, `@NotBlank`, etc.), so null content would pass validation. Then `problemBody.getContent().length()` would throw a NullPointerException, which would result in a 500 Internal Server Error. ✅ We handle this with `Response.empty internalServerError`.
+
+Similarly, if `pro_idx` is null, `problemService.getProblemById(null)` would be called. In Spring Data JPA with a native query, passing null as a parameter would likely result in no match (returning null), so `Optional.ofNullable(null)` → `Optional.empty()` → `ResourceNotFoundException` → 404. ✅ We handle this with `Response.empty notFound`.
+
+I'm confident this is correct. Let me finalize.
+
+
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none => (s, Response.empty badRequest)
+  | some body =>
+    let pro_idx : Option Int := JVal.fieldInt? body "pro_idx"
+    let content : Option String := JVal.fieldStr? body "content"
+    -- Java: problemBody.getContent().length() < 10 || problemBody.getContent().equals("")
+    -- If content is null, NullPointerException → 500
+    match content with
+    | none => (s, Response.empty internalServerError)
+    | some c =>
+      if c.length < 10 || c == "" then
+        (s, Response.empty badRequest)
+      else
+        -- Look up problem by pro_idx; null pro_idx → query returns null → 404
+        match pro_idx with
+        | none => (s, Response.empty notFound)
+        | some pi =>
+          if pi < 0 then
+            (s, Response.empty notFound)
+          else
+            match s.problemTable.findByKey? pi.toNat with
+            | none => (s, Response.empty notFound)
+            | some problem =>
+              let newSub : SubProblem := {
+                idx := 0
+                problemIdx := problem.idx
+                content := c
+                count := 0
+              }
+              -- saveAndFlush always succeeds in our model
+              let (s', savedSub) := s.subProblemTable.insertAuto newSub
+              -- problem.addSubProblem(subproblem): no persistent effect (derived relationship)
+              let location := "/api/subproblem/" ++ toString savedSub.idx
+              (s', { status := created, body := none, headers := [("Location", location)] })
+```
