@@ -1,0 +1,67 @@
+Looking at the Java source, the `addComment` handler:
+1. Requires `hasRole('USER')` via `@PreAuthorize`
+2. Extracts `postId` from path, `CommentRequest` from body, `UserPrincipal` from auth
+3. In the service: finds post by id (404 if missing), finds user by username (404 if missing), creates a Comment with body/name/email from inputs, sets user/post relations, saves, returns 201
+
+I need to trace through the service impl carefully and model the `@CreatedBy`/`@LastModifiedBy` auditing fields.
+
+```lean
+def addComment (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- 1. Authenticate
+  | match authenticate s.sessions r with
+    | none => (s, Response.empty 401)
+    | some principal =>
+      -- 2. Check hasRole('USER')
+      if !principal.hasRole "USER" then
+        (s, Response.empty 403)
+      else
+        -- 3. Extract postId from path
+        match ps.getNat? "postId" with
+        | none => (s, Response.empty 400)
+        | some postId =>
+          -- 4. Extract CommentRequest body
+          match r.body with
+          | none => (s, Response.empty 400)
+          | some bodyJVal =>
+            match bodyJVal.fieldStr? "body" with
+            | none => (s, Response.empty 400)
+            | some commentBody =>
+              -- 5. Find post by id (postRepository.findById)
+              match s.postTable.findByKey? postId with
+              | none => (s, Response.empty 404)
+              | some _post =>
+                -- 6. Find user by username (userRepository.getUser -> getUserByName)
+                match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+                | none => (s, Response.empty 404)
+                | some user =>
+                  -- 7. Build comment from service logic
+                  let comment : Comment := {
+                    createdAt := s.oracle.now
+                    updatedAt := s.oracle.now
+                    createdBy := some (Int.ofNat principal.id)
+                    updatedBy := some (Int.ofNat principal.id)
+                    id := 0
+                    name := principal.name
+                    email := match principal.name with | _ => ""
+                    body := commentBody
+                    postId := some postId
+                    userId := some user.id
+                  }
+                  -- ASSUMPTION: email is set from currentUser.getEmail(); Principal has no email field, so we use empty string
+                  -- 8. Save comment (commentRepository.save)
+                  let (s', savedComment) := s.commentTable.save comment
+                  -- 9. Return 201 with saved comment as JSON
+                  let respBody : JVal := JVal.obj [
+                    ("id", JVal.num (Int.ofNat savedComment.id)),
+                    ("body", JVal.str savedComment.body),
+                    ("name", JVal.str savedComment.name),
+                    ("email", JVal.str savedComment.email),
+                    ("postId", match savedComment.postId with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                    ("userId", match savedComment.userId with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                    ("createdBy", match savedComment.createdBy with | some v => JVal.num v | none => JVal.null),
+                    ("updatedBy", match savedComment.updatedBy with | some v => JVal.num v | none => JVal.null),
+                    ("createdAt", JVal.num (Int.ofNat savedComment.createdAt)),
+                    ("updatedAt", JVal.num (Int.ofNat savedComment.updatedAt))
+                  ]
+                  (s', Response.json 201 respBody)
+```

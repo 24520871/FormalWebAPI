@@ -1,0 +1,34 @@
+```lean
+/-- All outcomes of `GET /api/project/{code}`, in the order the code checks them. -/
+inductive GetProjectResult where
+  | ok (project : Project)
+  | badRequest   -- code.length() < 6 || code.equals("") → DataFormatException → 400
+  | notFound     -- orElseThrow(ResourceNotFoundException) → 404
+  deriving Repr, DecidableEq
+
+def GetProjectResult.toResponse : GetProjectResult → Response
+  | .ok p =>
+    -- ASSUMPTION: Jackson serializes Project with fields idx, code, title; problems is omitted (lazy, no @JsonInclude)
+    Response.json Status.ok
+      (JVal.obj [("idx", JVal.int (Int.ofNat p.idx)),
+                  ("code", JVal.str p.code),
+                  ("title", JVal.str p.title)])
+  | .badRequest => Response.empty Status.badRequest
+  | .notFound   => Response.empty Status.notFound
+
+/-- GET /api/project/{code} — `ProjectController.getProject` -/
+def getProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let out : State × GetProjectResult :=
+    match ps.get? "code" with
+    | none => (s, .badRequest)  -- path variable missing (should not happen if route matched)
+    | some code =>
+      if code.length < 6 || code == "" then
+        (s, .badRequest)
+      else
+        -- projectService.findProjectByCode(code) → projectRepository.getProject(code)
+        -- native query: SELECT * FROM project WHERE code=?1
+        match s.projectTable.findFirstBy? (fun p => p.code == code) with
+        | none => (s, .notFound)
+        | some p => (s, .ok p)
+  (out.1, out.2.toResponse)
+```

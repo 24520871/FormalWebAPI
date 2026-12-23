@@ -1,0 +1,52 @@
+{
+ "endpoint": "user_update_email",
+ "declaration": "VampiFormal.V1.handleUpdateEmail",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 3,
+ "llm_seconds": 463,
+ "prompt_tokens": 20470,
+ "completion_tokens": 1755,
+ "attempts": [
+  {
+   "round": 0,
+   "error": "Model output truncated (finish_reason=length)",
+   "seconds": 371,
+   "meta": {}
+  },
+  {
+   "round": 1,
+   "seconds": 53,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9999,
+     "completion_tokens": 1067
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "results/raw_outputs/vampi_translate/main-full-20261222/user_update_email/Impl.lean:21:21: error: unknown identifier 'Common.external'\nresults/raw_outputs/vampi_translate/main-full-20261222/user_update_email/Impl.lean:33:15: error: unknown identifier 'Common.external'\nresults/raw_outputs/vampi_translate/main-full-20261222/user_update_email/Impl.lean:34:16: error: unknown identifier 'Common.external'",
+   "interface_errors": ""
+  },
+  {
+   "round": 2,
+   "seconds": 39,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 10471,
+     "completion_tokens": 688
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

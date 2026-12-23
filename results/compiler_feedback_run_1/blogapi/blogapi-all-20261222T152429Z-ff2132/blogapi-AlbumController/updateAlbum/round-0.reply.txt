@@ -1,0 +1,91 @@
+```lean
+def updateAlbum (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Step 1: Authenticate the request
+  match authenticate s.sessions r with
+  | none => (s, Response.json 401 (JVal.obj [("success", .bool false), ("message", .str "Full authentication is required to access this resource")]))
+  | some principal =>
+    -- Step 2: Check @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    if !(principal.hasRole "ROLE_USER" || principal.hasRole "ROLE_ADMIN") then
+      (s, Response.json 403 (JVal.obj [("success", .bool false), ("message", .str "Access Denied")]))
+    else
+      -- Step 3: Extract path variable id
+      match ps.getNat? "id" with
+      | none => (s, Response.json 400 (JVal.obj [("success", .bool false), ("message", .str "Required Long parameter 'id' is not present")]))
+      | some albumId =>
+        -- Step 4: Find album by id (albumRepository.findById)
+        match s.albumTable.findByKey? albumId with
+        | none =>
+          -- ResourceNotFoundException -> 404
+          let msg := s!"Album not found with id: '{albumId}'"
+          (s, Response.json 404 (JVal.obj [("success", .bool false), ("message", .str msg)]))
+        | some album =>
+          -- Step 5: Get user from username (userRepository.getUser(currentUser))
+          match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+          | none =>
+            -- ResourceNotFoundException -> 404
+            let msg := s!"User not found with username: '{principal.name}'"
+            (s, Response.json 404 (JVal.obj [("success", .bool false), ("message", .str msg)]))
+          | some user =>
+            -- Step 6: Check ownership or admin role
+            let isOwner := match album.userId with
+              | some uid => uid == user.id
+              | none => false
+            let isAdmin := principal.hasRole "ROLE_ADMIN"
+            if isOwner || isAdmin then
+              -- Step 7: Parse request body as AlbumRequest
+              let body := match r.body with
+                | some b => b
+                | none => JVal.obj []
+              -- Step 8: Set album title from newAlbum.getTitle()
+              let newTitle := match JVal.fieldStr? body "title" with
+                | some t => t
+                | none => album.title
+              let updatedAlbum := { album with title := newTitle }
+              -- Step 9: Save album (albumRepository.save)
+              let (s', savedAlbum) := match s.albumTable.findByKey? album.id with
+                | some _ =>
+                  let t := s.albumTable.update updatedAlbum
+                  (t, updatedAlbum)
+                | none =>
+                  let (t, sa) := s.albumTable.save updatedAlbum
+                  (t, sa)
+              -- Step 10: Build AlbumResponse via modelMapper.map
+              let respBody := JVal.obj [
+                ("createdAt", match savedAlbum.createdAt with
+                  | 0 => .null
+                  | n => .num (Int.ofNat n)),
+                ("updatedAt", match savedAlbum.updatedAt with
+                  | 0 => .null
+                  | n => .num (Int.ofNat n)),
+                ("createdBy", match savedAlbum.createdBy with
+                  | none => .null
+                  | some v => .num (Int.ofNat v.toNat)),
+                ("updatedBy", match savedAlbum.updatedBy with
+                  | none => .null
+                  | some v => .num (Int.ofNat v.toNat)),
+                ("id", .num (Int.ofNat savedAlbum.id)),
+                ("title", .str savedAlbum.title),
+                ("user", match savedAlbum.userId with
+                  | none => .null
+                  | some uid =>
+                    match s'.userTable.findByKey? uid with
+                    | some u => JVal.obj [
+                        ("id", .num (Int.ofNat u.id)),
+                        ("firstName", .str u.firstName),
+                        ("lastName", .str u.lastName),
+                        ("username", .str u.username),
+                        ("email", .str u.email),
+                        ("phone", match u.phone with
+                          | none => .null
+                          | some p => .str p),
+                        ("website", match u.website with
+                          | none => .null
+                          | some w => .str w)]
+                  | none => .null),
+                ("photo", JVal.arr [])
+              ]
+              (s', Response.json 200 respBody)
+            else
+              -- BlogapiException(UNAUTHORIZED, ...) -> 401
+              (s', Response.json 401 (JVal.obj [("success", .bool false), ("message", .str "YOU DON'T HAVE PERMISSION TO MAKE THIS OPERATION")]))
+```

@@ -1,0 +1,117 @@
+{
+  "endpoint": "PUT /api/users/{username}/takeAdmin",
+  "handler": "takeAdmin",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 66.454,
+          "finish_reason": "stop",
+          "prompt_tokens": 8809,
+          "completion_tokens": 361,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:10:31: error: unknown identifier 'unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:13:25: error: unknown identifier 'forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-User",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 20.444,
+          "finish_reason": "stop",
+          "prompt_tokens": 9627,
+          "completion_tokens": 335,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 25.034,
+          "finish_reason": "stop",
+          "prompt_tokens": 9577,
+          "completion_tokens": 361,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 28013,
+  "completion_tokens": 1057,
+  "model_calls": 3,
+  "llm_seconds": 111.932,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 66.454,
+          "finish_reason": "stop",
+          "prompt_tokens": 8809,
+          "completion_tokens": 361,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:10:31: error: unknown identifier 'unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:13:25: error: unknown identifier 'forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-User",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 20.444,
+          "finish_reason": "stop",
+          "prompt_tokens": 9627,
+          "completion_tokens": 335,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/takeAdmin/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 25.034,
+          "finish_reason": "stop",
+          "prompt_tokens": 9577,
+          "completion_tokens": 361,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

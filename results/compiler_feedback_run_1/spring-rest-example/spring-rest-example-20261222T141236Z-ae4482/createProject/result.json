@@ -1,0 +1,64 @@
+{
+  "endpoint": "POST /api/project",
+  "handler": "createProject",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/spring-rest-example-20261222T141236Z-ae4482/createProject/Check.lean:24:22: error: application type mismatch\n  @ite ?m.357 s0\nargument\n  s0\nhas type\n  Nat : Type\nbut is expected to have type\n  Prop : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/spring-rest-example-20261222T141236Z-ae4482/createProject/Check.lean:25:22: error: application type mismatch\n  @ite ?m.596 s1\nargument\n  s1\nhas type\n  Nat",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 148.711,
+          "finish_reason": "stop",
+          "prompt_tokens": 14404,
+          "completion_tokens": 1358,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 14404,
+  "completion_tokens": 1358,
+  "model_calls": 2,
+  "llm_seconds": 149.37,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/spring-rest-example-20261222T141236Z-ae4482/createProject/Check.lean:24:22: error: application type mismatch\n  @ite ?m.357 s0\nargument\n  s0\nhas type\n  Nat : Type\nbut is expected to have type\n  Prop : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/spring-rest-example-20261222T141236Z-ae4482/createProject/Check.lean:25:22: error: application type mismatch\n  @ite ?m.596 s1\nargument\n  s1\nhas type\n  Nat",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 148.711,
+          "finish_reason": "stop",
+          "prompt_tokens": 14404,
+          "completion_tokens": 1358,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "error": "HTTP 400, error_code=upstream_error, error_type=invalid_request_error",
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": false,
+          "error": "HTTP 400, error_code=upstream_error, error_type=invalid_request_error",
+          "finish_reason": null,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "seconds": 0.659
+        }
+      ]
+    }
+  ]
+}

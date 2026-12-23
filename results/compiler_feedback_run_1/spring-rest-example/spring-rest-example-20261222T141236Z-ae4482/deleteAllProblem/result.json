@@ -1,0 +1,50 @@
+{
+  "endpoint": "DELETE /api/problem/{code}/all",
+  "handler": "deleteAllProblem",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 92.419,
+          "finish_reason": "stop",
+          "prompt_tokens": 12518,
+          "completion_tokens": 488,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 12518,
+  "completion_tokens": 488,
+  "model_calls": 1,
+  "llm_seconds": 92.419,
+  "best_round": 0,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 92.419,
+          "finish_reason": "stop",
+          "prompt_tokens": 12518,
+          "completion_tokens": 488,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

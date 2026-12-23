@@ -1,0 +1,56 @@
+Looking at the Java source, the `getTodo` handler:
+1. Extracts `id` from path variable
+2. Authenticates user (requires `USER` role via `@PreAuthorize`)
+3. Looks up the `User` by username from `currentUser`
+4. Finds `Todo` by `id` (404 if not found)
+5. Checks ownership (`todo.getUser().getId().equals(user.getId())`) — 401 if not owner
+6. Returns the `Todo` as JSON with 200
+
+```lean
+def getTodo (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- ASSUMPTION: missing or non-numeric path variable `id` returns 400 (Spring default for type mismatch)
+  | _, _ =>
+  match ps.getNat? "id" with
+  | none => (s, Response.empty badRequest)
+  | some todoId =>
+    match authenticate s.sessions r with
+    -- ASSUMPTION: unauthenticated request returns 401 (Spring Security default when no valid authentication)
+    | none => (s, Response.empty unauthorized)
+    | some principal =>
+      -- ASSUMPTION: @PreAuthorize("hasRole('USER')") failure returns 403 (Spring Security AccessDeniedException default)
+      if ¬principal.hasRole "USER" then
+        (s, Response.empty forbidden)
+      else
+        -- userRepository.getUser(currentUser): findByUsername(currentUser.getUsername())
+        -- ASSUMPTION: user lookup by principal name; throws ResourceNotFoundException (404) if not found
+        match s.userTable.findFirstBy? (fun u => u.username = principal.name) with
+        | none => (s, Response.empty notFound)
+        | some user =>
+          -- todoRepository.findById(id).orElseThrow(...)
+          match s.todoTable.findByKey? todoId with
+          | none => (s, Response.empty notFound)
+          | some todo =>
+            -- if (todo.getUser().getId().equals(user.getId())) return todo;
+            -- ASSUMPTION: Todo.userId is the foreign key for todo.getUser().getId()
+            if todo.userId == some user.id then
+              -- Serialize Todo to JSON matching Jackson output
+              -- ASSUMPTION: createdAt/updatedAt serialized as epoch millis (Nat); createdBy/updatedBy as numbers; userId as number
+              let body : JVal := JVal.obj [
+                ("createdAt", JVal.num (Int.ofNat todo.createdAt)),
+                ("updatedAt", JVal.num (Int.ofNat todo.updatedAt)),
+                ("createdBy", match todo.createdBy with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                ("updatedBy", match todo.updatedBy with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                ("id", JVal.num (Int.ofNat todo.id)),
+                ("title", JVal.str todo.title),
+                ("completed", match todo.completed with | some v => JVal.bool v | none => JVal.null),
+                ("userId", match todo.userId with | some v => JVal.num (Int.ofNat v) | none => JVal.null)
+              ]
+              (s, Response.json ok body)
+            else
+              -- throw new UnauthorizedException(apiResponse) with success=false, message="You don't have permission to make this operation"
+              let apiResp : JVal := JVal.obj [
+                ("success", JVal.bool false),
+                ("message", JVal.str "You don't have permission to make this operation")
+              ]
+              (s, Response.json unauthorized apiResp)
+```

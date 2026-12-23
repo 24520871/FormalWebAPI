@@ -1,0 +1,84 @@
+{
+  "endpoint": "GET /api/todos/{id}",
+  "handler": "getTodo",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-TodoController/getTodo/Check.lean:10:2: error: type mismatch\n  fun x x_1 => ?m.22\nhas type\n  (x : ?m.15) → (x_1 : ?m.25 x) → ?m.26 x x_1 : Sort (imax ?u.14 ?u.17 ?u.20)\nbut is expected to have type\n  State × Response : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-TodoController/getTodo/Check.lean:12:31: error:",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 84.06,
+          "finish_reason": "stop",
+          "prompt_tokens": 8215,
+          "completion_tokens": 798,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 32.752,
+          "finish_reason": "stop",
+          "prompt_tokens": 9845,
+          "completion_tokens": 531,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 18060,
+  "completion_tokens": 1329,
+  "model_calls": 2,
+  "llm_seconds": 116.812,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-TodoController/getTodo/Check.lean:10:2: error: type mismatch\n  fun x x_1 => ?m.22\nhas type\n  (x : ?m.15) → (x_1 : ?m.25 x) → ?m.26 x x_1 : Sort (imax ?u.14 ?u.17 ?u.20)\nbut is expected to have type\n  State × Response : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-TodoController/getTodo/Check.lean:12:31: error:",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 84.06,
+          "finish_reason": "stop",
+          "prompt_tokens": 8215,
+          "completion_tokens": 798,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 32.752,
+          "finish_reason": "stop",
+          "prompt_tokens": 9845,
+          "completion_tokens": 531,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

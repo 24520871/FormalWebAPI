@@ -1,0 +1,30 @@
+```lean
+/-- Every outcome of `DELETE /api/project/{code}`, in the order the code checks them. -/
+inductive DeleteProjectResult where
+  | ok             -- code valid, delete succeeded → 200
+  | badRequest     -- code.length() < 6 || code.equals("") → DataFormatException → 400
+  | notFound       -- deleteProject returned false → 404
+  deriving Repr, DecidableEq
+
+def DeleteProjectResult.toResponse : DeleteProjectResult → Response
+  | .ok => Response.empty Status.ok
+  | .badRequest => Response.empty Status.badRequest
+  | .notFound => Response.empty Status.notFound
+
+/-- DELETE /api/project/{code} — `ProjectController.deleteProject` -/
+def deleteProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let out : State × DeleteProjectResult :=
+    match ps.get? "code" with
+    | none => (s, .badRequest)  -- ASSUMPTION: path variable always present when route matches
+    | some code =>
+      if code.length < 6 || code == "" then
+        (s, .badRequest)
+      else
+        -- projectService.deleteProject(code): calls projectRepository.deleteByCode(code)
+        -- Spring Data's deleteByCode removes all rows where code matches.
+        -- It always returns true (no exception expected in normal operation).
+        -- ASSUMPTION: deleteByCode never throws, so deleteProject always returns true.
+        let newTable := s.projectTable.deleteBy (fun p => p.code == code)
+        ({ s with projectTable := newTable }, .ok)
+  (out.1, out.2.toResponse)
+```

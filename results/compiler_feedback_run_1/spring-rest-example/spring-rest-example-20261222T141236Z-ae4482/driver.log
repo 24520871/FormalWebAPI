@@ -1,0 +1,20 @@
+run directory: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/spring-rest-example-20261222T141236Z-ae4482
+=== getProblemByCode (GET /api/problem/{code})
+{"handler": "getProblemByCode", "endpoint": "GET /api/problem/{code}", "ok": true, "rounds": 1, "prompt_tokens": 14625, "completion_tokens": 709, "model_calls": 1}
+=== saveProblem (POST /api/problem/{code})
+{"handler": "saveProblem", "endpoint": "POST /api/problem/{code}", "ok": true, "rounds": 1, "prompt_tokens": 15318, "completion_tokens": 814, "model_calls": 1}
+=== deleteProblem (DELETE /api/problem/{code})
+{"handler": "deleteProblem", "endpoint": "DELETE /api/problem/{code}", "ok": true, "rounds": 1, "prompt_tokens": 12190, "completion_tokens": 373, "model_calls": 1}
+=== deleteAllProblem (DELETE /api/problem/{code}/all)
+{"handler": "deleteAllProblem", "endpoint": "DELETE /api/problem/{code}/all", "ok": true, "rounds": 1, "prompt_tokens": 12518, "completion_tokens": 488, "model_calls": 1}
+=== getProject (GET /api/project/{code})
+{"handler": "getProject", "endpoint": "GET /api/project/{code}", "ok": true, "rounds": 1, "prompt_tokens": 14003, "completion_tokens": 426, "model_calls": 1}
+=== createProject (POST /api/project)
+{"handler": "createProject", "endpoint": "POST /api/project", "ok": false, "rounds": 1, "prompt_tokens": 14404, "completion_tokens": 1358, "model_calls": 2}
+=== deleteProject (DELETE /api/project/{code})
+{"handler": "deleteProject", "endpoint": "DELETE /api/project/{code}", "ok": true, "rounds": 1, "prompt_tokens": 12099, "completion_tokens": 383, "model_calls": 1}
+=== updateProject (PUT /api/project/{code})
+{"handler": "updateProject", "endpoint": "PUT /api/project/{code}", "ok": true, "rounds": 1, "prompt_tokens": 14728, "completion_tokens": 667, "model_calls": 1}
+=== saveSubProblem (POST /api/subproblem)
+{"handler": "saveSubProblem", "endpoint": "POST /api/subproblem", "ok": true, "rounds": 1, "prompt_tokens": 14573, "completion_tokens": 697, "model_calls": 1}
+{"done": true, "ok": 8, "total": 9}

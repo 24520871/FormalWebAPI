@@ -1,0 +1,28 @@
+=== user_update_email
+{"endpoint": "user_update_email", "declaration": "VampiFormal.V1.handleUpdateEmail", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 3, "llm_seconds": 463, "prompt_tokens": 20470, "completion_tokens": 1755}
+=== auth_login
+{"endpoint": "auth_login", "declaration": "VampiFormal.V1.handleLogin", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 2, "llm_seconds": 417, "prompt_tokens": 9924, "completion_tokens": 2087}
+=== auth_register
+{"endpoint": "auth_register", "declaration": "VampiFormal.V1.handleRegister", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 1, "llm_seconds": 242, "prompt_tokens": 9700, "completion_tokens": 3646}
+=== book_create
+{"endpoint": "book_create", "declaration": "VampiFormal.V1.handleAddBook", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 2, "llm_seconds": 527, "prompt_tokens": 9847, "completion_tokens": 3036}
+=== book_get_details
+{"endpoint": "book_get_details", "declaration": "VampiFormal.V1.handleGetBook", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 1, "llm_seconds": 316, "prompt_tokens": 9836, "completion_tokens": 5297}
+=== book_list
+{"endpoint": "book_list", "declaration": "VampiFormal.V1.handleListBooks", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 2, "llm_seconds": 243, "prompt_tokens": 19075, "completion_tokens": 3760}
+=== database_populate
+{"endpoint": "database_populate", "declaration": "VampiFormal.V1.handlePopulate", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 2, "llm_seconds": 510, "prompt_tokens": 9325, "completion_tokens": 2295}
+=== home
+{"endpoint": "home", "declaration": "VampiFormal.V1.handleHome", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 1, "llm_seconds": 189, "prompt_tokens": 9453, "completion_tokens": 1804}
+=== user_debug
+{"endpoint": "user_debug", "declaration": "VampiFormal.V1.handleDebug", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 1, "llm_seconds": 125, "prompt_tokens": 9357, "completion_tokens": 1106}
+=== user_delete
+{"endpoint": "user_delete", "declaration": "VampiFormal.V1.handleDeleteUser", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 1, "llm_seconds": 291, "prompt_tokens": 9685, "completion_tokens": 4764}
+=== user_get_details
+{"endpoint": "user_get_details", "declaration": "VampiFormal.V1.handleGetUser", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 1, "llm_seconds": 297, "prompt_tokens": 9458, "completion_tokens": 4964}
+=== user_list
+{"endpoint": "user_list", "declaration": "VampiFormal.V1.handleListUsers", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 1, "llm_seconds": 84, "prompt_tokens": 9327, "completion_tokens": 595}
+=== user_me
+{"endpoint": "user_me", "declaration": "VampiFormal.V1.handleMe", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 1, "llm_seconds": 158, "prompt_tokens": 9554, "completion_tokens": 2069}
+=== user_update_password
+{"endpoint": "user_update_password", "declaration": "VampiFormal.V1.handleUpdatePassword", "model": "qwen4-35b-a3b-agx", "temperature": 0.2, "max_tokens": 16384, "ok": true, "rounds": 3, "llm_seconds": 459, "prompt_tokens": 19846, "completion_tokens": 1502}

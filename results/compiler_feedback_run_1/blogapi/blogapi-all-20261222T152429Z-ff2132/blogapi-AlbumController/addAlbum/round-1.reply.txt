@@ -1,0 +1,51 @@
+```lean
+def addAlbum (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !principal.hasRole "ROLE_USER" then
+      (s, Response.empty 403)
+    else
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        -- ASSUMPTION: @Valid on AlbumRequest with all-nullable fields always passes validation
+        let title := match body.fieldStr? "title" with
+          | some t => t
+          | none => ""
+        let username := principal.name
+        match s.userTable.findFirstBy? (fun u => u.username == username) with
+        | none =>
+          let msg := s!"User not found with username: '{username}'"
+          let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+          (s, Response.json 404 respBody)
+        | some user =>
+          let now := s.oracle.now
+          let album : Album := {
+            createdAt := now
+            updatedAt := now
+            createdBy := some (Int.ofNat principal.id)
+            updatedBy := some (Int.ofNat principal.id)
+            id := 0
+            title := title
+            userId := some user.id
+          }
+          let (s', savedAlbum) := s.albumTable.save album
+          let albumJson := JVal.obj [
+            ("id", JVal.num (Int.ofNat savedAlbum.id)),
+            ("title", JVal.str savedAlbum.title),
+            ("createdAt", JVal.num (Int.ofNat savedAlbum.createdAt)),
+            ("updatedAt", JVal.num (Int.ofNat savedAlbum.updatedAt)),
+            ("createdBy", match savedAlbum.createdBy with | some v => JVal.num v | none => JVal.null),
+            ("updatedBy", match savedAlbum.updatedBy with | some v => JVal.num v | none => JVal.null),
+            ("user", JVal.obj [
+              ("id", JVal.num (Int.ofNat user.id)),
+              ("firstName", JVal.str user.firstName),
+              ("lastName", JVal.str user.lastName),
+              ("username", JVal.str user.username),
+              ("email", JVal.str user.email)
+            ]),
+            ("photo", JVal.arr [])
+          ]
+          (s', Response.json 201 albumJson)
+```

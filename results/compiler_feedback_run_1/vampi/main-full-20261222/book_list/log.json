@@ -1,0 +1,46 @@
+{
+ "endpoint": "book_list",
+ "declaration": "VampiFormal.V1.handleListBooks",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 2,
+ "llm_seconds": 243,
+ "prompt_tokens": 19075,
+ "completion_tokens": 3760,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 194,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9372,
+     "completion_tokens": 2840
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "results/raw_outputs/vampi_translate/main-full-20261222/book_list/Impl.lean:17:30: error: application type mismatch\n  Value.str (Option.map User.username (bookOwner state book)).getD\nargument\n  (Option.map User.username (bookOwner state book)).getD\nhas type\n  String → String : Type\nbut is expected to have type\n  String : Type",
+   "interface_errors": ""
+  },
+  {
+   "round": 1,
+   "seconds": 49,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9703,
+     "completion_tokens": 920
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

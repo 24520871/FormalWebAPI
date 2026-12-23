@@ -1,0 +1,84 @@
+{
+  "endpoint": "GET /api/categories",
+  "handler": "getAllCategories",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCategoryController.State → Request → PathParams → WebApiBench.BlogapiCategoryController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CategoryController/getAllCategories/Check.lean:17:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CategoryController/getAllCategories/Check.lean:19:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 67.237,
+          "finish_reason": "stop",
+          "prompt_tokens": 6406,
+          "completion_tokens": 689,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 36.59,
+          "finish_reason": "stop",
+          "prompt_tokens": 7400,
+          "completion_tokens": 693,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 13806,
+  "completion_tokens": 1382,
+  "model_calls": 2,
+  "llm_seconds": 103.827,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CategoryController/getAllCategories/Check.lean:17:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CategoryController/getAllCategories/Check.lean:19:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 67.237,
+          "finish_reason": "stop",
+          "prompt_tokens": 6406,
+          "completion_tokens": 689,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 36.59,
+          "finish_reason": "stop",
+          "prompt_tokens": 7400,
+          "completion_tokens": 693,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

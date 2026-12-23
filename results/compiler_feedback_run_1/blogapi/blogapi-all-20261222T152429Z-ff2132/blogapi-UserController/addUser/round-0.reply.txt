@@ -1,0 +1,76 @@
+```lean
+def addUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Check @PreAuthorize("hasRole('ADMIN')")
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !Principal.hasRole principal "ADMIN" then
+      (s, Response.empty 403)
+    else
+      -- Parse @Valid @RequestBody User user from JSON
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        match
+          body.fieldStr? "firstName",
+          body.fieldStr? "lastName",
+          body.fieldStr? "username",
+          body.fieldStr? "password",
+          body.fieldStr? "email"
+        with
+        | some firstName, some lastName, some username, some password, some email =>
+          let phone := body.fieldStr? "phone"
+          let website := body.fieldStr? "website"
+          let now := s.oracle.now
+          -- Check existsByUsername
+          if s.userTable.existsBy (fun u => u.username == username) then
+            -- ASSUMPTION: BadRequestException body is null because @ResponseStatus suppresses default error body
+            (s, Response.empty 400)
+          else if s.userTable.existsBy (fun u => u.email == email) then
+            -- ASSUMPTION: BadRequestException body is null because @ResponseStatus suppresses default error body
+            (s, Response.empty 400)
+          else
+            -- Find ROLE_USER role
+            match s.roleTable.findFirstBy? (fun role => role.name == some (JVal.str "ROLE_USER")) with
+            | none =>
+              -- AppException("User role not set") → 500
+              -- ASSUMPTION: AppException body is null because @ResponseStatus suppresses default error body
+              (s, Response.empty 500)
+            | some roleUser =>
+              -- Build new user with ROLE_USER role, encode password (ASSUMPTION: passwordEncoder.encode is identity)
+              let newUser : User := {
+                createdAt := now
+                updatedAt := now
+                id := 0
+                firstName := firstName
+                lastName := lastName
+                username := username
+                password := password
+                email := email
+                addressId := none
+                phone := phone
+                website := website
+                roleIds := [roleUser.id]
+                companyId := none
+              }
+              -- Save user (auto-id)
+              let (s', savedUser) := s.userTable.insertAuto newUser
+              let s'' := { s' with userTable := s'.userTable }
+              -- Build response User JSON
+              let userJson : JVal := JVal.obj [
+                ("id", JVal.num (Int.ofNat savedUser.id)),
+                ("firstName", JVal.str savedUser.firstName),
+                ("lastName", JVal.str savedUser.lastName),
+                ("username", JVal.str savedUser.username),
+                ("email", JVal.str savedUser.email),
+                ("password", JVal.str savedUser.password),
+                ("phone", match savedUser.phone with | some p => JVal.str p | none => JVal.null),
+                ("website", match savedUser.website with | some w => JVal.str w | none => JVal.null),
+                ("createdAt", JVal.num (Int.ofNat savedUser.createdAt)),
+                ("updatedAt", JVal.num (Int.ofNat savedUser.updatedAt))
+              ]
+              (s'', Response.json 201 userJson)
+        | _, _, _, _, _ =>
+          -- Missing required fields → 400
+          (s, Response.empty 400)
+```

@@ -1,0 +1,50 @@
+{
+  "endpoint": "POST /api/subproblem",
+  "handler": "saveSubProblem",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 118.412,
+          "finish_reason": "stop",
+          "prompt_tokens": 14573,
+          "completion_tokens": 697,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 14573,
+  "completion_tokens": 697,
+  "model_calls": 1,
+  "llm_seconds": 118.412,
+  "best_round": 0,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 118.412,
+          "finish_reason": "stop",
+          "prompt_tokens": 14573,
+          "completion_tokens": 697,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+ "endpoint": "user_update_password",
+ "declaration": "VampiFormal.V1.handleUpdatePassword",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 3,
+ "llm_seconds": 459,
+ "prompt_tokens": 19846,
+ "completion_tokens": 1502,
+ "attempts": [
+  {
+   "round": 0,
+   "error": "Model output truncated (finish_reason=length)",
+   "seconds": 381,
+   "meta": {}
+  },
+  {
+   "round": 1,
+   "seconds": 51,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9763,
+     "completion_tokens": 1041
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "results/raw_outputs/vampi_translate/main-full-20261222/user_update_password/Impl.lean:24:13: error: unknown identifier 'Common.external'",
+   "interface_errors": ""
+  },
+  {
+   "round": 2,
+   "seconds": 27,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 10083,
+     "completion_tokens": 461
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

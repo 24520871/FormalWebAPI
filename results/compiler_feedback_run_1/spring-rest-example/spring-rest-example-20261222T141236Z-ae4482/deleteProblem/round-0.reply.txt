@@ -1,0 +1,29 @@
+```lean
+/-- Every outcome of `DELETE /api/problem/{code}`, in the order the code checks them. -/
+inductive DeleteProblemResult where
+  | ok           -- success: 200 OK
+  | badRequest   -- code.length() < 6 || code.equals("") → DataFormatException → 400
+  deriving Repr, DecidableEq
+
+def DeleteProblemResult.toResponse : DeleteProblemResult → Response
+  | .ok => Response.empty Status.ok
+  | .badRequest => Response.empty Status.badRequest
+
+/-- DELETE /api/problem/{code} — `ProblemController.deleteProblem` -/
+def deleteProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let out : State × DeleteProblemResult :=
+    match ps.get? "code" with
+    | none => (s, .badRequest)  -- ASSUMPTION: path variable always present when route matches
+    | some code =>
+      if code.length < 6 || code == "" then
+        (s, .badRequest)
+      else
+        -- problemService.deleteAllProblemWithCode(code) calls
+        -- problemRepository.deleteAllProblemByCodeInQuery(code)
+        -- which executes: DELETE FROM problem WHERE code=?1
+        -- ASSUMPTION: Problem.projectCode is the column mapped to the `code` column in the native query
+        -- (the Problem entity has a `code` field via its @ManyToOne Project relation's join column)
+        let s' := { s with problemTable := s.problemTable.deleteBy (fun p => p.projectCode == code) }
+        (s', .ok)
+  (out.1, out.2.toResponse)
+```

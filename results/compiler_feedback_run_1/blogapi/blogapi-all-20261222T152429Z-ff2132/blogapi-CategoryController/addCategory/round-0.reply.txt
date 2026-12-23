@@ -1,0 +1,53 @@
+```lean
+def addCategory (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Authenticate the request
+  match authenticate s.sessions r with
+  | none => (s, Response.empty unauthorized)
+  | some principal =>
+    -- Check role: @PreAuthorize("hasRole('USER')")
+    if !principal.hasRole "USER" then
+      (s, Response.empty forbidden)
+    else
+      -- Parse the request body as a Category
+      match r.body with
+      | none => (s, Response.empty badRequest)
+      | some body =>
+        -- Extract fields from the JSON body
+        let name := body.fieldStr? "name"
+        let createdAt := match body.fieldInt? "createdAt" with
+          | some v => v.toNat
+          | none => 0
+        let updatedAt := match body.fieldInt? "updatedAt" with
+          | some v => v.toNat
+          | none => 0
+        let id := match body.fieldInt? "id" with
+          | some v => v.toNat
+          | none => 0
+        let category : Category := {
+          createdAt := createdAt
+          updatedAt := updatedAt
+          createdBy := body.fieldInt? "createdBy"
+          updatedBy := body.fieldInt? "updatedBy"
+          id := id
+          name := name
+        }
+        -- Save the category (JpaRepository.save)
+        let (categoryTable, savedCategory) := s.categoryTable.save category
+        let s' : State := { s with categoryTable := categoryTable }
+        -- Build the response body as JSON
+        let respBody : JVal := JVal.obj [
+          ("id", JVal.num (Int.ofNat savedCategory.id)),
+          ("name", match savedCategory.name with
+            | some n => JVal.str n
+            | none => JVal.null),
+          ("createdAt", JVal.num (Int.ofNat savedCategory.createdAt)),
+          ("updatedAt", JVal.num (Int.ofNat savedCategory.updatedAt)),
+          ("createdBy", match savedCategory.createdBy with
+            | some v => JVal.num v
+            | none => JVal.null),
+          ("updatedBy", match savedCategory.updatedBy with
+            | some v => JVal.num v
+            | none => JVal.null)
+        ]
+        (s', Response.json created respBody)
+```

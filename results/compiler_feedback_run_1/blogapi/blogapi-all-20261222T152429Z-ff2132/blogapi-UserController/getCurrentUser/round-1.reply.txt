@@ -1,0 +1,22 @@
+```lean
+def getCurrentUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty forbidden)
+    else
+      -- ASSUMPTION: Principal.id is Nat; Java UserPrincipal.id is Long (boxed), mapped to Option Int in UserSummary
+      let summaryId : JVal := JVal.num (Int.ofNat principal.id)
+      let summaryUsername : JVal := JVal.str principal.name
+      -- ASSUMPTION: firstName and lastName are not stored in Principal; defaulting to null
+      let summaryFirstName : JVal := JVal.null
+      let summaryLastName : JVal := JVal.null
+      let body : JVal := JVal.obj [
+        ("id", summaryId),
+        ("username", summaryUsername),
+        ("firstName", summaryFirstName),
+        ("lastName", summaryLastName)
+      ]
+      (s, Response.json ok body)
+```

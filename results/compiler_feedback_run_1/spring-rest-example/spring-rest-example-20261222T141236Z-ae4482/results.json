@@ -1,0 +1,484 @@
+{
+  "started_at": "2026-12-22T14:12:37.275468+00:00",
+  "sample": "spring-rest-example",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getProblemByCode",
+    "saveProblem",
+    "deleteProblem",
+    "deleteAllProblem",
+    "getProject",
+    "createProject",
+    "deleteProject",
+    "updateProject",
+    "saveSubProblem"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/problem/{code}",
+      "handler": "getProblemByCode",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 130.662,
+              "finish_reason": "stop",
+              "prompt_tokens": 14625,
+              "completion_tokens": 709,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 14625,
+      "completion_tokens": 709,
+      "model_calls": 1,
+      "llm_seconds": 130.662,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 130.662,
+              "finish_reason": "stop",
+              "prompt_tokens": 14625,
+              "completion_tokens": 709,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/problem/{code}",
+      "handler": "saveProblem",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 129.627,
+              "finish_reason": "stop",
+              "prompt_tokens": 15318,
+              "completion_tokens": 814,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 15318,
+      "completion_tokens": 814,
+      "model_calls": 1,
+      "llm_seconds": 129.627,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 129.627,
+              "finish_reason": "stop",
+              "prompt_tokens": 15318,
+              "completion_tokens": 814,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/problem/{code}",
+      "handler": "deleteProblem",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 83.947,
+              "finish_reason": "stop",
+              "prompt_tokens": 12190,
+              "completion_tokens": 373,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 12190,
+      "completion_tokens": 373,
+      "model_calls": 1,
+      "llm_seconds": 83.947,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 83.947,
+              "finish_reason": "stop",
+              "prompt_tokens": 12190,
+              "completion_tokens": 373,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/problem/{code}/all",
+      "handler": "deleteAllProblem",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 92.419,
+              "finish_reason": "stop",
+              "prompt_tokens": 12518,
+              "completion_tokens": 488,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 12518,
+      "completion_tokens": 488,
+      "model_calls": 1,
+      "llm_seconds": 92.419,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 92.419,
+              "finish_reason": "stop",
+              "prompt_tokens": 12518,
+              "completion_tokens": 488,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/project/{code}",
+      "handler": "getProject",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 100.226,
+              "finish_reason": "stop",
+              "prompt_tokens": 14003,
+              "completion_tokens": 426,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 14003,
+      "completion_tokens": 426,
+      "model_calls": 1,
+      "llm_seconds": 100.226,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 100.226,
+              "finish_reason": "stop",
+              "prompt_tokens": 14003,
+              "completion_tokens": 426,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/project",
+      "handler": "createProject",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/spring-rest-example-20261222T141236Z-ae4482/createProject/Check.lean:24:22: error: application type mismatch\n  @ite ?m.357 s0\nargument\n  s0\nhas type\n  Nat : Type\nbut is expected to have type\n  Prop : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/spring-rest-example-20261222T141236Z-ae4482/createProject/Check.lean:25:22: error: application type mismatch\n  @ite ?m.596 s1\nargument\n  s1\nhas type\n  Nat",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 148.711,
+              "finish_reason": "stop",
+              "prompt_tokens": 14404,
+              "completion_tokens": 1358,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 14404,
+      "completion_tokens": 1358,
+      "model_calls": 2,
+      "llm_seconds": 149.37,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/spring-rest-example-20261222T141236Z-ae4482/createProject/Check.lean:24:22: error: application type mismatch\n  @ite ?m.357 s0\nargument\n  s0\nhas type\n  Nat : Type\nbut is expected to have type\n  Prop : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/spring-rest-example-20261222T141236Z-ae4482/createProject/Check.lean:25:22: error: application type mismatch\n  @ite ?m.596 s1\nargument\n  s1\nhas type\n  Nat",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 148.711,
+              "finish_reason": "stop",
+              "prompt_tokens": 14404,
+              "completion_tokens": 1358,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "error": "HTTP 400, error_code=upstream_error, error_type=invalid_request_error",
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": false,
+              "error": "HTTP 400, error_code=upstream_error, error_type=invalid_request_error",
+              "finish_reason": null,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "seconds": 0.659
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/project/{code}",
+      "handler": "deleteProject",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 84.021,
+              "finish_reason": "stop",
+              "prompt_tokens": 12099,
+              "completion_tokens": 383,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 12099,
+      "completion_tokens": 383,
+      "model_calls": 1,
+      "llm_seconds": 84.021,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 84.021,
+              "finish_reason": "stop",
+              "prompt_tokens": 12099,
+              "completion_tokens": 383,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/project/{code}",
+      "handler": "updateProject",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 117.337,
+              "finish_reason": "stop",
+              "prompt_tokens": 14728,
+              "completion_tokens": 667,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 14728,
+      "completion_tokens": 667,
+      "model_calls": 1,
+      "llm_seconds": 117.337,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 117.337,
+              "finish_reason": "stop",
+              "prompt_tokens": 14728,
+              "completion_tokens": 667,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/subproblem",
+      "handler": "saveSubProblem",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 118.412,
+              "finish_reason": "stop",
+              "prompt_tokens": 14573,
+              "completion_tokens": 697,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 14573,
+      "completion_tokens": 697,
+      "model_calls": 1,
+      "llm_seconds": 118.412,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 118.412,
+              "finish_reason": "stop",
+              "prompt_tokens": 14573,
+              "completion_tokens": 697,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-22T14:29:47.213007+00:00",
+  "ok_count": 8
+}

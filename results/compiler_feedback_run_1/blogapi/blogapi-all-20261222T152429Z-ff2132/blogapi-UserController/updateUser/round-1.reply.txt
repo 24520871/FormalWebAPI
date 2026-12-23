@@ -1,0 +1,70 @@
+```lean
+def updateUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty 403)
+    else
+      match ps.get? "username" with
+      | none => (s, Response.empty 400)
+      | some username =>
+        match r.body with
+        | none => (s, Response.empty 400)
+        | some body =>
+          match s.userTable.findFirstBy? (fun u => u.username == username) with
+          | none =>
+            let msg := "User not found with username: '" ++ username ++ "'"
+            let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+            (s, Response.json 404 respBody)
+          | some user =>
+            let isOwner := user.id == principal.id
+            let isAdmin := principal.hasRole "ADMIN"
+            if isOwner || isAdmin then
+              let newFirstName := match JVal.fieldStr? body "firstName" with
+                                  | some v => v
+                                  | none => user.firstName
+              let newLastName := match JVal.fieldStr? body "lastName" with
+                                 | some v => v
+                                 | none => user.lastName
+              let newPassword := match JVal.fieldStr? body "password" with
+                                 | some v => v
+                                 | none => user.password
+              let newAddressId := match JVal.fieldInt? body "address" with
+                                  | some v => some (Int.toNat v)
+                                  | none => user.addressId
+              let newPhone := match JVal.fieldStr? body "phone" with
+                              | some v => some v
+                              | none => user.phone
+              let newWebsite := match JVal.fieldStr? body "website" with
+                                | some v => some v
+                                | none => user.website
+              let newCompanyId := match JVal.fieldInt? body "company" with
+                                  | some v => some (Int.toNat v)
+                                  | none => user.companyId
+              let updatedUser : User := { user with
+                firstName := newFirstName
+                lastName := newLastName
+                password := newPassword
+                addressId := newAddressId
+                phone := newPhone
+                website := newWebsite
+                companyId := newCompanyId
+              }
+              let (newUserTable, savedUser) := s.userTable.save updatedUser
+              let s' := { s with userTable := newUserTable }
+              let userJson := JVal.obj [
+                ("id", JVal.num (Int.ofNat savedUser.id)),
+                ("firstName", JVal.str savedUser.firstName),
+                ("lastName", JVal.str savedUser.lastName),
+                ("username", JVal.str savedUser.username),
+                ("email", JVal.str savedUser.email),
+                ("phone", match savedUser.phone with | some v => JVal.str v | none => JVal.null),
+                ("website", match savedUser.website with | some v => JVal.str v | none => JVal.null)
+              ]
+              (s', Response.json 201 userJson)
+            else
+              let msg := "You don't have permission to update profile of: " ++ username
+              let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+              (s, Response.json 401 respBody)
+```

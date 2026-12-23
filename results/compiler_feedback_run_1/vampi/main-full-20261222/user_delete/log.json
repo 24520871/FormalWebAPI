@@ -1,0 +1,30 @@
+{
+ "endpoint": "user_delete",
+ "declaration": "VampiFormal.V1.handleDeleteUser",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 291,
+ "prompt_tokens": 9685,
+ "completion_tokens": 4764,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 291,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9685,
+     "completion_tokens": 4764
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

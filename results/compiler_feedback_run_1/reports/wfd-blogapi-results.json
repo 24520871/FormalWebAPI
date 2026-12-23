@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-22",
+  "dataset": "wfd-blogapi",
+  "endpoints": 42,
+  "method": "Compiler Feedback",
+  "model": "qwen4-35b-a3b-agx",
+  "run": "results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132",
+  "result": {"passed": 31, "failed": 11},
+  "totals": {
+    "prompt_tokens": 807076,
+    "completion_tokens": 68561,
+    "total_tokens": 875637,
+    "model_calls": 92,
+    "llm_seconds": 5475
+  },
+  "controllers": [
+    {"controller": "AlbumController", "passed": 4, "total": 5, "prompt_tokens": 98462, "completion_tokens": 9639, "model_calls": 11},
+    {"controller": "CategoryController", "passed": 4, "total": 4, "prompt_tokens": 54654, "completion_tokens": 4333, "model_calls": 8},
+    {"controller": "CommentController", "passed": 3, "total": 4, "prompt_tokens": 89450, "completion_tokens": 7146, "model_calls": 10},
+    {"controller": "PhotoController", "passed": 4, "total": 4, "prompt_tokens": 50559, "completion_tokens": 4399, "model_calls": 6},
+    {"controller": "PostController", "passed": 4, "total": 6, "prompt_tokens": 129837, "completion_tokens": 12042, "model_calls": 14},
+    {"controller": "TagController", "passed": 3, "total": 4, "prompt_tokens": 48747, "completion_tokens": 4664, "model_calls": 7},
+    {"controller": "TodoController", "passed": 5, "total": 7, "prompt_tokens": 159636, "completion_tokens": 12283, "model_calls": 18},
+    {"controller": "UserController", "passed": 4, "total": 8, "prompt_tokens": 175731, "completion_tokens": 14055, "model_calls": 18}
+  ],
+  "failed_handlers": [
+    "AlbumController/getAllAlbums",
+    "CommentController/deleteComment",
+    "PostController/addPost",
+    "PostController/getPostsByCategory",
+    "TagController/getAllTags",
+    "TodoController/addTodo",
+    "TodoController/completeTodo",
+    "UserController/getCurrentUser",
+    "UserController/setAddress",
+    "UserController/getPostsCreatedBy",
+    "UserController/takeAdmin"
+  ],
+  "caveat": "Compile + handler signature only; not behavioral verification."
+}

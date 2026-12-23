@@ -1,0 +1,42 @@
+Looking at the errors, I need to fix:
+
+1. The match syntax was wrong — can't use `match ... with | _, _ =>` like that
+2. Status constants need `WebApiBench.` prefix (or just use numeric literals)
+3. `createdBy`/`updatedBy` are `Option Int`, not `Option Nat`
+
+```lean
+def getTodo (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.getNat? "id" with
+  | none => (s, Response.empty 400)
+  | some todoId =>
+    match authenticate s.sessions r with
+    | none => (s, Response.empty 401)
+    | some principal =>
+      if ¬principal.hasRole "USER" then
+        (s, Response.empty 403)
+      else
+        match s.userTable.findFirstBy? (fun u => u.username = principal.name) with
+        | none => (s, Response.empty 404)
+        | some user =>
+          match s.todoTable.findByKey? todoId with
+          | none => (s, Response.empty 404)
+          | some todo =>
+            if todo.userId == some user.id then
+              let body : JVal := JVal.obj [
+                ("createdAt", JVal.num (Int.ofNat todo.createdAt)),
+                ("updatedAt", JVal.num (Int.ofNat todo.updatedAt)),
+                ("createdBy", match todo.createdBy with | some v => JVal.num v | none => JVal.null),
+                ("updatedBy", match todo.updatedBy with | some v => JVal.num v | none => JVal.null),
+                ("id", JVal.num (Int.ofNat todo.id)),
+                ("title", JVal.str todo.title),
+                ("completed", match todo.completed with | some v => JVal.bool v | none => JVal.null),
+                ("userId", match todo.userId with | some v => JVal.num (Int.ofNat v) | none => JVal.null)
+              ]
+              (s, Response.json 200 body)
+            else
+              let apiResp : JVal := JVal.obj [
+                ("success", JVal.bool false),
+                ("message", JVal.str "You don't have permission to make this operation")
+              ]
+              (s, Response.json 401 apiResp)
+```

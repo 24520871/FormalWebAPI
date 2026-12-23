@@ -1,0 +1,30 @@
+{
+ "endpoint": "auth_register",
+ "declaration": "VampiFormal.V1.handleRegister",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 242,
+ "prompt_tokens": 9700,
+ "completion_tokens": 3646,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 242,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9700,
+     "completion_tokens": 3646
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

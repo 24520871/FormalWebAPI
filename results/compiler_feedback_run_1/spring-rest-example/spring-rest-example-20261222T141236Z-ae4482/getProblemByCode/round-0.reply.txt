@@ -1,0 +1,51 @@
+```lean
+/-- Every outcome of `GET /api/problem/{code}`, in the order the code checks them. -/
+inductive GetProblemByCodeResult where
+  | ok (problems : List Problem)  -- 200 with JSON array of problems
+  | badRequest                     -- code.length() < 6 || code.equals("") → DataFormatException → 400
+  | elementNull                    -- empty result → ElementNullException → 501 (NOT_IMPLEMENTED)
+  deriving Repr, DecidableEq
+
+/-- Serialize a single Problem to JVal (Jackson default serialization).
+    -- ASSUMPTION: Jackson serializes `title` as-is (null if None), and `projectCode` as a plain string
+    (the `project` field is a ManyToOne; Jackson may serialize it as an object or just the FK).
+    We expose `idx`, `title`, and `projectCode` as the main fields. -/
+def GetProblemByCodeResult.problemToJson (p : Problem) : JVal :=
+  JVal.obj [
+    ("idx", JVal.int (Int.ofNat p.idx)),
+    ("title", match p.title with
+      | some t => JVal.str t
+      | none => JVal.null),
+    ("projectCode", JVal.str p.projectCode)
+  ]
+
+def GetProblemByCodeResult.toResponse : GetProblemByCodeResult → Response
+  | .ok problems =>
+    Response.json Status.ok (JVal.arr (problems.map GetProblemByCodeResult.problemToJson))
+  | .badRequest => Response.empty Status.badRequest
+  | .elementNull => Response.empty Status.notImplemented
+
+/-- GET /api/problem/{code} — `ProblemController.getProblemByCode` -/
+def getProblemByCode (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let out : State × GetProblemByCodeResult :=
+    match ps.get? "code" with
+    | none => (s, .badRequest)  -- -- ASSUMPTION: missing path variable treated as bad request
+    | some code =>
+      -- Check: code.length() < 6 || code.equals("")
+      if code.length < 6 || code == "" then
+        (s, .badRequest)
+      else
+        -- problemRepository.findByProblemWithCode(code): SELECT * FROM problem WHERE code=?1
+        -- The native query matches on the `code` column of the problem table.
+        -- In the Lean model, Problem.projectCode is the foreign key to Project.code,
+        -- and the native query `WHERE code=?1` matches against the `code` column in the Problem table.
+        -- -- ASSUMPTION: The native query `SELECT * FROM problem WHERE code=?1` filters on the
+        -- `code` column of the `problem` table. In the Lean `Problem` structure, the corresponding
+        -- field is `projectCode` (the FK to Project.code). We filter on `projectCode`.
+        let problems := s.problemTable.findBy (fun p => p.projectCode == code)
+        if problems.isEmpty then
+          (s, .elementNull)
+        else
+          (s, .ok problems)
+  (out.1, out.2.toResponse)
+```

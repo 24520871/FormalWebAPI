@@ -1,0 +1,418 @@
+{
+  "started_at": "2026-12-22T15:43:00.893922+00:00",
+  "sample": "blogapi-CommentController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllComments",
+    "addComment",
+    "updateComment",
+    "deleteComment"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/posts/{postId}/comments",
+      "handler": "getAllComments",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/getAllComments/Check.lean:10:30: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/getAllComments/Check.lean:19:24: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff21",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 82.297,
+              "finish_reason": "stop",
+              "prompt_tokens": 7914,
+              "completion_tokens": 793,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 43.386,
+              "finish_reason": "stop",
+              "prompt_tokens": 9269,
+              "completion_tokens": 794,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 17183,
+      "completion_tokens": 1587,
+      "model_calls": 2,
+      "llm_seconds": 125.683,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/getAllComments/Check.lean:10:30: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/getAllComments/Check.lean:19:24: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff21",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 82.297,
+              "finish_reason": "stop",
+              "prompt_tokens": 7914,
+              "completion_tokens": 793,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 43.386,
+              "finish_reason": "stop",
+              "prompt_tokens": 9269,
+              "completion_tokens": 794,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/posts/{postId}/comments",
+      "handler": "addComment",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/addComment/Check.lean:65:50: error: unexpected token 'end'; expected '=>'",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 87.121,
+              "finish_reason": "stop",
+              "prompt_tokens": 8273,
+              "completion_tokens": 863,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/addComment/Check.lean:55:17: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Comment : Type\nbut is expected to have type\n  State : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 30.886,
+              "finish_reason": "stop",
+              "prompt_tokens": 9242,
+              "completion_tokens": 587,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 36.242,
+              "finish_reason": "stop",
+              "prompt_tokens": 8994,
+              "completion_tokens": 605,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 26509,
+      "completion_tokens": 2055,
+      "model_calls": 3,
+      "llm_seconds": 154.249,
+      "best_round": 2,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/addComment/Check.lean:65:50: error: unexpected token 'end'; expected '=>'",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 87.121,
+              "finish_reason": "stop",
+              "prompt_tokens": 8273,
+              "completion_tokens": 863,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/addComment/Check.lean:55:17: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Comment : Type\nbut is expected to have type\n  State : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 30.886,
+              "finish_reason": "stop",
+              "prompt_tokens": 9242,
+              "completion_tokens": 587,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 36.242,
+              "finish_reason": "stop",
+              "prompt_tokens": 8994,
+              "completion_tokens": 605,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/posts/{postId}/comments/{id}",
+      "handler": "updateComment",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/updateComment/Check.lean:78:35: error: unexpected token '|'; expected 'with'",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 87.989,
+              "finish_reason": "stop",
+              "prompt_tokens": 8526,
+              "completion_tokens": 832,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 43.927,
+              "finish_reason": "stop",
+              "prompt_tokens": 9464,
+              "completion_tokens": 848,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 17990,
+      "completion_tokens": 1680,
+      "model_calls": 2,
+      "llm_seconds": 131.916,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/updateComment/Check.lean:78:35: error: unexpected token '|'; expected 'with'",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 87.989,
+              "finish_reason": "stop",
+              "prompt_tokens": 8526,
+              "completion_tokens": 832,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 43.927,
+              "finish_reason": "stop",
+              "prompt_tokens": 9464,
+              "completion_tokens": 848,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/posts/{postId}/comments/{id}",
+      "handler": "deleteComment",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/deleteComment/Check.lean:23:24: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 78.524,
+              "finish_reason": "stop",
+              "prompt_tokens": 8782,
+              "completion_tokens": 608,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/deleteComment/Check.lean:23:24: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 32.179,
+              "finish_reason": "stop",
+              "prompt_tokens": 9493,
+              "completion_tokens": 608,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/deleteComment/Check.lean:23:24: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 30.617,
+              "finish_reason": "stop",
+              "prompt_tokens": 9493,
+              "completion_tokens": 608,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 27768,
+      "completion_tokens": 1824,
+      "model_calls": 3,
+      "llm_seconds": 141.32,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/deleteComment/Check.lean:23:24: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 78.524,
+              "finish_reason": "stop",
+              "prompt_tokens": 8782,
+              "completion_tokens": 608,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/deleteComment/Check.lean:23:24: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 32.179,
+              "finish_reason": "stop",
+              "prompt_tokens": 9493,
+              "completion_tokens": 608,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/deleteComment/Check.lean:23:24: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 30.617,
+              "finish_reason": "stop",
+              "prompt_tokens": 9493,
+              "completion_tokens": 608,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-22T15:52:41.769189+00:00",
+  "ok_count": 3
+}

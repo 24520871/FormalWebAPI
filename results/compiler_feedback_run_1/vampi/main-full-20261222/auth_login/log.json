@@ -1,0 +1,36 @@
+{
+ "endpoint": "auth_login",
+ "declaration": "VampiFormal.V1.handleLogin",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 2,
+ "llm_seconds": 417,
+ "prompt_tokens": 9924,
+ "completion_tokens": 2087,
+ "attempts": [
+  {
+   "round": 0,
+   "error": "Model output truncated (finish_reason=length)",
+   "seconds": 315,
+   "meta": {}
+  },
+  {
+   "round": 1,
+   "seconds": 102,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9924,
+     "completion_tokens": 2087
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

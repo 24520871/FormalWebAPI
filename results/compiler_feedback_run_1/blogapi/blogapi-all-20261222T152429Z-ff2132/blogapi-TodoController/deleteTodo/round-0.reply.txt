@@ -1,0 +1,31 @@
+```lean
+def deleteTodo (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if ¬principal.hasRole "USER" then
+      (s, Response.empty 403)
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.empty 400)
+      | some id =>
+        -- ASSUMPTION: @CurrentUser resolves to the authenticated Principal; if no matching user exists, ResourceNotFoundException yields 404
+        match s.userTable.findByKey? principal.id with
+        | none => (s, Response.empty 404)
+        | some user =>
+          match s.todoTable.findByKey? id with
+          | none => (s, Response.empty 404)
+          | some todo =>
+            match todo.userId with
+            | none =>
+              -- ASSUMPTION: todo.getUser() would NPE in Java; modeled as 500
+              (s, Response.empty 500)
+            | some todoUserId =>
+              if todoUserId == user.id then
+                let s' := { s with todoTable := s.todoTable.deleteByKey id }
+                let body : JVal := JVal.obj [("success", JVal.bool true), ("message", JVal.str "You successfully deleted todo")]
+                (s', Response.json 200 body)
+              else
+                let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to make this operation")]
+                (s, Response.json 401 body)
+```

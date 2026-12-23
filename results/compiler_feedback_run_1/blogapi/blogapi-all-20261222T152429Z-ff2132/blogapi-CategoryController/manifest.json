@@ -1,0 +1,17 @@
+{
+  "sample": "blogapi-CategoryController",
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "repairs": 2,
+  "router": "benchmarks/wfd/samples/blogapi-CategoryController/router.json",
+  "prompt": "benchmarks/wfd/prompts/impl_translator_t1_compact.md",
+  "prompt_sha256": "8155282b420b04d2642d225dd02ef46af3d057955ef73441fa81421a1ef2cf83",
+  "started_at": "2026-12-22T15:36:43.389938+00:00",
+  "endpoints": [
+    "getAllCategories",
+    "addCategory",
+    "updateCategory",
+    "deleteCategory"
+  ]
+}

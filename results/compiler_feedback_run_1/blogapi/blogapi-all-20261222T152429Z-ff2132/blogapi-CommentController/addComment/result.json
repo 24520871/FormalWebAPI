@@ -1,0 +1,118 @@
+{
+  "endpoint": "POST /api/posts/{postId}/comments",
+  "handler": "addComment",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/addComment/Check.lean:65:50: error: unexpected token 'end'; expected '=>'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 87.121,
+          "finish_reason": "stop",
+          "prompt_tokens": 8273,
+          "completion_tokens": 863,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/addComment/Check.lean:55:17: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Comment : Type\nbut is expected to have type\n  State : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 30.886,
+          "finish_reason": "stop",
+          "prompt_tokens": 9242,
+          "completion_tokens": 587,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 36.242,
+          "finish_reason": "stop",
+          "prompt_tokens": 8994,
+          "completion_tokens": 605,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 26509,
+  "completion_tokens": 2055,
+  "model_calls": 3,
+  "llm_seconds": 154.249,
+  "best_round": 2,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/addComment/Check.lean:65:50: error: unexpected token 'end'; expected '=>'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 87.121,
+          "finish_reason": "stop",
+          "prompt_tokens": 8273,
+          "completion_tokens": 863,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-CommentController/addComment/Check.lean:55:17: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Comment : Type\nbut is expected to have type\n  State : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 30.886,
+          "finish_reason": "stop",
+          "prompt_tokens": 9242,
+          "completion_tokens": 587,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 36.242,
+          "finish_reason": "stop",
+          "prompt_tokens": 8994,
+          "completion_tokens": 605,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}
