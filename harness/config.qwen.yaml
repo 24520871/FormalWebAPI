@@ -4,6 +4,7 @@ endpoint:
   base_url: https://llm.uithacking.club/v1
   api_key_env: LLMPROXY_API_KEY
   context_window: 32768
+  reasoning_effort: "off"     # keep the quotes: YAML reads a bare off as false
 
 budget:
   wall_seconds: 360

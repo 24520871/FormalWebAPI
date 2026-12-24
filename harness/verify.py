@@ -28,9 +28,8 @@ from collections import Counter
 from pathlib import Path
 
 from .config import load_settings
-from .llm_client import ChatClient
 from .tasks import ROOT
-from .translate import BASE, FOOTER, HEADER, load_tasks, read, translate
+from .translate import BASE, FOOTER, HEADER, load_tasks, make_client, read, translate
 
 DIFFERENTIAL = BASE / "verification/differential"
 PYTHON = BASE / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
@@ -174,11 +173,7 @@ def main() -> int:
     if unknown := [e for e in wanted if e not in tasks]:
         raise SystemExit(f"unknown endpoint(s): {unknown}; available: {sorted(tasks)}")
     settings = load_settings(args.config)
-    key = os.environ.get(settings.endpoint.api_key_env)
-    if not key:
-        raise SystemExit(f"{settings.endpoint.api_key_env} is not set (put api_key in the config or export it)")
-    client = ChatClient(settings.endpoint.base_url, settings.endpoint.model, key, temperature=0.2,
-                        max_tokens=settings.budget.max_output_tokens, timeout=settings.budget.wall_seconds)
+    client = make_client(settings)
     out, source = args.out.resolve(), source_words()
     out.mkdir(parents=True)
     print(f"model {client.model}, output {out}", flush=True)

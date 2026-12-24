@@ -30,6 +30,7 @@ import time
 from pathlib import Path
 
 from .config import load_settings
+from .interfaces import Settings
 from .llm_client import ChatClient, EmptyContentError
 from .tasks import ROOT
 
@@ -40,7 +41,7 @@ HEADER = ("import VampiFormal.Common.Basic\nimport VampiFormal.Common.Security\n
           "import VampiFormal.Common.State\n\nnamespace VampiFormal.V1\nopen VampiFormal.Common\n\n")
 FOOTER = "\nend VampiFormal.V1\n"
 UPDATE_SIG = "Common.UpdateRequest → Common.State → Common.ApiResponse × Common.State"  # task_vampi_001 has no `signature`
-TRANSIENT = re.compile(r"WinError 1005|WinError 10060|timed out|HTTP (?:429|5\d\d)|Connection|Remote end closed|EOF", re.I)
+TRANSIENT = re.compile(r"WinError 1005|WinError 10060|timed out|HTTP (?:429|5\d\d)|Connection|Remote end closed|EOF|upstream|stream ended", re.I)
 FORBIDDEN = re.compile(r"(?<![\w'.])(sorry|admit|axiom|partial|unsafe|opaque)(?![\w'])")
 NOT_CODE = re.compile(r'"(?:\\.|[^"\\])*"|--[^\n]*|/-.*?-/', re.S)    # strings and comments
 
@@ -96,6 +97,16 @@ def build_prompt(task: dict) -> str:
                  f"### Common/{n}.lean\n```lean\n{read(BASE / 'formal_ground_truth/VampiFormal/Common' / (n + '.lean'))}\n```"
                  for n in COMMON)]
     return "\n\n".join(parts)
+
+
+def make_client(settings: Settings) -> ChatClient:
+    """The client shared by every T1 method (translate, verify, repeat), so they call the model the same way."""
+    key = os.environ.get(settings.endpoint.api_key_env)
+    if not key:
+        raise SystemExit(f"{settings.endpoint.api_key_env} is not set (put api_key in the config or export it)")
+    return ChatClient(settings.endpoint.base_url, settings.endpoint.model, key, temperature=0.2,
+                      max_tokens=settings.budget.max_output_tokens, timeout=settings.budget.wall_seconds,
+                      stream=True, reasoning_effort=settings.endpoint.reasoning_effort)
 
 
 def ask(client: ChatClient, messages: list[dict], tries: int = 4) -> str:
@@ -186,7 +197,8 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
     usage = [(r.get("meta") or {}).get("usage") or {} for r in rounds]
     result = {"endpoint": task["endpoint"], "declaration": task["expected_output"]["declarations"][0],
               "model": client.model, "temperature": getattr(client, "temperature", None),
-              "max_tokens": getattr(client, "max_tokens", None), "ok": ok, "rounds": len(rounds),
+              "max_tokens": getattr(client, "max_tokens", None),
+              "reasoning_effort": getattr(client, "reasoning_effort", None), "ok": ok, "rounds": len(rounds),
               "llm_seconds": sum(r.get("seconds", 0) for r in rounds),
               "prompt_tokens": sum(u.get("prompt_tokens", 0) for u in usage),
               "completion_tokens": sum(u.get("completion_tokens", 0) for u in usage)}
@@ -204,11 +216,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=ROOT / "results/raw_outputs/vampi_translate")
     args = parser.parse_args()
     settings = load_settings(args.config)
-    key = os.environ.get(settings.endpoint.api_key_env)
-    if not key:
-        raise SystemExit(f"{settings.endpoint.api_key_env} is not set (put api_key in the config or export it)")
-    client = ChatClient(settings.endpoint.base_url, settings.endpoint.model, key, temperature=0.2,
-                        max_tokens=settings.budget.max_output_tokens, timeout=settings.budget.wall_seconds)
+    client = make_client(settings)
     tasks = load_tasks()
     wanted = args.only.split(",") if args.only else list(tasks)
     unknown = [e for e in wanted if e not in tasks]

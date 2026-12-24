@@ -361,6 +361,20 @@ network, hoặc metaprogramming của candidate. Cần thêm isolation và evalu
 trước thực nghiệm chính thức. Không đưa cả repo/reference answers vào container
 agent khi bổ sung bước đó.
 
+## Repeated Generation (T1, VAmPI)
+
+`harness/repeat.py` dịch mỗi endpoint `k` lần độc lập: cùng một prompt, không gửi lại lỗi hay kết quả của lần khác,
+không có vòng sửa. Bản được chọn theo thứ tự: (1) compile, đúng chữ ký, không có từ khóa cấm; (2) pass nhiều case dev
+nhất; (3) bằng điểm thì lấy bản sớm nhất. Cần môi trường verifier, xem
+[README của verifier](../benchmarks/vampi/verification/differential/README.md).
+
+```bash
+python -m harness.repeat --config harness/config.qwen.yaml --k 5
+```
+
+Kết quả ở `results/raw_outputs/vampi_repeat/<time>/`: `final/` là các bản được chọn, `summary.jsonl` có điểm của
+từng lần dịch. Bộ dev đã dùng để chọn nên không dùng để báo cáo điểm cuối; chấm `final/` bằng `inputs/frozen`.
+
 ## Kiểm thử
 
 ```bash
