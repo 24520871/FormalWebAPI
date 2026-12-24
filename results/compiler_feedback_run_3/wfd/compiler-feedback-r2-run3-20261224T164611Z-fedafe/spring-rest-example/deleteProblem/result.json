@@ -1,0 +1,84 @@
+{
+  "endpoint": "DELETE /api/problem/{code}",
+  "handler": "deleteProblem",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/spring-rest-example/deleteProblem/Check.lean:12:23: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/spring-rest-example/deleteProblem/Check.lean:15:25: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 34.482,
+          "finish_reason": "stop",
+          "prompt_tokens": 5112,
+          "completion_tokens": 181,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 11.994,
+          "finish_reason": "stop",
+          "prompt_tokens": 5522,
+          "completion_tokens": 188,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 10634,
+  "completion_tokens": 369,
+  "model_calls": 2,
+  "llm_seconds": 46.476,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/spring-rest-example/deleteProblem/Check.lean:12:23: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/spring-rest-example/deleteProblem/Check.lean:15:25: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 34.482,
+          "finish_reason": "stop",
+          "prompt_tokens": 5112,
+          "completion_tokens": 181,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 11.994,
+          "finish_reason": "stop",
+          "prompt_tokens": 5522,
+          "completion_tokens": 188,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

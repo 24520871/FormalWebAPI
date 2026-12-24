@@ -1,0 +1,27 @@
+Looking at the Java source, the `getCurrentUser` handler:
+1. Requires `hasRole('USER')` via `@PreAuthorize`
+2. Authenticates the user via `@CurrentUser UserPrincipal`
+3. Creates a `UserSummary` from the principal's `id`, `username`, `firstName`, `lastName`
+4. Returns 200 OK with that summary
+
+The `UserPrincipal` is derived from the authenticated `Principal` (which has `id`, `name`, `roles`). The `getCurrentUser` service method simply constructs a `UserSummary` from the principal's fields.
+
+```lean
+def getCurrentUser (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- ASSUMPTION: @PreAuthorize("hasRole('USER')") returns 403 Forbidden when role check fails
+  | _, _ =>
+    match authenticate s.sessions r with
+    | none => (s, Response.empty 401)
+    | some principal =>
+      if !principal.hasRole "USER" then
+        (s, Response.empty 403)
+      else
+        -- ASSUMPTION: UserPrincipal fields are derived from Principal: id, username=name, firstName/lastName unavailable (null)
+        let summary : JVal := JVal.obj [
+          ("id", JVal.num (Int.ofNat principal.id)),
+          ("username", JVal.str principal.name),
+          ("firstName", JVal.null),
+          ("lastName", JVal.null)
+        ]
+        (s, Response.json 200 summary)
+```

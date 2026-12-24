@@ -1,0 +1,18 @@
+```lean
+def getProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.get? "code" with
+  | none => (s, Response.json badRequest (JVal.obj [("message", JVal.str "Required path variable 'code' is not present.")]))
+  | some code =>
+    if code.length < 6 || code = "" then
+      (s, Response.json badRequest (JVal.obj [("message", JVal.str "Please Check your code")]))
+    else
+      match s.projectTable.findFirstBy? (fun p => p.code == code) with
+      | none => (s, Response.json notFound (JVal.obj [("message", JVal.str "No Project with that code")]))
+      | some proj =>
+        let body := JVal.obj
+          [ ("idx", JVal.num (Int.ofNat proj.idx))
+          , ("code", JVal.str proj.code)
+          , ("title", JVal.str proj.title)
+          ]
+        (s, Response.json ok body)
+```

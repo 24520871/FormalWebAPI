@@ -1,0 +1,75 @@
+```lean
+def updateUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Step 1: Authenticate
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    -- Step 2: Check @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty 403)
+    else
+      -- Step 3: Get username from path variable
+      match ps.get? "username" with
+      | none => (s, Response.empty 400)
+      | some username =>
+        -- Step 4: Find user by username (getUserByName throws ResourceNotFoundException if not found)
+        match s.userTable.findFirstBy? (fun u => u.username == username) with
+        | none =>
+          -- ResourceNotFoundException → 404
+          let msg := s!"User not found with username: '{username}'"
+          let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+          (s, Response.json 404 body)
+        | some existingUser =>
+          -- Step 5: Check ownership or admin role
+          -- user.getId().equals(currentUser.getId()) || currentUser.getAuthorities().contains(ROLE_ADMIN)
+          let isOwner := existingUser.id == principal.id
+          let isAdmin := principal.hasRole "ADMIN"
+          if isOwner || isAdmin then
+            -- Step 6: Parse request body fields from newUser
+            let body := r.body.getD JVal.null
+            let firstName := body.fieldStr? "firstName" |>.getD existingUser.firstName
+            let lastName := body.fieldStr? "lastName" |>.getD existingUser.lastName
+            -- passwordEncoder.encode(newUser.getPassword()) — modeled as identity
+            let password := body.fieldStr? "password" |>.getD existingUser.password
+            -- address: in Java, user.setAddress(newUser.getAddress()) sets the embedded Address object.
+            -- ASSUMPTION: Address is modeled as a foreign key (addressId); we preserve the existing addressId
+            -- since the request body carries address fields, not an addressId.
+            let addressId := existingUser.addressId
+            let phone := body.fieldStr? "phone" <|> existingUser.phone
+            let website := body.fieldStr? "website" <|> existingUser.website
+            -- company: in Java, user.setCompany(newUser.getCompany()) sets the embedded Company object.
+            -- ASSUMPTION: Company is modeled as a foreign key (companyId); we preserve the existing companyId
+            -- since the request body carries company fields, not a companyId.
+            let companyId := existingUser.companyId
+            -- Step 7: Update user fields
+            let updatedUser : User := { existingUser with
+              firstName := firstName
+              lastName := lastName
+              password := password
+              addressId := addressId
+              phone := phone
+              website := website
+              companyId := companyId
+            }
+            -- Step 8: Save user (userRepository.save)
+            let (newUserTable, savedUser) := Table.save s.userTable updatedUser
+            let s' : State := { s with userTable := newUserTable }
+            -- Step 9: Return 201 CREATED with the updated user
+            let userJson := JVal.obj [
+              ("id", JVal.num (Int.ofNat savedUser.id)),
+              ("firstName", JVal.str savedUser.firstName),
+              ("lastName", JVal.str savedUser.lastName),
+              ("username", JVal.str savedUser.username),
+              ("email", JVal.str savedUser.email),
+              ("phone", match savedUser.phone with | some p => JVal.str p | none => JVal.null),
+              ("website", match savedUser.website with | some w => JVal.str w | none => JVal.null),
+              ("createdAt", JVal.num (Int.ofNat savedUser.createdAt)),
+              ("updatedAt", JVal.num (Int.ofNat savedUser.updatedAt))
+            ]
+            (s', Response.json 201 userJson)
+          else
+            -- UnauthorizedException with ApiResponse
+            let msg := s!"You don't have permission to update profile of: {username}"
+            let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+            (s, Response.json 401 body)
+```

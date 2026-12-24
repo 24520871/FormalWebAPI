@@ -1,0 +1,117 @@
+{
+  "endpoint": "GET /api/posts",
+  "handler": "getAllPosts",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "No ```lean block found.",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 84.443,
+          "finish_reason": "stop",
+          "prompt_tokens": 8002,
+          "completion_tokens": 829,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getAllPosts/Check.lean:48:75: error: application type mismatch\n  Int.ofNat v\nargument\n  v\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getAllPosts/Check.lean:49:75: error: application type misma",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 41.27,
+          "finish_reason": "stop",
+          "prompt_tokens": 8871,
+          "completion_tokens": 831,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getAllPosts/Check.lean:16:22: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getAllPosts/Check.lean:18:22: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_tra",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 44.594,
+          "finish_reason": "stop",
+          "prompt_tokens": 9322,
+          "completion_tokens": 837,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 26195,
+  "completion_tokens": 2497,
+  "model_calls": 3,
+  "llm_seconds": 170.307,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "No ```lean block found.",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 84.443,
+          "finish_reason": "stop",
+          "prompt_tokens": 8002,
+          "completion_tokens": 829,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getAllPosts/Check.lean:48:75: error: application type mismatch\n  Int.ofNat v\nargument\n  v\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getAllPosts/Check.lean:49:75: error: application type misma",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 41.27,
+          "finish_reason": "stop",
+          "prompt_tokens": 8871,
+          "completion_tokens": 831,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getAllPosts/Check.lean:16:22: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getAllPosts/Check.lean:18:22: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_tra",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 44.594,
+          "finish_reason": "stop",
+          "prompt_tokens": 9322,
+          "completion_tokens": 837,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "endpoint": "DELETE /api/tags/{id}",
+  "handler": "deleteTag",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/deleteTag/Check.lean:20:22: error: expected ';' or line break",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 54.692,
+          "finish_reason": "stop",
+          "prompt_tokens": 6910,
+          "completion_tokens": 359,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 19.88,
+          "finish_reason": "stop",
+          "prompt_tokens": 7371,
+          "completion_tokens": 359,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 14281,
+  "completion_tokens": 718,
+  "model_calls": 2,
+  "llm_seconds": 74.572,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/deleteTag/Check.lean:20:22: error: expected ';' or line break",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 54.692,
+          "finish_reason": "stop",
+          "prompt_tokens": 6910,
+          "completion_tokens": 359,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 19.88,
+          "finish_reason": "stop",
+          "prompt_tokens": 7371,
+          "completion_tokens": 359,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

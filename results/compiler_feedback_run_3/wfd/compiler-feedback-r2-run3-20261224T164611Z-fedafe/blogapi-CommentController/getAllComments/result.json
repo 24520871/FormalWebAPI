@@ -1,0 +1,84 @@
+{
+  "endpoint": "GET /api/posts/{postId}/comments",
+  "handler": "getAllComments",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/getAllComments/Check.lean:59:75: error: application type mismatch\n  Int.ofNat v\nargument\n  v\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/getAllComments/Check.lean:60:75: error: applicatio",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 83.111,
+          "finish_reason": "stop",
+          "prompt_tokens": 7914,
+          "completion_tokens": 811,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 41.718,
+          "finish_reason": "stop",
+          "prompt_tokens": 8951,
+          "completion_tokens": 801,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 16865,
+  "completion_tokens": 1612,
+  "model_calls": 2,
+  "llm_seconds": 124.829,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/getAllComments/Check.lean:59:75: error: application type mismatch\n  Int.ofNat v\nargument\n  v\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/getAllComments/Check.lean:60:75: error: applicatio",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 83.111,
+          "finish_reason": "stop",
+          "prompt_tokens": 7914,
+          "completion_tokens": 811,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 41.718,
+          "finish_reason": "stop",
+          "prompt_tokens": 8951,
+          "completion_tokens": 801,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

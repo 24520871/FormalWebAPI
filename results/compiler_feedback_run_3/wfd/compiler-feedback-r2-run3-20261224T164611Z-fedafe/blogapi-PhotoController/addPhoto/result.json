@@ -1,0 +1,84 @@
+{
+  "endpoint": "POST /api/photos",
+  "handler": "addPhoto",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/addPhoto/Check.lean:28:51: error: unknown constant 'Nat.ofInt'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/addPhoto/Check.lean:60:35: error: application type mismatch\n  JVal.str (some savedPhoto.title)\nargument\n  some savedPhoto.title\nhas type\n  Option St",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 79.536,
+          "finish_reason": "stop",
+          "prompt_tokens": 8137,
+          "completion_tokens": 723,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 39.954,
+          "finish_reason": "stop",
+          "prompt_tokens": 9375,
+          "completion_tokens": 738,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 17512,
+  "completion_tokens": 1461,
+  "model_calls": 2,
+  "llm_seconds": 119.49,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/addPhoto/Check.lean:28:51: error: unknown constant 'Nat.ofInt'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/addPhoto/Check.lean:60:35: error: application type mismatch\n  JVal.str (some savedPhoto.title)\nargument\n  some savedPhoto.title\nhas type\n  Option St",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 79.536,
+          "finish_reason": "stop",
+          "prompt_tokens": 8137,
+          "completion_tokens": 723,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 39.954,
+          "finish_reason": "stop",
+          "prompt_tokens": 9375,
+          "completion_tokens": 738,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

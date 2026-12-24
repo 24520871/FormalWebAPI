@@ -1,0 +1,46 @@
+Looking at the Java source, the handler:
+1. Extracts `code` from path variable
+2. Validates `code.length() < 6 || code.equals("")` → throws `DataFormatException` (400)
+3. Calls `deleteAllProblemAndSubWithCode(code)` which deletes sub-problems (by `problemIdx` matching problems with that code), then deletes problems with that code, always returning `true` (no exception possible in normal flow)
+4. If somehow `false`, throws `ResourceNotFoundException` (404)
+5. Returns 200 OK with no body
+
+```lean
+def deleteAllProblem (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- ASSUMPTION: @Valid on a plain String PathVariable does not add extra validation beyond what the method body checks
+  do
+  let code ← match ps.get? "code" with
+    | some c => some c
+    | none => none  -- path variable always present for matched route
+  -- Validate code length
+  if code.length < 6 || code = "" then
+    (s, Response.empty badRequest)
+  else
+    -- deleteAllSubProblemByCodeInQuery: DELETE FROM subproblem WHERE pro_idx = (SELECT idx FROM problem WHERE code=?1)
+    let problemIdxs := s.problemTable.findBy (fun p => p.projectCode = code) |>.map (·.idx)
+    let s' := { s with subProblemTable := s.subProblemTable.deleteBy (fun sp => problemIdxs.contains sp.problemIdx) }
+    -- deleteAllProblemByCodeInQuery: DELETE FROM problem WHERE code=?1
+    let s'' := { s' with problemTable := s'.problemTable.deleteBy (fun p => p.projectCode = code) }
+    -- deleteAllProblemAndSubWithCode always returns true (no exception in normal flow)
+    (s'', Response.empty ok)
+```
+
+Wait, I need to handle the `code` extraction more carefully. If `ps.get? "code"` returns `none`, that shouldn't happen for a matched route, but I need to handle it. Let me also reconsider the structure to avoid the `do`/`match` issue.
+
+```lean
+def deleteAllProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- ASSUMPTION: @Valid on a plain String PathVariable does not add extra validation beyond what the method body checks
+  match ps.get? "code" with
+  | none => (s, Response.empty badRequest)
+  | some code =>
+    if code.length < 6 || code = "" then
+      (s, Response.empty badRequest)
+    else
+      -- deleteAllSubProblemByCodeInQuery: DELETE FROM subproblem WHERE pro_idx = (SELECT idx FROM problem WHERE code=?1)
+      let problemIdxs := s.problemTable.findBy (fun p => p.projectCode = code) |>.map (·.idx)
+      let s' := { s with subProblemTable := s.subProblemTable.deleteBy (fun sp => problemIdxs.contains sp.problemIdx) }
+      -- deleteAllProblemByCodeInQuery: DELETE FROM problem WHERE code=?1
+      let s'' := { s' with problemTable := s'.problemTable.deleteBy (fun p => p.projectCode = code) }
+      -- deleteAllProblemAndSubWithCode always returns true (no exception in normal flow)
+      (s'', Response.empty ok)
+```

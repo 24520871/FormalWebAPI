@@ -1,0 +1,84 @@
+{
+  "endpoint": "GET /api/albums",
+  "handler": "getAllAlbums",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/getAllAlbums/Check.lean:16:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/getAllAlbums/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feed",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 99.443,
+          "finish_reason": "stop",
+          "prompt_tokens": 7945,
+          "completion_tokens": 1069,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 56.331,
+          "finish_reason": "stop",
+          "prompt_tokens": 9319,
+          "completion_tokens": 1098,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 17264,
+  "completion_tokens": 2167,
+  "model_calls": 2,
+  "llm_seconds": 155.774,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/getAllAlbums/Check.lean:16:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/getAllAlbums/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feed",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 99.443,
+          "finish_reason": "stop",
+          "prompt_tokens": 7945,
+          "completion_tokens": 1069,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 56.331,
+          "finish_reason": "stop",
+          "prompt_tokens": 9319,
+          "completion_tokens": 1098,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

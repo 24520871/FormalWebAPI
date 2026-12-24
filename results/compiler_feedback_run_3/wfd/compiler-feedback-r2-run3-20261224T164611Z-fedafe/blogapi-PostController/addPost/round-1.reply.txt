@@ -1,0 +1,93 @@
+I need to analyze the error carefully. The error is at line 46, column 31: `unexpected token ':'; expected ')'`.
+
+Looking at the code, the issue is in the `foldl` call where I have a type annotation `(Table Tag × List Tag)` inside the parentheses. In Lean 4, when using `foldl` with an initial value that has a type annotation, the syntax needs to be correct.
+
+The problem is in this line:
+```lean
+(s.tagTable, [] : Table Tag × List Tag)
+```
+
+This should be written as:
+```lean
+((s.tagTable, []) : Table Tag × List Tag)
+```
+
+Or better yet, just let Lean infer the type or use explicit parentheses correctly.
+
+Let me fix this by properly parenthesizing the initial value with its type annotation.
+
+Actually, looking more carefully at the syntax, the issue is that I'm trying to annotate the type of the tuple `(s.tagTable, [])` but the syntax is wrong. The correct way would be to either:
+1. Not annotate and let inference work
+2. Use proper parentheses: `((s.tagTable, []) : Table Tag × List Tag)`
+
+Let me rewrite the foldl part more carefully.
+
+```lean
+def addPost (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      match r.body with
+      | none => (s, Response.empty WebApiBench.badRequest)
+      | some body =>
+        match body.fieldStr? "title", body.fieldStr? "body", body.fieldInt? "categoryId" with
+        | none, _, _ => (s, Response.empty WebApiBench.badRequest)
+        | _, none, _ => (s, Response.empty WebApiBench.badRequest)
+        | _, _, none => (s, Response.empty WebApiBench.badRequest)
+        | some title, some reqBody, some catIdInt =>
+          let postReq : PostRequest := {
+            title := title
+            body := reqBody
+            categoryId := catIdInt
+            tags := match body.field? "tags" with
+                    | some (JVal.arr xs) => xs.bind (fun x => match x.str? with | some s => [s] | none => [])
+                    | _ => []
+          }
+          let userId := principal.id
+          match s.userTable.findByKey? userId with
+          | none => (s, Response.empty WebApiBench.notFound)
+          | some _user =>
+            match s.categoryTable.findByKey? catIdInt.toNat with
+            | none => (s, Response.empty WebApiBench.notFound)
+            | some category =>
+              let initialAcc : Table Tag × List Tag := (s.tagTable, [])
+              let (tagTable1, tagInfos) := postReq.tags.foldl
+                (fun (tbl, acc) name =>
+                  match tbl.findFirstBy? (fun t => t.name == some name) with
+                  | some existingTag => (tbl, acc ++ [existingTag])
+                  | none =>
+                    let newTag : Tag := { createdAt := 0, updatedAt := 0, createdBy := none, updatedBy := none, id := 0, name := some name, postIds := [] }
+                    let (tbl', savedTag) := tbl.save newTag
+                    (tbl', acc ++ [savedTag]))
+                initialAcc
+              let tagIds := tagInfos.map Tag.id
+              let now := s.oracle.now
+              let newPost : Post := {
+                createdAt := now
+                updatedAt := now
+                createdBy := some (Int.ofNat userId)
+                updatedBy := some (Int.ofNat userId)
+                id := 0
+                title := some postReq.title
+                body := some postReq.body
+                userId := some userId
+                categoryId := some catIdInt.toNat
+                tagIds := tagIds
+              }
+              let (postTable2, savedPost) := s.postTable.save newPost
+              let s' := { s with tagTable := tagTable1, postTable := postTable2 }
+              let tagNames := savedPost.tagIds.map (fun tid =>
+                match s'.tagTable.findByKey? tid with
+                | some t => match t.name with | some n => n | none => ""
+                | none => "")
+              let resp : JVal := JVal.obj [
+                ("title", JVal.str (match savedPost.title with | some t => t | none => "")),
+                ("body", JVal.str (match savedPost.body with | some b => b | none => "")),
+                ("category", JVal.str (match category.name with | some n => n | none => "")),
+                ("tags", JVal.arr (tagNames.map JVal.str))
+              ]
+              (s', Response.json WebApiBench.created resp)
+```

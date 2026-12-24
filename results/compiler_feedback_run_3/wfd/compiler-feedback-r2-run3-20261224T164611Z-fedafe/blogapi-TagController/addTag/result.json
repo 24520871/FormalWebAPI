@@ -1,0 +1,84 @@
+{
+  "endpoint": "POST /api/tags",
+  "handler": "addTag",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/addTag/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/addTag/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/comp",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 51.695,
+          "finish_reason": "stop",
+          "prompt_tokens": 6135,
+          "completion_tokens": 409,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 22.91,
+          "finish_reason": "stop",
+          "prompt_tokens": 6857,
+          "completion_tokens": 402,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 12992,
+  "completion_tokens": 811,
+  "model_calls": 2,
+  "llm_seconds": 74.605,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/addTag/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/addTag/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/comp",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 51.695,
+          "finish_reason": "stop",
+          "prompt_tokens": 6135,
+          "completion_tokens": 409,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 22.91,
+          "finish_reason": "stop",
+          "prompt_tokens": 6857,
+          "completion_tokens": 402,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+```lean
+def completeTodo (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Authenticate the request
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    -- Check @PreAuthorize("hasRole('USER')")
+    if !principal.hasRole "USER" then
+      (s, Response.empty 403)
+    else
+      -- Extract path variable "id"
+      match ps.getNat? "id" with
+      | none => (s, Response.empty 400)
+      | some todoId =>
+        -- todoRepository.findById(id)
+        match s.todoTable.findByKey? todoId with
+        | none =>
+          -- ResourceNotFoundException(TODO, ID, id) → 404
+          (s, Response.empty 404)
+        | some todo =>
+          -- userRepository.getUser(currentUser) → findByUsername(currentUser.getUsername())
+          -- ASSUMPTION: Principal.name corresponds to UserPrincipal.getUsername()
+          match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+          | none =>
+            -- ResourceNotFoundException("User", "username", username) → 404
+            (s, Response.empty 404)
+          | some user =>
+            -- if (todo.getUser().getId().equals(user.getId()))
+            -- ASSUMPTION: Todo.userId is the foreign key to User.id (todo.getUser().getId())
+            match todo.userId with
+            | some uid =>
+              if uid == user.id then
+                -- todo.setCompleted(Boolean.TRUE); return todoRepository.save(todo);
+                let updatedTodo := { todo with completed := some true }
+                let (newTodoTable, savedTodo) := s.todoTable.save updatedTodo
+                let s' := { s with todoTable := newTodoTable }
+                (s', Response.json 200 (todoToJson savedTodo))
+              else
+                -- throw new UnauthorizedException(apiResponse) → 401
+                let apiResp := JVal.obj [
+                  ("success", JVal.bool false),
+                  ("message", JVal.str "You don't have permission to make this operation")
+                ]
+                (s, Response.json 401 apiResp)
+            | none =>
+              -- todo.getUser() would be null, causing NPE → 500
+              (s, Response.empty 500)
+
+-- Helper to serialize a Todo to JVal matching Jackson output
+def todoToJson (t : Todo) : JVal :=
+  JVal.obj [
+    ("id", JVal.num (Int.ofNat t.id)),
+    ("title", JVal.str t.title),
+    ("completed", match t.completed with
+      | some b => JVal.bool b
+      | none => JVal.null),
+    ("createdAt", JVal.num (Int.ofNat t.createdAt)),
+    ("updatedAt", JVal.num (Int.ofNat t.updatedAt)),
+    ("createdBy", match t.createdBy with
+      | some i => JVal.num i
+      | none => JVal.null),
+    ("updatedBy", match t.updatedBy with
+      | some i => JVal.num i
+      | none => JVal.null),
+    ("userId", match t.userId with
+      | some i => JVal.num (Int.ofNat i)
+      | none => JVal.null)
+  ]
+```

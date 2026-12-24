@@ -1,0 +1,117 @@
+{
+  "endpoint": "PUT /api/posts/{id}",
+  "handler": "updatePost",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:11:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:14:25: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_t",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 99.764,
+          "finish_reason": "stop",
+          "prompt_tokens": 8684,
+          "completion_tokens": 1055,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:70:97: error: application type mismatch\n  Int.ofNat c\nargument\n  c\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:71:97: error: application type mismatc",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 59.111,
+          "finish_reason": "stop",
+          "prompt_tokens": 10678,
+          "completion_tokens": 1054,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:70:97: error: application type mismatch\n  Int.ofNat c\nargument\n  c\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:71:97: error: application type mismatc",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 62.655,
+          "finish_reason": "stop",
+          "prompt_tokens": 9962,
+          "completion_tokens": 1054,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 29324,
+  "completion_tokens": 3163,
+  "model_calls": 3,
+  "llm_seconds": 221.53,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:11:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:14:25: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_t",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 99.764,
+          "finish_reason": "stop",
+          "prompt_tokens": 8684,
+          "completion_tokens": 1055,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:70:97: error: application type mismatch\n  Int.ofNat c\nargument\n  c\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:71:97: error: application type mismatc",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 59.111,
+          "finish_reason": "stop",
+          "prompt_tokens": 10678,
+          "completion_tokens": 1054,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:70:97: error: application type mismatch\n  Int.ofNat c\nargument\n  c\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/updatePost/Check.lean:71:97: error: application type mismatc",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 62.655,
+          "finish_reason": "stop",
+          "prompt_tokens": 9962,
+          "completion_tokens": 1054,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

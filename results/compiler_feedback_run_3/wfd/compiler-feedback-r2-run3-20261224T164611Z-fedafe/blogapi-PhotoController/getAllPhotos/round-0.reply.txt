@@ -1,0 +1,65 @@
+```lean
+def getAllPhotos (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Parse page parameter with default "0"
+  let page : Int :=
+    match r.query? "page" with
+    | some qs => match parseInt? qs with
+                 | some n => n
+                 | none => 0  -- ASSUMPTION: Spring would return 400 for non-integer; defaulting to 0
+    | none => 0
+  -- Parse size parameter with default "30"
+  let size : Int :=
+    match r.query? "size" with
+    | some qs => match parseInt? qs with
+                 | some n => n
+                 | none => 30  -- ASSUMPTION: Spring would return 400 for non-integer; defaulting to 30
+    | none => 30
+  -- Validate page number (page < 0 → 400)
+  if page < 0 then
+    (s, Response.json badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+  -- Validate size < 0 (size < 0 → 400)
+  else if size < 0 then
+    (s, Response.json badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+  -- Validate size > MAX_PAGE_SIZE (30)
+  else if size > 30 then
+    (s, Response.json badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    -- Sort all photos by createdAt descending
+    let allPhotos : List Photo := (s.photoTable.all).mergeSort (fun a b => a.createdAt > b.createdAt)
+    let totalElements : Nat := allPhotos.length
+    let pageNat : Nat := page.toNat
+    let sizeNat : Nat := size.toNat
+    -- totalPages = ceil(totalElements / size)
+    let totalPages : Nat :=
+      if sizeNat == 0 then 1
+      else (totalElements + sizeNat - 1) / sizeNat
+    -- last = page >= totalPages
+    let last : Bool := pageNat >= totalPages
+    -- Paginate: skip pageNat * sizeNat elements, take sizeNat
+    let skipCount : Nat := pageNat * sizeNat
+    let pagePhotos : List Photo :=
+      if skipCount >= totalElements then []
+      else (allPhotos.drop skipCount).take sizeNat
+    -- Build PhotoResponse list
+    let photoResponses : List JVal :=
+      pagePhotos.map (fun p =>
+        JVal.obj [
+          ("id", JVal.num (p.id.toInt)),
+          ("title", JVal.str p.title),
+          ("url", JVal.str p.url),
+          ("thumbnailUrl", JVal.str p.thumbnailUrl),
+          ("albumId", match p.albumId with
+                      | some aid => JVal.num (aid.toInt)
+                      | none => JVal.null)
+        ])
+    -- Build PagedResponse
+    let body : JVal := JVal.obj [
+      ("content", JVal.arr photoResponses),
+      ("page", JVal.num page),
+      ("size", JVal.num size),
+      ("totalElements", JVal.num (totalElements.toInt)),
+      ("totalPages", JVal.num (totalPages.toInt)),
+      ("last", JVal.bool last)
+    ]
+    (s, Response.json ok body)
+```

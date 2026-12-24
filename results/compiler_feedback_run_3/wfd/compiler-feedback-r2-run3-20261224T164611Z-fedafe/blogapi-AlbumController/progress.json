@@ -1,0 +1,332 @@
+{
+  "started_at": "2026-12-24T17:20:37.080247+00:00",
+  "sample": "blogapi-AlbumController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllAlbums",
+    "addAlbum",
+    "updateAlbum",
+    "deleteAlbum",
+    "getAllPhotosByAlbum"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/albums",
+      "handler": "getAllAlbums",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/getAllAlbums/Check.lean:16:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/getAllAlbums/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feed",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 99.443,
+              "finish_reason": "stop",
+              "prompt_tokens": 7945,
+              "completion_tokens": 1069,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 56.331,
+              "finish_reason": "stop",
+              "prompt_tokens": 9319,
+              "completion_tokens": 1098,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 17264,
+      "completion_tokens": 2167,
+      "model_calls": 2,
+      "llm_seconds": 155.774,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/getAllAlbums/Check.lean:16:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/getAllAlbums/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feed",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 99.443,
+              "finish_reason": "stop",
+              "prompt_tokens": 7945,
+              "completion_tokens": 1069,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 56.331,
+              "finish_reason": "stop",
+              "prompt_tokens": 9319,
+              "completion_tokens": 1098,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/albums",
+      "handler": "addAlbum",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 79.57,
+              "finish_reason": "stop",
+              "prompt_tokens": 8161,
+              "completion_tokens": 632,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8161,
+      "completion_tokens": 632,
+      "model_calls": 1,
+      "llm_seconds": 79.57,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 79.57,
+              "finish_reason": "stop",
+              "prompt_tokens": 8161,
+              "completion_tokens": 632,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/albums/{id}",
+      "handler": "updateAlbum",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/updateAlbum/Check.lean:87:95: error: application type mismatch\n  Int.ofNat cb\nargument\n  cb\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/updateAlbum/Check.lean:88:95: error: application type m",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 101.652,
+              "finish_reason": "stop",
+              "prompt_tokens": 8621,
+              "completion_tokens": 1105,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 52.756,
+              "finish_reason": "stop",
+              "prompt_tokens": 10040,
+              "completion_tokens": 1017,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 18661,
+      "completion_tokens": 2122,
+      "model_calls": 2,
+      "llm_seconds": 154.408,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/updateAlbum/Check.lean:87:95: error: application type mismatch\n  Int.ofNat cb\nargument\n  cb\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-AlbumController/updateAlbum/Check.lean:88:95: error: application type m",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 101.652,
+              "finish_reason": "stop",
+              "prompt_tokens": 8621,
+              "completion_tokens": 1105,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 52.756,
+              "finish_reason": "stop",
+              "prompt_tokens": 10040,
+              "completion_tokens": 1017,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/albums/{id}",
+      "handler": "deleteAlbum",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 79.315,
+              "finish_reason": "stop",
+              "prompt_tokens": 8646,
+              "completion_tokens": 644,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8646,
+      "completion_tokens": 644,
+      "model_calls": 1,
+      "llm_seconds": 79.315,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 79.315,
+              "finish_reason": "stop",
+              "prompt_tokens": 8646,
+              "completion_tokens": 644,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/albums/{id}/photos",
+      "handler": "getAllPhotosByAlbum",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 82.547,
+              "finish_reason": "stop",
+              "prompt_tokens": 8082,
+              "completion_tokens": 781,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8082,
+      "completion_tokens": 781,
+      "model_calls": 1,
+      "llm_seconds": 82.547,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 82.547,
+              "finish_reason": "stop",
+              "prompt_tokens": 8082,
+              "completion_tokens": 781,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+```lean
+def deleteTodo (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty 403)
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.empty 400)
+      | some id =>
+        -- userRepository.getUser(currentUser): find user by username from principal
+        match s.userTable.findFirstBy? (fun u => u.username = principal.name) with
+        | none =>
+          -- ResourceNotFoundException("User", "username", username) → 404
+          let msg := JVal.str "User not found with username: '"
+          let resp := Response.json 404 (JVal.obj [("success", JVal.bool false), ("message", msg)])
+          (s, resp)
+        | some user =>
+          -- todoRepository.findById(id)
+          match s.todoTable.findByKey? id with
+          | none =>
+            -- ResourceNotFoundException(TODO, ID, id) → 404
+            let msg := JVal.str "Todo not found with id: '"
+            let resp := Response.json 404 (JVal.obj [("success", JVal.bool false), ("message", msg)])
+            (s, resp)
+          | some todo =>
+            -- if (todo.getUser().getId().equals(user.getId()))
+            match todo.userId with
+            | some todoUserId =>
+              if todoUserId == user.id then
+                -- todoRepository.deleteById(id)
+                let s' := { s with todoTable := s.todoTable.deleteByKey id }
+                let body := JVal.obj [("success", JVal.bool true), ("message", JVal.str "You successfully deleted todo")]
+                (s', Response.json 200 body)
+              else
+                -- UnauthorizedException with ApiResponse(FALSE, YOU_DON_T_HAVE_PERMISSION_TO_MAKE_THIS_OPERATION)
+                let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to make this operation")]
+                (s, Response.json 401 body)
+            | none =>
+              -- ASSUMPTION: todo.userId is None; cannot equal user.id, so treat as unauthorized
+              let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to make this operation")]
+              (s, Response.json 401 body)
+```

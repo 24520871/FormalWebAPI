@@ -1,0 +1,384 @@
+{
+  "started_at": "2026-12-24T18:11:25.859546+00:00",
+  "sample": "blogapi-TagController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllTags",
+    "addTag",
+    "updateTag",
+    "deleteTag"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/tags",
+      "handler": "getAllTags",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:21:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 80.711,
+              "finish_reason": "stop",
+              "prompt_tokens": 6475,
+              "completion_tokens": 955,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:18:22: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:21:22: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_transla",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 50.554,
+              "finish_reason": "stop",
+              "prompt_tokens": 7731,
+              "completion_tokens": 971,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:21:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 56.502,
+              "finish_reason": "stop",
+              "prompt_tokens": 7763,
+              "completion_tokens": 955,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 21969,
+      "completion_tokens": 2881,
+      "model_calls": 3,
+      "llm_seconds": 187.767,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:21:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 80.711,
+              "finish_reason": "stop",
+              "prompt_tokens": 6475,
+              "completion_tokens": 955,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:18:22: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:21:22: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_transla",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 50.554,
+              "finish_reason": "stop",
+              "prompt_tokens": 7731,
+              "completion_tokens": 971,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/getAllTags/Check.lean:21:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 56.502,
+              "finish_reason": "stop",
+              "prompt_tokens": 7763,
+              "completion_tokens": 955,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/tags",
+      "handler": "addTag",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/addTag/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/addTag/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/comp",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 51.695,
+              "finish_reason": "stop",
+              "prompt_tokens": 6135,
+              "completion_tokens": 409,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 22.91,
+              "finish_reason": "stop",
+              "prompt_tokens": 6857,
+              "completion_tokens": 402,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 12992,
+      "completion_tokens": 811,
+      "model_calls": 2,
+      "llm_seconds": 74.605,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/addTag/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/addTag/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/comp",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 51.695,
+              "finish_reason": "stop",
+              "prompt_tokens": 6135,
+              "completion_tokens": 409,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 22.91,
+              "finish_reason": "stop",
+              "prompt_tokens": 6857,
+              "completion_tokens": 402,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/tags/{id}",
+      "handler": "updateTag",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/updateTag/Check.lean:30:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 70.82,
+              "finish_reason": "stop",
+              "prompt_tokens": 6822,
+              "completion_tokens": 714,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 29.249,
+              "finish_reason": "stop",
+              "prompt_tokens": 7638,
+              "completion_tokens": 553,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 14460,
+      "completion_tokens": 1267,
+      "model_calls": 2,
+      "llm_seconds": 100.069,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/updateTag/Check.lean:30:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 70.82,
+              "finish_reason": "stop",
+              "prompt_tokens": 6822,
+              "completion_tokens": 714,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 29.249,
+              "finish_reason": "stop",
+              "prompt_tokens": 7638,
+              "completion_tokens": 553,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/tags/{id}",
+      "handler": "deleteTag",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/deleteTag/Check.lean:20:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 54.692,
+              "finish_reason": "stop",
+              "prompt_tokens": 6910,
+              "completion_tokens": 359,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 19.88,
+              "finish_reason": "stop",
+              "prompt_tokens": 7371,
+              "completion_tokens": 359,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 14281,
+      "completion_tokens": 718,
+      "model_calls": 2,
+      "llm_seconds": 74.572,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TagController/deleteTag/Check.lean:20:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 54.692,
+              "finish_reason": "stop",
+              "prompt_tokens": 6910,
+              "completion_tokens": 359,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 19.88,
+              "finish_reason": "stop",
+              "prompt_tokens": 7371,
+              "completion_tokens": 359,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-24T18:18:58.493251+00:00",
+  "ok_count": 3
+}

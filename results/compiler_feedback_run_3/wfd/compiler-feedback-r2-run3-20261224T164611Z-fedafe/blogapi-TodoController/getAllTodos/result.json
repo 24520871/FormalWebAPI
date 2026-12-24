@@ -1,0 +1,84 @@
+{
+  "endpoint": "GET /api/todos",
+  "handler": "getAllTodos",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TodoController/getAllTodos/Check.lean:54:81: error: application type mismatch\n  Int.ofNat n\nargument\n  n\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TodoController/getAllTodos/Check.lean:55:81: error: application type misma",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 84.361,
+          "finish_reason": "stop",
+          "prompt_tokens": 8333,
+          "completion_tokens": 797,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 41.044,
+          "finish_reason": "stop",
+          "prompt_tokens": 9356,
+          "completion_tokens": 787,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 17689,
+  "completion_tokens": 1584,
+  "model_calls": 2,
+  "llm_seconds": 125.405,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TodoController/getAllTodos/Check.lean:54:81: error: application type mismatch\n  Int.ofNat n\nargument\n  n\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TodoController/getAllTodos/Check.lean:55:81: error: application type misma",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 84.361,
+          "finish_reason": "stop",
+          "prompt_tokens": 8333,
+          "completion_tokens": 797,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 41.044,
+          "finish_reason": "stop",
+          "prompt_tokens": 9356,
+          "completion_tokens": 787,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

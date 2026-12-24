@@ -1,0 +1,117 @@
+{
+  "endpoint": "POST /api/todos",
+  "handler": "addTodo",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TodoController/addTodo/Check.lean:34:10: error: expected ';' or line break",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 65.549,
+          "finish_reason": "stop",
+          "prompt_tokens": 7739,
+          "completion_tokens": 490,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TodoController/addTodo/Check.lean:34:10: error: expected ';' or line break",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 26.055,
+          "finish_reason": "stop",
+          "prompt_tokens": 8331,
+          "completion_tokens": 490,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TodoController/addTodo/Check.lean:34:10: error: expected ';' or line break",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 24.317,
+          "finish_reason": "stop",
+          "prompt_tokens": 8331,
+          "completion_tokens": 490,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 24401,
+  "completion_tokens": 1470,
+  "model_calls": 3,
+  "llm_seconds": 115.921,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TodoController/addTodo/Check.lean:34:10: error: expected ';' or line break",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 65.549,
+          "finish_reason": "stop",
+          "prompt_tokens": 7739,
+          "completion_tokens": 490,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TodoController/addTodo/Check.lean:34:10: error: expected ';' or line break",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 26.055,
+          "finish_reason": "stop",
+          "prompt_tokens": 8331,
+          "completion_tokens": 490,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-TodoController/addTodo/Check.lean:34:10: error: expected ';' or line break",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 24.317,
+          "finish_reason": "stop",
+          "prompt_tokens": 8331,
+          "completion_tokens": 490,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+ "endpoint": "auth_login",
+ "declaration": "VampiFormal.V1.handleLogin",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 2,
+ "llm_seconds": 132,
+ "prompt_tokens": 20825,
+ "completion_tokens": 1364,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 87,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9902,
+     "completion_tokens": 520
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/auth_login/Impl.lean:20:22: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.207\nresults/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/auth_login/Impl.lean:21:17: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.213\nresults/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/auth_login/Impl.lean:24:18: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.237\nresults/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/auth_login/Impl.lean:25:29: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.260\nresults/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/auth_login/Impl.lean:26:30: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.280\nresults/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/auth_login/Impl.lean:28:6: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.176",
+   "interface_errors": ""
+  },
+  {
+   "round": 1,
+   "seconds": 45,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 10923,
+     "completion_tokens": 844
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

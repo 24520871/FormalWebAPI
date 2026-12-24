@@ -1,0 +1,68 @@
+```lean
+def getPostsByCategory (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "id"
+  match ps.getNat? "id" with
+  | none =>
+    -- ASSUMPTION: Missing path variable results in 400 Bad Request
+    (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("error", JVal.str "Bad Request")]))
+  | some idVal =>
+    -- Extract query params with defaults: page=0, size=30
+    let page := match r.query? "page" with
+                | some qs => match parseInt? qs with | some n => n | none => 0
+                | none => 0
+    let size := match r.query? "size" with
+                | some qs => match parseInt? qs with | some n => n | none => 30
+                | none => 30
+    -- validatePageNumberAndSize(page, size)
+    if page < 0 then
+      (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("error", JVal.str "Bad Request"), ("message", JVal.str "Page number cannot be less than zero.")]))
+    else if size < 0 then
+      (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("error", JVal.str "Bad Request"), ("message", JVal.str "Size number cannot be less than zero.")]))
+    else if size > 30 then
+      (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("error", JVal.str "Bad Request"), ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      -- categoryRepository.findById(id)
+      match s.categoryTable.findByKey? idVal with
+      | none =>
+        -- ResourceNotFoundException(CATEGORY, ID, id) -> 404
+        let msg := s!"Category not found with id: '{idVal}'"
+        (s, Response.json 404 (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+      | some _category =>
+        -- postRepository.findByCategory(category.getId(), pageable)
+        -- Pageable: sort by createdAt DESC, page=page, size=size
+        let allPosts := s.postTable.findBy (fun p => p.categoryId == some idVal)
+        let sortedPosts := allPosts.mergeSort (fun a b => a.createdAt > b.createdAt)
+        let totalElements := sortedPosts.length
+        let totalPages := if size == 0 then 1 else (totalElements + size - 1) / size
+        let startIdx := page * size
+        let pageContent := if startIdx >= totalElements then []
+                          else sortedPosts.drop startIdx |>.take size
+        let numberOfElements := pageContent.length
+        let isLast := (page + 1) >= totalPages
+        -- Build content list as JVal array
+        let contentJVal : JVal :=
+          if numberOfElements == 0 then JVal.arr []
+          else JVal.arr (pageContent.map (fun p =>
+            JVal.obj [
+              ("id", JVal.num (Int.ofNat p.id)),
+              ("title", match p.title with | some t => JVal.str t | none => JVal.null),
+              ("body", match p.body with | some b => JVal.str b | none => JVal.null),
+              ("createdAt", JVal.num (Int.ofNat p.createdAt)),
+              ("updatedAt", JVal.num (Int.ofNat p.updatedAt)),
+              ("createdBy", match p.createdBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+              ("updatedBy", match p.updatedBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+              ("userId", match p.userId with | some u => JVal.num (Int.ofNat u) | none => JVal.null),
+              ("categoryId", match p.categoryId with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+              ("tagIds", JVal.arr (p.tagIds.map (fun t => JVal.num (Int.ofNat t))))
+            ]))
+        -- Build PagedResponse
+        let pagedResponse := JVal.obj [
+          ("content", contentJVal),
+          ("page", JVal.num (Int.ofNat page)),
+          ("size", JVal.num (Int.ofNat size)),
+          ("totalElements", JVal.num (Int.ofNat totalElements)),
+          ("totalPages", JVal.num (Int.ofNat totalPages)),
+          ("last", JVal.bool isLast)
+        ]
+        (s, Response.json 200 pagedResponse)
+```

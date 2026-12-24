@@ -1,0 +1,54 @@
+```lean
+def unCompleteTodo (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- Authenticate and check role
+  | match authenticate s.sessions r with
+    | none => (s, Response.empty unauthorized)
+    | some principal =>
+      if !(Principal.hasRole principal "USER") then
+        (s, Response.empty unauthorized)
+      else
+        -- Extract path variable id
+        match ps.getNat? "id" with
+        | none => (s, Response.empty notFound)
+        | some todoId =>
+          -- Find todo by id; if not found, throw ResourceNotFoundException (404)
+          match s.todoTable.findByKey? todoId with
+          | none => (s, Response.empty notFound)
+          | some todo =>
+            -- Find user by username from principal; if not found, throw ResourceNotFoundException (404)
+            match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+            | none => (s, Response.empty notFound)
+            | some user =>
+              -- Check ownership: todo.userId == user.id
+              match todo.userId with
+              | some uid =>
+                if uid == user.id then
+                  -- Set completed to false and save
+                  let updatedTodo := { todo with completed := some false }
+                  let (newTodoTable, savedTodo) := s.todoTable.save updatedTodo
+                  let s' := { s with todoTable := newTodoTable }
+                  let body := JVal.obj [
+                    ("id", JVal.num (Int.ofNat savedTodo.id)),
+                    ("title", JVal.str savedTodo.title),
+                    ("completed", JVal.bool (savedTodo.completed.getD false)),
+                    ("createdBy", match savedTodo.createdBy with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                    ("updatedBy", match savedTodo.updatedBy with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                    ("createdAt", JVal.num (Int.ofNat savedTodo.createdAt)),
+                    ("updatedAt", JVal.num (Int.ofNat savedTodo.updatedAt))
+                  ]
+                  (s', Response.json ok body)
+                else
+                  -- Throw UnauthorizedException with ApiResponse(false, "You don't have permission to make this operation")
+                  let apiResp := JVal.obj [
+                    ("success", JVal.bool false),
+                    ("message", JVal.str "You don't have permission to make this operation")
+                  ]
+                  (s, Response.json unauthorized apiResp)
+              | none =>
+                -- todo.userId is none, ownership check fails (todo.getUser() would NPE in Java, but we model as unauthorized)
+                let apiResp := JVal.obj [
+                  ("success", JVal.bool false),
+                  ("message", JVal.str "You don't have permission to make this operation")
+                ]
+                (s, Response.json unauthorized apiResp)
+```

@@ -1,0 +1,50 @@
+{
+  "endpoint": "DELETE /api/posts/{postId}/comments/{id}",
+  "handler": "deleteComment",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 85.112,
+          "finish_reason": "stop",
+          "prompt_tokens": 8782,
+          "completion_tokens": 749,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8782,
+  "completion_tokens": 749,
+  "model_calls": 1,
+  "llm_seconds": 85.112,
+  "best_round": 0,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 85.112,
+          "finish_reason": "stop",
+          "prompt_tokens": 8782,
+          "completion_tokens": 749,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

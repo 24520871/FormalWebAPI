@@ -1,0 +1,46 @@
+{
+ "endpoint": "user_list",
+ "declaration": "VampiFormal.V1.handleListUsers",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 2,
+ "llm_seconds": 69,
+ "prompt_tokens": 18879,
+ "completion_tokens": 214,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 61,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9328,
+     "completion_tokens": 107
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/user_list/Impl.lean:14:6: error: invalid dotted identifier notation, unknown identifier `VampiFormal.Common.ApiResponse.jsonResponse` from expected type\n  ApiResponse",
+   "interface_errors": ""
+  },
+  {
+   "round": 1,
+   "seconds": 8,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9551,
+     "completion_tokens": 107
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

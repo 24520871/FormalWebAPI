@@ -1,0 +1,30 @@
+{
+ "endpoint": "database_populate",
+ "declaration": "VampiFormal.V1.handlePopulate",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 63,
+ "prompt_tokens": 9303,
+ "completion_tokens": 152,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 63,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9303,
+     "completion_tokens": 152
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

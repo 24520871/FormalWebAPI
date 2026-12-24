@@ -1,0 +1,49 @@
+```lean
+def giveAdmin (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Check @PreAuthorize("hasRole('ADMIN')")
+  match authenticate s.sessions r with
+  | none => (s, Response.empty unauthorized)
+  | some principal =>
+    if !principal.hasRole "ADMIN" then
+      (s, Response.empty forbidden)
+    else
+      -- Extract path variable "username"
+      match ps.get? "username" with
+      | none => (s, Response.empty badRequest)
+      | some username =>
+        -- userRepository.getUserByName(username): findByUsername orElseThrow ResourceNotFoundException
+        let userOpt := s.userTable.findFirstBy? (fun u => u.username == username)
+        match userOpt with
+        | none =>
+          -- ResourceNotFoundException -> 404
+          let msg := s!"User not found with username: '{username}'"
+          let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+          (s, Response.json notFound body)
+        | some user =>
+          -- roleRepository.findByName(RoleName.ROLE_ADMIN).orElseThrow
+          -- ASSUMPTION: RoleName enum values are represented as JVal.str with the enum constant name
+          let adminRoleOpt := s.roleTable.findFirstBy? (fun ro => ro.name == some (JVal.str "ROLE_ADMIN"))
+          match adminRoleOpt with
+          | none =>
+            -- AppException("User role not set") -> 500
+            let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str "User role not set")]
+            (s, Response.json internalServerError body)
+          | some adminRole =>
+            -- roleRepository.findByName(RoleName.ROLE_USER).orElseThrow
+            let userRoleOpt := s.roleTable.findFirstBy? (fun ro => ro.name == some (JVal.str "ROLE_USER"))
+            match userRoleOpt with
+            | none =>
+              -- AppException("User role not set") -> 500
+              let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str "User role not set")]
+              (s, Response.json internalServerError body)
+            | some userRole =>
+              -- user.setRoles(roles) where roles = [ROLE_ADMIN, ROLE_USER]
+              let updatedUser := { user with roleIds := [adminRole.id, userRole.id] }
+              -- userRepository.save(user)
+              let (userTable', _) := s.userTable.save updatedUser
+              let s' := { s with userTable := userTable' }
+              -- return new ApiResponse(Boolean.TRUE, "You gave ADMIN role to user: " + username)
+              let msg := s!"You gave ADMIN role to user: {username}"
+              let body : JVal := JVal.obj [("success", JVal.bool true), ("message", JVal.str msg)]
+              (s', Response.json ok body)
+```

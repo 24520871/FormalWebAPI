@@ -1,0 +1,68 @@
+```lean
+def addUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(Principal.hasRole principal "ROLE_ADMIN") then
+      (s, Response.empty 403)
+    else
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        let username := match body.fieldStr? "username" with
+                        | some u => u
+                        | none => ""
+        let email := match body.fieldStr? "email" with
+                     | some e => e
+                     | none => ""
+        let password := match body.fieldStr? "password" with
+                        | some p => p
+                        | none => ""
+        let firstName := match body.fieldStr? "firstName" with
+                         | some f => f
+                         | none => ""
+        let lastName := match body.fieldStr? "lastName" with
+                        | some l => l
+                        | none => ""
+        let phone := body.fieldStr? "phone"
+        let website := body.fieldStr? "website"
+        if s.userTable.existsBy (fun u => u.username == username) then
+          let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str "Username is already taken")]
+          (s, Response.json 400 apiResp)
+        else if s.userTable.existsBy (fun u => u.email == email) then
+          let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str "Email is already taken")]
+          (s, Response.json 400 apiResp)
+        else
+          match s.roleTable.findFirstBy? (fun role => role.name == some (JVal.str "ROLE_USER")) with
+          | none => (s, Response.empty 500)
+          | some userRole =>
+            let now := s.oracle.now
+            let newUser : User := {
+              createdAt := now
+              updatedAt := now
+              id := 0
+              firstName := firstName
+              lastName := lastName
+              username := username
+              password := password
+              email := email
+              addressId := none
+              phone := phone
+              website := website
+              roleIds := [userRole.id]
+              companyId := none
+            }
+            let (s', saved) := s.userTable.save newUser
+            let userJson := JVal.obj [
+              ("id", JVal.num (Int.ofNat saved.id)),
+              ("firstName", JVal.str saved.firstName),
+              ("lastName", JVal.str saved.lastName),
+              ("username", JVal.str saved.username),
+              ("email", JVal.str saved.email),
+              ("phone", match saved.phone with | some p => JVal.str p | none => JVal.null),
+              ("website", match saved.website with | some w => JVal.str w | none => JVal.null),
+              ("createdAt", JVal.num (Int.ofNat saved.createdAt)),
+              ("updatedAt", JVal.num (Int.ofNat saved.updatedAt))
+            ]
+            ({ s' with userTable := s' }, Response.json 201 userJson)
+```

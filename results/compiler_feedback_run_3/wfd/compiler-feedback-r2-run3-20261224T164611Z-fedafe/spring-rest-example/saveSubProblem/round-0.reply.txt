@@ -1,0 +1,83 @@
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none => (s, Response.empty badRequest)
+  | some body =>
+    let pro_idx := body.fieldInt? "pro_idx"
+    let content := body.fieldStr? "content"
+    -- ASSUMPTION: Jackson deserializes missing/null fields as Java null; we treat null content as "" for the length check
+    let contentStr := match content with
+      | some c => c
+      | none => ""
+    -- Check 1: content length < 10 or content equals "" → DataFormatException (400 BAD_REQUEST)
+    if contentStr.length < 10 || contentStr == "" then
+      (s, Response.empty badRequest)
+    else
+      -- Check 2: find Problem by pro_idx; if not found → ResourceNotFoundException (404 NOT_FOUND)
+      match pro_idx with
+      | none => (s, Response.empty notFound)
+      | some pidx =>
+        match s.problemTable.findByKey? (Nat.toNat pidx) with
+        | none => (s, Response.empty notFound)
+        | some problem =>
+          -- Create new subProblem with auto-generated id, content, and problem reference
+          let newSub : SubProblem := {
+            idx := 0
+            problemIdx := problem.idx
+            content := contentStr
+            count := 0
+          }
+          let (s', savedSub) := s.subProblemTable.insertAuto newSub
+          -- saveAndFlush always succeeds in our model (no DB constraints to violate)
+          -- Add subProblem to problem's subProblems set (no-op in flat table model)
+          -- Return 201 Created with Location header
+          let location := "/api/subproblem/" ++ toString savedSub.idx
+          (s', Response.empty created |>.setHeader "Location" location)
+```
+
+Wait, I need to check if `Response` has a `setHeader` method. Looking at the API, `Response` has `headers : List (String × String)` but I don't see a `setHeader` method. Let me fix this.
+
+Also, I need to handle the `pro_idx` conversion properly - it's `Option Int` but `Problem.idx` is `Nat`.
+
+Let me also re-examine: the `Table.findByKey?` uses `HasKey` and `BEq`. For `Problem`, `idx : Nat`, so I need to look up by `Nat`.
+
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none => (s, Response.empty badRequest)
+  | some body =>
+    let pro_idx := body.fieldInt? "pro_idx"
+    let content := body.fieldStr? "content"
+    -- ASSUMPTION: Jackson deserializes missing/null content as Java null; treat null as "" for length check
+    let contentStr := match content with
+      | some c => c
+      | none => ""
+    -- Check 1: content length < 10 or content equals "" → DataFormatException (400 BAD_REQUEST)
+    if contentStr.length < 10 || contentStr == "" then
+      (s, Response.empty badRequest)
+    else
+      -- Check 2: find Problem by pro_idx; if not found → ResourceNotFoundException (404 NOT_FOUND)
+      match pro_idx with
+      | none => (s, Response.empty notFound)
+      | some pidx =>
+        -- ASSUMPTION: pro_idx is Long in Java (can be negative); we convert to Nat for table lookup
+        if pidx < 0 then
+          (s, Response.empty notFound)
+        else
+          let pidxNat := pidx.toNat
+          match s.problemTable.findByKey? pidxNat with
+          | none => (s, Response.empty notFound)
+          | some _problem =>
+            -- Create new subProblem with auto-generated id
+            let newSub : SubProblem := {
+              idx := 0
+              problemIdx := pidxNat
+              content := contentStr
+              count := 0
+            }
+            let (s', savedSub) := s.subProblemTable.insertAuto newSub
+            -- ASSUMPTION: saveAndFlush always succeeds (no DB constraint violations in model)
+            -- ASSUMPTION: problem.addSubProblem is a no-op in flat table model (subProblems derived from FK)
+            let location := "/api/subproblem/" ++ toString savedSub.idx
+            (s', { status := created, body := none, headers := [("Location", location)] })
+```

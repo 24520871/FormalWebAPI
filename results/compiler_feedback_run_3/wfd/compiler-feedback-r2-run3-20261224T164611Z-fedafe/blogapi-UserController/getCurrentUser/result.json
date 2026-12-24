@@ -1,0 +1,84 @@
+{
+  "endpoint": "GET /api/users/me",
+  "handler": "getCurrentUser",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/getCurrentUser/Check.lean:10:2: error: type mismatch\n  fun x x_1 => ?m.22\nhas type\n  (x : ?m.15) → (x_1 : ?m.25 x) → ?m.26 x x_1 : Sort (imax ?u.14 ?u.17 ?u.20)\nbut is expected to have type\n  State × Response : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 61.578,
+          "finish_reason": "stop",
+          "prompt_tokens": 8195,
+          "completion_tokens": 344,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 12.933,
+          "finish_reason": "stop",
+          "prompt_tokens": 8720,
+          "completion_tokens": 211,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 16915,
+  "completion_tokens": 555,
+  "model_calls": 2,
+  "llm_seconds": 74.511,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/getCurrentUser/Check.lean:10:2: error: type mismatch\n  fun x x_1 => ?m.22\nhas type\n  (x : ?m.15) → (x_1 : ?m.25 x) → ?m.26 x x_1 : Sort (imax ?u.14 ?u.17 ?u.20)\nbut is expected to have type\n  State × Response : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 61.578,
+          "finish_reason": "stop",
+          "prompt_tokens": 8195,
+          "completion_tokens": 344,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 12.933,
+          "finish_reason": "stop",
+          "prompt_tokens": 8720,
+          "completion_tokens": 211,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

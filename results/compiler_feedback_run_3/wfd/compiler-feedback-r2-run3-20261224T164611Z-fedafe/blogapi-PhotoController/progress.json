@@ -1,0 +1,315 @@
+{
+  "started_at": "2026-12-24T17:45:56.496779+00:00",
+  "sample": "blogapi-PhotoController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllPhotos",
+    "addPhoto",
+    "updatePhoto",
+    "deletePhoto"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/photos",
+      "handler": "getAllPhotos",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/getAllPhotos/Check.lean:25:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/getAllPhotos/Check.lean:28:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feed",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 81.619,
+              "finish_reason": "stop",
+              "prompt_tokens": 7754,
+              "completion_tokens": 815,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 46.306,
+              "finish_reason": "stop",
+              "prompt_tokens": 9204,
+              "completion_tokens": 831,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 16958,
+      "completion_tokens": 1646,
+      "model_calls": 2,
+      "llm_seconds": 127.925,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/getAllPhotos/Check.lean:25:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/getAllPhotos/Check.lean:28:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feed",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 81.619,
+              "finish_reason": "stop",
+              "prompt_tokens": 7754,
+              "completion_tokens": 815,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 46.306,
+              "finish_reason": "stop",
+              "prompt_tokens": 9204,
+              "completion_tokens": 831,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/photos",
+      "handler": "addPhoto",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/addPhoto/Check.lean:28:51: error: unknown constant 'Nat.ofInt'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/addPhoto/Check.lean:60:35: error: application type mismatch\n  JVal.str (some savedPhoto.title)\nargument\n  some savedPhoto.title\nhas type\n  Option St",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 79.536,
+              "finish_reason": "stop",
+              "prompt_tokens": 8137,
+              "completion_tokens": 723,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 39.954,
+              "finish_reason": "stop",
+              "prompt_tokens": 9375,
+              "completion_tokens": 738,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 17512,
+      "completion_tokens": 1461,
+      "model_calls": 2,
+      "llm_seconds": 119.49,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/addPhoto/Check.lean:28:51: error: unknown constant 'Nat.ofInt'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/addPhoto/Check.lean:60:35: error: application type mismatch\n  JVal.str (some savedPhoto.title)\nargument\n  some savedPhoto.title\nhas type\n  Option St",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 79.536,
+              "finish_reason": "stop",
+              "prompt_tokens": 8137,
+              "completion_tokens": 723,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 39.954,
+              "finish_reason": "stop",
+              "prompt_tokens": 9375,
+              "completion_tokens": 738,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/photos/{id}",
+      "handler": "updatePhoto",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/updatePhoto/Check.lean:18:91: error: application type mismatch\n  (\"message\", \"Required parameter 'id' is not present.\")\nargument\n  \"Required parameter 'id' is not present.\"\nhas type\n  String : Type\nbut is expected to have type\n  JVal : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-f",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 91.389,
+              "finish_reason": "stop",
+              "prompt_tokens": 8181,
+              "completion_tokens": 960,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 53.16,
+              "finish_reason": "stop",
+              "prompt_tokens": 9626,
+              "completion_tokens": 1008,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 17807,
+      "completion_tokens": 1968,
+      "model_calls": 2,
+      "llm_seconds": 144.549,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/updatePhoto/Check.lean:18:91: error: application type mismatch\n  (\"message\", \"Required parameter 'id' is not present.\")\nargument\n  \"Required parameter 'id' is not present.\"\nhas type\n  String : Type\nbut is expected to have type\n  JVal : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-f",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 91.389,
+              "finish_reason": "stop",
+              "prompt_tokens": 8181,
+              "completion_tokens": 960,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 53.16,
+              "finish_reason": "stop",
+              "prompt_tokens": 9626,
+              "completion_tokens": 1008,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/photos/{id}",
+      "handler": "deletePhoto",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 77.566,
+              "finish_reason": "stop",
+              "prompt_tokens": 8103,
+              "completion_tokens": 681,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8103,
+      "completion_tokens": 681,
+      "model_calls": 1,
+      "llm_seconds": 77.566,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 77.566,
+              "finish_reason": "stop",
+              "prompt_tokens": 8103,
+              "completion_tokens": 681,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

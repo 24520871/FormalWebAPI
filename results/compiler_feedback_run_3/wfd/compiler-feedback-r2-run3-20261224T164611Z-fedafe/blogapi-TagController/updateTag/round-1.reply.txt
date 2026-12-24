@@ -1,0 +1,45 @@
+```lean
+def updateTag (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty 403)
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.empty 400)
+      | some tagId =>
+        let body := match r.body with
+          | some b => b
+          | none => JVal.obj []
+        let newName := body.fieldStr? "name"
+        match s.tagTable.findByKey? tagId with
+        | none =>
+          let msg := "Tag not found with id: '" ++ toString tagId ++ "'"
+          let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+          (s, Response.json 404 respBody)
+        | some tag =>
+          let isOwner := match tag.createdBy with
+            | some cb => cb == Int.ofNat principal.id
+            | none => false
+          let isAdmin := principal.hasRole "ADMIN"
+          if isOwner || isAdmin then
+            let updatedTag := { tag with name := newName }
+            let (newTagTable, savedTag) := s.tagTable.save updatedTag
+            let s' := { s with tagTable := newTagTable }
+            let tagJson := JVal.obj [
+              ("id", JVal.num (Int.ofNat savedTag.id)),
+              ("name", match savedTag.name with | some n => JVal.str n | none => JVal.null),
+              ("createdAt", JVal.num (Int.ofNat savedTag.createdAt)),
+              ("updatedAt", JVal.num (Int.ofNat savedTag.updatedAt)),
+              ("createdBy", match savedTag.createdBy with | some v => JVal.num v | none => JVal.null),
+              ("updatedBy", match savedTag.updatedBy with | some v => JVal.num v | none => JVal.null)
+            ]
+            (s', Response.json 200 tagJson)
+          else
+            let respBody := JVal.obj [
+              ("success", JVal.bool false),
+              ("message", JVal.str "You don't have permission to edit this tag")
+            ]
+            (s, Response.json 401 respBody)
+```

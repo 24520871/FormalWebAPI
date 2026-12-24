@@ -1,0 +1,757 @@
+{
+  "started_at": "2026-12-24T18:35:03.191291+00:00",
+  "sample": "blogapi-UserController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "addUser",
+    "getCurrentUser",
+    "setAddress",
+    "updateUser",
+    "deleteUser",
+    "giveAdmin",
+    "getPostsCreatedBy",
+    "takeAdmin"
+  ],
+  "results": [
+    {
+      "endpoint": "POST /api/users",
+      "handler": "addUser",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 87.391,
+              "finish_reason": "stop",
+              "prompt_tokens": 9291,
+              "completion_tokens": 724,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 9291,
+      "completion_tokens": 724,
+      "model_calls": 1,
+      "llm_seconds": 87.391,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 87.391,
+              "finish_reason": "stop",
+              "prompt_tokens": 9291,
+              "completion_tokens": 724,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/users/me",
+      "handler": "getCurrentUser",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/getCurrentUser/Check.lean:10:2: error: type mismatch\n  fun x x_1 => ?m.22\nhas type\n  (x : ?m.15) → (x_1 : ?m.25 x) → ?m.26 x x_1 : Sort (imax ?u.14 ?u.17 ?u.20)\nbut is expected to have type\n  State × Response : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 61.578,
+              "finish_reason": "stop",
+              "prompt_tokens": 8195,
+              "completion_tokens": 344,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 12.933,
+              "finish_reason": "stop",
+              "prompt_tokens": 8720,
+              "completion_tokens": 211,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 16915,
+      "completion_tokens": 555,
+      "model_calls": 2,
+      "llm_seconds": 74.511,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/getCurrentUser/Check.lean:10:2: error: type mismatch\n  fun x x_1 => ?m.22\nhas type\n  (x : ?m.15) → (x_1 : ?m.25 x) → ?m.26 x x_1 : Sort (imax ?u.14 ?u.17 ?u.20)\nbut is expected to have type\n  State × Response : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 61.578,
+              "finish_reason": "stop",
+              "prompt_tokens": 8195,
+              "completion_tokens": 344,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 12.933,
+              "finish_reason": "stop",
+              "prompt_tokens": 8720,
+              "completion_tokens": 211,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/setOrUpdateInfo",
+      "handler": "setAddress",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/setAddress/Check.lean:32:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 121.441,
+              "finish_reason": "stop",
+              "prompt_tokens": 9451,
+              "completion_tokens": 1395,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/setAddress/Check.lean:32:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 69.941,
+              "finish_reason": "stop",
+              "prompt_tokens": 10947,
+              "completion_tokens": 1395,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/setAddress/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/setAddress/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_tran",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 68.258,
+              "finish_reason": "stop",
+              "prompt_tokens": 10947,
+              "completion_tokens": 1395,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 31345,
+      "completion_tokens": 4185,
+      "model_calls": 3,
+      "llm_seconds": 259.64,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/setAddress/Check.lean:32:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 121.441,
+              "finish_reason": "stop",
+              "prompt_tokens": 9451,
+              "completion_tokens": 1395,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/setAddress/Check.lean:32:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 69.941,
+              "finish_reason": "stop",
+              "prompt_tokens": 10947,
+              "completion_tokens": 1395,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/setAddress/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/setAddress/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_tran",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 68.258,
+              "finish_reason": "stop",
+              "prompt_tokens": 10947,
+              "completion_tokens": 1395,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/{username}",
+      "handler": "updateUser",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/updateUser/Check.lean:74:13: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table User : Type\nbut is expected to have type\n  State : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 99.368,
+              "finish_reason": "stop",
+              "prompt_tokens": 9330,
+              "completion_tokens": 961,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 50.377,
+              "finish_reason": "stop",
+              "prompt_tokens": 10423,
+              "completion_tokens": 980,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 19753,
+      "completion_tokens": 1941,
+      "model_calls": 2,
+      "llm_seconds": 149.745,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/updateUser/Check.lean:74:13: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table User : Type\nbut is expected to have type\n  State : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 99.368,
+              "finish_reason": "stop",
+              "prompt_tokens": 9330,
+              "completion_tokens": 961,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 50.377,
+              "finish_reason": "stop",
+              "prompt_tokens": 10423,
+              "completion_tokens": 980,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/users/{username}",
+      "handler": "deleteUser",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/deleteUser/Check.lean:20:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 69.767,
+              "finish_reason": "stop",
+              "prompt_tokens": 9230,
+              "completion_tokens": 367,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 20.458,
+              "finish_reason": "stop",
+              "prompt_tokens": 9698,
+              "completion_tokens": 367,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 18928,
+      "completion_tokens": 734,
+      "model_calls": 2,
+      "llm_seconds": 90.225,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/deleteUser/Check.lean:20:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 69.767,
+              "finish_reason": "stop",
+              "prompt_tokens": 9230,
+              "completion_tokens": 367,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 20.458,
+              "finish_reason": "stop",
+              "prompt_tokens": 9698,
+              "completion_tokens": 367,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/{username}/giveAdmin",
+      "handler": "giveAdmin",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/giveAdmin/Check.lean:11:31: error: unknown identifier 'unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/giveAdmin/Check.lean:14:25: error: unknown identifier 'forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 81.609,
+              "finish_reason": "stop",
+              "prompt_tokens": 8837,
+              "completion_tokens": 670,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 37.271,
+              "finish_reason": "stop",
+              "prompt_tokens": 9999,
+              "completion_tokens": 679,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 18836,
+      "completion_tokens": 1349,
+      "model_calls": 2,
+      "llm_seconds": 118.88,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/giveAdmin/Check.lean:11:31: error: unknown identifier 'unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/giveAdmin/Check.lean:14:25: error: unknown identifier 'forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 81.609,
+              "finish_reason": "stop",
+              "prompt_tokens": 8837,
+              "completion_tokens": 670,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 37.271,
+              "finish_reason": "stop",
+              "prompt_tokens": 9999,
+              "completion_tokens": 679,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/users/{username}/posts",
+      "handler": "getPostsCreatedBy",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/getPostsCreatedBy/Check.lean:39:18: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 101.106,
+              "finish_reason": "stop",
+              "prompt_tokens": 9264,
+              "completion_tokens": 999,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/getPostsCreatedBy/Check.lean:24:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/getPostsCreatedBy/Check.lean:28:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compi",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 51.044,
+              "finish_reason": "stop",
+              "prompt_tokens": 10365,
+              "completion_tokens": 999,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 60.442,
+              "finish_reason": "stop",
+              "prompt_tokens": 10811,
+              "completion_tokens": 1000,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 30440,
+      "completion_tokens": 2998,
+      "model_calls": 3,
+      "llm_seconds": 212.592,
+      "best_round": 2,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/getPostsCreatedBy/Check.lean:39:18: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 101.106,
+              "finish_reason": "stop",
+              "prompt_tokens": 9264,
+              "completion_tokens": 999,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/getPostsCreatedBy/Check.lean:24:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/getPostsCreatedBy/Check.lean:28:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compi",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 51.044,
+              "finish_reason": "stop",
+              "prompt_tokens": 10365,
+              "completion_tokens": 999,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 60.442,
+              "finish_reason": "stop",
+              "prompt_tokens": 10811,
+              "completion_tokens": 1000,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/{username}/takeAdmin",
+      "handler": "takeAdmin",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/takeAdmin/Check.lean:24:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 74.71,
+              "finish_reason": "stop",
+              "prompt_tokens": 8809,
+              "completion_tokens": 528,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/takeAdmin/Check.lean:24:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 28.255,
+              "finish_reason": "stop",
+              "prompt_tokens": 9439,
+              "completion_tokens": 528,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/takeAdmin/Check.lean:24:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 32.859,
+              "finish_reason": "stop",
+              "prompt_tokens": 9439,
+              "completion_tokens": 528,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 27687,
+      "completion_tokens": 1584,
+      "model_calls": 3,
+      "llm_seconds": 135.824,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/takeAdmin/Check.lean:24:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 74.71,
+              "finish_reason": "stop",
+              "prompt_tokens": 8809,
+              "completion_tokens": 528,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/takeAdmin/Check.lean:24:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 28.255,
+              "finish_reason": "stop",
+              "prompt_tokens": 9439,
+              "completion_tokens": 528,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-UserController/takeAdmin/Check.lean:24:22: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 32.859,
+              "finish_reason": "stop",
+              "prompt_tokens": 9439,
+              "completion_tokens": 528,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-24T18:54:23.370023+00:00",
+  "ok_count": 6
+}

@@ -1,0 +1,46 @@
+{
+ "endpoint": "user_update_email",
+ "declaration": "VampiFormal.V1.handleUpdateEmail",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 2,
+ "llm_seconds": 206,
+ "prompt_tokens": 22648,
+ "completion_tokens": 2915,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 188,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9977,
+     "completion_tokens": 2594
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/user_update_email/Impl.lean:27:23: error: unknown identifier 'Common.external'",
+   "interface_errors": ""
+  },
+  {
+   "round": 1,
+   "seconds": 18,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 12671,
+     "completion_tokens": 321
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

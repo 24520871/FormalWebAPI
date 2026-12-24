@@ -1,0 +1,15 @@
+```lean
+def deleteProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.get? "code" with
+  | none =>
+    -- ASSUMPTION: Spring returns 400 when a required @PathVariable is missing
+    (s, Response.empty 400)
+  | some code =>
+    if code.length < 6 || code = "" then
+      (s, Response.empty 400)
+    else
+      -- problemService.deleteAllProblemWithCode(code) calls problemRepository.deleteAllProblemByCodeInQuery(code)
+      -- which executes: DELETE FROM problem WHERE code=?1
+      let s' := { s with problemTable := s.problemTable.deleteBy (fun p => p.projectCode == code) }
+      (s', Response.empty 200)
+```

@@ -1,0 +1,79 @@
+```lean
+def updatePost (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Step 1: Authenticate and check @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty WebApiBench.unauthorized)
+    else
+      -- Step 2: Extract path variable id
+      match ps.getNat? "id" with
+      | none => (s, Response.empty WebApiBench.notFound)
+      | some id =>
+        -- Step 3: Parse request body as PostRequest
+        match r.body with
+        | none => (s, Response.empty WebApiBench.badRequest)
+        | some body =>
+          let titleOpt := body.fieldStr? "title"
+          let bodyOpt := body.fieldStr? "body"
+          let catIdOpt := body.fieldInt? "categoryId"
+          match titleOpt, bodyOpt, catIdOpt with
+          | some title, some reqBody, some catId =>
+            -- Step 4: postRepository.findById(id)
+            match s.postTable.findByKey? id with
+            | none =>
+              -- ResourceNotFoundException(POST, ID, id) -> 404
+              let msg := s!"Post not found with ID: '{id}'"
+              let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+              (s, Response.json WebApiBench.notFound apiResp)
+            | some post =>
+              -- Step 5: categoryRepository.findById(newPostRequest.getCategoryId())
+              -- ASSUMPTION: Java Long categoryId is mapped to Int in PostRequest; we convert to Nat for table lookup
+              let catIdNat := Int.toNat catId
+              match s.categoryTable.findByKey? catIdNat with
+              | none =>
+                -- ResourceNotFoundException(CATEGORY, ID, categoryId) -> 404
+                let msg := s!"Category not found with ID: '{catId}'"
+                let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+                (s, Response.json WebApiBench.notFound apiResp)
+              | some _category =>
+                -- Step 6: Check ownership or ADMIN role
+                -- post.getUser().getId().equals(currentUser.getId())
+                -- In Lean model, post.userId is the FK; principal.id is the authenticated user's id
+                let isOwner := match post.userId with
+                  | some uid => uid == principal.id
+                  | none => false
+                let isAdmin := principal.hasRole "ADMIN"
+                if isOwner || isAdmin then
+                  -- Step 7: Update post fields
+                  let updatedPost := { post with
+                    title := some title
+                    body := some reqBody
+                    categoryId := some catIdNat
+                  }
+                  -- Step 8: postRepository.save(post)
+                  let (s', savedPost) := Table.save s.postTable updatedPost
+                  -- Step 9: Return 200 OK with the saved Post
+                  let postJson := JVal.obj [
+                    ("id", JVal.num (Int.ofNat savedPost.id)),
+                    ("title", match savedPost.title with | some t => JVal.str t | none => JVal.null),
+                    ("body", match savedPost.body with | some b => JVal.str b | none => JVal.null),
+                    ("categoryId", match savedPost.categoryId with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+                    ("createdBy", match savedPost.createdBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+                    ("updatedBy", match savedPost.updatedBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+                    ("createdAt", JVal.num (Int.ofNat savedPost.createdAt)),
+                    ("updatedAt", JVal.num (Int.ofNat savedPost.updatedAt))
+                  ]
+                  (s', Response.json WebApiBench.ok postJson)
+                else
+                  -- UnauthorizedException with ApiResponse(false, "You don't have permission to edit this post")
+                  let apiResp := JVal.obj [
+                    ("success", JVal.bool false),
+                    ("message", JVal.str "You don't have permission to edit this post")
+                  ]
+                  (s, Response.json WebApiBench.unauthorized apiResp)
+          | _, _, _ =>
+            -- Missing or ill-typed required fields in PostRequest
+            (s, Response.empty WebApiBench.badRequest)
+```

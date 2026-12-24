@@ -1,0 +1,84 @@
+{
+  "endpoint": "DELETE /api/categories/{id}",
+  "handler": "deleteCategory",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCategoryController.State → Request → PathParams → WebApiBench.BlogapiCategoryController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CategoryController/deleteCategory/Check.lean:31:47: error: type mismatch\n  principal.id\nhas type\n  Nat : Type\nbut is expected to have type\n  Option Int : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 57.175,
+          "finish_reason": "stop",
+          "prompt_tokens": 6845,
+          "completion_tokens": 431,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 24.712,
+          "finish_reason": "stop",
+          "prompt_tokens": 7400,
+          "completion_tokens": 460,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 14245,
+  "completion_tokens": 891,
+  "model_calls": 2,
+  "llm_seconds": 81.887,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CategoryController/deleteCategory/Check.lean:31:47: error: type mismatch\n  principal.id\nhas type\n  Nat : Type\nbut is expected to have type\n  Option Int : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 57.175,
+          "finish_reason": "stop",
+          "prompt_tokens": 6845,
+          "completion_tokens": 431,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 24.712,
+          "finish_reason": "stop",
+          "prompt_tokens": 7400,
+          "completion_tokens": 460,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

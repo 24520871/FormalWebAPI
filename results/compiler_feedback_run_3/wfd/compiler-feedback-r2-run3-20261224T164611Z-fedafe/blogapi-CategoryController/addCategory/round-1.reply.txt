@@ -1,0 +1,59 @@
+```lean
+def addCategory (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- @PreAuthorize("hasRole('USER')")
+  match authenticate s.sessions r with
+  | none => (s, Response.empty Status.unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty Status.forbidden)
+    else
+      -- Parse the @Valid @RequestBody Category from JSON
+      match r.body with
+      | none => (s, Response.empty Status.badRequest)
+      | some body =>
+        -- Extract fields from the request body
+        let nameVal := body.fieldStr? "name"
+        let createdAtVal := body.fieldStr? "createdAt"
+        let updatedAtVal := body.fieldStr? "updatedAt"
+        let createdByVal := body.fieldInt? "createdBy"
+        let updatedByVal := body.fieldInt? "updatedBy"
+        let idVal := body.fieldInt? "id"
+        -- Build the Category entity
+        -- ASSUMPTION: @CreatedBy/@LastModifiedBy auditing is not applied in the service method; fields come from the request body as-is
+        -- ASSUMPTION: createdAt/updatedAt are parsed from string fields; if absent or unparseable, default to 0
+        let createdAt : Nat := match createdAtVal with
+          | some _ => 0  -- ASSUMPTION: date parsing simplified to 0
+          | none => 0
+        let updatedAt : Nat := match updatedAtVal with
+          | some _ => 0  -- ASSUMPTION: date parsing simplified to 0
+          | none => 0
+        let category : Category := {
+          createdAt := createdAt
+          updatedAt := updatedAt
+          createdBy := createdByVal
+          updatedBy := updatedByVal
+          id := match idVal with
+            | some i => Int.toNat i
+            | none => 0
+          name := nameVal
+        }
+        -- categoryRepository.save(category)
+        let (newCategoryTable, savedCategory) := Table.save s.categoryTable category
+        let s' : State := { s with categoryTable := newCategoryTable }
+        -- Return 201 CREATED with the saved category
+        let respBody : JVal := JVal.obj [
+          ("id", JVal.num (Int.ofNat savedCategory.id)),
+          ("name", match savedCategory.name with
+            | some n => JVal.str n
+            | none => JVal.null),
+          ("createdAt", JVal.num (Int.ofNat savedCategory.createdAt)),
+          ("updatedAt", JVal.num (Int.ofNat savedCategory.updatedAt)),
+          ("createdBy", match savedCategory.createdBy with
+            | some i => JVal.num i
+            | none => JVal.null),
+          ("updatedBy", match savedCategory.updatedBy with
+            | some i => JVal.num i
+            | none => JVal.null)
+        ]
+        (s', Response.json Status.created respBody)
+```

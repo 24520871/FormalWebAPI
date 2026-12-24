@@ -1,0 +1,62 @@
+I'll analyze the errors. The issue is that Lean 4 can't infer the type of `body` from `req.body` when `req` is a structure parameter, and the subsequent uses of `body.get`, `body.isObject`, etc. fail because the type isn't resolved. The fix is to add an explicit type annotation on `body`.
+
+Looking more carefully, the real issue is that `Common.BodyRequest` is a structure with field `body : Value`, and `req.body` should work. But the errors at lines 20-28 (which correspond to the `body.get` calls and `body.isObject` usage inside `validateRequest`) suggest the type isn't being inferred.
+
+Actually, re-reading the errors: they're about "invalid dotted identifier notation" on metavariables. This happens when Lean tries to resolve `.str`, `.null`, `.ok`, `.error`, `.some`, `.none`, `.object` etc. but can't determine the expected type. The root cause is likely that `body` needs an explicit type annotation so that pattern matching on it works.
+
+Let me also check: `Common.validateRequest` returns `Except ApiResponse Unit`, and the match on it should work. The `userResult` match also uses `Except`. The issue is that Lean needs to know the type of `body` to resolve the `Value` constructors in the match.
+
+The fix: annotate `body` with its type explicitly.
+
+```lean
+def handleLogin (req : Common.BodyRequest) (state : Common.State) : Common.ApiResponse × Common.State :=
+  let body : Common.Value := req.body
+  let ct : Option String := some "application/json"
+  let vuln : Bool := true
+  let tokenLifetime : Int := 60
+  match Common.validateRequest .login ct body state with
+  | .error err => (err, state)
+  | .ok () =>
+    let usernameVal : Common.Value := body.get "username"
+    let passwordVal : Common.Value := body.get "password"
+    let userResult : Except Common.ApiResponse (Option Common.User) :=
+      match usernameVal with
+      | .str uname => .ok (Common.findUser state uname)
+      | .null => .ok none
+      | other =>
+        match state.environment.bindPassword other with
+        | none => .error (.external "SQLite parameter binding")
+        | some (.error _) => .error Common.serverError
+        | some (.ok uname) => .ok (Common.findUser state uname)
+    match userResult with
+    | .error err => (err, state)
+    | .ok userOpt =>
+      match userOpt with
+      | some user =>
+        if passwordVal == (.str user.password) then
+          let token : Common.Token :=
+            { subject := some user.username
+              issuedAt := some state.environment.now
+              expiresAt := some (state.environment.now + tokenLifetime)
+              algorithm := "HS256"
+              signingKey := "random" }
+          match state.environment.encodeJwt token with
+          | some (.ok tokenStr) =>
+            (Common.jsonResponse .ok ct
+              (.object [("status", .str "success"),
+                        ("message", .str "Successfully logged in."),
+                        ("auth_token", .str tokenStr)]),
+             state)
+          | some (.error _) => (Common.serverError, state)
+          | none => (Common.serverError, state)
+        else
+          if vuln then
+            (Common.errorResponse .ok ct "Password is not correct for the given username.", state)
+          else
+            (Common.errorResponse .ok ct "Username or Password Incorrect!", state)
+      | none =>
+        if vuln then
+          (Common.errorResponse .ok ct "Username does not exist", state)
+        else
+          (Common.errorResponse .ok ct "Username or Password Incorrect!", state)
+```

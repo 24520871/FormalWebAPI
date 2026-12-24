@@ -1,0 +1,38 @@
+```lean
+def addTag (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(principal.hasRole "USER") then
+      (s, Response.empty 403)
+    else
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        let name := body.fieldStr? "name"
+        let (newTagTable, savedTag) :=
+          Table.save s.tagTable
+            { createdAt := s.oracle.now
+              updatedAt := s.oracle.now
+              createdBy := some (Int.ofNat principal.id)
+              updatedBy := some (Int.ofNat principal.id)
+              id := 0
+              name := name
+              postIds := [] }
+        let s' : State := { s with tagTable := newTagTable }
+        let tagJson : JVal := JVal.obj
+          [ ("id", JVal.num (Int.ofNat savedTag.id))
+          , ("name", match savedTag.name with
+                     | some n => JVal.str n
+                     | none => JVal.null)
+          , ("createdAt", JVal.num (Int.ofNat savedTag.createdAt))
+          , ("updatedAt", JVal.num (Int.ofNat savedTag.updatedAt))
+          , ("createdBy", match savedTag.createdBy with
+                          | some n => JVal.num n
+                          | none => JVal.null)
+          , ("updatedBy", match savedTag.updatedBy with
+                          | some n => JVal.num n
+                          | none => JVal.null)
+          , ("posts", JVal.arr []) ]
+        (s', Response.json 201 tagJson)
+```

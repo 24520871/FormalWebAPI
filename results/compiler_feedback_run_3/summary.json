@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-24",
+  "run": 3,
+  "method": "Compiler Feedback",
+  "repairs": 2,
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "scope": "compile + signature/keyword check only; not behavioral oracle or frozen proof",
+  "systems": [
+    {
+      "system": "VAmPI",
+      "completed": 14,
+      "ok": 14,
+      "fail": 0,
+      "prompt_tokens": 167644,
+      "completion_tokens": 6823,
+      "total_tokens": 174467,
+      "model_calls": 17,
+      "llm_seconds": 1156
+    },
+    {
+      "system": "WFD spring-rest-example",
+      "completed": 9,
+      "ok": 8,
+      "fail": 1,
+      "prompt_tokens": 119445,
+      "completion_tokens": 9871,
+      "total_tokens": 129316,
+      "model_calls": 19,
+      "llm_seconds": 791.339
+    },
+    {
+      "system": "WFD blogapi",
+      "completed": 42,
+      "ok": 33,
+      "fail": 9,
+      "prompt_tokens": 770426,
+      "completion_tokens": 69387,
+      "total_tokens": 839813,
+      "model_calls": 89,
+      "llm_seconds": 5461.582
+    }
+  ],
+  "wfd_samples": [
+    {
+      "sample": "spring-rest-example",
+      "completed": 9,
+      "ok": 8,
+      "fail": 1,
+      "prompt_tokens": 119445,
+      "completion_tokens": 9871,
+      "model_calls": 19,
+      "llm_seconds": 791.339,
+      "total_tokens": 129316
+    },
+    {
+      "sample": "blogapi-AlbumController",
+      "completed": 5,
+      "ok": 5,
+      "fail": 0,
+      "prompt_tokens": 60814,
+      "completion_tokens": 6346,
+      "model_calls": 7,
+      "llm_seconds": 551.614,
+      "total_tokens": 67160
+    },
+    {
+      "sample": "blogapi-CategoryController",
+      "completed": 4,
+      "ok": 3,
+      "fail": 1,
+      "prompt_tokens": 63106,
+      "completion_tokens": 5699,
+      "model_calls": 9,
+      "llm_seconds": 432.682,
+      "total_tokens": 68805
+    },
+    {
+      "sample": "blogapi-CommentController",
+      "completed": 4,
+      "ok": 4,
+      "fail": 0,
+      "prompt_tokens": 61825,
+      "completion_tokens": 5875,
+      "model_calls": 7,
+      "llm_seconds": 485.352,
+      "total_tokens": 67700
+    },
+    {
+      "sample": "blogapi-PhotoController",
+      "completed": 4,
+      "ok": 4,
+      "fail": 0,
+      "prompt_tokens": 60380,
+      "completion_tokens": 5756,
+      "model_calls": 7,
+      "llm_seconds": 469.53,
+      "total_tokens": 66136
+    },
+    {
+      "sample": "blogapi-PostController",
+      "completed": 6,
+      "ok": 3,
+      "fail": 3,
+      "prompt_tokens": 139532,
+      "completion_tokens": 14118,
+      "model_calls": 15,
+      "llm_seconds": 1020.679,
+      "total_tokens": 153650
+    },
+    {
+      "sample": "blogapi-TagController",
+      "completed": 4,
+      "ok": 3,
+      "fail": 1,
+      "prompt_tokens": 63702,
+      "completion_tokens": 5677,
+      "model_calls": 9,
+      "llm_seconds": 437.013,
+      "total_tokens": 69379
+    },
+    {
+      "sample": "blogapi-TodoController",
+      "completed": 7,
+      "ok": 5,
+      "fail": 2,
+      "prompt_tokens": 147872,
+      "completion_tokens": 11846,
+      "model_calls": 17,
+      "llm_seconds": 935.904,
+      "total_tokens": 159718
+    },
+    {
+      "sample": "blogapi-UserController",
+      "completed": 8,
+      "ok": 6,
+      "fail": 2,
+      "prompt_tokens": 173195,
+      "completion_tokens": 14070,
+      "model_calls": 18,
+      "llm_seconds": 1128.808,
+      "total_tokens": 187265
+    }
+  ],
+  "totals": {
+    "completed": 65,
+    "ok": 55,
+    "fail": 10,
+    "prompt_tokens": 1057515,
+    "completion_tokens": 86081,
+    "total_tokens": 1143596,
+    "model_calls": 125,
+    "llm_seconds": 7408.921
+  }
+}

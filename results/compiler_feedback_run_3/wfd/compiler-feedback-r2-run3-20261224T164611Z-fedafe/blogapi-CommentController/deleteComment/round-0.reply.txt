@@ -1,0 +1,56 @@
+```lean
+def deleteComment (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty 403)
+    else
+      match ps.getNat? "postId" with
+      | none => (s, Response.empty 400)
+      | some postId =>
+        match ps.getNat? "id" with
+        | none => (s, Response.empty 400)
+        | some commentId =>
+          -- postRepository.findById(postId).orElseThrow(...)
+          match s.postTable.findByKey? postId with
+          | none =>
+            -- ResourceNotFoundException → 404
+            let msg := s!"Post not found with id: '{postId}'"
+            let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg), ("status", JVal.null)]
+            (s, Response.json 404 body)
+          | some _post =>
+            -- commentRepository.findById(id).orElseThrow(...)
+            match s.commentTable.findByKey? commentId with
+            | none =>
+              -- ResourceNotFoundException → 404
+              let msg := s!"Comment not found with id: '{commentId}'"
+              let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg), ("status", JVal.null)]
+              (s, Response.json 404 body)
+            | some comment =>
+              -- if (!comment.getPost().getId().equals(post.getId()))
+              match comment.postId with
+              | none =>
+                -- ASSUMPTION: null postId cannot equal post.getId(); treated as not belonging
+                let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str "Comment does not belong to post"), ("status", JVal.null)]
+                (s, Response.json 400 body)
+              | some cPostId =>
+                if cPostId != postId then
+                  let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str "Comment does not belong to post"), ("status", JVal.null)]
+                  (s, Response.json 400 body)
+                else
+                  -- if (comment.getUser().getId().equals(currentUser.getId()) || currentUser.getAuthorities().contains(new SimpleGrantedAuthority(RoleName.ROLE_ADMIN.toString())))
+                  let isOwner := match comment.userId with
+                    | some uid => uid == principal.id
+                    | none => false
+                  let isAdmin := principal.hasRole "ADMIN"
+                  if isOwner || isAdmin then
+                    -- commentRepository.deleteById(comment.getId())
+                    let s' := { s with commentTable := s.commentTable.deleteByKey comment.id }
+                    let body : JVal := JVal.obj [("success", JVal.bool true), ("message", JVal.str "You successfully deleted comment"), ("status", JVal.null)]
+                    (s', Response.json 200 body)
+                  else
+                    -- throw new BlogapiException(HttpStatus.UNAUTHORIZED, ...)
+                    (s, Response.empty 401)
+```

@@ -1,0 +1,84 @@
+{
+  "endpoint": "GET /api/posts/category/{id}",
+  "handler": "getPostsByCategory",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getPostsByCategory/Check.lean:20:65: error: type mismatch\n  n\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getPostsByCategory/Check.lean:17:65: error: type mismatch\n  n\nhas type\n  Int : Type\nbut",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 100.897,
+          "finish_reason": "stop",
+          "prompt_tokens": 8545,
+          "completion_tokens": 1098,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 65.746,
+          "finish_reason": "stop",
+          "prompt_tokens": 10043,
+          "completion_tokens": 1276,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 18588,
+  "completion_tokens": 2374,
+  "model_calls": 2,
+  "llm_seconds": 166.643,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getPostsByCategory/Check.lean:20:65: error: type mismatch\n  n\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PostController/getPostsByCategory/Check.lean:17:65: error: type mismatch\n  n\nhas type\n  Int : Type\nbut",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 100.897,
+          "finish_reason": "stop",
+          "prompt_tokens": 8545,
+          "completion_tokens": 1098,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 65.746,
+          "finish_reason": "stop",
+          "prompt_tokens": 10043,
+          "completion_tokens": 1276,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

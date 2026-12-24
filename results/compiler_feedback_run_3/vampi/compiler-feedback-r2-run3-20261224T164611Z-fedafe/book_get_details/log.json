@@ -1,0 +1,30 @@
+{
+ "endpoint": "book_get_details",
+ "declaration": "VampiFormal.V1.handleGetBook",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 70,
+ "prompt_tokens": 9837,
+ "completion_tokens": 230,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 70,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9837,
+     "completion_tokens": 230
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/book_get_details/Impl.lean:13:16: warning: unused variable `token`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+   "interface_errors": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/book_get_details/Interface.lean:13:16: warning: unused variable `token`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  }
+ ]
+}

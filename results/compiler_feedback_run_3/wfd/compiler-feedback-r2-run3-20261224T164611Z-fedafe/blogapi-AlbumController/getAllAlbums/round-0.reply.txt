@@ -1,0 +1,77 @@
+Looking at this endpoint, I need to:
+1. Parse `page` (default 0) and `size` (default 30) from query params
+2. Validate page/size via `AppUtils.validatePageNumberAndSize`
+3. Fetch all albums sorted by `createdAt` DESC, paginate
+4. Map to `AlbumResponse` (with nested `User` and `Photo` lists)
+5. Return `PagedResponse` JSON
+
+```lean
+def getAllAlbums (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let page : Int := match r.query? "page" with
+    | some v => match parseInt? v with | some n => n | none => 0
+    | none => 0
+  let size : Int := match r.query? "size" with
+    | some v => match parseInt? v with | some n => n | none => 30
+    | none => 30
+  if page < 0 then
+    (s, Response.json badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page number cannot be less than zero.")]))
+  else if size < 0 then
+    (s, Response.json badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Size number cannot be less than zero.")]))
+  else if size > 30 then
+    (s, Response.json badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    let allAlbums := s.albumTable.all
+    let sorted := List.mergeSort allAlbums (fun (a b : Album) => a.createdAt > b.createdAt)
+    let totalElements := sorted.length
+    let pageNat := page.toNat
+    let sizeNat := size.toNat
+    -- ASSUMPTION: Spring Data PageRequest.of throws IllegalArgumentException for page >= totalPages (non-last page),
+    -- which would yield 500. We clamp to last page instead.
+    let totalPages := if totalElements == 0 then 1 else (totalElements + sizeNat - 1) / sizeNat
+    let effectivePage := if pageNat >= totalPages then totalPages - 1 else pageNat
+    let startIdx := effectivePage * sizeNat
+    let endIdx := startIdx + sizeNat
+    let pageItems := (sorted.drop startIdx).take endIdx
+    let numberOfElements := pageItems.length
+    let isLast := effectivePage + 1 >= totalPages
+    let albumResponses : List JVal := pageItems.map fun album =>
+      let userOpt := match album.userId with
+        | some uid => Table.findByKey? s.userTable uid
+        | none => none
+      let userJVal : JVal := match userOpt with
+        | some u => JVal.obj [
+            ("id", JVal.num (Int.ofNat u.id)),
+            ("username", JVal.str u.username),
+            ("firstName", JVal.str u.firstName),
+            ("lastName", JVal.str u.lastName),
+            ("email", JVal.str u.email)
+          ]
+        | none => JVal.null
+      let albumPhotos := (Table.all s.photoTable).filter (fun p => p.albumId == album.userId)
+      let photoJVals : List JVal := albumPhotos.map fun p => JVal.obj [
+          ("id", JVal.num (Int.ofNat p.id)),
+          ("title", JVal.str p.title),
+          ("url", JVal.str p.url),
+          ("thumbnailUrl", JVal.str p.thumbnailUrl),
+          ("albumId", JVal.num (Int.ofNat p.id))
+        ]
+      JVal.obj [
+        ("id", JVal.num (Int.ofNat album.id)),
+        ("title", JVal.str album.title),
+        ("createdAt", JVal.num (Int.ofNat album.createdAt)),
+        ("updatedAt", JVal.num (Int.ofNat album.updatedAt)),
+        ("createdBy", match album.createdBy with | some v => JVal.num v | none => JVal.null),
+        ("updatedBy", match album.updatedBy with | some v => JVal.num v | none => JVal.null),
+        ("user", userJVal),
+        ("photo", JVal.arr photoJVals)
+      ]
+    let body := JVal.obj [
+      ("content", JVal.arr albumResponses),
+      ("page", JVal.num (Int.ofNat effectivePage)),
+      ("size", JVal.num (Int.ofNat sizeNat)),
+      ("totalElements", JVal.num (Int.ofNat totalElements)),
+      ("totalPages", JVal.num (Int.ofNat totalPages)),
+      ("last", JVal.bool isLast)
+    ]
+    (s, Response.json ok body)
+```

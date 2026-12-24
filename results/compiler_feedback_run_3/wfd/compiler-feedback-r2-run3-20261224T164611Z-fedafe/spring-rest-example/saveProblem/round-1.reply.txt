@@ -1,0 +1,34 @@
+```lean
+def saveProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let code := match ps.get? "code" with
+    | some c => c
+    | none => ""
+  -- Check 1: code.length() < 6 || code.equals("") → DataFormatException (400)
+  if code.length < 6 || code = "" then
+    (s, Response.json Status.badRequest (JVal.str "Please check your code"))
+  else
+    -- Check 2: find project by code → ResourceNotFoundException (404) if not found
+    match s.projectTable.findFirstBy? (fun p => p.code == code) with
+    | none =>
+      (s, Response.json Status.notFound (JVal.str "No Project with that Code"))
+    | some project =>
+      -- Parse problem from request body
+      let title := match r.body with
+        | some b => b.fieldStr? "title"
+        | none => none
+      -- saveProblem: if title is null → return false
+      match title with
+      | none =>
+        -- Return 400 with JSON {"result": "Data Not Valid, Please Check Yout title"}
+        let result := JVal.obj [("result", JVal.str "Data Not Valid, Please Check Yout title")]
+        (s, Response.json Status.badRequest result)
+      | some t =>
+        -- Save problem with project code, auto-generate idx
+        let newProblem : Problem := { idx := 0, title := some t, projectCode := project.code }
+        let (newTable, savedProblem) := s.problemTable.insertAuto newProblem
+        let s' := { s with problemTable := newTable }
+        -- Return 201 Created with Location header
+        -- ASSUMPTION: Location URI uses problem title as path segment per ServletUriComponentsBuilder.buildAndExpand(problem.getTitle())
+        let location := "/api/problem/" ++ t
+        (s', { status := Status.created, body := none, headers := [("Location", location)] })
+```

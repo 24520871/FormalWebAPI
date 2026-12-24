@@ -1,0 +1,57 @@
+```lean
+def getAllComments (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.getNat? "postId" with
+  | none => (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Required parameter 'postId' is not present.")]))
+  | some postId =>
+    let page : Int := match r.query? "page" with
+      | some qs => match parseInt? qs with
+        | some n => n
+        | none => 0
+      | none => 0
+    let size : Int := match r.query? "size" with
+      | some qs => match parseInt? qs with
+        | some n => n
+        | none => 30
+      | none => 30
+    if page < 0 then
+      (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+    else if size < 0 then
+      (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+    else if size > 30 then
+      (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      let allComments := s.commentTable.findBy (fun c => c.postId == some postId)
+      -- ASSUMPTION: sorted by createdAt descending to match Spring Data Sort.Direction.DESC on "createdAt"
+      let sorted := allComments.mergeSort (fun a b => a.createdAt > b.createdAt)
+      let pageNat := page.toNat
+      let sizeNat := size.toNat
+      let totalElements := sorted.length
+      let totalPages := if totalElements == 0 then 0 else (totalElements + sizeNat - 1) / sizeNat
+      let startIdx := pageNat * sizeNat
+      -- ASSUMPTION: Spring Data returns empty content for out-of-range page numbers
+      let content := if startIdx >= totalElements then [] else sorted.drop startIdx |>.take sizeNat
+      let isLast := (pageNat + 1 : Nat) >= totalPages
+      let contentJVal := JVal.arr (content.map commentToJson)
+      let body := JVal.obj [
+        ("content", contentJVal),
+        ("page", JVal.num page),
+        ("size", JVal.num size),
+        ("totalElements", JVal.num (Int.ofNat totalElements)),
+        ("totalPages", JVal.num (Int.ofNat totalPages)),
+        ("last", JVal.bool isLast)
+      ]
+      (s, Response.json 200 body)
+where
+  commentToJson (c : Comment) : JVal :=
+    JVal.obj [
+      ("id", JVal.num (Int.ofNat c.id)),
+      ("body", JVal.str c.body),
+      ("email", JVal.str c.email),
+      ("name", JVal.str c.name),
+      ("createdAt", JVal.num (Int.ofNat c.createdAt)),
+      ("updatedAt", JVal.num (Int.ofNat c.updatedAt)),
+      ("createdBy", match c.createdBy with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+      ("updatedBy", match c.updatedBy with | some v => JVal.num (Int.ofNat v) | none => JVal.null)
+    ]
+
+```

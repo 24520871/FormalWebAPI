@@ -1,0 +1,315 @@
+{
+  "started_at": "2026-12-24T17:37:36.537771+00:00",
+  "sample": "blogapi-CommentController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllComments",
+    "addComment",
+    "updateComment",
+    "deleteComment"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/posts/{postId}/comments",
+      "handler": "getAllComments",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/getAllComments/Check.lean:59:75: error: application type mismatch\n  Int.ofNat v\nargument\n  v\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/getAllComments/Check.lean:60:75: error: applicatio",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 83.111,
+              "finish_reason": "stop",
+              "prompt_tokens": 7914,
+              "completion_tokens": 811,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 41.718,
+              "finish_reason": "stop",
+              "prompt_tokens": 8951,
+              "completion_tokens": 801,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 16865,
+      "completion_tokens": 1612,
+      "model_calls": 2,
+      "llm_seconds": 124.829,
+      "best_round": 1,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/getAllComments/Check.lean:59:75: error: application type mismatch\n  Int.ofNat v\nargument\n  v\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/getAllComments/Check.lean:60:75: error: applicatio",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 83.111,
+              "finish_reason": "stop",
+              "prompt_tokens": 7914,
+              "completion_tokens": 811,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 41.718,
+              "finish_reason": "stop",
+              "prompt_tokens": 8951,
+              "completion_tokens": 801,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/posts/{postId}/comments",
+      "handler": "addComment",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 81.462,
+              "finish_reason": "stop",
+              "prompt_tokens": 8273,
+              "completion_tokens": 750,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8273,
+      "completion_tokens": 750,
+      "model_calls": 1,
+      "llm_seconds": 81.462,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 81.462,
+              "finish_reason": "stop",
+              "prompt_tokens": 8273,
+              "completion_tokens": 750,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/posts/{postId}/comments/{id}",
+      "handler": "updateComment",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/updateComment/Check.lean:53:19: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Comment : Type\nbut is expected to have type\n  State : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/updateComment/Check.lean:53:42: error: ",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 91.818,
+              "finish_reason": "stop",
+              "prompt_tokens": 8526,
+              "completion_tokens": 916,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/updateComment/Check.lean:54:42: error: unknown identifier 'commentToJson'",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 48.617,
+              "finish_reason": "stop",
+              "prompt_tokens": 9826,
+              "completion_tokens": 924,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 53.514,
+              "finish_reason": "stop",
+              "prompt_tokens": 9553,
+              "completion_tokens": 924,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 27905,
+      "completion_tokens": 2764,
+      "model_calls": 3,
+      "llm_seconds": 193.949,
+      "best_round": 2,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/updateComment/Check.lean:53:19: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Comment : Type\nbut is expected to have type\n  State : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/updateComment/Check.lean:53:42: error: ",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 91.818,
+              "finish_reason": "stop",
+              "prompt_tokens": 8526,
+              "completion_tokens": 916,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 1,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-CommentController/updateComment/Check.lean:54:42: error: unknown identifier 'commentToJson'",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 48.617,
+              "finish_reason": "stop",
+              "prompt_tokens": 9826,
+              "completion_tokens": 924,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 53.514,
+              "finish_reason": "stop",
+              "prompt_tokens": 9553,
+              "completion_tokens": 924,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/posts/{postId}/comments/{id}",
+      "handler": "deleteComment",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 85.112,
+              "finish_reason": "stop",
+              "prompt_tokens": 8782,
+              "completion_tokens": 749,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8782,
+      "completion_tokens": 749,
+      "model_calls": 1,
+      "llm_seconds": 85.112,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 85.112,
+              "finish_reason": "stop",
+              "prompt_tokens": 8782,
+              "completion_tokens": 749,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

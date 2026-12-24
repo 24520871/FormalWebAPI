@@ -1,0 +1,40 @@
+```lean
+def updateProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "code"
+  match ps.get? "code" with
+  | none =>
+    -- ASSUMPTION: Spring returns 400 when a required @PathVariable is missing
+    (s, Response.empty badRequest)
+  | some code =>
+    -- Check: if(code.length() < 6 || code.equals("")) throw DataFormatException (400)
+    if code.length < 6 || code == "" then
+      (s, Response.empty badRequest)
+    else
+      -- Find project by code via projectService.findProjectByCode(code)
+      -- which calls projectRepository.getProject(code) -> SELECT * FROM project WHERE code=?1
+      match s.projectTable.findFirstBy? (fun p => p.code == code) with
+      | none =>
+        -- orElseThrow -> ResourceNotFoundException (404)
+        (s, Response.empty notFound)
+      | some pjt =>
+        -- pjt.setTitle(project.getTitle())
+        -- Extract title from request body
+        let title :=
+          match r.body with
+          | some b => b.fieldStr? "title"
+          | none => none
+        match title with
+        | none =>
+          -- ASSUMPTION: Jackson deserialization of missing required field yields null title;
+          -- setTitle(null) is called, but we cannot represent null String in Lean's String type.
+          -- We keep the existing title unchanged as closest observable effect.
+          (s, Response.empty internalServerError)
+        | some t =>
+          let updatedPjt := { pjt with title := t }
+          -- projectService.updateProject(pjt):
+          --   projectRepository.saveAndFlush(project) -> save (upsert by key)
+          --   if result.equals(null) return false; return true
+          -- saveAndFlush always returns non-null for a valid entity, so always returns true
+          let s' := { s with projectTable := s.projectTable.save updatedPjt |>.1 }
+          (s', Response.empty ok)
+```

@@ -1,0 +1,84 @@
+{
+  "endpoint": "PUT /api/photos/{id}",
+  "handler": "updatePhoto",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/updatePhoto/Check.lean:18:91: error: application type mismatch\n  (\"message\", \"Required parameter 'id' is not present.\")\nargument\n  \"Required parameter 'id' is not present.\"\nhas type\n  String : Type\nbut is expected to have type\n  JVal : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-f",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 91.389,
+          "finish_reason": "stop",
+          "prompt_tokens": 8181,
+          "completion_tokens": 960,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 53.16,
+          "finish_reason": "stop",
+          "prompt_tokens": 9626,
+          "completion_tokens": 1008,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 17807,
+  "completion_tokens": 1968,
+  "model_calls": 2,
+  "llm_seconds": 144.549,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/blogapi-PhotoController/updatePhoto/Check.lean:18:91: error: application type mismatch\n  (\"message\", \"Required parameter 'id' is not present.\")\nargument\n  \"Required parameter 'id' is not present.\"\nhas type\n  String : Type\nbut is expected to have type\n  JVal : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run3-20261224T164611Z-f",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 91.389,
+          "finish_reason": "stop",
+          "prompt_tokens": 8181,
+          "completion_tokens": 960,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 53.16,
+          "finish_reason": "stop",
+          "prompt_tokens": 9626,
+          "completion_tokens": 1008,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

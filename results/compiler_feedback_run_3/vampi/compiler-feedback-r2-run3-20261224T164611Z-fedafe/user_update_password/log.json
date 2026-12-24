@@ -1,0 +1,30 @@
+{
+ "endpoint": "user_update_password",
+ "declaration": "VampiFormal.V1.handleUpdatePassword",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 72,
+ "prompt_tokens": 9741,
+ "completion_tokens": 268,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 72,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9741,
+     "completion_tokens": 268
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/user_update_password/Impl.lean:13:16: warning: unused variable `token`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+   "interface_errors": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run3-20261224T164611Z-fedafe/user_update_password/Interface.lean:13:16: warning: unused variable `token`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  }
+ ]
+}

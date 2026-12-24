@@ -1,0 +1,27 @@
+```lean
+def getProblemByCode (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- ASSUMPTION: `code` is a required path variable; if absent, Spring returns 404 (no matching route).
+  match ps.get? "code" with
+  | none => (s, Response.empty 404)
+  | some code =>
+    -- ASSUMPTION: DataFormatException maps to HTTP 400 (BAD_REQUEST) via @ResponseStatus.
+    if code.length < 6 || code == "" then
+      (s, Response.empty 400)
+    else
+      -- Native query: SELECT * FROM problem WHERE code=?1
+      let results := s.problemTable.findBy (fun p => p.projectCode == code)
+      -- ASSUMPTION: ElementNullException maps to HTTP 501 (NOT_IMPLEMENTED) via @ResponseStatus.
+      if results.isEmpty then
+        (s, Response.empty 501)
+      else
+        -- Serialize each Problem to JSON as Jackson would (lazy subProblems omitted).
+        let items : List JVal := results.map (fun p =>
+          JVal.obj [
+            ("idx", JVal.num (Int.ofNat p.idx)),
+            ("title", match p.title with
+              | some t => JVal.str t
+              | none => JVal.null),
+            ("problemCode", JVal.str p.projectCode)
+          ])
+        (s, Response.json 200 (JVal.arr items))
+```

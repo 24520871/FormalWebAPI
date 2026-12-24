@@ -1,0 +1,51 @@
+```lean
+def getAllPosts (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let page : Int := match r.query? "page" with
+    | some v => match parseInt? v with | some n => n | none => 0
+    | none => 0
+  let size : Int := match r.query? "size" with
+    | some v => match parseInt? v with | some n => n | none => 30
+    | none => 30
+  if page < 0 then
+    (s, Response.json WebApiBench.badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page number cannot be less than zero.")]))
+  else if size < 0 then
+    (s, Response.json WebApiBench.badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Size number cannot be less than zero.")]))
+  else if size > 30 then
+    (s, Response.json WebApiBench.badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    -- ASSUMPTION: Spring Data JPA findAll with Pageable returns entities in natural table order;
+    -- the Java code requests Sort.Direction.DESC on "createdAt" but we approximate with table order.
+    let allPosts := s.postTable.all
+    let totalElements := allPosts.length
+    let pageSize := size.toNat
+    -- ASSUMPTION: When page * size exceeds total elements, totalPages is 0 (Spring Data behavior for empty pages beyond range)
+    let totalPages := if totalElements = 0 then 0 else (totalElements + pageSize - 1) / pageSize
+    let startIdx := (page.toNat * pageSize).min totalElements
+    let endIdx := (startIdx + pageSize).min totalElements
+    let pageContent := allPosts.drop startIdx |>.take (endIdx - startIdx)
+    let isLast := page.toNat + 1 >= totalPages
+    let contentJVal := JVal.arr (pageContent.map postToJsonVal)
+    let body := JVal.obj [
+      ("content", contentJVal),
+      ("page", JVal.num page),
+      ("size", JVal.num size),
+      ("totalElements", JVal.num (Int.ofNat totalElements)),
+      ("totalPages", JVal.num (Int.ofNat totalPages)),
+      ("last", JVal.bool isLast)
+    ]
+    (s, Response.json WebApiBench.ok body)
+where
+  postToJsonVal (p : Post) : JVal :=
+    JVal.obj [
+      ("createdAt", JVal.num (Int.ofNat p.createdAt)),
+      ("updatedAt", JVal.num (Int.ofNat p.updatedAt)),
+      ("createdBy", match p.createdBy with | some v => JVal.num v | none => JVal.null),
+      ("updatedBy", match p.updatedBy with | some v => JVal.num v | none => JVal.null),
+      ("id", JVal.num (Int.ofNat p.id)),
+      ("title", match p.title with | some v => JVal.str v | none => JVal.null),
+      ("body", match p.body with | some v => JVal.str v | none => JVal.null),
+      ("userId", match p.userId with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+      ("categoryId", match p.categoryId with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+      ("tagIds", JVal.arr (p.tagIds.map (fun t => JVal.num (Int.ofNat t))))
+    ]
+```

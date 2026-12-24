@@ -1,0 +1,48 @@
+```lean
+def getAllCategories (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let page : Int := match r.query? "page" with
+    | some v => match parseInt? v with | some n => n | none => 0
+    | none => 0
+  let size : Int := match r.query? "size" with
+    | some v => match parseInt? v with | some n => n | none => 30
+    | none => 30
+  -- Validate page number (AppUtils.validatePageNumberAndSize)
+  if page < 0 then
+    (s, Response.json WebApiBench.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+  else if size < 0 then
+    (s, Response.json WebApiBench.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+  else if size > 30 then
+    (s, Response.json WebApiBench.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    -- Sort by createdAt DESC (PageRequest.of(page, size, Sort.Direction.DESC, "createdAt"))
+    let allCats := s.categoryTable.rows
+    let sortedCats := allCats.mergeSort (fun a b => a.createdAt >= b.createdAt)
+    let totalElements := sortedCats.length
+    -- -- ASSUMPTION: totalPages uses ceiling division (Math.ceil) as in Spring Data's PageRequest, not integer division
+    let totalPages := if totalElements == 0 then 0 else (totalElements + size.toNat - 1) / size.toNat
+    let pageIdx := page.toNat
+    let sizeNat := size.toNat
+    let startIdx := pageIdx * sizeNat
+    -- -- ASSUMPTION: out-of-range page returns empty content (Spring Data behavior)
+    let content := if startIdx >= totalElements then [] else sortedCats.drop startIdx |>.take sizeNat
+    let contentJson := JVal.arr (content.map (fun c =>
+      JVal.obj [
+        ("id", JVal.num (Int.ofNat c.id)),
+        ("name", match c.name with | some n => JVal.str n | none => JVal.null),
+        ("createdAt", JVal.num (Int.ofNat c.createdAt)),
+        ("updatedAt", JVal.num (Int.ofNat c.updatedAt)),
+        ("createdBy", match c.createdBy with | some n => JVal.num n | none => JVal.null),
+        ("updatedBy", match c.updatedBy with | some n => JVal.num n | none => JVal.null)
+      ]))
+    let last := (pageIdx + 1 : Int) >= totalPages
+    let body := JVal.obj [
+      ("content", contentJson),
+      ("page", JVal.num page),
+      ("size", JVal.num size),
+      ("totalElements", JVal.num (Int.ofNat totalElements)),
+      ("totalPages", JVal.num (Int.ofNat totalPages)),
+      ("last", JVal.bool last)
+    ]
+    (s, Response.json WebApiBench.ok body)
+
+```
