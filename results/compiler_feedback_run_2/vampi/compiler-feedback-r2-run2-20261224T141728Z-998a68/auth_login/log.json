@@ -1,0 +1,46 @@
+{
+ "endpoint": "auth_login",
+ "declaration": "VampiFormal.V1.handleLogin",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 2,
+ "llm_seconds": 106,
+ "prompt_tokens": 20353,
+ "completion_tokens": 892,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 82,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9902,
+     "completion_tokens": 445
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/auth_login/Impl.lean:41:11: error: unknown identifier 'Common.external'",
+   "interface_errors": ""
+  },
+  {
+   "round": 1,
+   "seconds": 24,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 10451,
+     "completion_tokens": 447
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

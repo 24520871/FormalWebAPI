@@ -1,0 +1,37 @@
+```lean
+def takeAdmin (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Step 1: Authenticate and check ADMIN role
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !principal.hasRole "ADMIN" then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      -- Step 2: Extract username from path
+      match ps.get? "username" with
+      | none => (s, Response.empty WebApiBench.badRequest)
+      | some username =>
+        -- Step 3: Find user by username (getUserByName throws ResourceNotFoundException if not found)
+        match s.userTable.findFirstBy? (fun u => u.username == username) with
+        | none =>
+          -- ResourceNotFoundException -> 404
+          (s, Response.empty WebApiBench.notFound)
+        | some user =>
+          -- Step 4: Find ROLE_USER role (findByName throws AppException if not found)
+          -- ASSUMPTION: RoleName.ROLE_USER is represented as JVal.str "ROLE_USER"
+          match s.roleTable.findFirstBy? (fun role => role.name == some (JVal.str "ROLE_USER")) with
+          | none =>
+            -- AppException("User role not set") -> 500
+            (s, Response.empty WebApiBench.internalServerError)
+          | some role =>
+            -- Step 5: Set user's roles to only contain ROLE_USER
+            let updatedUser := { user with roleIds := [role.id] }
+            -- Step 6: Save user
+            let (s', _) := s.userTable.save updatedUser
+            -- Step 7: Return ApiResponse(true, "You took ADMIN role from user: " + username)
+            let body := JVal.obj [
+              ("success", JVal.bool true),
+              ("message", JVal.str ("You took ADMIN role from user: " ++ username))
+            ]
+            (s', Response.json WebApiBench.ok body)
+```

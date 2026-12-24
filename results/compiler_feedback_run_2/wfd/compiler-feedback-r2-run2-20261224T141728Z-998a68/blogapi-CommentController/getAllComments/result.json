@@ -1,0 +1,117 @@
+{
+  "endpoint": "GET /api/posts/{postId}/comments",
+  "handler": "getAllComments",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CommentController/getAllComments/Check.lean:13:23: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CommentController/getAllComments/Check.lean:31:24: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compi",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 85.637,
+          "finish_reason": "stop",
+          "prompt_tokens": 7914,
+          "completion_tokens": 863,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CommentController/getAllComments/Check.lean:34:50: error: application type mismatch\n  @List.mergeSort Comment fun a b => a.createdAt ≥ b.createdAt\nargument\n  fun a b => a.createdAt ≥ b.createdAt\nhas type\n  Comment → Comment → Prop : Type\nbut is expected to have type\n  List Comment : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 72.585,
+          "finish_reason": "stop",
+          "prompt_tokens": 10253,
+          "completion_tokens": 1271,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CommentController/getAllComments/Check.lean:35:50: error: application type mismatch\n  @List.mergeSort Comment fun a b => b.createdAt.ble a.createdAt\nargument\n  fun a b => b.createdAt.ble a.createdAt\nhas type\n  Comment → Comment → Bool : Type\nbut is expected to have type\n  List Comment : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 53.4,
+          "finish_reason": "stop",
+          "prompt_tokens": 9345,
+          "completion_tokens": 865,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 27512,
+  "completion_tokens": 2999,
+  "model_calls": 3,
+  "llm_seconds": 211.622,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CommentController/getAllComments/Check.lean:13:23: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CommentController/getAllComments/Check.lean:31:24: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compi",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 85.637,
+          "finish_reason": "stop",
+          "prompt_tokens": 7914,
+          "completion_tokens": 863,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CommentController/getAllComments/Check.lean:34:50: error: application type mismatch\n  @List.mergeSort Comment fun a b => a.createdAt ≥ b.createdAt\nargument\n  fun a b => a.createdAt ≥ b.createdAt\nhas type\n  Comment → Comment → Prop : Type\nbut is expected to have type\n  List Comment : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 72.585,
+          "finish_reason": "stop",
+          "prompt_tokens": 10253,
+          "completion_tokens": 1271,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CommentController/getAllComments/Check.lean:35:50: error: application type mismatch\n  @List.mergeSort Comment fun a b => b.createdAt.ble a.createdAt\nargument\n  fun a b => b.createdAt.ble a.createdAt\nhas type\n  Comment → Comment → Bool : Type\nbut is expected to have type\n  List Comment : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 53.4,
+          "finish_reason": "stop",
+          "prompt_tokens": 9345,
+          "completion_tokens": 865,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "run": 2,
+  "method": "Compiler Feedback",
+  "repairs": 2,
+  "max_rounds_per_endpoint": 3,
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 16384,
+  "config": "harness/config.qwen4.yaml",
+  "endpoints": 14,
+  "health_probe": {
+    "models_http": 200,
+    "target_present": true,
+    "chat_probe_ok": true,
+    "probe_prompt_tokens": 27,
+    "probe_completion_tokens": 2,
+    "probe_counted_in_run": false
+  },
+  "scope": "compile + signature/keyword check with up to 2 compiler-feedback repair rounds; no behavioral oracle or frozen proof",
+  "started_at": "2026-12-24T14:17:33.865701+00:00"
+}

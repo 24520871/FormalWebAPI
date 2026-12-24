@@ -1,0 +1,117 @@
+{
+  "endpoint": "DELETE /api/problem/{code}/all",
+  "handler": "deleteAllProblem",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/deleteAllProblem/Check.lean:8:83: error: unexpected token 'let'; expected ':=', 'where' or '|'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 46.9,
+          "finish_reason": "stop",
+          "prompt_tokens": 5312,
+          "completion_tokens": 416,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/deleteAllProblem/Check.lean:13:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/deleteAllProblem/Check.lean:21:25: error: unknown identifier 'ok'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 15.086,
+          "finish_reason": "stop",
+          "prompt_tokens": 5842,
+          "completion_tokens": 259,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/deleteAllProblem/Check.lean:13:22: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/deleteAllProblem/Check.lean:21:25: error: unknown identifier 'WebApiBench.ok'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 17.497,
+          "finish_reason": "stop",
+          "prompt_tokens": 5748,
+          "completion_tokens": 267,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 16902,
+  "completion_tokens": 942,
+  "model_calls": 3,
+  "llm_seconds": 79.483,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/deleteAllProblem/Check.lean:8:83: error: unexpected token 'let'; expected ':=', 'where' or '|'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 46.9,
+          "finish_reason": "stop",
+          "prompt_tokens": 5312,
+          "completion_tokens": 416,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/deleteAllProblem/Check.lean:13:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/deleteAllProblem/Check.lean:21:25: error: unknown identifier 'ok'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 15.086,
+          "finish_reason": "stop",
+          "prompt_tokens": 5842,
+          "completion_tokens": 259,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/deleteAllProblem/Check.lean:13:22: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/deleteAllProblem/Check.lean:21:25: error: unknown identifier 'WebApiBench.ok'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 17.497,
+          "finish_reason": "stop",
+          "prompt_tokens": 5748,
+          "completion_tokens": 267,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

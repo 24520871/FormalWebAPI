@@ -1,0 +1,44 @@
+```lean
+def getTodo (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(Principal.hasRole principal "USER") then
+      (s, Response.empty 403)
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.empty 400)
+      | some todoId =>
+        match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+        | none => (s, Response.empty 404)
+        | some user =>
+          match s.todoTable.findByKey? todoId with
+          | none => (s, Response.empty 404)
+          | some todo =>
+            match todo.userId with
+            | some uid =>
+              if uid == user.id then
+                let body : JVal := JVal.obj [
+                  ("createdAt", JVal.num (Int.ofNat todo.createdAt)),
+                  ("updatedAt", JVal.num (Int.ofNat todo.updatedAt)),
+                  ("createdBy", match todo.createdBy with | some v => JVal.num v | none => JVal.null),
+                  ("updatedBy", match todo.updatedBy with | some v => JVal.num v | none => JVal.null),
+                  ("id", JVal.num (Int.ofNat todo.id)),
+                  ("title", JVal.str todo.title),
+                  ("completed", match todo.completed with | some b => JVal.bool b | none => JVal.null),
+                  ("userId", match todo.userId with | some v => JVal.num (Int.ofNat v) | none => JVal.null)
+                ]
+                (s, Response.json 200 body)
+              else
+                let apiResp : JVal := JVal.obj [
+                  ("success", JVal.bool false),
+                  ("message", JVal.str "You don't have permission to make this operation")
+                ]
+                (s, Response.json 401 apiResp)
+            | none =>
+              let apiResp : JVal := JVal.obj [
+                ("success", JVal.bool false),
+                ("message", JVal.str "You don't have permission to make this operation")
+              ]
+              (s, Response.json 401 apiResp)
+```

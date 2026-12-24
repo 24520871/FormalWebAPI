@@ -1,0 +1,45 @@
+Looking at the Java source, the `deletePost` handler:
+
+1. Extracts `id` from path variable
+2. Authenticates user (via `@PreAuthorize("hasRole('USER') or hasRole('ADMIN')")`)
+3. Finds post by id → 404 if not found
+4. Checks ownership (`post.getUser().getId().equals(currentUser.getId())`) or admin role
+5. If authorized: deletes post, returns 200 with `ApiResponse(true, "You successfully deleted post")`
+6. If not: throws `UnauthorizedException` → 401 with `ApiResponse(false, "You don't have permission to delete this post")`
+
+```lean
+def deletePost (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.getNat? "id" with
+  | none => (s, Response.json WebApiBench.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Required path parameter 'id' is not specified")]))
+  | some idVal =>
+    match authenticate s.sessions r with
+    | none => (s, Response.empty WebApiBench.unauthorized)
+    | some principal =>
+      if !Principal.hasAnyRole principal ["USER", "ADMIN"] then
+        (s, Response.empty WebApiBench.forbidden)
+      else
+        match s.postTable.findByKey? idVal with
+        | none =>
+          let msg := s"Post not found with id: '${idVal}'"
+          (s, Response.json WebApiBench.notFound (JVal.obj [
+            ("success", JVal.bool false),
+            ("message", JVal.str msg)
+          ]))
+        | some post =>
+          -- ASSUMPTION: Post.userId (foreign key) corresponds to post.getUser().getId() in Java
+          let isOwner := match post.userId with
+            | some uid => principal.id == uid
+            | none => false
+          let isAdmin := Principal.hasRole principal "ADMIN"
+          if isOwner || isAdmin then
+            let s' := { s with postTable := s.postTable.deleteByKey idVal }
+            (s', Response.json WebApiBench.ok (JVal.obj [
+              ("success", JVal.bool true),
+              ("message", JVal.str "You successfully deleted post")
+            ]))
+          else
+            (s, Response.json WebApiBench.unauthorized (JVal.obj [
+              ("success", JVal.bool false),
+              ("message", JVal.str "You don't have permission to delete this post")
+            ]))
+```

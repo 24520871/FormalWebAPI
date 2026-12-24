@@ -1,0 +1,37 @@
+```lean
+def updateProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "code"
+  match ps.get? "code" with
+  | none =>
+    -- ASSUMPTION: Spring returns 400 for missing required path variable
+    (s, Response.empty badRequest)
+  | some code =>
+    -- Check: code.length() < 6 || code.equals("") → DataFormatException (400)
+    if code.length < 6 || code == "" then
+      (s, Response.empty badRequest)
+    else
+      -- findProjectByCode(code): SELECT * FROM project WHERE code=?1
+      match s.projectTable.findFirstBy? (fun p => p.code == code) with
+      | none =>
+        -- orElseThrow → ResourceNotFoundException (404)
+        (s, Response.empty notFound)
+      | some pjt =>
+        -- Extract title from request body
+        match r.body with
+        | none =>
+          -- ASSUMPTION: Spring returns 400 for missing required @RequestBody
+          (s, Response.empty badRequest)
+        | some body =>
+          match body.fieldStr? "title" with
+          | none =>
+            -- ASSUMPTION: Jackson sets title to null; Java setTitle(null) would cause NPE on DB save
+            (s, Response.empty badRequest)
+          | some newTitle =>
+            -- pjt.setTitle(project.getTitle())
+            let updatedPjt := { pjt with title := newTitle }
+            -- projectService.updateProject(pjt): saveAndFlush always returns non-null → true
+            let newTable := s.projectTable.update updatedPjt
+            let s' := { s with projectTable := newTable }
+            -- return new ResponseEntity<>(HttpStatus.OK)
+            (s', Response.empty ok)
+```

@@ -1,0 +1,72 @@
+```lean
+def getPostsByTag (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let page : Int := match r.query? "page" with
+    | some qs => match parseInt? qs with | some v => v | none => 0
+    | none => 0
+  let size : Int := match r.query? "size" with
+    | some qs => match parseInt? qs with | some v => v | none => 30
+    | none => 30
+  -- Validate page number and size (AppUtils.validatePageNumberAndSize)
+  if page < 0 then
+    (s, Response.json Status.badRequest
+      (JVal.obj [("success", JVal.bool false),
+                 ("message", JVal.str "Page number cannot be less than zero.")]))
+  else if size < 0 then
+    (s, Response.json Status.badRequest
+      (JVal.obj [("success", JVal.bool false),
+                 ("message", JVal.str "Size number cannot be less than zero.")]))
+  else if size > 30 then
+    (s, Response.json Status.badRequest
+      (JVal.obj [("success", JVal.bool false),
+                 ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    match ps.getNat? "id" with
+    | none =>
+      -- ASSUMPTION: Missing or non-numeric path variable 'id' causes a 400 Bad Request
+      (s, Response.json Status.badRequest
+        (JVal.obj [("success", JVal.bool false),
+                   ("message", JVal.str "Required parameter 'id' is not present.")]))
+    | some idVal =>
+      match s.tagTable.findByKey? idVal with
+      | none =>
+        -- ResourceNotFoundException: Tag not found
+        let msg := s!"Tag not found with id: '{idVal}'"
+        (s, Response.json Status.notFound
+          (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+      | some _tag =>
+        -- Find posts whose tagIds contain idVal
+        let allPosts := s.postTable.all
+        let matchingPosts := allPosts.filter (fun p => p.tagIds.contains idVal)
+        -- Sort by createdAt descending (PageRequest.of(page, size, Sort.Direction.DESC, "createdAt"))
+        let sortedPosts := matchingPosts.mergeSort (fun a b => a.createdAt > b.createdAt)
+        let pageNat := page.toNat
+        let sizeNat := size.toNat
+        let totalElements := sortedPosts.length
+        let totalPages := if totalElements == 0 then 0 else (totalElements + sizeNat - 1) / sizeNat
+        let startIndex := pageNat * sizeNat
+        let endIndex := startIndex + sizeNat
+        let contentPosts := if startIndex < totalElements then
+          sortedPosts.drop startIndex |>.take sizeNat
+        else []
+        let isLast := pageNat + 1 >= totalPages
+        let contentJson : JVal :=
+          JVal.arr (contentPosts.map (fun p =>
+            JVal.obj [
+              ("id", JVal.num (Int.ofNat p.id)),
+              ("title", match p.title with | some t => JVal.str t | none => JVal.null),
+              ("body", match p.body with | some b => JVal.str b | none => JVal.null),
+              ("createdAt", JVal.num (Int.ofNat p.createdAt)),
+              ("updatedAt", JVal.num (Int.ofNat p.updatedAt)),
+              ("categoryId", match p.categoryId with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+              ("userId", match p.userId with | some u => JVal.num (Int.ofNat u) | none => JVal.null)
+            ]))
+        let body := JVal.obj [
+          ("content", contentJson),
+          ("page", JVal.num page),
+          ("size", JVal.num size),
+          ("totalElements", JVal.num (Int.ofNat totalElements)),
+          ("totalPages", JVal.num (Int.ofNat totalPages)),
+          ("last", JVal.bool isLast)
+        ]
+        (s, Response.json Status.ok body)
+```

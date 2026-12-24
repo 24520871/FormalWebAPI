@@ -1,0 +1,26 @@
+```lean
+def getProblemByCode (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- ASSUMPTION: `code` is always present as a path variable since the route guarantees it
+  match ps.get? "code" with
+  | none => (s, Response.json WebApiBench.badRequest (JVal.str "Please check your code"))
+  | some code =>
+    -- ASSUMPTION: code.length() < 6 || code.equals("") is equivalent to code.length() < 6
+    if code.length < 6 then
+      (s, Response.json WebApiBench.badRequest (JVal.str "Please check your code"))
+    else
+      -- findByProblemWithCode: SELECT * FROM problem WHERE code=?1
+      let results := s.problemTable.findBy (fun p => p.projectCode == code)
+      if results.isEmpty then
+        (s, Response.json WebApiBench.notImplemented (JVal.str "No data with this code"))
+      else
+        let body := JVal.arr (results.map fun p =>
+          JVal.obj [
+            ("idx", JVal.num (Int.ofNat p.idx)),
+            ("title", match p.title with
+                      | some t => JVal.str t
+                      | none => JVal.null),
+            ("problemCode", JVal.str p.projectCode)
+          ])
+        (s, Response.json WebApiBench.ok body)
+
+```

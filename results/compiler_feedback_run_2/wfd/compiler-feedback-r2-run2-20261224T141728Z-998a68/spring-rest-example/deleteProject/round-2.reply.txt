@@ -1,0 +1,13 @@
+```lean
+def deleteProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.get? "code" with
+  | none => (s, Response.empty badRequest)
+  | some code =>
+    if code.length < 6 || code = "" then
+      (s, Response.empty badRequest)
+    else
+      -- ASSUMPTION: Java's deleteByCode always succeeds (Spring Data JPA deleteByCode doesn't throw for missing entities),
+      -- so deleteProject always returns true and we always return 200 OK.
+      let newTable := Table.deleteBy s.projectTable (fun p => p.code == code)
+      ({ s with projectTable := newTable }, Response.empty ok)
+```

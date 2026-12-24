@@ -1,0 +1,117 @@
+{
+  "endpoint": "GET /api/posts",
+  "handler": "getAllPosts",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-PostController/getAllPosts/Check.lean:56:27: error: application type mismatch\n  List.map (fun t => JVal.num t) p.tagIds\nargument\n  p.tagIds\nhas type\n  List Nat : Type\nbut is expected to have type\n  List Int : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 82.139,
+          "finish_reason": "stop",
+          "prompt_tokens": 8002,
+          "completion_tokens": 779,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-PostController/getAllPosts/Check.lean:56:27: error: application type mismatch\n  List.map (fun t => JVal.num t) p.tagIds\nargument\n  p.tagIds\nhas type\n  List Nat : Type\nbut is expected to have type\n  List Int : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 40.569,
+          "finish_reason": "stop",
+          "prompt_tokens": 8932,
+          "completion_tokens": 782,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-PostController/getAllPosts/Check.lean:56:27: error: application type mismatch\n  List.map (fun t => JVal.num t) p.tagIds\nargument\n  p.tagIds\nhas type\n  List Nat : Type\nbut is expected to have type\n  List Int : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 46.211,
+          "finish_reason": "stop",
+          "prompt_tokens": 8935,
+          "completion_tokens": 782,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 25869,
+  "completion_tokens": 2343,
+  "model_calls": 3,
+  "llm_seconds": 168.919,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-PostController/getAllPosts/Check.lean:56:27: error: application type mismatch\n  List.map (fun t => JVal.num t) p.tagIds\nargument\n  p.tagIds\nhas type\n  List Nat : Type\nbut is expected to have type\n  List Int : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 82.139,
+          "finish_reason": "stop",
+          "prompt_tokens": 8002,
+          "completion_tokens": 779,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-PostController/getAllPosts/Check.lean:56:27: error: application type mismatch\n  List.map (fun t => JVal.num t) p.tagIds\nargument\n  p.tagIds\nhas type\n  List Nat : Type\nbut is expected to have type\n  List Int : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 40.569,
+          "finish_reason": "stop",
+          "prompt_tokens": 8932,
+          "completion_tokens": 782,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-PostController/getAllPosts/Check.lean:56:27: error: application type mismatch\n  List.map (fun t => JVal.num t) p.tagIds\nargument\n  p.tagIds\nhas type\n  List Nat : Type\nbut is expected to have type\n  List Int : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 46.211,
+          "finish_reason": "stop",
+          "prompt_tokens": 8935,
+          "completion_tokens": 782,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

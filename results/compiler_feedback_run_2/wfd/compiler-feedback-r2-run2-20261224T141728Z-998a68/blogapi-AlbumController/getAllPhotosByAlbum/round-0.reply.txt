@@ -1,0 +1,53 @@
+```lean
+def getAllPhotosByAlbum (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.getNat? "id" with
+  | none => (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Required parameter 'id' is not present.")]))
+  | some albumId =>
+    let page : Int := match r.query? "page" with
+      | some qs => match qs.toInt? with | some n => n | none => 0
+      | none => 0
+    let size : Int := match r.query? "size" with
+      | some qs => match qs.toInt? with | some n => n | none => 30
+      | none => 30
+    -- validatePageNumberAndSize: page < 0
+    if page < 0 then
+      (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+    else if size < 0 then
+      (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+    else if size > 30 then
+      (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      -- findByAlbumId with PageRequest.of(page, size, Sort.Direction.DESC, "createdAt")
+      let allPhotos := s.photoTable.findBy (fun p => p.albumId == some albumId)
+      -- Sort by createdAt descending (stable sort)
+      let sortedPhotos := List.mergeSort allPhotos (fun a b => a.createdAt > b.createdAt)
+      let totalElements := sortedPhotos.length
+      let pageIdx := page.toNat
+      let sizeIdx := size.toNat
+      -- Spring Data: if page * size >= totalElements, content is empty
+      let content : List Photo :=
+        if pageIdx * sizeIdx >= totalElements then []
+        else
+          let start := pageIdx * sizeIdx
+          let endIdx := min (start + sizeIdx) totalElements
+          (sortedPhotos.drop start).take (endIdx - start)
+      let totalPages := if totalElements == 0 then 0 else (totalElements + sizeIdx - 1) / sizeIdx
+      let isLast := pageIdx + 1 >= totalPages
+      let photoResponses : List JVal := content.map (fun p =>
+        JVal.obj [
+          ("id", match p.id with | n => JVal.num (Int.ofNat n)),
+          ("title", JVal.str p.title),
+          ("url", JVal.str p.url),
+          ("thumbnailUrl", JVal.str p.thumbnailUrl),
+          ("albumId", match p.albumId with | some n => JVal.num (Int.ofNat n) | none => JVal.null)
+        ])
+      let body := JVal.obj [
+        ("content", JVal.arr photoResponses),
+        ("page", JVal.num page),
+        ("size", JVal.num size),
+        ("totalElements", JVal.num (Int.ofNat totalElements)),
+        ("totalPages", JVal.num (Int.ofNat totalPages)),
+        ("last", JVal.bool isLast)
+      ]
+      (s, Response.json Status.ok body)
+```

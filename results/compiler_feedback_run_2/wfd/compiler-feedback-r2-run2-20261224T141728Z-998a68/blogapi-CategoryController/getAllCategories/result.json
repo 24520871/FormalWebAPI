@@ -1,0 +1,117 @@
+{
+  "endpoint": "GET /api/categories",
+  "handler": "getAllCategories",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCategoryController.State → Request → PathParams → WebApiBench.BlogapiCategoryController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:13:33: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:14:33: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 74.999,
+          "finish_reason": "stop",
+          "prompt_tokens": 6406,
+          "completion_tokens": 850,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:13:33: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:14:33: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/r",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 45.979,
+          "finish_reason": "stop",
+          "prompt_tokens": 7719,
+          "completion_tokens": 874,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:13:33: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:14:33: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 51.417,
+          "finish_reason": "stop",
+          "prompt_tokens": 7767,
+          "completion_tokens": 850,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 21892,
+  "completion_tokens": 2574,
+  "model_calls": 3,
+  "llm_seconds": 172.395,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:13:33: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:14:33: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 74.999,
+          "finish_reason": "stop",
+          "prompt_tokens": 6406,
+          "completion_tokens": 850,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:13:33: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:14:33: error: unknown identifier 'WebApiBench.badRequest'\n/home/seno/FormalWebAPI/results/r",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 45.979,
+          "finish_reason": "stop",
+          "prompt_tokens": 7719,
+          "completion_tokens": 874,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:13:33: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/getAllCategories/Check.lean:14:33: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 51.417,
+          "finish_reason": "stop",
+          "prompt_tokens": 7767,
+          "completion_tokens": 850,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

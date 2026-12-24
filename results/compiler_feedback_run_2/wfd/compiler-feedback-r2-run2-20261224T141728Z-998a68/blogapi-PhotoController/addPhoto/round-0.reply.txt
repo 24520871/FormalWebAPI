@@ -1,0 +1,57 @@
+```lean
+def addPhoto (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(principal.hasRole "USER") then
+      (s, Response.empty 403)
+    else
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        match body.fieldStr? "title", body.fieldStr? "url", body.fieldStr? "thumbnailUrl", body.fieldInt? "albumId" with
+        | none, _, _, _ => (s, Response.empty 400)
+        | _, none, _, _ => (s, Response.empty 400)
+        | _, _, none, _ => (s, Response.empty 400)
+        | _, _, _, none => (s, Response.empty 400)
+        | some title, some url, some thumbnailUrl, some albumIdInt =>
+          let albumIdNat := albumIdInt.toNat
+          match s.albumTable.findByKey? albumIdNat with
+          | none =>
+            let msg := s!"Album not found with id: '{albumIdInt}'"
+            let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+            (s, Response.json 404 respBody)
+          | some album =>
+            let userId := principal.id
+            let ownsAlbum := match album.userId with
+              | some uid => uid == userId
+              | none => false
+            if ownsAlbum then
+              let now := s.oracle.now
+              let (newTable, savedPhoto) := s.photoTable.save {
+                createdAt := now
+                updatedAt := now
+                createdBy := some (Int.ofNat userId)
+                updatedBy := some (Int.ofNat userId)
+                id := 0
+                title := title
+                url := url
+                thumbnailUrl := thumbnailUrl
+                albumId := some album.id
+              }
+              let s' := { s with photoTable := newTable }
+              let respBody := JVal.obj [
+                ("id", JVal.num (Int.ofNat savedPhoto.id)),
+                ("title", JVal.str savedPhoto.title),
+                ("url", JVal.str savedPhoto.url),
+                ("thumbnailUrl", JVal.str savedPhoto.thumbnailUrl),
+                ("albumId", match savedPhoto.albumId with
+                  | some aid => JVal.num (Int.ofNat aid)
+                  | none => JVal.null)
+              ]
+              (s', Response.json 200 respBody)
+            else
+              let msg := "You don't have permission to add photo in this album"
+              let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+              (s, Response.json 401 respBody)
+```

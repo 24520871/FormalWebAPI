@@ -1,0 +1,74 @@
+Looking at the Java source, the `addComment` handler:
+1. Requires `hasRole('USER')` via `@PreAuthorize`
+2. Extracts `postId` from path, `CommentRequest` from body, `UserPrincipal` from auth
+3. Finds `Post` by id → 404 if missing
+4. Finds `User` by username → 404 if missing
+5. Creates `Comment` with body from request, user, post, name/email from principal
+6. Saves and returns 201 with the comment JSON
+
+```lean
+def addComment (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !principal.hasRole "ROLE_USER" then
+      (s, Response.empty 403)
+    else
+      match ps.getNat? "postId" with
+      | none => (s, Response.empty 400)
+      | some postId =>
+        match r.body with
+        | none => (s, Response.empty 400)
+        | some bodyJson =>
+          match bodyJson.fieldStr? "body" with
+          | none => (s, Response.empty 400)
+          | some commentBody =>
+            match s.postTable.findByKey? postId with
+            | none => (s, Response.empty 404)
+            | some _post =>
+              match s.userTable.findFirstBy? (fun u => u.username = principal.name) with
+              | none => (s, Response.empty 404)
+              | some user =>
+                let now := s.oracle.now
+                let comment : Comment := {
+                  createdAt := now
+                  updatedAt := now
+                  createdBy := some (Int.ofNat principal.id)
+                  updatedBy := some (Int.ofNat principal.id)
+                  id := 0
+                  name := principal.name
+                  email := match user.email with
+                           | "" => ""
+                           | e => e
+                  body := commentBody
+                  postId := some postId
+                  userId := some user.id
+                }
+                let (commentTable, savedComment) := s.commentTable.save comment
+                let s' := { s with commentTable := commentTable }
+                let commentJson : JVal := JVal.obj [
+                  ("id", JVal.num (Int.ofNat savedComment.id)),
+                  ("body", JVal.str savedComment.body),
+                  ("createdAt", JVal.num (Int.ofNat savedComment.createdAt)),
+                  ("updatedAt", JVal.num (Int.ofNat savedComment.updatedAt)),
+                  ("createdBy", JVal.num (match savedComment.createdBy with | some v => v | none => 0)),
+                  ("updatedBy", JVal.num (match savedComment.updatedBy with | some v => v | none => 0)),
+                  ("post", JVal.obj [
+                    ("id", JVal.num (Int.ofNat postId)),
+                    ("title", match _post.title with | some t => JVal.str t | none => JVal.null),
+                    ("body", match _post.body with | some b => JVal.str b | none => JVal.null),
+                    ("createdBy", match _post.createdBy with | some v => JVal.num v | none => JVal.null),
+                    ("updatedBy", match _post.updatedBy with | some v => JVal.num v | none => JVal.null),
+                    ("createdAt", JVal.num (Int.ofNat _post.createdAt)),
+                    ("updatedAt", JVal.num (Int.ofNat _post.updatedAt))
+                  ]),
+                  ("user", JVal.obj [
+                    ("id", JVal.num (Int.ofNat user.id)),
+                    ("username", JVal.str user.username),
+                    ("firstName", JVal.str user.firstName),
+                    ("lastName", JVal.str user.lastName),
+                    ("email", JVal.str user.email)
+                  ])
+                ]
+                (s', Response.json 201 commentJson)
+```

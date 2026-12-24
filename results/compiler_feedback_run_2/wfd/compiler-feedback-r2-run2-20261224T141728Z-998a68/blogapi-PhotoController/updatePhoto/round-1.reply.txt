@@ -1,0 +1,95 @@
+```lean
+def updatePhoto (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Authenticate the current user
+  match authenticate s.sessions r with
+  | none => (s, Response.json Status.unauthorized (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Full authentication is required to access this resource")]))
+  | some principal =>
+    -- @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.json Status.forbidden (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Access Denied")]))
+    else
+      -- Extract path variable id
+      match ps.getNat? "id" with
+      | none => (s, Response.json Status.badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Missing required path variable: id")]))
+      | some photoId =>
+        -- Parse request body as PhotoRequest
+        match r.body with
+        | none => (s, Response.json Status.badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Required request body is missing")]))
+        | some body =>
+          let title := match body.fieldStr? "title" with
+                       | some t => t
+                       | none => ""
+          let url := match body.fieldStr? "url" with
+                     | some u => u
+                     | none => ""
+          let thumbnailUrl := match body.fieldStr? "thumbnailUrl" with
+                              | some t => t
+                              | none => ""
+          let albumId := match body.fieldInt? "albumId" with
+                         | some a => a
+                         | none => 0
+          let photoReq : PhotoRequest := { title := title, url := url, thumbnailUrl := thumbnailUrl, albumId := albumId }
+          -- Step 1: albumRepository.findById(photoRequest.getAlbumId())
+          -- ASSUMPTION: Java Long albumId is Int in Lean; Nat key lookup uses toNat
+          let albumIdNat := if albumId >= 0 then albumId.toNat else 0
+          match s.albumTable.findByKey? albumIdNat with
+          | none =>
+            -- ResourceNotFoundException for Album
+            let msg := s!"Album not found with id: '{albumId}'"
+            (s, Response.json Status.notFound (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+          | some _album =>
+            -- Step 2: photoRepository.findById(id)
+            match s.photoTable.findByKey? photoId with
+            | none =>
+              -- ResourceNotFoundException for Photo
+              let msg := s!"Photo not found with id: '{photoId}'"
+              (s, Response.json Status.notFound (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+            | some photo =>
+              -- Step 3: Check ownership or ADMIN role
+              -- photo.getAlbum().getUser().getId().equals(currentUser.getId())
+              -- || currentUser.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_ADMIN"))
+              let isAdmin := principal.hasRole "ADMIN"
+              -- ASSUMPTION: ownership check via album.userId matching principal.id
+              let isOwner := match photo.albumId with
+                             | some aid =>
+                               match s.albumTable.findByKey? aid with
+                               | some alb => match alb.userId with
+                                             | some uid => uid == principal.id
+                                             | none => false
+                               | none => false
+                             | none => false
+              if isOwner || isAdmin then
+                -- Step 4: Update photo fields
+                let updatedPhoto : Photo := { photo with
+                  title := photoReq.title
+                  thumbnailUrl := photoReq.thumbnailUrl
+                  albumId := some albumIdNat
+                }
+                -- Step 5: photoRepository.save(photo)
+                let (newPhotoTable, savedPhoto) := Table.save s.photoTable updatedPhoto
+                let s' : State := { s with photoTable := newPhotoTable }
+                -- Step 6: Build PhotoResponse
+                let resp : PhotoResponse := {
+                  id := some savedPhoto.id
+                  title := some savedPhoto.title
+                  url := some savedPhoto.url
+                  thumbnailUrl := some savedPhoto.thumbnailUrl
+                  albumId := match savedPhoto.albumId with
+                             | some v => some v
+                             | none => none
+                }
+                let respJson := JVal.obj [
+                  ("id", match resp.id with | some v => JVal.num v | none => JVal.null),
+                  ("title", match resp.title with | some v => JVal.str v | none => JVal.null),
+                  ("url", match resp.url with | some v => JVal.str v | none => JVal.null),
+                  ("thumbnailUrl", match resp.thumbnailUrl with | some v => JVal.str v | none => JVal.null),
+                  ("albumId", match resp.albumId with | some v => JVal.num v | none => JVal.null)
+                ]
+                (s', Response.json Status.ok respJson)
+              else
+                -- UnauthorizedException with ApiResponse(false, "You don't have permission to update this photo")
+                (s, Response.json Status.unauthorized (JVal.obj [
+                  ("success", JVal.bool false),
+                  ("message", JVal.str "You don't have permission to update this photo")
+                ]))
+```

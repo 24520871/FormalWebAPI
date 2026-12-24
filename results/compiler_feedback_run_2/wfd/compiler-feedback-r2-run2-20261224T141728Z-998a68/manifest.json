@@ -1,0 +1,27 @@
+{
+  "run": 2,
+  "method": "Compiler Feedback",
+  "repairs": 2,
+  "max_rounds_per_handler": 3,
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "config": "harness/config.qwen4.yaml",
+  "samples": [
+    "spring-rest-example",
+    "blogapi-AlbumController",
+    "blogapi-CategoryController",
+    "blogapi-CommentController",
+    "blogapi-PhotoController",
+    "blogapi-PostController",
+    "blogapi-TagController",
+    "blogapi-TodoController",
+    "blogapi-UserController"
+  ],
+  "waits_for_vampi_pid": 259,
+  "vampi_run": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68",
+  "prompt": "benchmarks/wfd/prompts/impl_translator_t1_compact.md",
+  "prompt_sha256": "8155282b420b04d2642d225dd02ef46af3d057955ef73441fa81421a1ef2cf83",
+  "scope": "compile + signature/keyword check only; not behavioral oracle or frozen proof",
+  "started_at": "2026-12-24T14:21:02.469899+00:00"
+}

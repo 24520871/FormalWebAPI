@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-24",
+  "run": 2,
+  "system": "VAmPI",
+  "method": "Compiler Feedback",
+  "repairs": 2,
+  "max_rounds_per_endpoint": 3,
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 16384,
+  "config": "harness/config.qwen4.yaml",
+  "run_dir": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68",
+  "started_at": "2026-12-24T14:17:33.865701+00:00",
+  "finished_at": "2026-12-24T14:35:35.878160+00:00",
+  "scope": "compile + signature/keyword check only; not behavioral oracle or frozen proof",
+  "completed": 14,
+  "ok": 14,
+  "fail": 0,
+  "prompt_tokens": 155468,
+  "completion_tokens": 4027,
+  "total_tokens": 159495,
+  "model_calls": 16,
+  "llm_seconds": 1014,
+  "endpoints": [
+    {
+      "endpoint": "user_update_email",
+      "declaration": "VampiFormal.V1.handleUpdateEmail",
+      "ok": true,
+      "rounds": 2,
+      "prompt_tokens": 20495,
+      "completion_tokens": 891,
+      "llm_seconds": 107
+    },
+    {
+      "endpoint": "auth_login",
+      "declaration": "VampiFormal.V1.handleLogin",
+      "ok": true,
+      "rounds": 2,
+      "prompt_tokens": 20353,
+      "completion_tokens": 892,
+      "llm_seconds": 106
+    },
+    {
+      "endpoint": "auth_register",
+      "declaration": "VampiFormal.V1.handleRegister",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9701,
+      "completion_tokens": 286,
+      "llm_seconds": 74
+    },
+    {
+      "endpoint": "book_create",
+      "declaration": "VampiFormal.V1.handleAddBook",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9825,
+      "completion_tokens": 298,
+      "llm_seconds": 76
+    },
+    {
+      "endpoint": "book_get_details",
+      "declaration": "VampiFormal.V1.handleGetBook",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9837,
+      "completion_tokens": 194,
+      "llm_seconds": 69
+    },
+    {
+      "endpoint": "book_list",
+      "declaration": "VampiFormal.V1.handleListBooks",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9373,
+      "completion_tokens": 170,
+      "llm_seconds": 64
+    },
+    {
+      "endpoint": "database_populate",
+      "declaration": "VampiFormal.V1.handlePopulate",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9303,
+      "completion_tokens": 75,
+      "llm_seconds": 59
+    },
+    {
+      "endpoint": "home",
+      "declaration": "VampiFormal.V1.handleHome",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9454,
+      "completion_tokens": 158,
+      "llm_seconds": 64
+    },
+    {
+      "endpoint": "user_debug",
+      "declaration": "VampiFormal.V1.handleDebug",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9358,
+      "completion_tokens": 147,
+      "llm_seconds": 63
+    },
+    {
+      "endpoint": "user_delete",
+      "declaration": "VampiFormal.V1.handleDeleteUser",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9686,
+      "completion_tokens": 208,
+      "llm_seconds": 69
+    },
+    {
+      "endpoint": "user_get_details",
+      "declaration": "VampiFormal.V1.handleGetUser",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9459,
+      "completion_tokens": 157,
+      "llm_seconds": 64
+    },
+    {
+      "endpoint": "user_list",
+      "declaration": "VampiFormal.V1.handleListUsers",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9328,
+      "completion_tokens": 107,
+      "llm_seconds": 61
+    },
+    {
+      "endpoint": "user_me",
+      "declaration": "VampiFormal.V1.handleMe",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9555,
+      "completion_tokens": 209,
+      "llm_seconds": 68
+    },
+    {
+      "endpoint": "user_update_password",
+      "declaration": "VampiFormal.V1.handleUpdatePassword",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9741,
+      "completion_tokens": 235,
+      "llm_seconds": 70
+    }
+  ]
+}

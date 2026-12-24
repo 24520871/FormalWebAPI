@@ -1,0 +1,118 @@
+{
+  "endpoint": "PUT /api/users/setOrUpdateInfo",
+  "handler": "setAddress",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-UserController/setAddress/Check.lean:112:13: error: unexpected token '|'; expected ')'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 130.364,
+          "finish_reason": "stop",
+          "prompt_tokens": 9451,
+          "completion_tokens": 1567,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-UserController/setAddress/Check.lean:75:25: error: invalid field 'oracle', the environment does not contain 'WebApiBench.Table.oracle'\n  s1\nhas type\n  Table Geo\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-UserController/setAddress/Check.lean:76:25: error: invalid field 'oracle', the env",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 83.757,
+          "finish_reason": "stop",
+          "prompt_tokens": 11126,
+          "completion_tokens": 1663,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 105.904,
+          "finish_reason": "stop",
+          "prompt_tokens": 12551,
+          "completion_tokens": 1695,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 33128,
+  "completion_tokens": 4925,
+  "model_calls": 3,
+  "llm_seconds": 320.025,
+  "best_round": 2,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-UserController/setAddress/Check.lean:112:13: error: unexpected token '|'; expected ')'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 130.364,
+          "finish_reason": "stop",
+          "prompt_tokens": 9451,
+          "completion_tokens": 1567,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-UserController/setAddress/Check.lean:75:25: error: invalid field 'oracle', the environment does not contain 'WebApiBench.Table.oracle'\n  s1\nhas type\n  Table Geo\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-UserController/setAddress/Check.lean:76:25: error: invalid field 'oracle', the env",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 83.757,
+          "finish_reason": "stop",
+          "prompt_tokens": 11126,
+          "completion_tokens": 1663,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 105.904,
+          "finish_reason": "stop",
+          "prompt_tokens": 12551,
+          "completion_tokens": 1695,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+```lean
+def updateComment (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Step 1: Authenticate the current user
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    -- Step 2: Check @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty 403)
+    else
+      -- Step 3: Extract postId from path
+      match ps.getNat? "postId" with
+      | none => (s, Response.empty 400)
+      | some postId =>
+        -- Step 4: Extract id from path
+        match ps.getNat? "id" with
+        | none => (s, Response.empty 400)
+        | some commentId =>
+          -- Step 5: Parse request body as CommentRequest
+          match r.body with
+          | none => (s, Response.empty 400)
+          | some bodyVal =>
+            match bodyVal.fieldStr? "body" with
+            | none => (s, Response.empty 400)
+            | some bodyStr =>
+              let commentRequest : CommentRequest := { body := bodyStr }
+              -- Step 6: Find post by postId (postRepository.findById)
+              match s.postTable.findByKey? postId with
+              | none =>
+                -- ResourceNotFoundException → 404
+                (s, Response.empty 404)
+              | some post =>
+                -- Step 7: Find comment by id (commentRepository.findById)
+                match s.commentTable.findByKey? commentId with
+                | none =>
+                  -- ResourceNotFoundException → 404
+                  (s, Response.empty 404)
+                | some comment =>
+                  -- Step 8: Check comment belongs to post
+                  -- Java: comment.getPost().getId().equals(post.getId())
+                  -- Lean: comment.postId == some post.id
+                  if comment.postId != some post.id then
+                    -- BlogapiException(BAD_REQUEST, COMMENT_DOES_NOT_BELONG_TO_POST)
+                    (s, Response.empty 400)
+                  else
+                    -- Step 9: Check ownership or admin role
+                    -- Java: comment.getUser().getId().equals(currentUser.getId())
+                    --       || currentUser.getAuthorities().contains(ROLE_ADMIN)
+                    let isOwner := comment.userId == some principal.id
+                    let isAdmin := principal.hasRole "ADMIN"
+                    if isOwner || isAdmin then
+                      -- Step 10: Update comment body and save
+                      let updatedComment := { comment with body := commentRequest.body }
+                      let (newCommentTable, savedComment) := s.commentTable.save updatedComment
+                      let s' := { s with commentTable := newCommentTable }
+                      -- Step 11: Return 200 OK with updated comment
+                      let commentJson : JVal :=
+                        JVal.obj [
+                          ("id", JVal.num (Int.ofNat savedComment.id)),
+                          ("body", JVal.str savedComment.body),
+                          ("name", JVal.str savedComment.name),
+                          ("email", JVal.str savedComment.email),
+                          ("postId", match savedComment.postId with
+                            | some pid => JVal.num (Int.ofNat pid)
+                            | none => JVal.null),
+                          ("userId", match savedComment.userId with
+                            | some uid => JVal.num (Int.ofNat uid)
+                            | none => JVal.null),
+                          ("createdBy", match savedComment.createdBy with
+                            | some cb => JVal.num (Int.ofNat cb)
+                            | none => JVal.null),
+                          ("updatedBy", match savedComment.updatedBy with
+                            | some ub => JVal.num (Int.ofNat ub)
+                            | none => JVal.null),
+                          ("createdAt", JVal.num (Int.ofNat savedComment.createdAt)),
+                          ("updatedAt", JVal.num (Int.ofNat savedComment.updatedAt))
+                        ]
+                      (s', Response.json 200 commentJson)
+                    else
+                      -- BlogapiException(UNAUTHORIZED, "You don't have permission to update this comment")
+                      (s, Response.empty 401)
+```

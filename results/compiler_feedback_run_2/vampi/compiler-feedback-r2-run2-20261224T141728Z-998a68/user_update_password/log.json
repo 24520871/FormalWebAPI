@@ -1,0 +1,30 @@
+{
+ "endpoint": "user_update_password",
+ "declaration": "VampiFormal.V1.handleUpdatePassword",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 70,
+ "prompt_tokens": 9741,
+ "completion_tokens": 235,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 70,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9741,
+     "completion_tokens": 235
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+```lean
+def getAllCategories (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- ASSUMPTION: Spring converts missing query params to defaults (page=0, size=30) and non-integer values to 400
+  let pageStr := r.query? "page" |>.getD "0"
+  let sizeStr := r.query? "size" |>.getD "30"
+  match parseInt? pageStr, parseInt? sizeStr with
+  | none, _ => (s, Response.json WebApiBench.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Required Integer parameter 'page' is not present")]))
+  | _, none => (s, Response.json WebApiBench.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Required Integer parameter 'size' is not present")]))
+  | some pageInt, some sizeInt =>
+    let page := pageInt.toNat
+    let size := sizeInt.toNat
+    -- validatePageNumberAndSize: page < 0
+    if pageInt < 0 then
+      (s, Response.json WebApiBench.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+    -- validatePageNumberAndSize: size < 0
+    else if sizeInt < 0 then
+      (s, Response.json WebApiBench.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+    -- validatePageNumberAndSize: size > MAX_PAGE_SIZE (30)
+    else if size > 30 then
+      (s, Response.json WebApiBench.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      -- Sort by createdAt DESC
+      let allCats := s.categoryTable.all
+      let sortedCats := allCats.mergeSort (fun (a b : Category) => a.createdAt >= b.createdAt)
+      let totalElements := sortedCats.length
+      let startIndex := page * size
+      let pageCats := if startIndex >= totalElements then [] else sortedCats.drop startIndex |>.take size
+      let contentSize := pageCats.length
+      let totalPages := if totalElements == 0 then 0 else (totalElements + size - 1) / size
+      let isLast := page + 1 >= totalPages
+      -- Build content as JSON array of Category objects
+      let contentJson : JVal :=
+        if contentSize == 0 then JVal.arr []
+        else JVal.arr (pageCats.map fun c =>
+          JVal.obj [
+            ("id", JVal.num (Int.ofNat c.id)),
+            ("name", match c.name with | some n => JVal.str n | none => JVal.null),
+            ("createdAt", JVal.num (Int.ofNat c.createdAt)),
+            ("updatedAt", JVal.num (Int.ofNat c.updatedAt)),
+            ("createdBy", match c.createdBy with | some n => JVal.num n | none => JVal.null),
+            ("updatedBy", match c.updatedBy with | some n => JVal.num n | none => JVal.null)
+          ])
+      let body := JVal.obj [
+        ("content", contentJson),
+        ("page", JVal.num (Int.ofNat page)),
+        ("size", JVal.num (Int.ofNat size)),
+        ("totalElements", JVal.num (Int.ofNat totalElements)),
+        ("totalPages", JVal.num (Int.ofNat totalPages)),
+        ("last", JVal.bool isLast)
+      ]
+      (s, Response.json WebApiBench.ok body)
+```

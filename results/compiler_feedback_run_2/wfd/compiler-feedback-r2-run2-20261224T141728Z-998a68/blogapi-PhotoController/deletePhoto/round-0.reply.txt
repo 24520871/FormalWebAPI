@@ -1,0 +1,44 @@
+```lean
+def deletePhoto (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Authenticate the request
+  match authenticate s.sessions r with
+  | none => (s, Response.json 401 (JVal.obj [("success", .bool false), ("message", .str "Full authentication is required to access this resource"), ("status", .null)]))
+  | some principal =>
+    -- @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.json 403 (JVal.obj [("success", .bool false), ("message", .str "Access Denied"), ("status", .null)]))
+    else
+      -- Extract path variable id
+      match ps.getNat? "id" with
+      | none => (s, Response.json 400 (JVal.obj [("success", .bool false), ("message", .str "Required Long parameter 'id' is not present"), ("status", .null)]))
+      | some photoId =>
+        -- photoRepository.findById(id)
+        match s.photoTable.findByKey? photoId with
+        | none =>
+          -- ResourceNotFoundException: "Photo not found with id: '<id>'"
+          let msg := s!"Photo not found with id: '{photoId}'"
+          (s, Response.json 404 (JVal.obj [("success", .bool false), ("message", .str msg), ("status", .null)]))
+        | some photo =>
+          -- Look up the album to get the album owner
+          let albumOpt : Option Album :=
+            match photo.albumId with
+            | some aid => s.albumTable.findByKey? aid
+            | none => none
+          -- Check ownership: photo.getAlbum().getUser().getId().equals(currentUser.getId())
+          -- or currentUser has ROLE_ADMIN
+          let isOwner : Bool :=
+            match albumOpt with
+            | some album =>
+              match album.userId with
+              | some uid => uid == principal.id
+              | none => false
+            | none => false
+          let isAdmin : Bool := principal.hasRole "ADMIN"
+          if isOwner || isAdmin then
+            -- photoRepository.deleteById(id)
+            let s' := { s with photoTable := s.photoTable.deleteByKey photoId }
+            (s', Response.json 200 (JVal.obj [("success", .bool true), ("message", .str "Photo deleted successfully"), ("status", .null)]))
+          else
+            -- UnauthorizedException with ApiResponse(false, "You don't have permission to delete this photo")
+            (s, Response.json 401 (JVal.obj [("success", .bool false), ("message", .str "You don't have permission to delete this photo"), ("status", .null)]))
+```

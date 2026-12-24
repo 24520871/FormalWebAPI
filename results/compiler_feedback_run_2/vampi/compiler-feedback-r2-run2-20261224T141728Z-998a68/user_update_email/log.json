@@ -1,0 +1,46 @@
+{
+ "endpoint": "user_update_email",
+ "declaration": "VampiFormal.V1.handleUpdateEmail",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 2,
+ "llm_seconds": 107,
+ "prompt_tokens": 20495,
+ "completion_tokens": 891,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 81,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9977,
+     "completion_tokens": 417
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "results/raw_outputs/vampi_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/user_update_email/Impl.lean:30:25: error: failed to synthesize\n  ToString Value\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.",
+   "interface_errors": ""
+  },
+  {
+   "round": 1,
+   "seconds": 26,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 10518,
+     "completion_tokens": 474
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

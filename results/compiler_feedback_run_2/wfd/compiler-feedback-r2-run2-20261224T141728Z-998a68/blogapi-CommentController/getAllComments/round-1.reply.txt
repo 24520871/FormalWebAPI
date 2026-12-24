@@ -1,0 +1,81 @@
+Looking at the errors, I need to fix:
+
+1. `badRequest`/`ok` need `Status.` prefix (they're in `WebApiBench.Common.Status`)
+2. `List.mergeSort` has wrong signature — need to use a different sorting approach
+3. Field access on `c` fails because the lambda variable type isn't inferred — need explicit type annotations
+
+Let me check the `List.mergeSort` signature. In Lean 4 core, `List.mergeSort` takes a comparison function `(α → α → Bool)` and a list. The issue was I was passing the comparison as the first argument but the signature might differ. Let me use a simple insertion sort or `List.mergeSort` correctly.
+
+Actually, looking more carefully at the error: `List.mergeSort` in Lean 4 core has signature `List.mergeSort (lt : α → α → Bool) : List α → List α`. So the call should be `List.mergeSort (fun a b => ...) sorted`. But the error says the argument has type `Prop` not `Bool` — that's because `>=` returns `Prop` in Lean 4. I need to use `Nat.ge` or `>=` with `Bool`-returning comparison. Actually in Lean 4, `>=` on `Nat` returns `Prop`. I need `fun a b => a.createdAt >= b.createdAt` to return `Bool`, so I should use `Nat.le` or just compare with `Bool`-returning operators.
+
+Wait — in Lean 4, `>=` on `Nat` does return `Bool` via `instLERefl`... Actually no, `>=` is `GE.ge` which returns `Prop`. I need to use `fun a b => decide (a.createdAt >= b.createdAt)` or use `Nat.ble` which returns `Bool`.
+
+Let me also fix the `c` field access issue — the problem is that `List.mergeSort` wasn't being applied correctly so the type of elements wasn't inferred. Let me restructure.
+
+```lean
+def getAllComments (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.getNat? "postId" with
+  | none =>
+    -- ASSUMPTION: Spring returns 400 for missing/invalid path variable
+    (s, Response.empty Status.badRequest)
+  | some postId =>
+    let page : Nat := match r.query? "page" with
+      | some qs => match parseNat? qs with
+        | some n => n
+        | none => 0  -- ASSUMPTION: non-numeric page defaults to 0
+      | none => 0
+    let size : Nat := match r.query? "size" with
+      | some qs => match parseNat? qs with
+        | some n => n
+        | none => 30  -- ASSUMPTION: non-numeric size defaults to 30
+      | none => 30
+    -- validatePageNumberAndSize: page < 0 and size < 0 are impossible for Nat
+    -- validatePageNumberAndSize: size > MAX_PAGE_SIZE (30)
+    if size > 30 then
+      (s, Response.json Status.badRequest
+        (JVal.obj [("status", JVal.num 400),
+                    ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      -- findByPostId with sort by createdAt DESC, paginated
+      let allMatching : List Comment := s.commentTable.findBy (fun (c : Comment) => c.postId == some postId)
+      -- Sort descending by createdAt using mergeSort with Bool comparison
+      let sorted : List Comment := List.mergeSort (fun (a : Comment) (b : Comment) => a.createdAt >= b.createdAt) allMatching
+      let startIndex := page * size
+      let pageItems : List Comment :=
+        if startIndex < sorted.length then
+          (sorted.drop startIndex).take size
+        else []
+      let totalElements := sorted.length
+      let totalPages := if size == 0 then 1 else (totalElements + size - 1) / size
+      let isLast := (page + 1) >= totalPages
+      let contentJson : List JVal := pageItems.map (fun (c : Comment) =>
+        JVal.obj [
+          ("id", JVal.num (Int.ofNat c.id)),
+          ("body", JVal.str c.body),
+          ("email", JVal.str c.email),
+          ("name", JVal.str c.name),
+          ("createdAt", JVal.num (Int.ofNat c.createdAt)),
+          ("postId", match c.postId with
+            | some pid => JVal.num (Int.ofNat pid)
+            | none => JVal.null),
+          ("userId", match c.userId with
+            | some uid => JVal.num (Int.ofNat uid)
+            | none => JVal.null),
+          ("createdBy", match c.createdBy with
+            | some cb => JVal.num (Int.ofNat (Int.toNat cb))
+            | none => JVal.null),
+          ("updatedBy", match c.updatedBy with
+            | some ub => JVal.num (Int.ofNat (Int.toNat ub))
+            | none => JVal.null),
+          ("updatedAt", JVal.num (Int.ofNat c.updatedAt))
+        ])
+      let body := JVal.obj [
+        ("content", JVal.arr contentJson),
+        ("page", JVal.num (Int.ofNat page)),
+        ("size", JVal.num (Int.ofNat size)),
+        ("totalElements", JVal.num (Int.ofNat totalElements)),
+        ("totalPages", JVal.num (Int.ofNat totalPages)),
+        ("last", JVal.bool isLast)
+      ]
+      (s, Response.json Status.ok body)
+```

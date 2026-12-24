@@ -1,0 +1,31 @@
+Looking at the Java source, the `getCurrentUser` handler:
+1. Requires `hasRole('USER')` via `@PreAuthorize`
+2. Authenticates the user via `@CurrentUser UserPrincipal`
+3. Creates a `UserSummary` from the principal's `id`, `username`, `firstName`, `lastName`
+4. Returns it with HTTP 200
+
+The `UserPrincipal` is derived from the authenticated `Principal` (which has `id`, `name`, `roles`). The `firstName`/`lastName` aren't directly on `Principal`, so they come from the `name` field or are unavailable.
+
+Looking more carefully: `authenticate` returns `Option Principal` where `Principal` has `id : Nat`, `name : String`, `roles : List String`. The `UserPrincipal` in Java has `id`, `firstName`, `lastName`, `username`. The `Principal.name` maps to `username`. For `firstName`/`lastName`, since `Principal` doesn't carry them, I'll use `none`.
+
+Wait - let me reconsider. The `Principal` is the authenticated identity. In the Java code, `UserPrincipal` is constructed from `User` entity. But in the Lean framework, `authenticate` gives us a `Principal`. The `UserSummary` is built from `currentUser.getId()`, `currentUser.getUsername()`, `currentUser.getFirstName()`, `currentUser.getLastName()`. Since `Principal` only has `id`, `name`, `roles`, I need to map: `id` → `id`, `name` → `username`, and `firstName`/`lastName` are not available on `Principal`.
+
+-- ASSUMPTION: Principal.name maps to UserPrincipal.username; firstName and lastName are not available on Principal so they are set to none in UserSummary
+
+```lean
+def getCurrentUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty Status.unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty Status.forbidden)
+    else
+      -- ASSUMPTION: Principal.name maps to UserPrincipal.username; firstName/lastName not on Principal
+      let summary : JVal := JVal.obj [
+        ("id", JVal.num (Int.ofNat principal.id)),
+        ("username", JVal.str principal.name),
+        ("firstName", JVal.null),
+        ("lastName", JVal.null)
+      ]
+      (s, Response.json Status.ok summary)
+```

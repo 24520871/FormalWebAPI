@@ -1,0 +1,99 @@
+{
+  "endpoint": "PUT /api/categories/{id}",
+  "handler": "updateCategory",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCategoryController.State → Request → PathParams → WebApiBench.BlogapiCategoryController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/updateCategory/Check.lean:45:15: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Category : Type\nbut is expected to have type\n  State : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 32.804,
+          "finish_reason": "stop",
+          "prompt_tokens": 6789,
+          "completion_tokens": 657,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 39.76,
+          "finish_reason": "stop",
+          "prompt_tokens": 7559,
+          "completion_tokens": 673,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 21112,
+  "completion_tokens": 5426,
+  "model_calls": 3,
+  "llm_seconds": 306.01,
+  "best_round": 2,
+  "attempts": [
+    {
+      "round": 0,
+      "error": "Model output truncated (finish_reason=length)",
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": false,
+          "error": "Model output truncated (finish_reason=length)",
+          "finish_reason": "length",
+          "prompt_tokens": 6764,
+          "completion_tokens": 4096,
+          "seconds": 233.446
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController/updateCategory/Check.lean:45:15: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Category : Type\nbut is expected to have type\n  State : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 32.804,
+          "finish_reason": "stop",
+          "prompt_tokens": 6789,
+          "completion_tokens": 657,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 39.76,
+          "finish_reason": "stop",
+          "prompt_tokens": 7559,
+          "completion_tokens": 673,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

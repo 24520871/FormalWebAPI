@@ -1,0 +1,75 @@
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Parse the request body as subProblemBody
+  match r.body with
+  | none =>
+    -- ASSUMPTION: Spring returns 400 when @RequestBody is missing
+    (s, Response.empty badRequest)
+  | some body =>
+    let pro_idx := body.fieldInt? "pro_idx"
+    let content := body.fieldStr? "content"
+    -- Validate content: if null, Java throws NPE (500); if length < 10 or empty, throw DataFormatException (400)
+    match content with
+    | none => (s, Response.empty internalServerError)
+    | some c =>
+      if c.length < 10 || c = "" then
+        (s, Response.empty badRequest)
+      else
+        -- Look up problem by pro_idx
+        match pro_idx with
+        | none =>
+          -- ASSUMPTION: if pro_idx is null, getProblem(null) returns null, triggering ResourceNotFoundException (404)
+          (s, Response.empty notFound)
+        | some pid =>
+          match s.problemTable.findByKey? (Nat.toNat pid) with
+          | none => (s, Response.empty notFound)
+          | some problem =>
+            -- Create new subProblem with content and problem reference
+            -- count defaults to 0 in Java
+            let newSub : SubProblem := {
+              idx := 0,
+              problemIdx := problem.idx,
+              content := c,
+              count := 0
+            }
+            -- saveAndFlush: insert with auto-generated ID
+            let (s', savedSub) := s.subProblemTable.insertAuto newSub
+            -- ASSUMPTION: saveAndFlush always succeeds in this model (no DB constraints violated)
+            -- problem.addSubProblem(subproblem) is a no-op in the relational model (derived relationship)
+            -- Return 201 Created with Location header
+            let location := "/api/subproblem/" ++ toString savedSub.idx
+            (s', Response.empty created |>.setHeader "Location" location)
+```
+
+Wait, I need to fix the Response construction. Let me redo this properly:
+
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none =>
+    (s, Response.empty badRequest)
+  | some body =>
+    let pro_idx := body.fieldInt? "pro_idx"
+    let content := body.fieldStr? "content"
+    match content with
+    | none => (s, Response.empty internalServerError)
+    | some c =>
+      if c.length < 10 || c = "" then
+        (s, Response.empty badRequest)
+      else
+        match pro_idx with
+        | none => (s, Response.empty notFound)
+        | some pid =>
+          match s.problemTable.findByKey? (pid.toNat) with
+          | none => (s, Response.empty notFound)
+          | some problem =>
+            let newSub : SubProblem := {
+              idx := 0,
+              problemIdx := problem.idx,
+              content := c,
+              count := 0
+            }
+            let (s', savedSub) := s.subProblemTable.insertAuto newSub
+            let location := "/api/subproblem/" ++ toString savedSub.idx
+            (s', { status := created, body := none, headers := [("Location", location)] })
+```

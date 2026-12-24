@@ -1,0 +1,54 @@
+Looking at the Java source, I need to translate the `deleteComment` handler which:
+1. Authenticates and checks `hasRole('USER') or hasRole('ADMIN')`
+2. Finds the post by `postId` (404 if not found)
+3. Finds the comment by `id` (404 if not found)
+4. Checks comment belongs to post (400 if not)
+5. Checks ownership or admin role (401 if not, deletes and returns 200 if yes)
+
+```lean
+def deleteComment (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- ASSUMPTION: Spring Security returns 401 (not 403) for unauthenticated access to @PreAuthorize endpoints
+  -- ASSUMPTION: @CurrentUser UserPrincipal.id is modeled as Principal.id (Nat)
+  -- ASSUMPTION: RoleName.ROLE_ADMIN.toString() is "ROLE_ADMIN"; Principal.hasRole uses sameRole which handles prefix
+  -- ASSUMPTION: ResourceNotFoundException produces a JSON body with message field (via @ResponseStatus + exception handler)
+  -- ASSUMPTION: BlogapiException(UNAUTHORIZED) produces a JSON body with message field
+  match authenticate s.sessions r with
+  | none => (s, Response.json WebApiBench.unauthorized (JVal.obj [("message", JVal.str "Full authentication is required to access this resource")]))
+  | some p =>
+    if !(p.hasRole "USER" || p.hasRole "ADMIN") then
+      (s, Response.json WebApiBench.forbidden (JVal.obj [("message", JVal.str "Access Denied")]))
+    else
+      match ps.getNat? "postId" with
+      | none => (s, Response.json WebApiBench.badRequest (JVal.obj [("message", JVal.str "Required Long parameter 'postId' is not present")]))
+      | some postId =>
+        match ps.getNat? "id" with
+        | none => (s, Response.json WebApiBench.badRequest (JVal.obj [("message", JVal.str "Required Long parameter 'id' is not present")]))
+        | some commentId =>
+          match s.postTable.findByKey? postId with
+          | none =>
+            -- ASSUMPTION: ResourceNotFoundException message format: "%s not found with %s: '%s'"
+            (s, Response.json WebApiBench.notFound
+              (JVal.obj [("message", JVal.str ("Post not found with id: '" ++ toString postId ++ "'"))]))
+          | some _post =>
+            match s.commentTable.findByKey? commentId with
+            | none =>
+              (s, Response.json WebApiBench.notFound
+                (JVal.obj [("message", JVal.str ("Comment not found with id: '" ++ toString commentId ++ "'"))]))
+            | some comment =>
+              -- ASSUMPTION: comment.postId is Some(postId) when comment belongs to the post (foreign key match)
+              if comment.postId != some postId then
+                (s, Response.json WebApiBench.badRequest
+                  (JVal.obj [("message", JVal.str "Sorry, the Comment does not belong to the Post")]))
+              else
+                -- ASSUMPTION: Principal.id (Nat) corresponds to UserPrincipal.id (Long) for ownership check
+                if comment.userId == some p.id || p.hasRole "ADMIN" then
+                  let s' := { s with commentTable := s.commentTable.deleteByKey comment.id }
+                  (s', Response.json WebApiBench.ok
+                    (JVal.obj [
+                      ("success", JVal.bool true),
+                      ("message", JVal.str "You successfully deleted comment")
+                    ]))
+                else
+                  (s, Response.json WebApiBench.unauthorized
+                    (JVal.obj [("message", JVal.str "You don't have permission to delete this comment")]))
+```

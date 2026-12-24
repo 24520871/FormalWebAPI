@@ -1,0 +1,60 @@
+```lean
+def addUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !principal.hasRole "ADMIN" then
+      (s, Response.empty 403)
+    else
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        let username := body.fieldStr? "username" |>.getD ""
+        let email := body.fieldStr? "email" |>.getD ""
+        let firstName := body.fieldStr? "firstName" |>.getD ""
+        let lastName := body.fieldStr? "lastName" |>.getD ""
+        let password := body.fieldStr? "password" |>.getD ""
+        let phone := body.fieldStr? "phone"
+        let website := body.fieldStr? "website"
+        if s.userTable.existsBy (fun u => u.username == username) then
+          let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str "Username is already taken")]
+          (s, Response.json 400 apiResp)
+        else if s.userTable.existsBy (fun u => u.email == email) then
+          let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str "Email is already taken")]
+          (s, Response.json 400 apiResp)
+        else
+          match s.roleTable.findFirstBy? (fun ro => ro.name == some (JVal.str "ROLE_USER")) with
+          | none =>
+            (s, Response.empty 500)
+          | some role =>
+            let now := s.oracle.now
+            let newUser : User := {
+              createdAt := now
+              updatedAt := now
+              id := 0
+              firstName := firstName
+              lastName := lastName
+              username := username
+              password := password
+              email := email
+              addressId := none
+              phone := phone
+              website := website
+              roleIds := [role.id]
+              companyId := none
+            }
+            let (s', saved) := Table.save s.userTable newUser
+            let userJson := JVal.obj [
+              ("id", JVal.num (Int.ofNat saved.id)),
+              ("firstName", JVal.str saved.firstName),
+              ("lastName", JVal.str saved.lastName),
+              ("username", JVal.str saved.username),
+              ("email", JVal.str saved.email),
+              ("password", JVal.str saved.password),
+              ("phone", match saved.phone with | some p => JVal.str p | none => JVal.null),
+              ("website", match saved.website with | some w => JVal.str w | none => JVal.null),
+              ("createdAt", JVal.str (toString saved.createdAt)),
+              ("updatedAt", JVal.str (toString saved.updatedAt))
+            ]
+            (s', Response.json 201 userJson)
+```

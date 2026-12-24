@@ -1,0 +1,50 @@
+{
+  "endpoint": "DELETE /api/categories/{id}",
+  "handler": "deleteCategory",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCategoryController.State → Request → PathParams → WebApiBench.BlogapiCategoryController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 58.571,
+          "finish_reason": "stop",
+          "prompt_tokens": 6845,
+          "completion_tokens": 459,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 6845,
+  "completion_tokens": 459,
+  "model_calls": 1,
+  "llm_seconds": 58.571,
+  "best_round": 0,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 58.571,
+          "finish_reason": "stop",
+          "prompt_tokens": 6845,
+          "completion_tokens": 459,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

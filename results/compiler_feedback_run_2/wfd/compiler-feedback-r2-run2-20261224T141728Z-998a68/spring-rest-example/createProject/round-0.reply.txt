@@ -1,0 +1,40 @@
+```lean
+def createProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let title := match r.body with
+    | some b => b.fieldStr? "title"
+    | none => none
+  match title with
+  | none =>
+    -- ASSUMPTION: Jackson maps missing/null title to null; @NotNull triggers MethodArgumentNotValidException → 400
+    (s, Response.empty badRequest)
+  | some t =>
+    if t.length < 5 then
+      (s, Response.empty badRequest)
+    else
+      -- Generate a 6-character random code mimicking Java's randomCode()
+      let code := createProject_genCode s.oracle
+      let proj : Project := ⟨0, code, t⟩
+      let (tbl, saved) := Table.insertAuto s.projectTable proj
+      let s' := { s with projectTable := tbl }
+      -- saveAndFlush succeeded → result is "1"
+      -- ResponseEntity.created(location).build() → 201 Created
+      (s', Response.empty created)
+termination_by 0
+
+/-- Generate a 6-character random code using the oracle, mimicking Java's Random behavior.
+    For each of 6 positions: if nextRandom is even → lowercase letter (a-z), if odd → digit (0-9). -/
+def createProject_genCode (o : Oracle) : String :=
+  let (r0, o1) := o.nextRandom
+  let (r1, o2) := o1.nextRandom
+  let (r2, o3) := o2.nextRandom
+  let (r3, o4) := o3.nextRandom
+  let (r4, o5) := o4.nextRandom
+  let (r5, _)  := o5.nextRandom
+  let c0 := if r0 % 2 == 0 then String.ofChar (Char.ofNat (97 + r0 % 26)) else toString (r0 % 10)
+  let c1 := if r1 % 2 == 0 then String.ofChar (Char.ofNat (97 + r1 % 26)) else toString (r1 % 10)
+  let c2 := if r2 % 2 == 0 then String.ofChar (Char.ofNat (97 + r2 % 26)) else toString (r2 % 10)
+  let c3 := if r3 % 2 == 0 then String.ofChar (Char.ofNat (97 + r3 % 26)) else toString (r3 % 10)
+  let c4 := if r4 % 2 == 0 then String.ofChar (Char.ofNat (97 + r4 % 26)) else toString (r4 % 10)
+  let c5 := if r5 % 2 == 0 then String.ofChar (Char.ofNat (97 + r5 % 26)) else toString (r5 % 10)
+  c0 ++ c1 ++ c2 ++ c3 ++ c4 ++ c5
+```

@@ -1,0 +1,52 @@
+```lean
+def getAllPosts (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let page : Int := match r.query? "page" with
+    | some v => match parseInt? v with | some n => n | none => 0
+    | none => 0
+  let size : Int := match r.query? "size" with
+    | some v => match parseInt? v with | some n => n | none => 30
+    | none => 30
+  if page < 0 then
+    (s, Response.json 400 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page number cannot be less than zero.")]))
+  else if size < 0 then
+    (s, Response.json 400 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Size number cannot be less than zero.")]))
+  else if size > 30 then
+    (s, Response.json 400 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    let allPosts := s.postTable.all
+    -- ASSUMPTION: Java sorts by createdAt DESC; we sort descending by createdAt
+    let sortedPosts := List.mergeSort allPosts (fun a b => a.createdAt > b.createdAt)
+    let totalElements := sortedPosts.length
+    let pageNat := page.toNat
+    let sizeNat := size.toNat
+    -- ASSUMPTION: Spring Data PageRequest.of uses 0-based page index
+    let startIdx := pageNat * sizeNat
+    let endIdx := startIdx + sizeNat
+    let content := sortedPosts.drop startIdx |>.take sizeNat
+    let totalPages := if totalElements == 0 then 0 else (totalElements + sizeNat - 1) / sizeNat
+    let isLast := (pageNat + 1) >= totalPages
+    let contentJson := JVal.arr (content.map postToJsonVal)
+    let body := JVal.obj [
+      ("content", contentJson),
+      ("page", JVal.num pageNat),
+      ("size", JVal.num sizeNat),
+      ("totalElements", JVal.num totalElements),
+      ("totalPages", JVal.num totalPages),
+      ("last", JVal.bool isLast)
+    ]
+    (s, Response.json 200 body)
+where
+  postToJsonVal (p : Post) : JVal :=
+    JVal.obj [
+      ("id", JVal.num p.id),
+      ("title", match p.title with | some t => JVal.str t | none => JVal.null),
+      ("body", match p.body with | some b => JVal.str b | none => JVal.null),
+      ("createdAt", JVal.num p.createdAt),
+      ("updatedAt", JVal.num p.updatedAt),
+      ("createdBy", match p.createdBy with | some c => JVal.num c | none => JVal.null),
+      ("updatedBy", match p.updatedBy with | some c => JVal.num c | none => JVal.null),
+      ("userId", match p.userId with | some u => JVal.num u | none => JVal.null),
+      ("categoryId", match p.categoryId with | some c => JVal.num c | none => JVal.null),
+      ("tagIds", JVal.arr (p.tagIds.map (fun t => JVal.num t)))
+    ]
+```

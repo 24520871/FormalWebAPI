@@ -1,0 +1,84 @@
+{
+  "endpoint": "POST /api/subproblem",
+  "handler": "saveSubProblem",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/saveSubProblem/Check.lean:11:23: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/saveSubProblem/Check.lean:16:33: error: unknown identifier 'internalServerError'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 68.908,
+          "finish_reason": "stop",
+          "prompt_tokens": 6024,
+          "completion_tokens": 783,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 20.164,
+          "finish_reason": "stop",
+          "prompt_tokens": 7365,
+          "completion_tokens": 317,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 13389,
+  "completion_tokens": 1100,
+  "model_calls": 2,
+  "llm_seconds": 89.072,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/saveSubProblem/Check.lean:11:23: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example/saveSubProblem/Check.lean:16:33: error: unknown identifier 'internalServerError'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 68.908,
+          "finish_reason": "stop",
+          "prompt_tokens": 6024,
+          "completion_tokens": 783,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 20.164,
+          "finish_reason": "stop",
+          "prompt_tokens": 7365,
+          "completion_tokens": 317,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

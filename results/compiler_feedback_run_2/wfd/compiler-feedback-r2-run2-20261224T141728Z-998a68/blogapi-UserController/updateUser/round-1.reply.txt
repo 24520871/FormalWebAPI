@@ -1,0 +1,63 @@
+```lean
+def updateUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "username"
+  match ps.get? "username" with
+  | none => (s, Response.empty 400)
+  | some username =>
+    -- Authenticate: @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    match authenticate s.sessions r with
+    | none => (s, Response.empty 401)
+    | some principal =>
+      -- Parse request body as User (newUser)
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        let newFirstName := body.fieldStr? "firstName" |>.getD ""
+        let newLastName := body.fieldStr? "lastName" |>.getD ""
+        let newPassword := body.fieldStr? "password" |>.getD ""
+        let newAddressId := body.fieldInt? "addressId" |> Option.map Int.toNat
+        let newPhone := body.fieldStr? "phone"
+        let newWebsite := body.fieldStr? "website"
+        let newCompanyId := body.fieldInt? "companyId" |> Option.map Int.toNat
+        -- userRepository.getUserByName(username) — throws ResourceNotFoundException if not found
+        match s.userTable.findFirstBy? (fun u => u.username == username) with
+        | none => (s, Response.empty 404)
+        | some user =>
+          -- Check: user.getId().equals(currentUser.getId()) || currentUser has ROLE_ADMIN
+          let isOwner := user.id == principal.id
+          let isAdmin := Principal.hasRole principal "ADMIN"
+          if isOwner || isAdmin then
+            -- Update user fields
+            let updatedUser : User := {
+              user with
+              firstName := newFirstName
+              lastName := newLastName
+              password := newPassword  -- ASSUMPTION: passwordEncoder.encode is identity
+              addressId := newAddressId
+              phone := newPhone
+              website := newWebsite
+              companyId := newCompanyId
+            }
+            let (updatedTable, savedUser) := Table.save s.userTable updatedUser
+            let s' := { s with userTable := updatedTable }
+            (s', Response.json 201 (JVal.obj [
+              ("id", JVal.num (Int.ofNat savedUser.id)),
+              ("firstName", JVal.str savedUser.firstName),
+              ("lastName", JVal.str savedUser.lastName),
+              ("username", JVal.str savedUser.username),
+              ("email", JVal.str savedUser.email),
+              ("phone", match savedUser.phone with | none => JVal.null | some p => JVal.str p),
+              ("website", match savedUser.website with | none => JVal.null | some w => JVal.str w),
+              ("addressId", match savedUser.addressId with | none => JVal.null | some a => JVal.num (Int.ofNat a)),
+              ("companyId", match savedUser.companyId with | none => JVal.null | some c => JVal.num (Int.ofNat c)),
+              ("createdAt", JVal.num (Int.ofNat savedUser.createdAt)),
+              ("updatedAt", JVal.num (Int.ofNat savedUser.updatedAt))
+            ]))
+          else
+            -- Throw UnauthorizedException with ApiResponse
+            let msg := "You don't have permission to update profile of: " ++ username
+            (s, Response.json 401 (JVal.obj [
+              ("success", JVal.bool false),
+              ("message", JVal.str msg)
+            ]))
+```

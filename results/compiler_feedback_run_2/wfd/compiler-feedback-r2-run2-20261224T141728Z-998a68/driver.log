@@ -1,0 +1,141 @@
+=== waiting for VAmPI PID 259
+=== VAmPI PID 259 ended; summary_rows=14
+=== sample spring-rest-example
+run directory: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/spring-rest-example
+=== getProblemByCode (GET /api/problem/{code})
+{"handler": "getProblemByCode", "endpoint": "GET /api/problem/{code}", "ok": false, "rounds": 3, "prompt_tokens": 19272, "completion_tokens": 1000, "model_calls": 3}
+=== saveProblem (POST /api/problem/{code})
+{"handler": "saveProblem", "endpoint": "POST /api/problem/{code}", "ok": false, "rounds": 3, "prompt_tokens": 22179, "completion_tokens": 1662, "model_calls": 3}
+=== deleteProblem (DELETE /api/problem/{code})
+{"handler": "deleteProblem", "endpoint": "DELETE /api/problem/{code}", "ok": true, "rounds": 2, "prompt_tokens": 10649, "completion_tokens": 369, "model_calls": 2}
+=== deleteAllProblem (DELETE /api/problem/{code}/all)
+{"handler": "deleteAllProblem", "endpoint": "DELETE /api/problem/{code}/all", "ok": false, "rounds": 3, "prompt_tokens": 16902, "completion_tokens": 942, "model_calls": 3}
+=== getProject (GET /api/project/{code})
+{"handler": "getProject", "endpoint": "GET /api/project/{code}", "ok": true, "rounds": 2, "prompt_tokens": 12283, "completion_tokens": 405, "model_calls": 2}
+=== createProject (POST /api/project)
+{"handler": "createProject", "endpoint": "POST /api/project", "ok": true, "rounds": 2, "prompt_tokens": 13195, "completion_tokens": 1363, "model_calls": 2}
+=== deleteProject (DELETE /api/project/{code})
+{"handler": "deleteProject", "endpoint": "DELETE /api/project/{code}", "ok": false, "rounds": 3, "prompt_tokens": 15922, "completion_tokens": 519, "model_calls": 3}
+=== updateProject (PUT /api/project/{code})
+{"handler": "updateProject", "endpoint": "PUT /api/project/{code}", "ok": true, "rounds": 2, "prompt_tokens": 13074, "completion_tokens": 835, "model_calls": 2}
+=== saveSubProblem (POST /api/subproblem)
+{"handler": "saveSubProblem", "endpoint": "POST /api/subproblem", "ok": true, "rounds": 2, "prompt_tokens": 13389, "completion_tokens": 1100, "model_calls": 2}
+{"done": true, "ok": 5, "total": 9}
+=== sample spring-rest-example exit 1
+=== sample blogapi-AlbumController
+run directory: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-AlbumController
+=== getAllAlbums (GET /api/albums)
+{"handler": "getAllAlbums", "endpoint": "GET /api/albums", "ok": false, "rounds": 3, "prompt_tokens": 26392, "completion_tokens": 3196, "model_calls": 3}
+=== addAlbum (POST /api/albums)
+{"handler": "addAlbum", "endpoint": "POST /api/albums", "ok": true, "rounds": 1, "prompt_tokens": 8161, "completion_tokens": 639, "model_calls": 1}
+=== updateAlbum (PUT /api/albums/{id})
+{"handler": "updateAlbum", "endpoint": "PUT /api/albums/{id}", "ok": true, "rounds": 2, "prompt_tokens": 18544, "completion_tokens": 1943, "model_calls": 2}
+=== deleteAlbum (DELETE /api/albums/{id})
+{"handler": "deleteAlbum", "endpoint": "DELETE /api/albums/{id}", "ok": true, "rounds": 1, "prompt_tokens": 8646, "completion_tokens": 437, "model_calls": 1}
+=== getAllPhotosByAlbum (GET /api/albums/{id}/photos)
+{"handler": "getAllPhotosByAlbum", "endpoint": "GET /api/albums/{id}/photos", "ok": true, "rounds": 1, "prompt_tokens": 8082, "completion_tokens": 785, "model_calls": 1}
+{"done": true, "ok": 4, "total": 5}
+=== sample blogapi-AlbumController exit 1
+=== sample blogapi-CategoryController
+run directory: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CategoryController
+=== getAllCategories (GET /api/categories)
+{"handler": "getAllCategories", "endpoint": "GET /api/categories", "ok": false, "rounds": 3, "prompt_tokens": 21892, "completion_tokens": 2574, "model_calls": 3}
+=== addCategory (POST /api/categories)
+{"handler": "addCategory", "endpoint": "POST /api/categories", "ok": true, "rounds": 2, "prompt_tokens": 12946, "completion_tokens": 928, "model_calls": 2}
+=== updateCategory (PUT /api/categories/{id})
+{"handler": "updateCategory", "endpoint": "PUT /api/categories/{id}", "ok": true, "rounds": 2, "prompt_tokens": 21112, "completion_tokens": 5426, "model_calls": 3}
+=== deleteCategory (DELETE /api/categories/{id})
+{"handler": "deleteCategory", "endpoint": "DELETE /api/categories/{id}", "ok": true, "rounds": 1, "prompt_tokens": 6845, "completion_tokens": 459, "model_calls": 1}
+{"done": true, "ok": 3, "total": 4}
+=== sample blogapi-CategoryController exit 1
+=== sample blogapi-CommentController
+run directory: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-CommentController
+=== getAllComments (GET /api/posts/{postId}/comments)
+{"handler": "getAllComments", "endpoint": "GET /api/posts/{postId}/comments", "ok": false, "rounds": 3, "prompt_tokens": 27512, "completion_tokens": 2999, "model_calls": 3}
+=== addComment (POST /api/posts/{postId}/comments)
+{"handler": "addComment", "endpoint": "POST /api/posts/{postId}/comments", "ok": true, "rounds": 1, "prompt_tokens": 8273, "completion_tokens": 892, "model_calls": 1}
+=== updateComment (PUT /api/posts/{postId}/comments/{id})
+{"handler": "updateComment", "endpoint": "PUT /api/posts/{postId}/comments/{id}", "ok": true, "rounds": 2, "prompt_tokens": 18240, "completion_tokens": 1898, "model_calls": 2}
+=== deleteComment (DELETE /api/posts/{postId}/comments/{id})
+{"handler": "deleteComment", "endpoint": "DELETE /api/posts/{postId}/comments/{id}", "ok": false, "rounds": 3, "prompt_tokens": 28806, "completion_tokens": 2498, "model_calls": 3}
+{"done": true, "ok": 2, "total": 4}
+=== sample blogapi-CommentController exit 1
+=== sample blogapi-PhotoController
+run directory: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-PhotoController
+=== getAllPhotos (GET /api/photos)
+{"handler": "getAllPhotos", "endpoint": "GET /api/photos", "ok": true, "rounds": 2, "prompt_tokens": 16750, "completion_tokens": 1520, "model_calls": 2}
+=== addPhoto (POST /api/photos)
+{"handler": "addPhoto", "endpoint": "POST /api/photos", "ok": true, "rounds": 1, "prompt_tokens": 8137, "completion_tokens": 654, "model_calls": 1}
+=== updatePhoto (PUT /api/photos/{id})
+{"handler": "updatePhoto", "endpoint": "PUT /api/photos/{id}", "ok": true, "rounds": 2, "prompt_tokens": 17763, "completion_tokens": 2384, "model_calls": 2}
+=== deletePhoto (DELETE /api/photos/{id})
+{"handler": "deletePhoto", "endpoint": "DELETE /api/photos/{id}", "ok": true, "rounds": 1, "prompt_tokens": 8103, "completion_tokens": 627, "model_calls": 1}
+{"done": true, "ok": 4, "total": 4}
+=== sample blogapi-PhotoController exit 0
+=== sample blogapi-PostController
+run directory: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-PostController
+=== getAllPosts (GET /api/posts)
+{"handler": "getAllPosts", "endpoint": "GET /api/posts", "ok": false, "rounds": 3, "prompt_tokens": 25869, "completion_tokens": 2343, "model_calls": 3}
+=== addPost (POST /api/posts)
+{"handler": "addPost", "endpoint": "POST /api/posts", "ok": false, "rounds": 3, "prompt_tokens": 28298, "completion_tokens": 2697, "model_calls": 3}
+=== getPostsByCategory (GET /api/posts/category/{id})
+{"handler": "getPostsByCategory", "endpoint": "GET /api/posts/category/{id}", "ok": true, "rounds": 3, "prompt_tokens": 28555, "completion_tokens": 2931, "model_calls": 3}
+=== getPostsByTag (GET /api/posts/tag/{id})
+{"handler": "getPostsByTag", "endpoint": "GET /api/posts/tag/{id}", "ok": true, "rounds": 1, "prompt_tokens": 8553, "completion_tokens": 947, "model_calls": 1}
+=== updatePost (PUT /api/posts/{id})
+{"handler": "updatePost", "endpoint": "PUT /api/posts/{id}", "ok": true, "rounds": 2, "prompt_tokens": 18880, "completion_tokens": 2364, "model_calls": 2}
+=== deletePost (DELETE /api/posts/{id})
+{"handler": "deletePost", "endpoint": "DELETE /api/posts/{id}", "ok": true, "rounds": 3, "prompt_tokens": 27574, "completion_tokens": 1426, "model_calls": 3}
+{"done": true, "ok": 4, "total": 6}
+=== sample blogapi-PostController exit 1
+=== sample blogapi-TagController
+run directory: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-TagController
+=== getAllTags (GET /api/tags)
+{"handler": "getAllTags", "endpoint": "GET /api/tags", "ok": false, "rounds": 3, "prompt_tokens": 21627, "completion_tokens": 2308, "model_calls": 3}
+=== addTag (POST /api/tags)
+{"handler": "addTag", "endpoint": "POST /api/tags", "ok": true, "rounds": 2, "prompt_tokens": 13184, "completion_tokens": 1155, "model_calls": 2}
+=== updateTag (PUT /api/tags/{id})
+{"handler": "updateTag", "endpoint": "PUT /api/tags/{id}", "ok": true, "rounds": 2, "prompt_tokens": 14554, "completion_tokens": 1592, "model_calls": 2}
+=== deleteTag (DELETE /api/tags/{id})
+{"handler": "deleteTag", "endpoint": "DELETE /api/tags/{id}", "ok": true, "rounds": 3, "prompt_tokens": 21674, "completion_tokens": 1068, "model_calls": 3}
+{"done": true, "ok": 3, "total": 4}
+=== sample blogapi-TagController exit 1
+=== sample blogapi-TodoController
+run directory: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-TodoController
+=== getAllTodos (GET /api/todos)
+{"handler": "getAllTodos", "endpoint": "GET /api/todos", "ok": false, "rounds": 3, "prompt_tokens": 27446, "completion_tokens": 3195, "model_calls": 3}
+=== addTodo (POST /api/todos)
+{"handler": "addTodo", "endpoint": "POST /api/todos", "ok": true, "rounds": 2, "prompt_tokens": 16331, "completion_tokens": 1033, "model_calls": 2}
+=== getTodo (GET /api/todos/{id})
+{"handler": "getTodo", "endpoint": "GET /api/todos/{id}", "ok": true, "rounds": 2, "prompt_tokens": 17638, "completion_tokens": 1355, "model_calls": 2}
+=== updateTodo (PUT /api/todos/{id})
+{"handler": "updateTodo", "endpoint": "PUT /api/todos/{id}", "ok": false, "rounds": 3, "prompt_tokens": 27610, "completion_tokens": 2581, "model_calls": 3}
+=== deleteTodo (DELETE /api/todos/{id})
+{"handler": "deleteTodo", "endpoint": "DELETE /api/todos/{id}", "ok": true, "rounds": 2, "prompt_tokens": 17465, "completion_tokens": 839, "model_calls": 2}
+=== completeTodo (PUT /api/todos/{id}/complete)
+{"handler": "completeTodo", "endpoint": "PUT /api/todos/{id}/complete", "ok": false, "rounds": 3, "prompt_tokens": 25929, "completion_tokens": 1779, "model_calls": 3}
+=== unCompleteTodo (PUT /api/todos/{id}/unComplete)
+{"handler": "unCompleteTodo", "endpoint": "PUT /api/todos/{id}/unComplete", "ok": true, "rounds": 3, "prompt_tokens": 26833, "completion_tokens": 2067, "model_calls": 3}
+{"done": true, "ok": 4, "total": 7}
+=== sample blogapi-TodoController exit 1
+=== sample blogapi-UserController
+run directory: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/compiler-feedback-r2-run2-20261224T141728Z-998a68/blogapi-UserController
+=== addUser (POST /api/users)
+{"handler": "addUser", "endpoint": "POST /api/users", "ok": true, "rounds": 3, "prompt_tokens": 30639, "completion_tokens": 2038, "model_calls": 3}
+=== getCurrentUser (GET /api/users/me)
+{"handler": "getCurrentUser", "endpoint": "GET /api/users/me", "ok": true, "rounds": 1, "prompt_tokens": 8195, "completion_tokens": 554, "model_calls": 1}
+=== setAddress (PUT /api/users/setOrUpdateInfo)
+{"handler": "setAddress", "endpoint": "PUT /api/users/setOrUpdateInfo", "ok": true, "rounds": 3, "prompt_tokens": 33128, "completion_tokens": 4925, "model_calls": 3}
+=== updateUser (PUT /api/users/{username})
+{"handler": "updateUser", "endpoint": "PUT /api/users/{username}", "ok": true, "rounds": 2, "prompt_tokens": 19569, "completion_tokens": 1560, "model_calls": 2}
+=== deleteUser (DELETE /api/users/{username})
+{"handler": "deleteUser", "endpoint": "DELETE /api/users/{username}", "ok": true, "rounds": 3, "prompt_tokens": 28829, "completion_tokens": 984, "model_calls": 3}
+=== giveAdmin (PUT /api/users/{username}/giveAdmin)
+{"handler": "giveAdmin", "endpoint": "PUT /api/users/{username}/giveAdmin", "ok": true, "rounds": 1, "prompt_tokens": 8837, "completion_tokens": 641, "model_calls": 1}
+=== getPostsCreatedBy (GET /api/users/{username}/posts)
+{"handler": "getPostsCreatedBy", "endpoint": "GET /api/users/{username}/posts", "ok": false, "rounds": 3, "prompt_tokens": 30175, "completion_tokens": 2875, "model_calls": 3}
+=== takeAdmin (PUT /api/users/{username}/takeAdmin)
+{"handler": "takeAdmin", "endpoint": "PUT /api/users/{username}/takeAdmin", "ok": true, "rounds": 2, "prompt_tokens": 18666, "completion_tokens": 1038, "model_calls": 2}
+{"done": true, "ok": 7, "total": 8}
+=== sample blogapi-UserController exit 1
+=== DONE {"completed": 51, "ok": 36, "fail": 15, "prompt_tokens": 949127, "completion_tokens": 84349, "model_calls": 115, "llm_seconds": 6611.993}

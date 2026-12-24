@@ -1,0 +1,75 @@
+Looking at the errors, I need to fix:
+
+1. The status constants are in the `WebApiBench` namespace but need to be accessed without the `WebApiBench.` prefix since the namespace is already opened
+2. The `createdBy` and `updatedBy` fields are already `Int` type, not `Nat`, so I shouldn't use `Int.ofNat`
+
+Let me correct these issues:
+
+```lean
+def updateTodo (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty forbidden)
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.empty notFound)
+      | some todoId =>
+        -- userRepository.getUser(currentUser): find user by principal's name (username)
+        match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+        | none =>
+          -- ResourceNotFoundException("User", "username", username) → 404
+          let msg := JVal.str "User not found with username: '"
+          let msg := msg.setField "message" (JVal.str "User not found with username: '")
+          (s, Response.json notFound msg)
+        | some user =>
+          -- todoRepository.findById(id)
+          match s.todoTable.findByKey? todoId with
+          | none =>
+            -- ResourceNotFoundException(TODO, ID, id) → 404
+            let msg := JVal.str "Todo not found with id: '"
+            (s, Response.json notFound msg)
+          | some todo =>
+            -- if (todo.getUser().getId().equals(user.getId()))
+            if todo.userId == some user.id then
+              -- todo.setTitle(newTodo.getTitle()); todo.setCompleted(newTodo.getCompleted());
+              let newTitle := match r.body with
+                | some b => match b.fieldStr? "title" with
+                  | some t => t
+                  | none => todo.title
+                | none => todo.title
+              let newCompleted := match r.body with
+                | some b => match b.fieldBool? "completed" with
+                  | some c => some c
+                  | none => todo.completed
+                | none => todo.completed
+              let updatedTodo := { todo with title := newTitle, completed := newCompleted }
+              let (todoTable', savedTodo) := s.todoTable.save updatedTodo
+              let s' := { s with todoTable := todoTable' }
+              -- Serialize saved todo to JSON
+              let jbody := JVal.obj [
+                ("id", JVal.num (Int.ofNat savedTodo.id)),
+                ("title", JVal.str savedTodo.title),
+                ("completed", match savedTodo.completed with
+                  | some b => JVal.bool b
+                  | none => JVal.null),
+                ("createdAt", JVal.num (Int.ofNat savedTodo.createdAt)),
+                ("updatedAt", JVal.num (Int.ofNat savedTodo.updatedAt)),
+                ("createdBy", match savedTodo.createdBy with
+                  | some i => JVal.num i
+                  | none => JVal.null),
+                ("updatedBy", match savedTodo.updatedBy with
+                  | some i => JVal.num i
+                  | none => JVal.null),
+                ("user", JVal.str "")
+              ]
+              (s', Response.json ok jbody)
+            else
+              -- throw new UnauthorizedException(apiResponse)
+              let apiResp := JVal.obj [
+                ("success", JVal.bool false),
+                ("message", JVal.str "You don't have permission to make this operation")
+              ]
+              (s, Response.json unauthorized apiResp)
+```

@@ -1,0 +1,16 @@
+```lean
+def getProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let code := ps.get? "code" |>.getD ""
+  if code.length < 6 || code = "" then
+    (s, Response.json badRequest (JVal.obj [("message", JVal.str "Please Check your code")]))
+  else
+    match s.projectTable.findFirstBy? (fun p => p.code == code) with
+    | none =>
+      (s, Response.json notFound (JVal.obj [("message", JVal.str "No Project with that code")]))
+    | some project =>
+      let body := JVal.obj
+        [("idx", JVal.num (Int.ofNat project.idx)),
+         ("code", JVal.str project.code),
+         ("title", JVal.str project.title)]
+      (s, Response.json ok body)
+```
