@@ -1,0 +1,36 @@
+{
+ "endpoint": "user_list",
+ "declaration": "VampiFormal.V1.handleListUsers",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 68,
+ "prompt_tokens": 9560,
+ "completion_tokens": 182,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 68,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 182,
+     "prompt_tokens": 9560,
+     "total_tokens": 9742,
+     "prompt_tokens_details": {
+      "cached_tokens": 235
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 329
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

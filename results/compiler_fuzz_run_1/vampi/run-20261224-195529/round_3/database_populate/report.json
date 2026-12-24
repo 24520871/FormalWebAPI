@@ -1,0 +1,10 @@
+{
+ "inputs": {
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\database_populate\\database_populate\\cases.jsonl": "not frozen"
+ },
+ "database_populate": {
+  "passed": 146,
+  "failed": [],
+  "not_reached": 0
+ }
+}

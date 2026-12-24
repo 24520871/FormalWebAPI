@@ -1,0 +1,29 @@
+```lean
+def handlePopulate : Unit → Common.State → Common.ApiResponse × Common.State
+  | _, state =>
+    let env := state.environment
+    -- `db.drop_all()` / `db.create_all()`: both tables are empty, autoincrement restarts at 1.
+    let fresh := Common.emptyState env
+    -- The three independent `randrange(100)` draws of `User.register_user`.
+    let draws : List Nat := env.initialBookChoices
+    let titleAt (i : Nat) : String := "bookTitle" ++ toString (draws.getD i 0)
+    -- One `register_user` call: the user and its single book are added and committed
+    -- together. A duplicate `book_title` (globally unique) makes that commit raise
+    -- IntegrityError, so neither the user nor the book survives the rollback.
+    let register (s : Common.State) (i : Nat) (username password email : String) (admin : Bool) :
+        Option Common.State :=
+      let title := titleAt i
+      if s.books.any (fun book => book.bookTitle == title) then
+        none
+      else
+        some (Common.insertBook (Common.insertUser s username password email admin)
+          title ("secret for " ++ title) s.nextUserId)
+    let populated := Common.jsonResponse .ok (some "application/json")
+      (.object [("message", .str "Database populated.")])
+    match register fresh 0 "name1" "pass1" "mail1@mail.com" false with
+    | none => (Common.serverError, fresh)
+    | some s1 =>
+      match register s1 1 "name2" "pass2" "mail2@mail.com" false with
+      | none => (Common.serverError, s1)
+      | some s2 =>
+        match register s2 

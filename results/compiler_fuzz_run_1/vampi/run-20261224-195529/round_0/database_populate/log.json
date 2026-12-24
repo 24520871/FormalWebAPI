@@ -1,0 +1,15 @@
+{
+ "endpoint": "database_populate",
+ "model": "qwen4-35b-a3b-agx",
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 71,
+ "prompt_tokens": 9303,
+ "completion_tokens": 318,
+ "reused_from": "D:/abcdefgh/Research/githubdemo/FormalWebAPI/results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc/database_populate",
+ "lake_ok": true,
+ "forbidden": [],
+ "interface_ok": true,
+ "errors": "",
+ "interface_errors": ""
+}

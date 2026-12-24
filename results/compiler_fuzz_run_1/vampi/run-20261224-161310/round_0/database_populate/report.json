@@ -1,0 +1,5080 @@
+{
+ "inputs": {
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\auth_register\\auth_register\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_create\\book_create\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_get_details\\book_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_list\\book_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\database_populate\\database_populate\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\home\\home\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_debug\\user_debug\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_delete\\user_delete\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_get_details\\user_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_list\\user_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_me\\user_me\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_email\\user_update_email\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_password\\user_update_password\\cases.jsonl": "not frozen"
+ },
+ "database_populate": {
+  "passed": 94,
+  "failed": [
+   {
+    "case": "cases:database_populate/0001",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle60",
+        "secret_content": "secret for bookTitle60",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle60",
+        "id": 1,
+        "book_title": "bookTitle60"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle60",
+        "id": 2,
+        "book_title": "bookTitle60"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle44",
+        "id": 3,
+        "book_title": "bookTitle44"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0015",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle22",
+        "secret_content": "secret for bookTitle22",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle28",
+        "secret_content": "secret for bookTitle28",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle22",
+        "id": 1,
+        "book_title": "bookTitle22"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle28",
+        "id": 2,
+        "book_title": "bookTitle28"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle28",
+        "id": 3,
+        "book_title": "bookTitle28"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0016",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle22",
+        "secret_content": "secret for bookTitle22",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle28",
+        "secret_content": "secret for bookTitle28",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle22",
+        "id": 1,
+        "book_title": "bookTitle22"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle28",
+        "id": 2,
+        "book_title": "bookTitle28"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle28",
+        "id": 3,
+        "book_title": "bookTitle28"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0017",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle22",
+        "secret_content": "secret for bookTitle22",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle22",
+        "id": 1,
+        "book_title": "bookTitle22"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0018",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle22",
+        "secret_content": "secret for bookTitle22",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle22",
+        "id": 1,
+        "book_title": "bookTitle22"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0019",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle22",
+        "secret_content": "secret for bookTitle22",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle22",
+        "id": 1,
+        "book_title": "bookTitle22"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0020",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle22",
+        "secret_content": "secret for bookTitle22",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle22",
+        "id": 1,
+        "book_title": "bookTitle22"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0034",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle10",
+        "secret_content": "secret for bookTitle10",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle10",
+        "id": 1,
+        "book_title": "bookTitle10"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle10",
+        "id": 2,
+        "book_title": "bookTitle10"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle42",
+        "id": 3,
+        "book_title": "bookTitle42"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0035",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle10",
+        "secret_content": "secret for bookTitle10",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle10",
+        "id": 1,
+        "book_title": "bookTitle10"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle10",
+        "id": 2,
+        "book_title": "bookTitle10"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle42",
+        "id": 3,
+        "book_title": "bookTitle42"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0036",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle10",
+        "secret_content": "secret for bookTitle10",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle10",
+        "id": 1,
+        "book_title": "bookTitle10"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle10",
+        "id": 2,
+        "book_title": "bookTitle10"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle42",
+        "id": 3,
+        "book_title": "bookTitle42"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0056",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle46",
+        "secret_content": "secret for bookTitle46",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle46",
+        "id": 1,
+        "book_title": "bookTitle46"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle46",
+        "id": 2,
+        "book_title": "bookTitle46"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle44",
+        "id": 3,
+        "book_title": "bookTitle44"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0057",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle46",
+        "secret_content": "secret for bookTitle46",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle46",
+        "id": 1,
+        "book_title": "bookTitle46"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle46",
+        "id": 2,
+        "book_title": "bookTitle46"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle44",
+        "id": 3,
+        "book_title": "bookTitle44"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0058",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle44",
+        "secret_content": "secret for bookTitle44",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle46",
+        "secret_content": "secret for bookTitle46",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle44",
+        "id": 1,
+        "book_title": "bookTitle44"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle46",
+        "id": 2,
+        "book_title": "bookTitle46"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle44",
+        "id": 3,
+        "book_title": "bookTitle44"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0059",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle44",
+        "secret_content": "secret for bookTitle44",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle44",
+        "id": 1,
+        "book_title": "bookTitle44"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle44",
+        "id": 2,
+        "book_title": "bookTitle44"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle44",
+        "id": 3,
+        "book_title": "bookTitle44"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0060",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle78",
+        "secret_content": "secret for bookTitle78",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle88",
+        "secret_content": "secret for bookTitle88",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle78",
+        "id": 1,
+        "book_title": "bookTitle78"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle88",
+        "id": 2,
+        "book_title": "bookTitle88"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle88",
+        "id": 3,
+        "book_title": "bookTitle88"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0061",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle78",
+        "secret_content": "secret for bookTitle78",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle88",
+        "secret_content": "secret for bookTitle88",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle78",
+        "id": 1,
+        "book_title": "bookTitle78"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle88",
+        "id": 2,
+        "book_title": "bookTitle88"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle88",
+        "id": 3,
+        "book_title": "bookTitle88"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0062",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle88",
+        "secret_content": "secret for bookTitle88",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle88",
+        "id": 1,
+        "book_title": "bookTitle88"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0063",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle88",
+        "secret_content": "secret for bookTitle88",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle88",
+        "id": 1,
+        "book_title": "bookTitle88"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0064",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle88",
+        "secret_content": "secret for bookTitle88",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle88",
+        "id": 1,
+        "book_title": "bookTitle88"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0065",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle75",
+        "secret_content": "secret for bookTitle75",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle75",
+        "id": 1,
+        "book_title": "bookTitle75"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle75",
+        "id": 2,
+        "book_title": "bookTitle75"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle18",
+        "id": 3,
+        "book_title": "bookTitle18"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0066",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle75",
+        "secret_content": "secret for bookTitle75",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle75",
+        "id": 1,
+        "book_title": "bookTitle75"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle75",
+        "id": 2,
+        "book_title": "bookTitle75"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle18",
+        "id": 3,
+        "book_title": "bookTitle18"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0067",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle75",
+        "secret_content": "secret for bookTitle75",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle75",
+        "id": 1,
+        "book_title": "bookTitle75"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle75",
+        "id": 2,
+        "book_title": "bookTitle75"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle18",
+        "id": 3,
+        "book_title": "bookTitle18"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0068",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle75",
+        "secret_content": "secret for bookTitle75",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle75",
+        "id": 1,
+        "book_title": "bookTitle75"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle75",
+        "id": 2,
+        "book_title": "bookTitle75"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle18",
+        "id": 3,
+        "book_title": "bookTitle18"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0069",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle75",
+        "secret_content": "secret for bookTitle75",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle75",
+        "id": 1,
+        "book_title": "bookTitle75"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle75",
+        "id": 2,
+        "book_title": "bookTitle75"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle18",
+        "id": 3,
+        "book_title": "bookTitle18"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0078",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle60",
+        "secret_content": "secret for bookTitle60",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle8",
+        "secret_content": "secret for bookTitle8",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle60",
+        "id": 1,
+        "book_title": "bookTitle60"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle8",
+        "id": 2,
+        "book_title": "bookTitle8"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle8",
+        "id": 3,
+        "book_title": "bookTitle8"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0079",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle60",
+        "secret_content": "secret for bookTitle60",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle60",
+        "id": 1,
+        "book_title": "bookTitle60"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0080",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle60",
+        "secret_content": "secret for bookTitle60",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle0",
+        "id": 1,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle60",
+        "id": 2,
+        "book_title": "bookTitle60"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle60",
+        "id": 3,
+        "book_title": "bookTitle60"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0081",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle60",
+        "secret_content": "secret for bookTitle60",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle0",
+        "id": 1,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle60",
+        "id": 2,
+        "book_title": "bookTitle60"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle60",
+        "id": 3,
+        "book_title": "bookTitle60"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0082",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle94",
+        "secret_content": "secret for bookTitle94",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle27",
+        "secret_content": "secret for bookTitle27",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle94",
+        "id": 1,
+        "book_title": "bookTitle94"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle27",
+        "id": 2,
+        "book_title": "bookTitle27"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle27",
+        "id": 3,
+        "book_title": "bookTitle27"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0083",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle94",
+        "secret_content": "secret for bookTitle94",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle27",
+        "secret_content": "secret for bookTitle27",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle94",
+        "id": 1,
+        "book_title": "bookTitle94"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle27",
+        "id": 2,
+        "book_title": "bookTitle27"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle27",
+        "id": 3,
+        "book_title": "bookTitle27"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0084",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle94",
+        "secret_content": "secret for bookTitle94",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle27",
+        "secret_content": "secret for bookTitle27",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle94",
+        "id": 1,
+        "book_title": "bookTitle94"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle27",
+        "id": 2,
+        "book_title": "bookTitle27"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle27",
+        "id": 3,
+        "book_title": "bookTitle27"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0085",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle94",
+        "secret_content": "secret for bookTitle94",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle94",
+        "id": 1,
+        "book_title": "bookTitle94"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0086",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle94",
+        "secret_content": "secret for bookTitle94",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle94",
+        "id": 1,
+        "book_title": "bookTitle94"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0087",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle94",
+        "secret_content": "secret for bookTitle94",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle94",
+        "id": 1,
+        "book_title": "bookTitle94"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0088",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle94",
+        "secret_content": "secret for bookTitle94",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle94",
+        "id": 1,
+        "book_title": "bookTitle94"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0089",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle42",
+        "secret_content": "secret for bookTitle42",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle11",
+        "secret_content": "secret for bookTitle11",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle42",
+        "id": 1,
+        "book_title": "bookTitle42"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle11",
+        "id": 2,
+        "book_title": "bookTitle11"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle42",
+        "id": 3,
+        "book_title": "bookTitle42"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0090",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle42",
+        "secret_content": "secret for bookTitle42",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle11",
+        "secret_content": "secret for bookTitle11",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle42",
+        "id": 1,
+        "book_title": "bookTitle42"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle11",
+        "id": 2,
+        "book_title": "bookTitle11"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle42",
+        "id": 3,
+        "book_title": "bookTitle42"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0091",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle42",
+        "secret_content": "secret for bookTitle42",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle11",
+        "secret_content": "secret for bookTitle11",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle42",
+        "id": 1,
+        "book_title": "bookTitle42"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle11",
+        "id": 2,
+        "book_title": "bookTitle11"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle42",
+        "id": 3,
+        "book_title": "bookTitle42"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0092",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle42",
+        "secret_content": "secret for bookTitle42",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle11",
+        "secret_content": "secret for bookTitle11",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle42",
+        "id": 1,
+        "book_title": "bookTitle42"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle11",
+        "id": 2,
+        "book_title": "bookTitle11"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle42",
+        "id": 3,
+        "book_title": "bookTitle42"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0093",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle42",
+        "secret_content": "secret for bookTitle42",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle11",
+        "secret_content": "secret for bookTitle11",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle42",
+        "id": 1,
+        "book_title": "bookTitle42"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle11",
+        "id": 2,
+        "book_title": "bookTitle11"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle42",
+        "id": 3,
+        "book_title": "bookTitle42"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0117",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle18",
+        "secret_content": "secret for bookTitle18",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle55",
+        "secret_content": "secret for bookTitle55",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle18",
+        "id": 1,
+        "book_title": "bookTitle18"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle55",
+        "id": 2,
+        "book_title": "bookTitle55"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle55",
+        "id": 3,
+        "book_title": "bookTitle55"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0118",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle18",
+        "secret_content": "secret for bookTitle18",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle55",
+        "secret_content": "secret for bookTitle55",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle18",
+        "id": 1,
+        "book_title": "bookTitle18"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle55",
+        "id": 2,
+        "book_title": "bookTitle55"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle55",
+        "id": 3,
+        "book_title": "bookTitle55"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0119",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle55",
+        "secret_content": "secret for bookTitle55",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle55",
+        "id": 1,
+        "book_title": "bookTitle55"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle55",
+        "id": 2,
+        "book_title": "bookTitle55"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle55",
+        "id": 3,
+        "book_title": "bookTitle55"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0120",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle55",
+        "secret_content": "secret for bookTitle55",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle55",
+        "id": 1,
+        "book_title": "bookTitle55"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle55",
+        "id": 2,
+        "book_title": "bookTitle55"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle55",
+        "id": 3,
+        "book_title": "bookTitle55"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0127",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle67",
+        "secret_content": "secret for bookTitle67",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle98",
+        "secret_content": "secret for bookTitle98",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle67",
+        "id": 1,
+        "book_title": "bookTitle67"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle98",
+        "id": 2,
+        "book_title": "bookTitle98"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle98",
+        "id": 3,
+        "book_title": "bookTitle98"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0128",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle98",
+        "secret_content": "secret for bookTitle98",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle98",
+        "id": 1,
+        "book_title": "bookTitle98"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0129",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle98",
+        "secret_content": "secret for bookTitle98",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookTitle0",
+        "secret_content": "secret for bookTitle0",
+        "user_id": 2
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle98",
+        "id": 1,
+        "book_title": "bookTitle98"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle0",
+        "id": 2,
+        "book_title": "bookTitle0"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0139",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle92",
+        "secret_content": "secret for bookTitle92",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle92",
+        "id": 1,
+        "book_title": "bookTitle92"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle92",
+        "id": 2,
+        "book_title": "bookTitle92"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle33",
+        "id": 3,
+        "book_title": "bookTitle33"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0140",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle92",
+        "secret_content": "secret for bookTitle92",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle92",
+        "id": 1,
+        "book_title": "bookTitle92"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle92",
+        "id": 2,
+        "book_title": "bookTitle92"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle33",
+        "id": 3,
+        "book_title": "bookTitle33"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0141",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle92",
+        "secret_content": "secret for bookTitle92",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle92",
+        "id": 1,
+        "book_title": "bookTitle92"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle92",
+        "id": 2,
+        "book_title": "bookTitle92"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0142",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle92",
+        "secret_content": "secret for bookTitle92",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle92",
+        "id": 1,
+        "book_title": "bookTitle92"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle92",
+        "id": 2,
+        "book_title": "bookTitle92"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0143",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, users/books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "message": "Database populated."
+        }
+       ]
+      }
+     },
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookTitle92",
+        "secret_content": "secret for bookTitle92",
+        "user_id": 1
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "secret for bookTitle92",
+        "id": 1,
+        "book_title": "bookTitle92"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret for bookTitle92",
+        "id": 2,
+        "book_title": "bookTitle92"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "secret for bookTitle0",
+        "id": 3,
+        "book_title": "bookTitle0"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "not_reached": 0
+ }
+}

@@ -1,0 +1,148 @@
+{
+  "method": "Compiler + Semantic Feedback",
+  "started_at": "2026-12-24T16:13:10+0700",
+  "rounds": 5,
+  "repairs": 2,
+  "start_from": "results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc",
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 16384,
+  "inputs": {
+    "results/raw_outputs/vampi_fuzzgen/default/auth_register/auth_register/cases.jsonl": "f4dcf2c5fac1e8e0168f9fe2fa8190608fff61a9b6a5d020d89c716abe07f897",
+    "results/raw_outputs/vampi_fuzzgen/default/book_create/book_create/cases.jsonl": "6721b956fc17597bf5538ad03342a471cd490e3fdd59906d6fcf10c99a0828f4",
+    "results/raw_outputs/vampi_fuzzgen/default/book_get_details/book_get_details/cases.jsonl": "ac277695f335c2eab2e9212fa7549130509b274136bef724ab2010a01aafac4e",
+    "results/raw_outputs/vampi_fuzzgen/default/book_list/book_list/cases.jsonl": "17a027e5ee46b294f493505098dc5bd5c5eeb7270edb8e55d7fd96bc8f264e92",
+    "results/raw_outputs/vampi_fuzzgen/default/database_populate/database_populate/cases.jsonl": "d7181ab672c9c774423a56644eb04ced372772ce274c379ccfadb244079e4776",
+    "results/raw_outputs/vampi_fuzzgen/default/home/home/cases.jsonl": "29a69af1adc4b9f26192c9ee5da950e3458e793d123c59834e61e0374d43778d",
+    "results/raw_outputs/vampi_fuzzgen/default/user_debug/user_debug/cases.jsonl": "6914f4392741e5d0fcabf81e12b26b463c1cef5950cb9c2cc76189f4886639bf",
+    "results/raw_outputs/vampi_fuzzgen/default/user_delete/user_delete/cases.jsonl": "25bff597a7f6d292f87edee817f737ca80d84cc3a55366098fc4732a37ad63a0",
+    "results/raw_outputs/vampi_fuzzgen/default/user_get_details/user_get_details/cases.jsonl": "59e46247b5e36875e412e3af9599a32a2fbb44490b328d3c3afdc9a027b19a8f",
+    "results/raw_outputs/vampi_fuzzgen/default/user_list/user_list/cases.jsonl": "2ed95df23d474267ee47145497ddc12b636a931991888596c32c981615c6ad25",
+    "results/raw_outputs/vampi_fuzzgen/default/user_me/user_me/cases.jsonl": "2a73e1014892ded918eb8cdab32373599b061f89b71226132111bd32fabe7317",
+    "results/raw_outputs/vampi_fuzzgen/default/user_update_email/user_update_email/cases.jsonl": "c60918a458de218d7bdee5f5572b68214093885a9627255b96b89dd962fb6adf",
+    "results/raw_outputs/vampi_fuzzgen/default/user_update_password/user_update_password/cases.jsonl": "7b1021d1fc68c6e76326e8f11c08fd906f919e8124901fcb5543f7e3dd725528"
+  },
+  "scope": "compile + signature/keyword check, and the dev cases used as feedback; not a frozen score or a proof",
+  "updated_at": "2026-12-24T18:48:26+0700",
+  "completed": 11,
+  "ok": 11,
+  "fail": 0,
+  "verified": 9,
+  "prompt_tokens": 358953,
+  "completion_tokens": 124944,
+  "total_tokens": 483897,
+  "model_calls": 40,
+  "llm_seconds": 8902,
+  "endpoints": [
+    {
+      "endpoint": "book_get_details",
+      "ok": true,
+      "verified": true,
+      "rounds": 2,
+      "prompt_tokens": 20000,
+      "completion_tokens": 2159,
+      "model_calls": 2,
+      "llm_seconds": 230
+    },
+    {
+      "endpoint": "book_list",
+      "ok": true,
+      "verified": true,
+      "rounds": 2,
+      "prompt_tokens": 38761,
+      "completion_tokens": 9097,
+      "model_calls": 4,
+      "llm_seconds": 565
+    },
+    {
+      "endpoint": "database_populate",
+      "ok": true,
+      "verified": false,
+      "rounds": 6,
+      "prompt_tokens": 38648,
+      "completion_tokens": 14997,
+      "model_calls": 8,
+      "llm_seconds": 2646
+    },
+    {
+      "endpoint": "home",
+      "ok": true,
+      "verified": true,
+      "rounds": 1,
+      "prompt_tokens": 9454,
+      "completion_tokens": 157,
+      "model_calls": 1,
+      "llm_seconds": 64
+    },
+    {
+      "endpoint": "user_debug",
+      "ok": true,
+      "verified": true,
+      "rounds": 1,
+      "prompt_tokens": 9358,
+      "completion_tokens": 138,
+      "model_calls": 1,
+      "llm_seconds": 62
+    },
+    {
+      "endpoint": "user_delete",
+      "ok": true,
+      "verified": true,
+      "rounds": 1,
+      "prompt_tokens": 9686,
+      "completion_tokens": 204,
+      "model_calls": 1,
+      "llm_seconds": 68
+    },
+    {
+      "endpoint": "user_get_details",
+      "ok": true,
+      "verified": true,
+      "rounds": 2,
+      "prompt_tokens": 29087,
+      "completion_tokens": 7255,
+      "model_calls": 3,
+      "llm_seconds": 472
+    },
+    {
+      "endpoint": "user_list",
+      "ok": true,
+      "verified": true,
+      "rounds": 2,
+      "prompt_tokens": 18888,
+      "completion_tokens": 289,
+      "model_calls": 2,
+      "llm_seconds": 129
+    },
+    {
+      "endpoint": "user_me",
+      "ok": true,
+      "verified": true,
+      "rounds": 1,
+      "prompt_tokens": 9555,
+      "completion_tokens": 209,
+      "model_calls": 1,
+      "llm_seconds": 68
+    },
+    {
+      "endpoint": "user_update_password",
+      "ok": true,
+      "verified": true,
+      "rounds": 1,
+      "prompt_tokens": 9741,
+      "completion_tokens": 283,
+      "model_calls": 1,
+      "llm_seconds": 72
+    },
+    {
+      "endpoint": "book_create",
+      "ok": true,
+      "verified": false,
+      "rounds": 6,
+      "prompt_tokens": 165775,
+      "completion_tokens": 90156,
+      "model_calls": 16,
+      "llm_seconds": 4526
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "method": "Compiler + Semantic Feedback",
+  "started_at": "2026-12-24T19:55:30+0700",
+  "rounds": 5,
+  "repairs": 2,
+  "start_from": "results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc",
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 16384,
+  "inputs": {
+    "results/raw_outputs/vampi_fuzzgen/default/database_populate/database_populate/cases.jsonl": "d7181ab672c9c774423a56644eb04ced372772ce274c379ccfadb244079e4776"
+  },
+  "scope": "compile + signature/keyword check, and the dev cases used as feedback; not a frozen score or a proof",
+  "updated_at": "2026-12-24T20:27:44+0700",
+  "completed": 1,
+  "ok": 1,
+  "fail": 0,
+  "verified": 1,
+  "prompt_tokens": 78121,
+  "completion_tokens": 35411,
+  "total_tokens": 113532,
+  "model_calls": 8,
+  "llm_seconds": 1852,
+  "endpoints": [
+    {
+      "endpoint": "database_populate",
+      "ok": true,
+      "verified": true,
+      "rounds": 4,
+      "prompt_tokens": 78121,
+      "completion_tokens": 35411,
+      "model_calls": 8,
+      "llm_seconds": 1852
+    }
+  ]
+}

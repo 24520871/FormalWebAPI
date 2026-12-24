@@ -1,0 +1,36 @@
+{
+ "endpoint": "book_get_details",
+ "declaration": "VampiFormal.V1.handleGetBook",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 161,
+ "prompt_tokens": 10163,
+ "completion_tokens": 1956,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 161,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 1956,
+     "prompt_tokens": 10163,
+     "total_tokens": 12119,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 7092
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

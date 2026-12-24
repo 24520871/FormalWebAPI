@@ -1,0 +1,72 @@
+{
+ "endpoint": "database_populate",
+ "declaration": "VampiFormal.V1.handlePopulate",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": false,
+ "rounds": 3,
+ "llm_seconds": 791,
+ "prompt_tokens": 29736,
+ "completion_tokens": 14910,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 384,
+   "meta": {
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 6630,
+     "prompt_tokens": 9754,
+     "total_tokens": 16384,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 24043
+   },
+   "error": "no lean block"
+  },
+  {
+   "round": 1,
+   "error": "Model returned no content (finish_reason=length) (prompt_tokens=10185) (completion_tokens=6199)",
+   "seconds": 305,
+   "meta": {
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 6199,
+     "prompt_tokens": 10185,
+     "total_tokens": 16384,
+     "prompt_tokens_details": {
+      "cached_tokens": 9750
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 23691
+   }
+  },
+  {
+   "round": 2,
+   "seconds": 102,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 2081,
+     "prompt_tokens": 9797,
+     "total_tokens": 11878,
+     "prompt_tokens_details": {
+      "cached_tokens": 9750
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 6400
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-195529\\round_1\\database_populate\\Impl.lean:28:10: error: unknown identifier 'go'",
+   "interface_errors": ""
+  }
+ ]
+}

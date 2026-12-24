@@ -1,0 +1,15 @@
+{
+ "endpoint": "auth_login",
+ "model": "qwen4-35b-a3b-agx",
+ "ok": false,
+ "rounds": 1,
+ "llm_seconds": 88,
+ "prompt_tokens": 9902,
+ "completion_tokens": 549,
+ "reused_from": "D:/abcdefgh/Research/githubdemo/FormalWebAPI/results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc/auth_login",
+ "lake_ok": false,
+ "forbidden": [],
+ "interface_ok": false,
+ "errors": "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-140756\\round_0\\auth_login\\Impl.lean:20:17: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.205\nD:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-140756\\round_0\\auth_login\\Impl.lean:21:25: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.216\nD:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-140756\\round_0\\auth_login\\Impl.lean:24:18: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.240\nD:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-140756\\round_0\\auth_login\\Impl.lean:25:29: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.263\nD:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-140756\\round_0\\auth_login\\Impl.lean:26:33: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.283\nD:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-140756\\round_0\\auth_login\\Impl.lean:28:6: error: invalid dotted identifier notation, expected type is not of the form (... → C ...) where C is a constant\n  ?m.184",
+ "interface_errors": ""
+}

@@ -1,0 +1,68 @@
+{
+ "endpoint": "book_create",
+ "declaration": "VampiFormal.V1.handleAddBook",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": false,
+ "rounds": 3,
+ "llm_seconds": 878,
+ "prompt_tokens": 31190,
+ "completion_tokens": 17962,
+ "attempts": [
+  {
+   "round": 0,
+   "error": "Model returned no content (finish_reason=length) (prompt_tokens=10368) (completion_tokens=6016)",
+   "seconds": 294,
+   "meta": {
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 6016,
+     "prompt_tokens": 10368,
+     "total_tokens": 16384,
+     "prompt_tokens_details": {
+      "cached_tokens": 10364
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 23407
+   }
+  },
+  {
+   "round": 1,
+   "error": "Model returned no content (finish_reason=length) (prompt_tokens=10411) (completion_tokens=5973)",
+   "seconds": 292,
+   "meta": {
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 5973,
+     "prompt_tokens": 10411,
+     "total_tokens": 16384,
+     "prompt_tokens_details": {
+      "cached_tokens": 10364
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 23193
+   }
+  },
+  {
+   "round": 2,
+   "error": "Model returned no content (finish_reason=length) (prompt_tokens=10411) (completion_tokens=5973)",
+   "seconds": 292,
+   "meta": {
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 5973,
+     "prompt_tokens": 10411,
+     "total_tokens": 16384,
+     "prompt_tokens_details": {
+      "cached_tokens": 10364
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 23477
+   }
+  }
+ ]
+}

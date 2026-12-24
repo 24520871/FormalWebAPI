@@ -1,0 +1,54 @@
+{
+ "endpoint": "auth_login",
+ "declaration": "VampiFormal.V1.handleLogin",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 2,
+ "llm_seconds": 689,
+ "prompt_tokens": 22065,
+ "completion_tokens": 6587,
+ "attempts": [
+  {
+   "round": 0,
+   "error": "Model returned no content (finish_reason=length) (prompt_tokens=11011) (completion_tokens=5373)",
+   "seconds": 553,
+   "meta": {
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 5373,
+     "prompt_tokens": 11011,
+     "total_tokens": 16384,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 20444
+   }
+  },
+  {
+   "round": 1,
+   "seconds": 136,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 1214,
+     "prompt_tokens": 11054,
+     "total_tokens": 12268,
+     "prompt_tokens_details": {
+      "cached_tokens": 11007
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 2437
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}
