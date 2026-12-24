@@ -23,17 +23,13 @@ runner. Cần có Lean/Lake trong `PATH` nếu muốn agent chạy kiểm tra Le
 
 ## 2. Cấu hình endpoint và API key
 
-```bash
-cp harness/config.example.yaml harness/config.yaml
-```
-
-Sửa **`harness/config.yaml`** theo endpoint thực tế, ví dụ:
+Sửa **`harness/config.qwen.yaml`** theo endpoint thực tế, ví dụ:
 
 ```yaml
 endpoint:
   model: your-served-model-id
   base_url: https://your-server.example/v1
-  api_key_env: WEBAPI_MODEL_API_KEY
+  api_key_env: LLMPROXY_API_KEY
   context_window: 32768
 
 budget:
@@ -52,13 +48,13 @@ ReAct hiện dùng `8192` token output **mỗi lần gọi** và temperature `0.
 Cấp key bằng biến môi trường **trong terminal đang chạy agent**:
 
 ```bash
-export WEBAPI_MODEL_API_KEY='your-current-api-key'
+export LLMPROXY_API_KEY='your-current-api-key'
 ```
 
 Không commit key, không dán key vào prompt, không dùng lại key viết cứng trong
 `/home/seno/apik/chat.py` (nếu từng là key thật, hãy thu hồi/đổi nó).
-`harness/config.yaml` được Git ignore. Loader cũng hỗ trợ
-`endpoint.api_key` trong file cấu hình này, nhưng biến môi trường an toàn hơn.
+`harness/config.qwen.yaml` được commit nên không ghi key vào đó. Loader cũng hỗ trợ
+`endpoint.api_key` trong `harness/config.yaml` (được Git ignore), nhưng biến môi trường an toàn hơn.
 
 ## 3. Chạy một task
 
@@ -66,7 +62,7 @@ Chạy từ thư mục gốc, trong **terminal tương tác** để xác nhận 
 
 ```bash
 python -m harness agent \
-  --config harness/config.yaml \
+  --config harness/config.qwen.yaml \
   --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
   --max-steps 15
 ```
@@ -76,7 +72,7 @@ python -m harness agent \
 
 ```bash
 python -m harness agent \
-  --config harness/config.yaml \
+  --config harness/config.qwen.yaml \
   --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
   --max-steps 40 --max-rounds 3 --max-model-retries 2
 ```
@@ -94,7 +90,7 @@ Ví dụ bổ sung yêu cầu tiếng Việt và skill tĩnh:
 
 ```bash
 python -m harness agent \
-  --config harness/config.yaml \
+  --config harness/config.qwen.yaml \
   --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
   --request "Đọc task và input công khai; viết Candidate.lean rồi kiểm tra bằng Lean." \
   --skill-mode static --skill skills/webapi-lean-method/SKILL.md

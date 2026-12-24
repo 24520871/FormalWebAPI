@@ -82,7 +82,8 @@ class App:
         return out
 
     def request(self, case: dict, route: dict) -> dict:
-        """Run one case. `reached` is False when connexion answered before the handler ran."""
+        """Run one case. `reached` is False when connexion answered before the handler ran; `line` is the line
+        of the view that returned (for a crash: that was running), None if not reached."""
         self.load(case["fixture"])
         choices = list(case.get("choices") or [])
         if choices:
@@ -91,12 +92,12 @@ class App:
         path = route["path"].format(**{k: quote(v, safe="") for k, v in (case.get("params") or {}).items()})
         headers = {} if case.get("authorization") is None else {"Authorization": case["authorization"]}
         options = {"json": case["body"]} if "body" in case else {}
-        reached = []
+        reached, last = [], []
 
         def profile(frame, event, _arg):
             code = frame.f_code
-            if event == "call" and "api_views" in code.co_filename and code.co_name == route["function"]:
-                reached.append(True)
+            if event in ("call", "return") and "api_views" in code.co_filename and code.co_name == route["function"]:
+                (reached if event == "call" else last).append(frame.f_lineno)
 
         sys.setprofile(profile)
         try:
@@ -104,7 +105,7 @@ class App:
         finally:
             sys.setprofile(None)
         return {"status": response.status_code, "content_type": response.headers.get("Content-Type"), "text": response.get_data(as_text=True),
-                "reached": bool(reached), "state": self.dump()}
+                "reached": bool(reached), "line": last[-1] if last else None, "state": self.dump()}
 
 
 def observe(app: App, case: dict, route: dict) -> dict:

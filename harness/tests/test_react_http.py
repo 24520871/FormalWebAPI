@@ -70,5 +70,51 @@ class ChatHTTPTests(unittest.TestCase):
         self.assertIn("completion_tokens=99", str(error.exception))
         self.assertNotIn("fake-private-key", str(error.exception))
 
+
+class StreamTests(unittest.TestCase):
+    """Streamed answers from a fake server."""
+
+    def ask(self, lines, status=200):
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_POST(self):
+                self.rfile.read(int(self.headers["Content-Length"]))
+                self.send_response(status)
+                self.end_headers()
+                self.wfile.write("\n\n".join(lines).encode())
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        client = ChatClient(f"http://127.0.0.1:{server.server_port}/v1", "m", "fake-private-key", timeout=5, stream=True)
+        return client.complete([{"role": "user", "content": "x"}], json_mode=False), client.last_meta
+
+    @staticmethod
+    def chunk(text=None, finish=None, **rest):
+        return "data: " + json.dumps({"model": "served", "choices": [{"delta": {"content": text}, "finish_reason": finish}], **rest})
+
+    def test_chunks_are_joined(self):
+        usage = "data: " + json.dumps({"choices": [], "usage": {"completion_tokens": 2}})
+        text, meta = self.ask([": keep-alive", self.chunk("Đã "), self.chunk("xong"), self.chunk(finish="stop"), usage, "data: [DONE]"])
+        self.assertEqual(text, "Đã xong")
+        self.assertEqual(meta, {"finish_reason": "stop", "usage": {"completion_tokens": 2}, "model": "served",
+                                "reasoning_characters": 0})
+
+    def test_a_cut_or_failed_answer_is_an_error(self):
+        for lines, expected in (([self.chunk("half")], "ended early after 0 s, 4 characters"),
+                                (['data: {"error": {"message": "busy"}}'], "busy"), (['{"detail": "timeout"}'], "timeout")):
+            with self.assertRaisesRegex(RuntimeError, expected):
+                self.ask(lines)
+        with self.assertRaisesRegex(RuntimeError, "HTTP 401: no fake|HTTP 401: \\[REDACTED"):
+            self.ask(["fake-private-key"], status=401)
+
+    def test_no_content_can_be_retried(self):
+        with self.assertRaises(EmptyContentError):
+            self.ask([self.chunk(finish="length")])
+
+
 if __name__ == "__main__":
     unittest.main()

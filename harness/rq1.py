@@ -1,6 +1,6 @@
 """RQ1 pilot: independent VAmPI T3 evaluation and bounded submission repair.
 
-Run with python -m harness.rq1 --config harness/config.yaml.
+Run with python -m harness.rq1 --config harness/config.qwen.yaml.
 Only the password-ownership T3 seed currently has a task-specific evaluator.
 """
 from __future__ import annotations
@@ -185,7 +185,7 @@ def score(rows: list[dict], attempts: int) -> list[dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=ROOT / "harness/config.yaml")
+    parser.add_argument("--config", type=Path, default=ROOT / "harness/config.qwen.yaml")
     parser.add_argument("--attempts", type=int, default=1)
     parser.add_argument("--max-repairs", type=int, default=2)
     args = parser.parse_args()

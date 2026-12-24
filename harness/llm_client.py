@@ -6,6 +6,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -18,13 +19,15 @@ class EmptyContentError(RuntimeError):
 class ChatClient:
     def __init__(self, base_url: str, model: str, api_key: str, *,
                  temperature: float = 0.1, max_tokens: int = 8192,
-                 timeout: float = 120):
+                 timeout: float = 120, stream: bool = False, reasoning_effort: str | None = None):
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.api_key = api_key
         self.temperature = temperature
         self.max_tokens = max_tokens
-        self.timeout = timeout
+        self.timeout = timeout      # one request; when streaming: silence between two chunks
+        self.reasoning_effort = reasoning_effort    # sent only when set; a server may ignore it
+        self.stream = stream        # keeps a slow answer alive through a proxy that cuts silent requests
 
     def _request(self, method: str, suffix: str, payload: dict | None = None) -> dict:
         url = self.base_url + suffix
@@ -45,6 +48,48 @@ class ChatClient:
             raise RuntimeError(f"HTTP {error.code}: {detail.replace(self.api_key, '[REDACTED]')}") from None
         except (OSError, ValueError) as error:
             raise RuntimeError(str(error).replace(self.api_key, "[REDACTED]")) from None
+
+    def _stream(self, payload: dict, limit: float = 1800) -> dict:
+        """Streamed chat completion, put together in the shape of a normal response."""
+        request = urllib.request.Request(
+            self.base_url + "/chat/completions", method="POST",
+            data=json.dumps({**payload, "stream": True, "stream_options": {"include_usage": True}}, ensure_ascii=False).encode("utf-8"),
+            headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json",
+                     "Accept": "text/event-stream", "User-Agent": "curl/8.5.0"})
+        content, thinking, finish, usage, model, other, started = [], 0, None, None, None, [], time.monotonic()
+
+        def progress() -> str:
+            return f"after {time.monotonic() - started:.0f} s, {sum(map(len, content))} characters, {thinking} of reasoning"
+
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                for raw in response:
+                    if time.monotonic() - started > limit:
+                        raise RuntimeError(f"stream stopped by the client {progress()}")
+                    line = raw.decode("utf-8", errors="replace").strip()
+                    if not line.startswith("data:"):
+                        other += [line] if line and not line.startswith(":") else []
+                        continue
+                    if line[5:].strip() == "[DONE]":
+                        break
+                    chunk = json.loads(line[5:])
+                    if chunk.get("error"):
+                        raise RuntimeError(f"stream error {progress()}: {json.dumps(chunk['error'])[:500]}")
+                    usage, model = chunk.get("usage") or usage, chunk.get("model") or model
+                    for choice in chunk.get("choices") or []:
+                        delta = choice.get("delta") or {}
+                        content.append(delta.get("content") or "")
+                        thinking += len(delta.get("reasoning_content") or delta.get("reasoning") or "")
+                        finish = choice.get("finish_reason") or finish
+        except urllib.error.HTTPError as error:
+            detail = error.read(500).decode("utf-8", errors="replace")
+            raise RuntimeError(f"HTTP {error.code}: {detail}".replace(self.api_key, "[REDACTED]")) from None
+        except (OSError, ValueError) as error:
+            raise RuntimeError(f"stream broken {progress()}: {error}".replace(self.api_key, "[REDACTED]")) from None
+        if finish is None:      # never pass on an answer that was cut
+            raise RuntimeError(f"stream ended early {progress()}: {' '.join(other)[:500]}".replace(self.api_key, "[REDACTED]"))
+        return {"choices": [{"message": {"content": "".join(content)}, "finish_reason": finish}], "usage": usage, "model": model,
+                "reasoning_characters": thinking}
 
     def _curl(self, method: str, url: str, body: bytes | None) -> dict:
         # Credentials go through stdin rather than argv. Payload in a private
@@ -89,19 +134,24 @@ class ChatClient:
         return self.model
 
     def complete(self, messages: list[dict], *, json_mode: bool = True) -> str:
-        response = self._request("POST", "/chat/completions", {
+        payload = {
             "model": self.resolve_model(), "messages": messages, "temperature": self.temperature,
             "max_tokens": self.max_tokens, "stream": False,
             **({"response_format": {"type": "json_object"}} if json_mode else {}),
-        })
+            **({"reasoning_effort": self.reasoning_effort} if self.reasoning_effort else {}),
+        }
+        response = self._stream(payload) if self.stream else self._request("POST", "/chat/completions", payload)
         self.last_meta = {"finish_reason": (response.get("choices") or [{}])[0].get("finish_reason"),
                           "usage": response.get("usage"),
                           "model": response.get("model")}     # the ID the endpoint says it served
+        if "reasoning_characters" in response:
+            self.last_meta["reasoning_characters"] = response["reasoning_characters"]
         try:
             choice = response["choices"][0]
             content = choice["message"]["content"]
         except (KeyError, IndexError, TypeError) as error:
-            raise RuntimeError("Malformed chat completion response") from error
+            body = json.dumps(response, ensure_ascii=False)[:500].replace(self.api_key, "[REDACTED]")
+            raise RuntimeError(f"Malformed chat completion response: {body}") from error
         if not isinstance(content, str) or not content.strip():
             reason = choice.get("finish_reason")
             usage = response.get("usage") or {}

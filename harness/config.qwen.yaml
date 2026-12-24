@@ -3,7 +3,7 @@ endpoint:
   model: qwen4-35b-a3b-agx
   base_url: https://llm.uithacking.club/v1
   api_key_env: LLMPROXY_API_KEY
-  context_window: 32768
+  context_window: 16384   # measured 2026-12-22: prompt + answer stop at 16384 tokens
 
 budget:
   wall_seconds: 360

@@ -12,13 +12,21 @@ Only dev inputs are allowed here. Inputs used for feedback can no longer measure
 final score must come from inputs/frozen, which this script refuses.
 
 Usage (repo root; Windows: set PYTHONUTF8=1):
-  python -m harness.verify --config harness/config.yaml [--only home,user_me] [--rounds 10]
+  python -m harness.verify --config harness/config.qwen.yaml [--only home,user_me] [--rounds 5] [--repairs 2]
+Budget: --rounds fuzz rounds per endpoint, each with 1 + --repairs model calls at most (default 5 x 3 = 15).
+--start-from <dir>: do not translate again. Round 0 is <dir>/<endpoint>/Impl.lean as it is, compiled and tested without
+a model call; the --rounds rounds after it correct it. What that translation cost (its log.json) is counted in.
 Output: results/raw_outputs/vampi_verify/<time>/
-  round_<n>/<endpoint>/{Impl.lean,log.json,report.json}, final/<endpoint>/Impl.lean (best round), summary.jsonl
+  round_<n>/<endpoint>/{Impl.lean,log.json,report.json}, final/<endpoint>/Impl.lean (best round), summary.jsonl,
+  results.json (configuration, sha256 of the inputs, cost per endpoint and in total)
+Cost is counted as in results/direct_generation_run_1: `ok` = compiles with the task's signature, `model_calls` = every
+answer asked for, empty and rejected ones included, `llm_seconds` = time spent waiting for them. `verified` = also
+passes every dev case.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -30,10 +38,11 @@ from pathlib import Path
 from .config import load_settings
 from .llm_client import ChatClient
 from .tasks import ROOT
-from .translate import BASE, FOOTER, HEADER, load_tasks, read, translate
+from .translate import BASE, FOOTER, HEADER, judge, load_tasks, read, translate
 
 DIFFERENTIAL = BASE / "verification/differential"
 PYTHON = BASE / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+COST = ("prompt_tokens", "completion_tokens", "model_calls", "llm_seconds")
 DEV_INPUTS = [DIFFERENTIAL / "inputs/dev/fuzz.jsonl"]
 
 
@@ -125,20 +134,54 @@ def differential(endpoint: str, round_dir: Path, inputs: list[Path]) -> dict:
     return entry
 
 
+def body_of(implementation: Path) -> str:
+    return read(implementation).removeprefix(HEADER).removesuffix(FOOTER)
+
+
+def correction(body: str, message: str) -> list[dict]:
+    return [{"role": "assistant", "content": f"```lean\n{body}```"}, {"role": "user", "content": message}]
+
+
+def reuse(task: dict, start: Path, out: Path, timeout: float) -> dict:
+    """Stands in for `translate` in round 0: an existing translation, checked again, with the cost in its log."""
+    out.mkdir(parents=True)
+    source = start / task["endpoint"]
+    shutil.copyfile(source / "Impl.lean", out / "Impl.lean")
+    log = json.loads(read(source / "log.json"))
+    ok, checks, _ = judge(out / "Impl.lean", body_of(out / "Impl.lean"), task, timeout)
+    result = {"endpoint": task["endpoint"], "model": log["model"], "ok": ok,
+              **{key: log[key] for key in ("rounds", "llm_seconds", "prompt_tokens", "completion_tokens")}}
+    (out / "log.json").write_text(json.dumps({**result, "reused_from": source.as_posix(), **checks}, indent=1,
+                                             ensure_ascii=False), encoding="utf-8")
+    return result
+
+
 def verify_endpoint(client, task: dict, out: Path, rounds: int, repairs: int, timeout: float,
-                    inputs: list[Path], source: str, check=differential) -> dict:
+                    inputs: list[Path], source: str, check=differential, start: Path | None = None) -> dict:
     endpoint, context, previous, best, history = task["endpoint"], None, None, None, []
-    for number in range(rounds):
+    for number in range(rounds + (start is not None)):
         round_dir = out / f"round_{number}"
-        result = translate(client, task, round_dir / endpoint, repairs, timeout, context)
-        row = {"round": number, "compiled": result["ok"], "prompt_tokens": result["prompt_tokens"],
-               "completion_tokens": result["completion_tokens"]}
+        reused = start is not None and number == 0
+        result = (reuse(task, start, round_dir / endpoint, timeout) if reused
+                  else translate(client, task, round_dir / endpoint, repairs, timeout, context))
+        row = {"round": number, **({"reused": True} if reused else {}), "compiled": result["ok"],
+               "prompt_tokens": result["prompt_tokens"],
+               "completion_tokens": result["completion_tokens"], "model_calls": result["rounds"],
+               "llm_seconds": result["llm_seconds"]}
         history.append(row)
+        implementation = round_dir / endpoint / "Impl.lean"
         if not result["ok"]:            # nothing to test; ask again from the last version that compiled
             print(f"  round {number}: does not compile after {result['rounds']} attempt(s)", flush=True)
+            if best is None and implementation.is_file():       # none did yet: go on from this one and its errors
+                body = body_of(implementation)
+                context = correction(body, judge(implementation, body, task, timeout)[2])
             continue
-        implementation = round_dir / endpoint / "Impl.lean"
-        entry = check(endpoint, round_dir, inputs)
+        try:
+            entry = check(endpoint, round_dir, inputs)
+        except RuntimeError as error:       # the verifier broke, not the translation; what was spent still counts
+            row["error"] = str(error)
+            print(f"  round {number}: {error}", flush=True)
+            break
         failed = len(entry["failed"])
         row.update(passed=entry["passed"], failed=failed)
         print(f"  round {number}: {entry['passed']}/{entry['passed'] + failed} cases", flush=True)
@@ -148,20 +191,39 @@ def verify_endpoint(client, task: dict, out: Path, rounds: int, repairs: int, ti
             shutil.copyfile(implementation, out / "final" / endpoint / "Impl.lean")
         if not failed:
             break
-        body = read(implementation).removeprefix(HEADER).removesuffix(FOOTER)
-        context = [{"role": "assistant", "content": f"```lean\n{body}```"},
-                   {"role": "user", "content": feedback(entry, source, unchanged=body == previous)}]
+        body = body_of(implementation)
+        context = correction(body, feedback(entry, source, unchanged=body == previous))
         previous = body
-    return {"endpoint": endpoint, "model": client.model, "verified": best is not None and best[1] == 0,
-            "best_round": best and best[0], "best_failed": best and best[1], "rounds": history}
+    return {"endpoint": endpoint, "model": client.model, "ok": any(row["compiled"] for row in history),
+            "verified": best is not None and best[1] == 0,
+            "best_round": best and best[0], "best_failed": best and best[1],
+            **{key: sum(row[key] for row in history) for key in COST}, "rounds": history}
+
+
+def collect(rows: list[dict]) -> dict:
+    """Totals and one cost line per endpoint, from the rows of a summary.jsonl (this script's or harness.translate's)."""
+    endpoints = []
+    for row in rows:
+        rounds = row["rounds"] if isinstance(row["rounds"], int) else len(row["rounds"])
+        endpoints.append({"endpoint": row["endpoint"], "ok": bool(row.get("ok")),
+                          **({"verified": row["verified"]} if "verified" in row else {}), "rounds": rounds,
+                          **{key: row.get(key, rounds if key == "model_calls" else 0) for key in COST}})
+    total = {key: sum(e[key] for e in endpoints) for key in COST}
+    ok = sum(e["ok"] for e in endpoints)
+    return {"completed": len(endpoints), "ok": ok, "fail": len(endpoints) - ok,
+            **({"verified": sum(e.get("verified", False) for e in endpoints)} if any("verified" in e for e in endpoints) else {}),
+            "prompt_tokens": total["prompt_tokens"], "completion_tokens": total["completion_tokens"],
+            "total_tokens": total["prompt_tokens"] + total["completion_tokens"],
+            "model_calls": total["model_calls"], "llm_seconds": total["llm_seconds"], "endpoints": endpoints}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", type=Path, default=Path("harness/config.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("harness/config.qwen.yaml"))
     parser.add_argument("--only", help="comma-separated endpoints")
-    parser.add_argument("--rounds", type=int, default=10, help="max verify rounds per endpoint")
-    parser.add_argument("--repairs", type=int, default=4, help="max compile repairs inside one verify round")
+    parser.add_argument("--rounds", type=int, default=5, help="max fuzz rounds per endpoint")
+    parser.add_argument("--repairs", type=int, default=2, help="max compile repairs inside one fuzz round")
+    parser.add_argument("--start-from", type=Path, help="directory holding <endpoint>/{Impl.lean,log.json} to correct")
     parser.add_argument("--timeout", type=float, default=300, help="seconds for one lake check")
     parser.add_argument("--inputs", type=Path, action="append", help="dev JSONL; repeatable (default: inputs/dev/fuzz.jsonl)")
     parser.add_argument("--out", type=Path, default=ROOT / "results/raw_outputs/vampi_verify" / time.strftime("%Y%m%d-%H%M%S"))
@@ -173,28 +235,39 @@ def main() -> int:
     wanted = args.only.split(",") if args.only else list(tasks)
     if unknown := [e for e in wanted if e not in tasks]:
         raise SystemExit(f"unknown endpoint(s): {unknown}; available: {sorted(tasks)}")
+    start = args.start_from and args.start_from.resolve()
+    if start and (missing := [e for e in wanted if not all((start / e / f).is_file() for f in ("Impl.lean", "log.json"))]):
+        raise SystemExit(f"no Impl.lean or log.json in {start} for: {missing}")
     settings = load_settings(args.config)
     key = os.environ.get(settings.endpoint.api_key_env)
     if not key:
         raise SystemExit(f"{settings.endpoint.api_key_env} is not set (put api_key in the config or export it)")
     client = ChatClient(settings.endpoint.base_url, settings.endpoint.model, key, temperature=0.2,
-                        max_tokens=settings.budget.max_output_tokens, timeout=settings.budget.wall_seconds)
+                        max_tokens=settings.budget.max_output_tokens, timeout=settings.budget.wall_seconds,
+                        stream=True)     # the gateway cuts a silent request after 300 s
     out, source = args.out.resolve(), source_words()
+    names = {(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+             for p in inputs}
     out.mkdir(parents=True)
+    setup = {"method": "Compiler + Semantic Feedback", "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+             "rounds": args.rounds, "repairs": args.repairs,
+             "start_from": start and (start.relative_to(ROOT) if start.is_relative_to(ROOT) else start).as_posix(), "model": client.model, "temperature": client.temperature,
+             "max_tokens": client.max_tokens, "inputs": names,
+             "scope": "compile + signature/keyword check, and the dev cases used as feedback; not a frozen score or a proof"}
     print(f"model {client.model}, output {out}", flush=True)
-    verified = 0
+    rows = []
     for endpoint in wanted:
         print(f"=== {endpoint}", flush=True)
-        try:
-            result = verify_endpoint(client, tasks[endpoint], out, args.rounds, args.repairs, args.timeout, inputs, source)
-        except RuntimeError as error:
-            result = {"endpoint": endpoint, "model": client.model, "verified": False, "error": str(error)}
-            print(f"  error: {error}", flush=True)
-        verified += result["verified"]
+        rows.append(verify_endpoint(client, tasks[endpoint], out, args.rounds, args.repairs, args.timeout, inputs, source,
+                                    start=start))
         with (out / "summary.jsonl").open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps({**result, "inputs": [p.name for p in inputs]}, ensure_ascii=False) + "\n")
-    print(f"{verified}/{len(wanted)} endpoints pass every dev case; best versions: {out / 'final'}")
-    return 0 if verified == len(wanted) else 1
+            handle.write(json.dumps(rows[-1], ensure_ascii=False) + "\n")
+        results = {**setup, "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **collect(rows)}
+        (out / "results.json").write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{results['verified']}/{len(wanted)} endpoints pass every dev case, {results['ok']} compile; "
+          f"{results['total_tokens']} tokens, {results['model_calls']} calls, {results['llm_seconds']} s; "
+          f"best versions: {out / 'final'}")
+    return 0 if results["verified"] == len(wanted) else 1
 
 
 if __name__ == "__main__":

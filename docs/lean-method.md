@@ -43,7 +43,7 @@ python -m harness run \
   --dry-run
 ```
 
-Bỏ `--dry-run` và thêm `--config harness/config.yaml` để chạy model sau khi
+Bỏ `--dry-run` và thêm `--config harness/config.qwen.yaml` để chạy model sau khi
 cấu hình endpoint/key và cài Lean/Lake. Skill tự chọn phạm vi theo public task:
 
 | Task | Stage cần làm |
