@@ -1,0 +1,51 @@
+```lean
+/-- Every outcome of `PUT /api/project/{code}`, in the order the code checks them. -/
+inductive UpdateProjectResult where
+  | ok               -- 200 OK
+  | dataFormatError  -- code.length() < 6 || code.equals("") → DataFormatException → 400
+  | notFound         -- findProjectByCode returns empty → ResourceNotFoundException → 404
+  | internalError    -- updateProject returns false → 500
+  deriving Repr, DecidableEq
+
+def UpdateProjectResult.toResponse : UpdateProjectResult → Response
+  | .ok => Response.empty Status.ok
+  | .dataFormatError => Response.empty Status.badRequest
+  | .notFound => Response.empty Status.notFound
+  | .internalError => Response.empty Status.internalServerError
+
+/-- PUT /api/project/{code} — `ProjectController.updateProject` -/
+def updateProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let out : State × UpdateProjectResult :=
+    -- Extract path variable "code"
+    match ps.get? "code" with
+    | none => (s, .dataFormatError)  -- ASSUMPTION: missing path variable treated as empty string (length < 6)
+    | some code =>
+      -- Check: code.length() < 6 || code.equals("")
+      if code.length < 6 || code == "" then
+        (s, .dataFormatError)
+      else
+        -- projectService.findProjectByCode(code) → projectRepository.getProject(code)
+        -- Native query: SELECT * FROM project WHERE code=?1
+        match s.projectTable.findFirstBy? (·.code == code) with
+        | none => (s, .notFound)
+        | some pjt =>
+          -- pjt.setTitle(project.getTitle())
+          -- Extract title from request body
+          let newTitle := r.body.bind (·.fieldStr? "title")
+          match newTitle with
+          | none =>
+            -- ASSUMPTION: if title is missing from body, Java would set it to null;
+            -- we treat this as setting title to "" since the field is non-nullable in DB
+            let updatedPjt := { pjt with title := "" }
+            -- projectService.updateProject(pjt) → saveAndFlush always returns non-null for existing entity
+            let newTable := s.projectTable.upsert updatedPjt
+            ({ s with projectTable := newTable }, .ok)
+          | some title =>
+            let updatedPjt := { pjt with title := title }
+            -- projectService.updateProject(pjt) → saveAndFlush always returns non-null for existing entity
+            -- The Java check `saveAndFlush(project).equals(null)` is always false (bug: should be == null)
+            -- so updateProject always returns true
+            let newTable := s.projectTable.upsert updatedPjt
+            ({ s with projectTable := newTable }, .ok)
+  (out.1, out.2.toResponse)
+```

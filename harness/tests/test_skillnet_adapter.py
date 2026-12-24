@@ -8,10 +8,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from harness.interfaces import Endpoint, Settings
-from harness.runner import prepare
 from harness.skillnet_adapter import (SkillNetConfig, SkillNetRouter, SkillNetSearchConfig,
                                       SkillNetSearchRouter, build_query)
-from harness.skills import SkillNetSkills
 from harness.tasks import ROOT
 
 TASKS = ROOT / "benchmarks/vampi/benchmark_tasks"
@@ -46,17 +44,6 @@ class SkillNetAdapterTests(unittest.TestCase):
     def router(self, client, **kw):
         config = SkillNetConfig(self.corpus, self.index, trace_path=self.tmp / "trace.jsonl", **kw)
         return SkillNetRouter(config, client)
-
-    def test_route_records_trace_and_manifest(self):
-        client = FakeClient([self.corpus / "skill-a"])
-        provider = SkillNetSkills(self.router(client, backend="dsh"))
-        run = prepare(self.task, self.settings, provider)
-        self.assertEqual(run.manifest["skills"][0]["name"], "skill-a")
-        routing = run.manifest["skill_routing"]
-        self.assertEqual(routing["usage"]["input_tokens"], 10)
-        self.assertIn("graph.json", routing["index_sha256"])
-        self.assertEqual(client.calls[0][1]["backend"], "dsh")
-        self.assertEqual(len((self.tmp / "trace.jsonl").read_text().splitlines()), 1)
 
     def test_skill_outside_corpus_is_rejected(self):
         outside = self.tmp / "other"

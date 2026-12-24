@@ -1,0 +1,106 @@
+{
+  "started_at": "2026-12-22T15:24:29.552074+00:00",
+  "samples": [
+    "blogapi-AlbumController",
+    "blogapi-CategoryController",
+    "blogapi-CommentController",
+    "blogapi-PhotoController",
+    "blogapi-PostController",
+    "blogapi-TagController",
+    "blogapi-TodoController",
+    "blogapi-UserController"
+  ],
+  "completed": [
+    "blogapi-AlbumController",
+    "blogapi-CategoryController",
+    "blogapi-CommentController",
+    "blogapi-PhotoController",
+    "blogapi-PostController",
+    "blogapi-TagController",
+    "blogapi-TodoController",
+    "blogapi-UserController"
+  ],
+  "results": [
+    {
+      "sample": "blogapi-AlbumController",
+      "returncode": 1,
+      "handlers": 5,
+      "ok": 4,
+      "fail": 1,
+      "prompt_tokens": 98462,
+      "completion_tokens": 9639,
+      "model_calls": 11
+    },
+    {
+      "sample": "blogapi-CategoryController",
+      "returncode": 0,
+      "handlers": 4,
+      "ok": 4,
+      "fail": 0,
+      "prompt_tokens": 54654,
+      "completion_tokens": 4333,
+      "model_calls": 8
+    },
+    {
+      "sample": "blogapi-CommentController",
+      "returncode": 1,
+      "handlers": 4,
+      "ok": 3,
+      "fail": 1,
+      "prompt_tokens": 89450,
+      "completion_tokens": 7146,
+      "model_calls": 10
+    },
+    {
+      "sample": "blogapi-PhotoController",
+      "returncode": 0,
+      "handlers": 4,
+      "ok": 4,
+      "fail": 0,
+      "prompt_tokens": 50559,
+      "completion_tokens": 4399,
+      "model_calls": 6
+    },
+    {
+      "sample": "blogapi-PostController",
+      "returncode": 1,
+      "handlers": 6,
+      "ok": 4,
+      "fail": 2,
+      "prompt_tokens": 129837,
+      "completion_tokens": 12042,
+      "model_calls": 14
+    },
+    {
+      "sample": "blogapi-TagController",
+      "returncode": 1,
+      "handlers": 4,
+      "ok": 3,
+      "fail": 1,
+      "prompt_tokens": 48747,
+      "completion_tokens": 4664,
+      "model_calls": 7
+    },
+    {
+      "sample": "blogapi-TodoController",
+      "returncode": 1,
+      "handlers": 7,
+      "ok": 5,
+      "fail": 2,
+      "prompt_tokens": 159636,
+      "completion_tokens": 12283,
+      "model_calls": 18
+    },
+    {
+      "sample": "blogapi-UserController",
+      "returncode": 1,
+      "handlers": 8,
+      "ok": 4,
+      "fail": 4,
+      "prompt_tokens": 175731,
+      "completion_tokens": 14055,
+      "model_calls": 18
+    }
+  ],
+  "finished_at": "2026-12-22T17:00:16.870978+00:00"
+}

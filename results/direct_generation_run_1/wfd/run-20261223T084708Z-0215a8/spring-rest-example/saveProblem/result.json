@@ -1,0 +1,49 @@
+{
+  "endpoint": "POST /api/problem/{code}",
+  "handler": "saveProblem",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/spring-rest-example/saveProblem/Check.lean:34:11: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Problem : Type\nbut is expected to have type\n  State : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 80.895,
+          "finish_reason": "stop",
+          "prompt_tokens": 6607,
+          "completion_tokens": 870,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 6607,
+  "completion_tokens": 870,
+  "model_calls": 1,
+  "llm_seconds": 80.895,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/spring-rest-example/saveProblem/Check.lean:34:11: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Problem : Type\nbut is expected to have type\n  State : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 80.895,
+          "finish_reason": "stop",
+          "prompt_tokens": 6607,
+          "completion_tokens": 870,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

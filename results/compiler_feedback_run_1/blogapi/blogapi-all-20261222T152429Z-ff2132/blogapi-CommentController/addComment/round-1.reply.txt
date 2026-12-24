@@ -1,0 +1,50 @@
+```lean
+def addComment (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty 403)
+    else
+      match ps.getNat? "postId" with
+      | none => (s, Response.empty 400)
+      | some postId =>
+        match r.body with
+        | none => (s, Response.empty 400)
+        | some bodyJVal =>
+          match bodyJVal.fieldStr? "body" with
+          | none => (s, Response.empty 400)
+          | some commentBody =>
+            match s.postTable.findByKey? postId with
+            | none => (s, Response.empty 404)
+            | some _post =>
+              match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+              | none => (s, Response.empty 404)
+              | some user =>
+                let comment : Comment := {
+                  createdAt := s.oracle.now
+                  updatedAt := s.oracle.now
+                  createdBy := some (Int.ofNat principal.id)
+                  updatedBy := some (Int.ofNat principal.id)
+                  id := 0
+                  name := principal.name
+                  email := ""
+                  body := commentBody
+                  postId := some postId
+                  userId := some user.id
+                }
+                let (s', savedComment) := s.commentTable.save comment
+                let respBody : JVal := JVal.obj [
+                  ("id", JVal.num (Int.ofNat savedComment.id)),
+                  ("body", JVal.str savedComment.body),
+                  ("name", JVal.str savedComment.name),
+                  ("email", JVal.str savedComment.email),
+                  ("postId", match savedComment.postId with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                  ("userId", match savedComment.userId with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                  ("createdBy", match savedComment.createdBy with | some v => JVal.num v | none => JVal.null),
+                  ("updatedBy", match savedComment.updatedBy with | some v => JVal.num v | none => JVal.null),
+                  ("createdAt", JVal.num (Int.ofNat savedComment.createdAt)),
+                  ("updatedAt", JVal.num (Int.ofNat savedComment.updatedAt))
+                ]
+                (s', Response.json 201 respBody)
+```

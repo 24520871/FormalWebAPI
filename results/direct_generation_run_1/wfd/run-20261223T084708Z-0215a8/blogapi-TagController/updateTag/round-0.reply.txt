@@ -1,0 +1,48 @@
+```lean
+def updateTag (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Step 1: Authenticate the request
+  match authenticate s.sessions r with
+  | none => (s, Response.json 401 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "full authentication is required to access this api")]))
+  | some principal =>
+    -- Step 2: Check @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.json 403 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Access Denied")]))
+    else
+      -- Step 3: Extract path variable id
+      match ps.getNat? "id" with
+      | none => (s, Response.json 400 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Missing required path variable: id")]))
+      | some id =>
+        -- Step 4: Extract request body as Tag
+        match r.body with
+        | none => (s, Response.json 400 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Required request body is missing")]))
+        | some body =>
+          let newName := body.fieldStr? "name"
+          -- Step 5: Find tag by id (tagRepository.findById)
+          match s.tagTable.findByKey? (id) with
+          | none =>
+            -- ResourceNotFoundException: "Tag not found with id: '<id>'"
+            let msg := s!"Tag not found with id: '{id}'"
+            (s, Response.json 404 (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+          | some tag =>
+            -- Step 6: Check ownership or ADMIN role
+            -- tag.getCreatedBy().equals(currentUser.getId()) || currentUser.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_ADMIN"))
+            let isOwner := tag.createdBy == some (Int.ofNat principal.id)
+            let isAdmin := principal.hasRole "ADMIN"
+            if isOwner || isAdmin then
+              -- Step 7: Update tag name and save
+              let updatedTag := { tag with name := newName }
+              let (newTagTable, savedTag) := s.tagTable.save updatedTag
+              let s' := { s with tagTable := newTagTable }
+              let tagJson := JVal.obj [
+                ("id", JVal.num (Int.ofNat savedTag.id)),
+                ("name", match savedTag.name with | some n => JVal.str n | none => JVal.null),
+                ("createdAt", JVal.num (Int.ofNat savedTag.createdAt)),
+                ("updatedAt", JVal.num (Int.ofNat savedTag.updatedAt)),
+                ("createdBy", match savedTag.createdBy with | some c => JVal.num c | none => JVal.null),
+                ("updatedBy", match savedTag.updatedBy with | some u => JVal.num u | none => JVal.null)
+              ]
+              (s', Response.json 200 tagJson)
+            else
+              -- UnauthorizedException with ApiResponse(false, "You don't have permission to edit this tag")
+              (s, Response.json 401 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to edit this tag")]))
+```

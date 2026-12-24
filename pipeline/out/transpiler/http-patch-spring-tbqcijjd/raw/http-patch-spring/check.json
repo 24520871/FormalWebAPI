@@ -1,0 +1,56 @@
+{
+ "check_version": "check/v1",
+ "sample_id": "http-patch-spring",
+ "lean_api_id": "HttpPatchSpring",
+ "checked_at": "2026-12-20T21:01:08+00:00",
+ "stub": false,
+ "build": [
+  {
+   "module": "WebApiBench.HttpPatchSpring.Types",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "module": "WebApiBench.HttpPatchSpring.Impl.Handlers",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "module": "WebApiBench.HttpPatchSpring.Impl.Router",
+   "ok": true,
+   "errors": []
+  }
+ ],
+ "lexical": [],
+ "assumptions_in_impl": 0,
+ "axioms": [],
+ "meta": [],
+ "smoke": [
+  {
+   "route": "GET /contacts",
+   "handler": "findContacts",
+   "request_path": "/contacts",
+   "contentType": null,
+   "status": 200,
+   "state_unchanged": true
+  },
+  {
+   "route": "GET /contacts/{id}",
+   "handler": "findContact",
+   "request_path": "/contacts/1",
+   "contentType": null,
+   "status": 404,
+   "state_unchanged": true
+  },
+  {
+   "route": "DELETE /contacts/{id}",
+   "handler": "deleteContact",
+   "request_path": "/contacts/1",
+   "contentType": null,
+   "status": 404,
+   "state_unchanged": true
+  }
+ ],
+ "problems": [],
+ "ok": true
+}

@@ -1,0 +1,118 @@
+{
+  "endpoint": "GET /api/todos",
+  "handler": "getAllTodos",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-TodoController/getAllTodos/Check.lean:39:12: error: type mismatch\n  true\nhas type\n  Bool : Type\nbut is expected to have type\n  Decidable (a.createdAt < b.createdAt) : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-TodoController/getAllTodos/Check.lean:64:83: error: application type mismatch\n  Int.ofNat c\nargumen",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 96.609,
+          "finish_reason": "stop",
+          "prompt_tokens": 8333,
+          "completion_tokens": 899,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-TodoController/getAllTodos/Check.lean:39:12: error: type mismatch\n  true\nhas type\n  Bool : Type\nbut is expected to have type\n  Decidable (a.createdAt < b.createdAt) : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 46.916,
+          "finish_reason": "stop",
+          "prompt_tokens": 9554,
+          "completion_tokens": 889,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 51.267,
+          "finish_reason": "stop",
+          "prompt_tokens": 9354,
+          "completion_tokens": 871,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 27241,
+  "completion_tokens": 2659,
+  "model_calls": 3,
+  "llm_seconds": 194.792,
+  "best_round": 2,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-TodoController/getAllTodos/Check.lean:39:12: error: type mismatch\n  true\nhas type\n  Bool : Type\nbut is expected to have type\n  Decidable (a.createdAt < b.createdAt) : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-TodoController/getAllTodos/Check.lean:64:83: error: application type mismatch\n  Int.ofNat c\nargumen",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 96.609,
+          "finish_reason": "stop",
+          "prompt_tokens": 8333,
+          "completion_tokens": 899,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-TodoController/getAllTodos/Check.lean:39:12: error: type mismatch\n  true\nhas type\n  Bool : Type\nbut is expected to have type\n  Decidable (a.createdAt < b.createdAt) : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 46.916,
+          "finish_reason": "stop",
+          "prompt_tokens": 9554,
+          "completion_tokens": 889,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 51.267,
+          "finish_reason": "stop",
+          "prompt_tokens": 9354,
+          "completion_tokens": 871,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

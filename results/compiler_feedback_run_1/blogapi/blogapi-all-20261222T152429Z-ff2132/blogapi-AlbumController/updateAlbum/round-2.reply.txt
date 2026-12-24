@@ -1,0 +1,82 @@
+Looking at the errors:
+
+1. **Line 77**: The `match s.albumTable.findByKey? album.id` in the save step is redundant since we already know the album exists (we found it earlier). I should just use `Table.update` directly.
+
+2. **Line 90**: The `match savedAlbum.userId` in the response body has a redundant `none` case since `userId` is `Option Nat` and we need to handle it properly.
+
+Let me fix both issues:
+
+```lean
+def updateAlbum (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.json 401 (JVal.obj [("success", .bool false), ("message", .str "Full authentication is required to access this resource")]))
+  | some principal =>
+    if !(principal.hasRole "ROLE_USER" || principal.hasRole "ROLE_ADMIN") then
+      (s, Response.json 403 (JVal.obj [("success", .bool false), ("message", .str "Access Denied")]))
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.json 400 (JVal.obj [("success", .bool false), ("message", .str "Required Long parameter 'id' is not present")]))
+      | some albumId =>
+        match s.albumTable.findByKey? albumId with
+        | none =>
+          let msg := s!"Album not found with id: '{albumId}'"
+          (s, Response.json 404 (JVal.obj [("success", .bool false), ("message", .str msg)]))
+        | some album =>
+          match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+          | none =>
+            let msg := s!"User not found with username: '{principal.name}'"
+            (s, Response.json 404 (JVal.obj [("success", .bool false), ("message", .str msg)]))
+          | some user =>
+            let isOwner := match album.userId with
+              | some uid => uid == user.id
+              | none => false
+            let isAdmin := principal.hasRole "ROLE_ADMIN"
+            if isOwner || isAdmin then
+              let body := match r.body with
+                | some b => b
+                | none => JVal.obj []
+              let newTitle := match JVal.fieldStr? body "title" with
+                | some t => t
+                | none => album.title
+              let updatedAlbum := { album with title := newTitle }
+              -- ASSUMPTION: album already exists so use update directly
+              let sAfterSave := { s with albumTable := s.albumTable.update updatedAlbum }
+              let savedAlbum := updatedAlbum
+              let respBody := JVal.obj [
+                ("createdAt", match savedAlbum.createdAt with
+                  | 0 => .null
+                  | n => .num (Int.ofNat n)),
+                ("updatedAt", match savedAlbum.updatedAt with
+                  | 0 => .null
+                  | n => .num (Int.ofNat n)),
+                ("createdBy", match savedAlbum.createdBy with
+                  | none => .null
+                  | some v => .num (Int.ofNat v.toNat)),
+                ("updatedBy", match savedAlbum.updatedBy with
+                  | none => .null
+                  | some v => .num (Int.ofNat v.toNat)),
+                ("id", .num (Int.ofNat savedAlbum.id)),
+                ("title", .str savedAlbum.title),
+                ("user", match savedAlbum.userId with
+                  | some uid =>
+                    match sAfterSave.userTable.findByKey? uid with
+                    | some u => JVal.obj [
+                        ("id", .num (Int.ofNat u.id)),
+                        ("firstName", .str u.firstName),
+                        ("lastName", .str u.lastName),
+                        ("username", .str u.username),
+                        ("email", .str u.email),
+                        ("phone", match u.phone with
+                          | none => .null
+                          | some p => .str p),
+                        ("website", match u.website with
+                          | none => .null
+                          | some w => .str w)]
+                    | none => .null
+                  | none => .null),
+                ("photo", JVal.arr [])
+              ]
+              (sAfterSave, Response.json 200 respBody)
+            else
+              (s, Response.json 401 (JVal.obj [("success", .bool false), ("message", .str "YOU DON'T HAVE PERMISSION TO MAKE THIS OPERATION")]))
+```

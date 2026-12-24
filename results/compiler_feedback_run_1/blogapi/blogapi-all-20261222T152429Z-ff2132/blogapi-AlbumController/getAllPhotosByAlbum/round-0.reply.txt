@@ -1,0 +1,43 @@
+```lean
+def getAllPhotosByAlbum (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.getNat? "id" with
+  | none => (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Required parameter 'id' is not present.")]))
+  | some albumId =>
+    let page : Nat := match r.query? "page" with
+      | some qs => match parseNat? qs with | some n => n | none => 0
+      | none => 0
+    let size : Nat := match r.query? "size" with
+      | some qs => match parseNat? qs with | some n => n | none => 30
+      | none => 30
+    if page < 0 then
+      (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+    else if size < 0 then
+      (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+    else if size > 30 then
+      (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      let allPhotos := s.photoTable.findBy (fun p => p.albumId == some albumId)
+      -- ASSUMPTION: Spring Data sorts by createdAt DESC; ties broken by original table order (stable sort)
+      let sortedPhotos := List.mergeSort allPhotos (fun a b => a.createdAt > b.createdAt)
+      let totalElements := sortedPhotos.length
+      let totalPages := if totalElements == 0 then 0 else (totalElements + size - 1) / size
+      let pageContent := if page < totalPages then (sortedPhotos.drop (page * size)).take size else []
+      let isLast := page + 1 >= totalPages
+      let photoResponses : List JVal := pageContent.map (fun p =>
+        JVal.obj [
+          ("id", match p.id with | n => JVal.num (Int.ofNat n)),
+          ("title", JVal.str p.title),
+          ("url", JVal.str p.url),
+          ("thumbnailUrl", JVal.str p.thumbnailUrl),
+          ("albumId", match p.albumId with | some aid => JVal.num (Int.ofNat aid) | none => JVal.null)
+        ])
+      let body := JVal.obj [
+        ("content", JVal.arr photoResponses),
+        ("page", JVal.num (Int.ofNat page)),
+        ("size", JVal.num (Int.ofNat size)),
+        ("totalElements", JVal.num (Int.ofNat totalElements)),
+        ("totalPages", JVal.num (Int.ofNat totalPages)),
+        ("last", JVal.bool isLast)
+      ]
+      (s, Response.json Status.ok body)
+```

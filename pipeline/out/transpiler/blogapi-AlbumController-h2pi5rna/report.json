@@ -1,0 +1,99 @@
+{
+  "track": "transpiler",
+  "version": 2,
+  "sample": "blogapi-AlbumController",
+  "source_sha256": "832603fd4a0a9cd88125cc2415016a38f593c774de35d9c97ed721ac456bbb02",
+  "facts_sha256": "a376ce8ef201fe6cd747bdd60bdb3803c8c226bfbdbcdd1fb6d721b67a3e1eec",
+  "targets": 5,
+  "generated": 0,
+  "unsupported": 5,
+  "translation_seconds": 1.3119,
+  "frontend": {
+    "analysis_errors": {
+      "compiler.err.cant.resolve.args": 16,
+      "compiler.err.cant.resolve.location": 22,
+      "compiler.err.cant.resolve.location.args": 57,
+      "compiler.err.doesnt.exist": 246,
+      "compiler.err.method.does.not.override.superclass": 24,
+      "compiler.err.name.clash.same.erasure.no.override.1": 1
+    },
+    "calls": 267,
+    "files": 34,
+    "jdk": "27.0.1.1",
+    "unresolved_calls": 184
+  },
+  "handlers": [
+    {
+      "endpoint": "GET /api/albums",
+      "lean": "getAllAlbums",
+      "consumes": [],
+      "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "lines": [
+        47,
+        54
+      ],
+      "status": "unsupported",
+      "reason": "dynamic default",
+      "source": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "line": 49
+    },
+    {
+      "endpoint": "POST /api/albums",
+      "lean": "addAlbum",
+      "consumes": [],
+      "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "lines": [
+        56,
+        60
+      ],
+      "status": "unsupported",
+      "reason": "unmodeled authorization: PreAuthorize",
+      "source": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "line": 56
+    },
+    {
+      "endpoint": "PUT /api/albums/{id}",
+      "lean": "updateAlbum",
+      "consumes": [],
+      "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "lines": [
+        67,
+        72
+      ],
+      "status": "unsupported",
+      "reason": "unmodeled authorization: PreAuthorize",
+      "source": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "line": 67
+    },
+    {
+      "endpoint": "DELETE /api/albums/{id}",
+      "lean": "deleteAlbum",
+      "consumes": [],
+      "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "lines": [
+        74,
+        78
+      ],
+      "status": "unsupported",
+      "reason": "unmodeled authorization: PreAuthorize",
+      "source": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "line": 74
+    },
+    {
+      "endpoint": "GET /api/albums/{id}/photos",
+      "lean": "getAllPhotosByAlbum",
+      "consumes": [],
+      "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "lines": [
+        80,
+        88
+      ],
+      "status": "unsupported",
+      "reason": "dynamic default",
+      "source": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "line": 82
+    }
+  ],
+  "p6": "not_run",
+  "assumptions": []
+}

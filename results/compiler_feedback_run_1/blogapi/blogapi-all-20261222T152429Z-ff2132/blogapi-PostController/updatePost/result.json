@@ -1,0 +1,118 @@
+{
+  "endpoint": "PUT /api/posts/{id}",
+  "handler": "updatePost",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/updatePost/Check.lean:11:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/updatePost/Check.lean:14:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T1",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 93.148,
+          "finish_reason": "stop",
+          "prompt_tokens": 8684,
+          "completion_tokens": 921,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/updatePost/Check.lean:11:31: error: unknown identifier 'unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/updatePost/Check.lean:14:25: error: unknown identifier 'forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-Po",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 52.107,
+          "finish_reason": "stop",
+          "prompt_tokens": 10636,
+          "completion_tokens": 909,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 57.185,
+          "finish_reason": "stop",
+          "prompt_tokens": 10318,
+          "completion_tokens": 911,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 29638,
+  "completion_tokens": 2741,
+  "model_calls": 3,
+  "llm_seconds": 202.44,
+  "best_round": 2,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/updatePost/Check.lean:11:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/updatePost/Check.lean:14:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T1",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 93.148,
+          "finish_reason": "stop",
+          "prompt_tokens": 8684,
+          "completion_tokens": 921,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/updatePost/Check.lean:11:31: error: unknown identifier 'unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/updatePost/Check.lean:14:25: error: unknown identifier 'forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-Po",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 52.107,
+          "finish_reason": "stop",
+          "prompt_tokens": 10636,
+          "completion_tokens": 909,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 57.185,
+          "finish_reason": "stop",
+          "prompt_tokens": 10318,
+          "completion_tokens": 911,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

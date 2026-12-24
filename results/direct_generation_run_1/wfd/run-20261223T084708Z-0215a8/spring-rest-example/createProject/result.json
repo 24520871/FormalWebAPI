@@ -1,0 +1,49 @@
+{
+  "endpoint": "POST /api/project",
+  "handler": "createProject",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.SpringRestExample.State → Request → PathParams → WebApiBench.SpringRestExample.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/spring-rest-example/createProject/Check.lean:13:23: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/spring-rest-example/createProject/Check.lean:18:25: error: unknown identifier 'internalServerError'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/spring-rest-example/createProject/C",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 72.06,
+          "finish_reason": "stop",
+          "prompt_tokens": 5852,
+          "completion_tokens": 856,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 5852,
+  "completion_tokens": 856,
+  "model_calls": 1,
+  "llm_seconds": 72.06,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/spring-rest-example/createProject/Check.lean:13:23: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/spring-rest-example/createProject/Check.lean:18:25: error: unknown identifier 'internalServerError'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/spring-rest-example/createProject/C",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 72.06,
+          "finish_reason": "stop",
+          "prompt_tokens": 5852,
+          "completion_tokens": 856,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

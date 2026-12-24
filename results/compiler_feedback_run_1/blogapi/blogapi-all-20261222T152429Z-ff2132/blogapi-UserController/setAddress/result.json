@@ -1,0 +1,117 @@
+{
+  "endpoint": "PUT /api/users/setOrUpdateInfo",
+  "handler": "setAddress",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T1",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 129.488,
+          "finish_reason": "stop",
+          "prompt_tokens": 9451,
+          "completion_tokens": 1561,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:40:53: error: type mismatch\n  principal.id\nhas type\n  Nat : Type\nbut is expected to have type\n  Option Int : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:63:29: error: invalid field 'postTable', the environment does not contain 'WebApiBe",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 86.727,
+          "finish_reason": "stop",
+          "prompt_tokens": 12452,
+          "completion_tokens": 1546,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:39:53: error: type mismatch\n  principal.id\nhas type\n  Nat : Type\nbut is expected to have type\n  Option Int : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:62:29: error: invalid field 'postTable', the environment does not contain 'WebApiBe",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 92.542,
+          "finish_reason": "stop",
+          "prompt_tokens": 12037,
+          "completion_tokens": 1510,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 33940,
+  "completion_tokens": 4617,
+  "model_calls": 3,
+  "llm_seconds": 308.757,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T1",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 129.488,
+          "finish_reason": "stop",
+          "prompt_tokens": 9451,
+          "completion_tokens": 1561,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:40:53: error: type mismatch\n  principal.id\nhas type\n  Nat : Type\nbut is expected to have type\n  Option Int : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:63:29: error: invalid field 'postTable', the environment does not contain 'WebApiBe",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 86.727,
+          "finish_reason": "stop",
+          "prompt_tokens": 12452,
+          "completion_tokens": 1546,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:39:53: error: type mismatch\n  principal.id\nhas type\n  Nat : Type\nbut is expected to have type\n  Option Int : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/setAddress/Check.lean:62:29: error: invalid field 'postTable', the environment does not contain 'WebApiBe",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 92.542,
+          "finish_reason": "stop",
+          "prompt_tokens": 12037,
+          "completion_tokens": 1510,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

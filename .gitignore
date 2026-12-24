@@ -2,7 +2,6 @@
 .env
 .env.*
 !.env.example
-pipeline/config.yaml
 harness/config.yaml
 *.key
 *.pem
@@ -21,10 +20,8 @@ build/
 .mypy_cache/
 .ruff_cache/
 
-# pipeline logs / 9router data
-pipeline/logs/
-pipeline/out/
-raw/*/check.json
+# generated WFD facts / 9router data
+benchmarks/wfd/out/
 9router/
 *.9router.log
 

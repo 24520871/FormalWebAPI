@@ -1,0 +1,22 @@
+{
+  "sample": "spring-rest-example",
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 16384,
+  "repairs": 2,
+  "router": "benchmarks/wfd/samples/spring-rest-example/router.json",
+  "prompt": "benchmarks/wfd/prompts/impl_translator_v2.md",
+  "prompt_sha256": "8e97d67517128955dd5cb284786fa1435dcea4a2641b526a8ca43b4b6d293643",
+  "started_at": "2026-12-22T14:12:37.275468+00:00",
+  "endpoints": [
+    "getProblemByCode",
+    "saveProblem",
+    "deleteProblem",
+    "deleteAllProblem",
+    "getProject",
+    "createProject",
+    "deleteProject",
+    "updateProject",
+    "saveSubProblem"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "endpoint": "PUT /api/tags/{id}",
+  "handler": "updateTag",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 73.387,
+          "finish_reason": "stop",
+          "prompt_tokens": 6822,
+          "completion_tokens": 772,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 6822,
+  "completion_tokens": 772,
+  "model_calls": 1,
+  "llm_seconds": 73.387,
+  "best_round": 0,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 73.387,
+          "finish_reason": "stop",
+          "prompt_tokens": 6822,
+          "completion_tokens": 772,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

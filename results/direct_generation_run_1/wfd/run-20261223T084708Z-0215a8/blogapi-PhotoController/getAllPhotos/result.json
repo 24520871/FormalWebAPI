@@ -1,0 +1,50 @@
+{
+  "endpoint": "GET /api/photos",
+  "handler": "getAllPhotos",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 79.885,
+          "finish_reason": "stop",
+          "prompt_tokens": 7754,
+          "completion_tokens": 780,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 7754,
+  "completion_tokens": 780,
+  "model_calls": 1,
+  "llm_seconds": 79.885,
+  "best_round": 0,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 79.885,
+          "finish_reason": "stop",
+          "prompt_tokens": 7754,
+          "completion_tokens": 780,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

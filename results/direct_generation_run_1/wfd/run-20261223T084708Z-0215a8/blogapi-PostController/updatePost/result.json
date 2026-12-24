@@ -1,0 +1,49 @@
+{
+  "endpoint": "PUT /api/posts/{id}",
+  "handler": "updatePost",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-PostController/updatePost/Check.lean:44:20: error: failed to synthesize\n  HasKey Category Int\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-PostController/updatePost/Check.lean:61:34: error: type mismatch\n  categoryId\nhas type\n  Option Int",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 96.811,
+          "finish_reason": "stop",
+          "prompt_tokens": 8684,
+          "completion_tokens": 1001,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8684,
+  "completion_tokens": 1001,
+  "model_calls": 1,
+  "llm_seconds": 96.811,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-PostController/updatePost/Check.lean:44:20: error: failed to synthesize\n  HasKey Category Int\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-PostController/updatePost/Check.lean:61:34: error: type mismatch\n  categoryId\nhas type\n  Option Int",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 96.811,
+          "finish_reason": "stop",
+          "prompt_tokens": 8684,
+          "completion_tokens": 1001,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

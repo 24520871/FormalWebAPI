@@ -1,0 +1,63 @@
+```lean
+def updateTodo (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- Authenticate and check role
+  | match authenticate s.sessions r with
+    | none => (s, Response.json WebApiBench.unauthorized JVal.null)
+    | some principal =>
+      if !principal.hasRole "USER" then
+        (s, Response.json WebApiBench.forbidden JVal.null)
+      else
+        -- Extract path variable id
+        match ps.getNat? "id" with
+        | none => (s, Response.json WebApiBench.badRequest JVal.null)
+        | some todoId =>
+          -- Extract request body fields
+          match r.body with
+          | none => (s, Response.json WebApiBench.badRequest JVal.null)
+          | some body =>
+            let newTitle := match body.fieldStr? "title" with
+                            | some t => t
+                            | none => ""
+            let newCompleted := body.fieldBool? "completed"
+            -- Look up user by principal name (userRepository.getUser(currentUser))
+            match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+            | none => (s, Response.json WebApiBench.notFound JVal.null)
+            | some user =>
+              -- Look up todo by id (todoRepository.findById(id))
+              match s.todoTable.findByKey? todoId with
+              | none => (s, Response.json WebApiBench.notFound JVal.null)
+              | some todo =>
+                -- Check ownership: todo.getUser().getId().equals(user.getId())
+                match todo.userId with
+                | none =>
+                  -- ASSUMPTION: null userId means no ownership match, throws UnauthorizedException
+                  let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to make this operation")]
+                  (s, Response.json WebApiBench.unauthorized apiResp)
+                | some tUid =>
+                  if tUid == user.id then
+                    -- Update title and completed, then save
+                    let updatedTodo := { todo with title := newTitle, completed := newCompleted }
+                    let (newTodoTable, savedTodo) := s.todoTable.save updatedTodo
+                    let s' := { s with todoTable := newTodoTable }
+                    let bodyJson := JVal.obj
+                      [ ("id", JVal.num (Int.ofNat savedTodo.id))
+                      , ("title", JVal.str savedTodo.title)
+                      , ("completed", match savedTodo.completed with
+                                      | some b => JVal.bool b
+                                      | none => JVal.null)
+                      , ("createdBy", match savedTodo.createdBy with
+                                      | some i => JVal.num (Int.ofNat i)
+                                      | none => JVal.null)
+                      , ("updatedBy", match savedTodo.updatedBy with
+                                      | some i => JVal.num (Int.ofNat i)
+                                      | none => JVal.null)
+                      , ("user", JVal.str (toString savedTodo.userId))
+                      , ("createdAt", JVal.str (toString savedTodo.createdAt))
+                      , ("updatedAt", JVal.str (toString savedTodo.updatedAt))
+                      ]
+                    (s', Response.json WebApiBench.ok bodyJson)
+                  else
+                    -- Throw UnauthorizedException with ApiResponse
+                    let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to make this operation")]
+                    (s, Response.json WebApiBench.unauthorized apiResp)
+```

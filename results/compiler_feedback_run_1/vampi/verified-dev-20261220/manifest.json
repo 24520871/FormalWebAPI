@@ -1,0 +1,106 @@
+{
+  "status": "dev_oracle_replay_only",
+  "created_at": "2026-12-20T03:17:48.897553+00:00",
+  "oracle": "results/raw_outputs/vampi_diff/oracle-fuzz-seed0-20261217.json",
+  "caveat": "not frozen evaluation or theorem proof",
+  "endpoints": {
+    "auth_login": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/auth_login/Impl.lean",
+      "sha256": "50de3394bcdc5b4c4317af53367e8d997748a1ff9a322e28fe783217f0207977",
+      "passed": 77,
+      "failed": 0
+    },
+    "auth_register": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/auth_register/Impl.lean",
+      "sha256": "61915478434f3f26e5d87b6347d46906976876ed6acb5bb572105c7c91edd912",
+      "passed": 73,
+      "failed": 0
+    },
+    "book_create": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/book_create/Impl.lean",
+      "sha256": "34d8e727bd10596bd55f91a5818753df23af032231a7941f2df615e6ce03f437",
+      "passed": 47,
+      "failed": 0
+    },
+    "book_get_details": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/book_get_details/Impl.lean",
+      "sha256": "6e8d7d2fbc2428ea1b0034ad78b3d43446df3b3d39dbae41ce9dec266524a20c",
+      "passed": 62,
+      "failed": 0
+    },
+    "book_list": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/book_list/Impl.lean",
+      "sha256": "da2d7a93846fb7fa1080920c783c295186b9507b7042267e7e8b7bcec191fa78",
+      "passed": 92,
+      "failed": 0
+    },
+    "database_populate": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_populate-followup6-20261220T031136Z-b005ce",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_populate-followup6-20261220T031136Z-b005ce/verified/database_populate/Impl.lean",
+      "sha256": "c11b93412c821c31b6883123ada52694f0699baa55acb8f2ab81986ba90fcb02",
+      "passed": 99,
+      "failed": 0
+    },
+    "home": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/home/Impl.lean",
+      "sha256": "979a28d7e5da7c049cea73093560cbd568de7ffb93325107ac56278c0c18c47b",
+      "passed": 92,
+      "failed": 0
+    },
+    "user_debug": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/user_debug/Impl.lean",
+      "sha256": "6f065f53a37c7fa26b2330f03cc7f280ae8db464c68fb6f7a9f5e8a932271bb3",
+      "passed": 92,
+      "failed": 0
+    },
+    "user_delete": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/user_delete/Impl.lean",
+      "sha256": "de22f6eb84c62df98ea09a80ebb51b96766cba474b09d9f49f4620cc342c3600",
+      "passed": 60,
+      "failed": 0
+    },
+    "user_get_details": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/user_get_details/Impl.lean",
+      "sha256": "08e0e1fbbac5936aaa381a3c65ef108ddf432d134237de046a0cd4170cd60061",
+      "passed": 85,
+      "failed": 0
+    },
+    "user_list": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/user_list/Impl.lean",
+      "sha256": "b06de18c2e7dbfac817e34aaacce4d6caffb7106ba9ee439343c86c7761792a3",
+      "passed": 92,
+      "failed": 0
+    },
+    "user_me": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/user_me/Impl.lean",
+      "sha256": "30858bf7afb620a1c0ced5279d9ff060906514a1d61b2b475d18e0a731e0c153",
+      "passed": 64,
+      "failed": 0
+    },
+    "user_update_email": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_followup3-retry-20261219T183901Z-d73427",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_followup3-retry-20261219T183901Z-d73427/verified/user_update_email/Impl.lean",
+      "sha256": "940a076fcc4d2655e4da5f27d3bea0fe35cb1bf1fb5f3a0f47b45f94919e9ee2",
+      "passed": 47,
+      "failed": 0
+    },
+    "user_update_password": {
+      "source_run": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46",
+      "source_path": "results/raw_outputs/vampi_verify/qwen4_loop2-retry-20261219T173729Z-138d46/verified/user_update_password/Impl.lean",
+      "sha256": "7812ec31dd6de207e2a326c93d03aa3551778b9158cf4bb82c4ea9862dc0d56b",
+      "passed": 51,
+      "failed": 0
+    }
+  }
+}

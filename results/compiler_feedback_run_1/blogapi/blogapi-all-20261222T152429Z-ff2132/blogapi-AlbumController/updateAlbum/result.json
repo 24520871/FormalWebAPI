@@ -1,0 +1,118 @@
+{
+  "endpoint": "PUT /api/albums/{id}",
+  "handler": "updateAlbum",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-AlbumController/updateAlbum/Check.lean:96:15: error: unknown identifier 's''\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-AlbumController/updateAlbum/Check.lean:77:26: error: invalid field 'userTable', the environment does not contain 'WebApiBench.Table.userTable'\n  s'\nhas type\n  Table Album\n/home/seno/FormalWebAPI",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 106.116,
+          "finish_reason": "stop",
+          "prompt_tokens": 8621,
+          "completion_tokens": 1117,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-AlbumController/updateAlbum/Check.lean:77:20: error: missing cases:\nnone\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-AlbumController/updateAlbum/Check.lean:90:18: error: redundant alternative",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 65.096,
+          "finish_reason": "stop",
+          "prompt_tokens": 10927,
+          "completion_tokens": 1132,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 60.34,
+          "finish_reason": "stop",
+          "prompt_tokens": 9918,
+          "completion_tokens": 1015,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 29466,
+  "completion_tokens": 3264,
+  "model_calls": 3,
+  "llm_seconds": 231.552,
+  "best_round": 2,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-AlbumController/updateAlbum/Check.lean:96:15: error: unknown identifier 's''\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-AlbumController/updateAlbum/Check.lean:77:26: error: invalid field 'userTable', the environment does not contain 'WebApiBench.Table.userTable'\n  s'\nhas type\n  Table Album\n/home/seno/FormalWebAPI",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 106.116,
+          "finish_reason": "stop",
+          "prompt_tokens": 8621,
+          "completion_tokens": 1117,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-AlbumController/updateAlbum/Check.lean:77:20: error: missing cases:\nnone\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-AlbumController/updateAlbum/Check.lean:90:18: error: redundant alternative",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 65.096,
+          "finish_reason": "stop",
+          "prompt_tokens": 10927,
+          "completion_tokens": 1132,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 60.34,
+          "finish_reason": "stop",
+          "prompt_tokens": 9918,
+          "completion_tokens": 1015,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

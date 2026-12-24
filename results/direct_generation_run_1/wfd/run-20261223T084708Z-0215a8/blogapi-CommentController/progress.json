@@ -1,0 +1,210 @@
+{
+  "started_at": "2026-12-23T09:10:13.762212+00:00",
+  "sample": "blogapi-CommentController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllComments",
+    "addComment",
+    "updateComment",
+    "deleteComment"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/posts/{postId}/comments",
+      "handler": "getAllComments",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CommentController/getAllComments/Check.lean:69:59: error: application type mismatch\n  Int.ofNat cb\nargument\n  cb\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CommentController/getAllComments/Check.lean:72:59: error: application type mismatch\n  Int.ofNat ub\nargument\n  ub\nhas",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 89.54,
+              "finish_reason": "stop",
+              "prompt_tokens": 7914,
+              "completion_tokens": 944,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 7914,
+      "completion_tokens": 944,
+      "model_calls": 1,
+      "llm_seconds": 89.54,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CommentController/getAllComments/Check.lean:69:59: error: application type mismatch\n  Int.ofNat cb\nargument\n  cb\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CommentController/getAllComments/Check.lean:72:59: error: application type mismatch\n  Int.ofNat ub\nargument\n  ub\nhas",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 89.54,
+              "finish_reason": "stop",
+              "prompt_tokens": 7914,
+              "completion_tokens": 944,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/posts/{postId}/comments",
+      "handler": "addComment",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CommentController/addComment/Check.lean:44:44: error: unexpected token '_'; expected '|'",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 84.023,
+              "finish_reason": "stop",
+              "prompt_tokens": 8273,
+              "completion_tokens": 803,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8273,
+      "completion_tokens": 803,
+      "model_calls": 1,
+      "llm_seconds": 84.023,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CommentController/addComment/Check.lean:44:44: error: unexpected token '_'; expected '|'",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 84.023,
+              "finish_reason": "stop",
+              "prompt_tokens": 8273,
+              "completion_tokens": 803,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/posts/{postId}/comments/{id}",
+      "handler": "updateComment",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CommentController/updateComment/Check.lean:64:57: error: application type mismatch\n  Int.ofNat cb\nargument\n  cb\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CommentController/updateComment/Check.lean:67:57: error: application type mismatch\n  Int.ofNat ub\nargument\n  ub\nhas t",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 94.529,
+              "finish_reason": "stop",
+              "prompt_tokens": 8526,
+              "completion_tokens": 969,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8526,
+      "completion_tokens": 969,
+      "model_calls": 1,
+      "llm_seconds": 94.529,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CommentController/updateComment/Check.lean:64:57: error: application type mismatch\n  Int.ofNat cb\nargument\n  cb\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-CommentController/updateComment/Check.lean:67:57: error: application type mismatch\n  Int.ofNat ub\nargument\n  ub\nhas t",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 94.529,
+              "finish_reason": "stop",
+              "prompt_tokens": 8526,
+              "completion_tokens": 969,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/posts/{postId}/comments/{id}",
+      "handler": "deleteComment",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 76.783,
+              "finish_reason": "stop",
+              "prompt_tokens": 8782,
+              "completion_tokens": 513,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8782,
+      "completion_tokens": 513,
+      "model_calls": 1,
+      "llm_seconds": 76.783,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 76.783,
+              "finish_reason": "stop",
+              "prompt_tokens": 8782,
+              "completion_tokens": 513,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+```lean
+def getAllComments (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.getNat? "postId" with
+  | none => (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Missing postId")]))
+  | some postId =>
+    let page : Nat := match r.query? "page" with
+      | some v => match parseNat? v with | some n => n | none => 0
+      | none => 0
+    let size : Nat := match r.query? "size" with
+      | some v => match parseNat? v with | some n => n | none => 30
+      | none => 30
+    if page < 0 then
+      (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+    else if size < 0 then
+      (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+    else if size > 30 then
+      (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      let allComments := s.commentTable.findBy (fun c => c.postId == some postId)
+      -- ASSUMPTION: Spring Data sorts by createdAt DESC; ties broken by insertion order (stable sort)
+      let sorted := List.mergeSort allComments (fun a b => a.createdAt >= b.createdAt)
+      let totalElements := sorted.length
+      let totalPages := if size == 0 then 1 else (totalElements + size - 1) / size
+      let pageContent := if page < totalPages then List.take size (List.drop (page * size) sorted) else []
+      let isLast := page >= totalPages - 1
+      let contentJVal := JVal.arr (pageContent.map (fun c =>
+        JVal.obj [
+          ("id", JVal.num (Int.ofNat c.id)),
+          ("name", JVal.str c.name),
+          ("email", JVal.str c.email),
+          ("body", JVal.str c.body),
+          ("createdAt", JVal.num (Int.ofNat c.createdAt)),
+          ("updatedAt", JVal.num (Int.ofNat c.updatedAt)),
+          ("postId", match c.postId with | some pid => JVal.num (Int.ofNat pid) | none => JVal.null),
+          ("userId", match c.userId with | some uid => JVal.num (Int.ofNat uid) | none => JVal.null),
+          ("createdBy", match c.createdBy with | some cb => JVal.num cb | none => JVal.null),
+          ("updatedBy", match c.updatedBy with | some ub => JVal.num ub | none => JVal.null)
+        ]))
+      let body := JVal.obj [
+        ("content", contentJVal),
+        ("page", JVal.num (Int.ofNat page)),
+        ("size", JVal.num (Int.ofNat size)),
+        ("totalElements", JVal.num (Int.ofNat totalElements)),
+        ("totalPages", JVal.num (Int.ofNat totalPages)),
+        ("last", JVal.bool isLast)
+      ]
+      (s, Response.json 200 body)
+```

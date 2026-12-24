@@ -1,0 +1,36 @@
+{
+ "endpoint": "database_populate",
+ "declaration": "VampiFormal.V1.handlePopulate",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 2,
+ "llm_seconds": 510,
+ "prompt_tokens": 9325,
+ "completion_tokens": 2295,
+ "attempts": [
+  {
+   "round": 0,
+   "error": "Model output truncated (finish_reason=length)",
+   "seconds": 398,
+   "meta": {}
+  },
+  {
+   "round": 1,
+   "seconds": 112,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9325,
+     "completion_tokens": 2295
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "results/raw_outputs/vampi_translate/main-full-20261222/database_populate/Impl.lean:19:16: warning: unused variable `rest`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+   "interface_errors": "results/raw_outputs/vampi_translate/main-full-20261222/database_populate/Interface.lean:19:16: warning: unused variable `rest`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  }
+ ]
+}

@@ -1,0 +1,438 @@
+{
+  "track": "transpiler",
+  "version": 1,
+  "sample": "http-patch-spring",
+  "source_sha256": "2075bc8e7738b88a6a94361936c3aff28d001c4e58bab61dcd6f16c13b78e7ff",
+  "facts_sha256": "fb2ade70d961a8ca43fd12ce8d8055ce4d3b46be18acdd42e12b3ef5c6a61b6d",
+  "targets": 7,
+  "generated": 3,
+  "unsupported": 4,
+  "translation_seconds": 1.0988,
+  "frontend": {
+    "analysis_errors": {
+      "compiler.err.cant.resolve": 7,
+      "compiler.err.cant.resolve.location": 16,
+      "compiler.err.cant.resolve.location.args": 12,
+      "compiler.err.doesnt.exist": 124,
+      "compiler.err.method.does.not.override.superclass": 7
+    },
+    "calls": 132,
+    "files": 27,
+    "jdk": "27.0.1.1",
+    "unresolved_calls": 80
+  },
+  "handlers": [
+    {
+      "endpoint": "POST /contacts",
+      "lean": "updateContact",
+      "consumes": [
+        "application/json"
+      ],
+      "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "lines": [
+        34,
+        46
+      ],
+      "status": "unsupported",
+      "reason": "POST request bodies not supported",
+      "source": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "line": 34
+    },
+    {
+      "endpoint": "GET /contacts",
+      "lean": "findContacts",
+      "consumes": [],
+      "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "lines": [
+        48,
+        55
+      ],
+      "status": "generated",
+      "operations": [
+        {
+          "op": "all",
+          "store": "contacts",
+          "row": "Contact",
+          "source": "java/com/cassiomolin/patch/service/impl/DefaultContactService.java",
+          "line": 30
+        },
+        {
+          "op": "ok_json",
+          "source": "java/com/cassiomolin/patch/web/mapper/ContactMapper.java",
+          "line": 22,
+          "fields": [
+            {
+              "name": "id",
+              "lean": "id",
+              "type": "Long",
+              "many": false,
+              "optional": false
+            },
+            {
+              "name": "name",
+              "lean": "name",
+              "type": "String",
+              "many": false,
+              "optional": false
+            },
+            {
+              "name": "birthday",
+              "lean": "birthday",
+              "type": "LocalDate",
+              "many": false,
+              "optional": true
+            },
+            {
+              "name": "work",
+              "lean": "work",
+              "type": "Work",
+              "many": false,
+              "optional": true,
+              "fields": [
+                {
+                  "name": "title",
+                  "lean": "title",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                },
+                {
+                  "name": "company",
+                  "lean": "company",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "phones",
+              "lean": "phones",
+              "type": "Phone",
+              "many": true,
+              "optional": false,
+              "fields": [
+                {
+                  "name": "phone",
+                  "lean": "phone",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                },
+                {
+                  "name": "type",
+                  "lean": "type",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "emails",
+              "lean": "emails",
+              "type": "Email",
+              "many": true,
+              "optional": false,
+              "fields": [
+                {
+                  "name": "email",
+                  "lean": "email",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                },
+                {
+                  "name": "type",
+                  "lean": "type",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "groups",
+              "lean": "groups",
+              "type": "String",
+              "many": true,
+              "optional": false
+            },
+            {
+              "name": "favorite",
+              "lean": "favorite",
+              "type": "Boolean",
+              "many": false,
+              "optional": true
+            },
+            {
+              "name": "notes",
+              "lean": "notes",
+              "type": "String",
+              "many": false,
+              "optional": true
+            },
+            {
+              "name": "createdDateTime",
+              "lean": "createdDateTime",
+              "type": "OffsetDateTime",
+              "many": false,
+              "optional": true
+            },
+            {
+              "name": "lastModifiedDateTime",
+              "lean": "lastModifiedDateTime",
+              "type": "OffsetDateTime",
+              "many": false,
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /contacts/{id}",
+      "lean": "findContact",
+      "consumes": [],
+      "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "lines": [
+        57,
+        64
+      ],
+      "status": "generated",
+      "operations": [
+        {
+          "op": "first_by_key",
+          "key": "id",
+          "missing": 404,
+          "param": "id",
+          "store": "contacts",
+          "row": "Contact",
+          "source": "java/com/cassiomolin/patch/service/impl/DefaultContactService.java",
+          "line": 35
+        },
+        {
+          "op": "ok_json",
+          "source": "java/com/cassiomolin/patch/web/mapper/ContactMapper.java",
+          "line": 20,
+          "fields": [
+            {
+              "name": "id",
+              "lean": "id",
+              "type": "Long",
+              "many": false,
+              "optional": false
+            },
+            {
+              "name": "name",
+              "lean": "name",
+              "type": "String",
+              "many": false,
+              "optional": false
+            },
+            {
+              "name": "birthday",
+              "lean": "birthday",
+              "type": "LocalDate",
+              "many": false,
+              "optional": true
+            },
+            {
+              "name": "work",
+              "lean": "work",
+              "type": "Work",
+              "many": false,
+              "optional": true,
+              "fields": [
+                {
+                  "name": "title",
+                  "lean": "title",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                },
+                {
+                  "name": "company",
+                  "lean": "company",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "phones",
+              "lean": "phones",
+              "type": "Phone",
+              "many": true,
+              "optional": false,
+              "fields": [
+                {
+                  "name": "phone",
+                  "lean": "phone",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                },
+                {
+                  "name": "type",
+                  "lean": "type",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "emails",
+              "lean": "emails",
+              "type": "Email",
+              "many": true,
+              "optional": false,
+              "fields": [
+                {
+                  "name": "email",
+                  "lean": "email",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                },
+                {
+                  "name": "type",
+                  "lean": "type",
+                  "type": "String",
+                  "many": false,
+                  "optional": true
+                }
+              ]
+            },
+            {
+              "name": "groups",
+              "lean": "groups",
+              "type": "String",
+              "many": true,
+              "optional": false
+            },
+            {
+              "name": "favorite",
+              "lean": "favorite",
+              "type": "Boolean",
+              "many": false,
+              "optional": true
+            },
+            {
+              "name": "notes",
+              "lean": "notes",
+              "type": "String",
+              "many": false,
+              "optional": true
+            },
+            {
+              "name": "createdDateTime",
+              "lean": "createdDateTime",
+              "type": "OffsetDateTime",
+              "many": false,
+              "optional": true
+            },
+            {
+              "name": "lastModifiedDateTime",
+              "lean": "lastModifiedDateTime",
+              "type": "OffsetDateTime",
+              "many": false,
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /contacts/{id}",
+      "lean": "updateContact_put",
+      "consumes": [
+        "application/json"
+      ],
+      "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "lines": [
+        66,
+        75
+      ],
+      "status": "unsupported",
+      "reason": "PUT request bodies not supported",
+      "source": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "line": 66
+    },
+    {
+      "endpoint": "PATCH /contacts/{id}",
+      "lean": "updateContact_patch",
+      "consumes": [
+        "application/json-patch+json"
+      ],
+      "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "lines": [
+        77,
+        89
+      ],
+      "status": "unsupported",
+      "reason": "PATCH request bodies not supported",
+      "source": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "line": 77
+    },
+    {
+      "endpoint": "PATCH /contacts/{id}",
+      "lean": "updateContact_patch2",
+      "consumes": [
+        "application/merge-patch+json"
+      ],
+      "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "lines": [
+        91,
+        103
+      ],
+      "status": "unsupported",
+      "reason": "PATCH request bodies not supported",
+      "source": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "line": 91
+    },
+    {
+      "endpoint": "DELETE /contacts/{id}",
+      "lean": "deleteContact",
+      "consumes": [],
+      "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "lines": [
+        105,
+        112
+      ],
+      "status": "generated",
+      "operations": [
+        {
+          "op": "first_by_key",
+          "key": "id",
+          "missing": 404,
+          "param": "id",
+          "store": "contacts",
+          "row": "Contact",
+          "source": "java/com/cassiomolin/patch/service/impl/DefaultContactService.java",
+          "line": 35
+        },
+        {
+          "op": "remove_first",
+          "source": "java/com/cassiomolin/patch/service/impl/DefaultContactService.java",
+          "line": 48
+        },
+        {
+          "op": "no_content"
+        }
+      ]
+    }
+  ],
+  "p6": "passed",
+  "assumptions": [
+    "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+    "dates and times are Nat (epoch milliseconds)",
+    "rows of in-memory store `CONTACTS` are keyed by their `id` field (AutoId, 0 = not assigned)",
+    "One @Service implementation per injected interface. No unmodeled filters or advice.",
+    "Lombok getters and implicit same-name MapStruct projections. Jackson NON_NULL.",
+    "Non-null lists. UTC dates 1970-9999, millisecond precision.",
+    "Signed decimal Long path parameters. Empty error bodies at the MVC boundary."
+  ]
+}

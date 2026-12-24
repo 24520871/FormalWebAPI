@@ -103,7 +103,7 @@ class App:
             response = self.client.open(path, method=case["method"], headers=headers, **options)
         finally:
             sys.setprofile(None)
-        return {"status": response.status_code, "text": response.get_data(as_text=True),
+        return {"status": response.status_code, "content_type": response.headers.get("Content-Type"), "text": response.get_data(as_text=True),
                 "reached": bool(reached), "state": self.dump()}
 
 

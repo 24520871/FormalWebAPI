@@ -1,0 +1,17 @@
+{
+  "sample": "blogapi-CommentController",
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "repairs": 0,
+  "router": "benchmarks/wfd/samples/blogapi-CommentController/router.json",
+  "prompt": "benchmarks/wfd/prompts/impl_translator_t1_compact.md",
+  "prompt_sha256": "8155282b420b04d2642d225dd02ef46af3d057955ef73441fa81421a1ef2cf83",
+  "started_at": "2026-12-23T09:10:13.762212+00:00",
+  "endpoints": [
+    "getAllComments",
+    "addComment",
+    "updateComment",
+    "deleteComment"
+  ]
+}

@@ -70,39 +70,45 @@ inductive ResponseBody where
   deriving Repr, BEq
 
 /-- `external` is an explicitly unobserved library operation, NOT an HTTP result.
-It prevents an absent SQL/regex/codec observation from becoming an invented 4xx. -/
+It prevents an absent SQL/regex/codec observation from becoming an invented 4xx.
+`contentType` is the complete `Content-Type` header of the response the handler builds;
+`none` means that the handler sets none. -/
 inductive ApiResponse where
-  | http (status : HttpStatus) (body : Option ResponseBody)
+  | http (status : HttpStatus) (contentType : Option String) (body : Option ResponseBody)
   | external (operation : String)
   deriving Repr, BEq
 
 def ApiResponse.status : ApiResponse → Option HttpStatus
-  | .http status _ => some status
+  | .http status _ _ => some status
+  | .external _ => none
+
+def ApiResponse.contentType : ApiResponse → Option String
+  | .http _ contentType _ => contentType
   | .external _ => none
 
 def ApiResponse.body : ApiResponse → Option ResponseBody
-  | .http _ body => body
+  | .http _ _ body => body
   | .external _ => none
 
 def ApiResponse.successful (response : ApiResponse) : Prop :=
   response.status = some .ok ∨ response.status = some .noContent
 
-def jsonResponse (status : HttpStatus) (body : Value) : ApiResponse :=
-  .http status (some (.json body))
+def jsonResponse (status : HttpStatus) (contentType : Option String) (body : Value) : ApiResponse :=
+  .http status contentType (some (.json body))
 
 /-- Preserve the source helper's unescaped string interpolation. -/
-def errorResponse (status : HttpStatus) (message : String) : ApiResponse :=
-  .http status (some (.raw ("{ \"status\": \"fail\", \"message\": \"" ++ message ++ "\"}")))
+def errorResponse (status : HttpStatus) (contentType : Option String) (message : String) : ApiResponse :=
+  .http status contentType (some (.raw ("{ \"status\": \"fail\", \"message\": \"" ++ message ++ "\"}")))
 
-def successMessage (message : String) : ApiResponse :=
-  jsonResponse .ok (.object [("status", .str "success"), ("message", .str message)])
+def successMessage (contentType : Option String) (message : String) : ApiResponse :=
+  jsonResponse .ok contentType (.object [("status", .str "success"), ("message", .str message)])
 
 /-- Uncaught Python/SQLAlchemy exception; deployment-specific HTML is not modeled. -/
-def serverError : ApiResponse := .http .internalServerError none
+def serverError : ApiResponse := .http .internalServerError none none
 
 /-- Flask/Werkzeug removes the body on the wire for a 204 response. -/
 def ApiResponse.onWire : ApiResponse → ApiResponse
-  | .http .noContent _ => .http .noContent none
+  | .http .noContent contentType _ => .http .noContent contentType none
   | response => response
 
 inductive SchemaName where

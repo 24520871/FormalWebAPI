@@ -1,136 +1,100 @@
-# CLAUDE.md — Ngữ cảnh dự án NCKH: WebAPI → Lean benchmark
+# CLAUDE.md — Ngữ cảnh dự án NCKH: đánh giá LLM dịch Web API sang Lean
 
-> **Phân vai:** Claude Code chỉ là công cụ lập trình, dùng để dựng skeleton và viết code pipeline (script, prompt, config, CI).
-> Dữ liệu của dataset (`Spec.lean`, `Impl.lean`, báo cáo check) phải do **2 model DeepSeek qua 9router** sinh ra khi chạy `pipeline/scripts/convert.py`.
-> Claude Code **KHÔNG** tự viết hoặc sửa nội dung `Spec.lean` / `Impl.lean` của các API trong dataset, để mọi mẫu dữ liệu đều đến từ cùng một pipeline có ghi log.
-> Ngoại lệ: được viết 1 ví dụ mẫu thủ công (ghi rõ là ví dụ) để test script và để làm few-shot trong prompt.
+> **Phân vai:** Claude Code chỉ viết code hạ tầng (harness, verifier, script, config, CI, tài liệu).
+> Bản dịch Lean (`Impl.lean`) phải do **model được đánh giá** sinh ra khi chạy `harness/`, có ghi log.
+> Claude Code **KHÔNG** tự viết hoặc sửa bản dịch, kể cả để cho test pass.
 
-## 0. MỤC TIÊU TUẦN NÀY (ưu tiên cao nhất)
+## 1. Mục tiêu hiện tại: chỉ T1
 
-Chỉ làm 2 việc. Mọi thứ khác (giai đoạn 2, SkillNet, RQ, audit, self-host) để sau.
+**T1:** LLM dịch code xử lý của một endpoint sang Lean 4; đo xem bản dịch có hành vi giống API thật không.
 
-**A. Skeleton của đồ án**
-- [ ] Tạo cấu trúc repo như mục 5 (các thư mục rỗng có `.gitkeep`)
-- [ ] Lean project build được: `lean-toolchain`, `lakefile.lean`, `WebApiBench/Common/` (Request, Response, State); `lake build` qua
-- [ ] `.gitignore` (secrets, `.env`, `.lake/`, `build/`, log 9router)
-- [ ] `pipeline/config.example.yaml` (base_url 9router, 2 model ID, temperature, max số vòng sửa lỗi)
-- [ ] CI: `.github/workflows/ci.yml` chạy `lake build`
-- [ ] README ngắn: mục tiêu, cấu trúc, cách chạy pipeline
+- **Đang làm:** T1 trên VAmPI (Python/Flask), rồi mở rộng sang WFD (Java/Kotlin, Spring).
+- **Tạm hoãn (thầy yêu cầu):** SkillNet và T2–T5 (spec, chứng minh, vá lỗi, tiến hóa API). Code và task T2–T5 của
+  VAmPI, proof checker vẫn giữ trong repo; không phát triển thêm và **không xóa**.
+- Pipeline cũ (DeepSeek qua 9router, sinh `Spec`/`Impl`/`Theorem`) đã gỡ khỏi repo. Code cũ ở commit `5f10a33`.
 
-**B. Pipeline chuyển WebAPI → Lean qua 9router**
-- [ ] `pipeline/prompts/`: `spec_writer.md`, `impl_translator.md`, `spec_checker.md`
-- [ ] `pipeline/scripts/convert.py`: với mỗi `raw/<api_id>/`:
-  1. Session A, Model 1 sinh `Spec.lean` (không thấy Impl)
-  2. Session B, Model 1 sinh `Impl.lean` (không thấy Spec), chạy `lake build`, đưa lỗi lại cho model sửa tối đa N vòng
-  3. Model 2 kiểm tra spec (đọc spec + OpenAPI/mô tả + code raw, KHÔNG đọc Impl), ghi báo cáo
-  4. Sinh `Theorem.lean` (impl thỏa spec, để `sorry`)
-  5. Ghi 1 dòng vào `metadata/dataset.jsonl` (model, số vòng sửa, token, kết quả build, kết quả check)
-- [ ] Chạy thử end-to-end trên 1–3 API trước, rồi mới chạy hết đợt thử (~30 API)
+## 2. Mốc thời gian
 
-**Chưa bắt buộc tuần này:** kiểm thử đối chiếu (`traces.json`) và test mutant. Chỉ chừa sẵn chỗ (thư mục, hàm rỗng) trong code.
+| Hạn | Việc |
+|---|---|
+| trước 25/12/2026 | Repo chính có code mới nhất; sửa CI và dependency; đủ log thực nghiệm và mã Lean sau repair; số testcase trong repo khớp báo cáo |
+| hết 31/12/2026 | 50–100 endpoint từ ít nhất 3 hệ thống độc lập; differential verifier cho cả Python và Java/Spring; line/branch coverage; phân loại độ phức tạp endpoint; bộ held-out đã đóng băng |
+| trước 3/1/2027 | So sánh 4 phương pháp, ít nhất 2 LLM, mỗi cấu hình ít nhất 3 lần chạy độc lập |
+| 10/1/2027 | Xong thực nghiệm, thống kê và phân tích |
+| 10–14/1/2027 | Chốt bài nộp hội nghị |
 
-## 1. Đề tài
+## 3. Thiết kế thực nghiệm
 
-**"Xây dựng benchmark đánh giá khả năng kiểm chứng hình thức Web API của mô hình ngôn ngữ lớn"** (có áp dụng SkillNet).
+**4 phương pháp:** Direct Generation; Compiler Feedback; Compiler + Semantic Feedback; Repeated Generation.
 
-- **SkillNet** = hạ tầng skill mã nguồn mở công khai trên GitHub. Trong thực nghiệm, SkillNet là một điều kiện (có/không skill), đồng thời được đưa vào phần bối cảnh/động lực của đề tài.
-- **RQ1:** Hiệu năng của LLM trong formal verification Web API, đo dưới 3 điều kiện: (a) không skill, (b) repo skill tĩnh, (c) SkillNet.
-- **RQ2:** Skill có chuyển được sang phiên bản API mới không, thích nghi tốt đến đâu, và **audit**. Thầy hướng dẫn có nêu "khả năng audit" nhưng nghĩa cụ thể chưa chốt.
-- **Phương pháp đánh giá:** dùng vòng lặp generate–check–repair theo VeriSoftBench.
-- **Tính năng phụ:** chống rò rỉ dữ liệu (leak prevention) cho LLM.
+**Model:** ưu tiên Qwen3.5-9B và bản Qwen 35B đang dùng. Ghi đúng model ID mà endpoint phục vụ.
 
-## 2. Hai giai đoạn (làm tuần tự)
+**Giữ giống nhau giữa các cấu hình:** task, prompt gốc, ngân sách token, số lần gọi model.
 
-1. **Giai đoạn 1, tạo dataset:** chuyển code Web API raw sang Lean (spec + implementation + phát biểu định lý để `sorry`), kiểm tra, rồi chốt (freeze) dataset.
-2. **Giai đoạn 2, benchmark:** các model **tự host trên GPU NVIDIA A100** chứng minh các định lý; chấm điểm bằng Lean.
+**Chỉ số:** compilation rate, behavioral pass rate, repair success rate, generalization gap (dev so với held-out),
+thời gian chạy, token, số lần gọi LLM. Phân tích thêm nguyên nhân thất bại, ảnh hưởng của độ phức tạp endpoint,
+và mức cải thiện so với chi phí.
 
-Phải chốt xong dataset rồi mới chạy giai đoạn 2.
+**Verifier so 4 thứ:** HTTP status, response body, headers, trạng thái database sau request.
+(Verifier VAmPI so đủ 4 thứ; header chỉ có `Content-Type`, vì handler không đặt header nào khác.)
 
-## 3. Pipeline giai đoạn 1 (đã chốt)
+## 4. Quy tắc bắt buộc
 
-- **Gateway:** 9router (`localhost:20128/v1`, tương thích OpenAI), dùng **API key**, KHÔNG dùng OAuth của gói Claude Pro/ChatGPT Plus (vi phạm ToS).
-- **Model:** 2 model DeepSeek qua 1 API key:
-  - Model 1: `deepseek-v4-pro`, sinh spec và chuyển code sang Lean
-  - Model 2: `deepseek-v4-flash`, kiểm tra spec
-- **Agent harness:** DeepSeek Harness (`deepseek-ai/deepseek-harness`, bản developer preview). Phải ghi rõ phiên bản đã dùng.
-
-```
-OpenAPI + mô tả ngôn ngữ tự nhiên + code raw
-      │
-      ├─> [Model 1 / session A] sinh Spec.lean ──> [Model 2] kiểm tra spec
-      │       (KHÔNG thấy Impl.lean)                (đọc: spec + OpenAPI/mô tả + code raw;
-      │                                              KHÔNG đọc Impl.lean)
-      │
-      └─> [Model 1 / session B] dịch sang Impl.lean   (KHÔNG thấy Spec.lean)
-                 └─> lake build + kiểm thử đối chiếu (máy kiểm, không dùng LLM)
-
-Cả hai qua ──> Theorem.lean: impl thỏa spec (để `sorry`) ──> dataset
-Mâu thuẫn ──> người xem cả spec lẫn impl, quyết định: lỗi spec / lỗi dịch / bug gốc
-              (bug gốc được giữ lại làm mẫu "định lý sai")
-```
-
-### Quy tắc bắt buộc (chống bias)
-
-1. Session A (spec) và session B (impl) là **2 lần gọi độc lập**, không chung context.
-2. Model 2 **không bao giờ** được đọc Impl.lean.
-3. Thứ tự nguồn sự thật khi viết/kiểm spec: OpenAPI + mô tả ngôn ngữ tự nhiên → test chức năng → code raw (chỉ để làm rõ chỗ tài liệu không nói).
-4. Spec mô tả **tính chất** (status code, auth → 401, không tồn tại → 404, A không đọc được dữ liệu của B, GET không đổi trạng thái…), KHÔNG chép lại từng bước thuật toán.
-5. Prompt của Model 2 phải yêu cầu tìm phản ví dụ và liệt kê từng điều khoản OpenAPI mà spec còn thiếu, không chỉ hỏi "spec có ổn không".
-
-### Kiểm tra bằng máy
-
-- `lake build` phải qua (cho Model 1 tự sửa lỗi tối đa N vòng).
-- **Kiểm thử đối chiếu:** `#eval` Impl.lean trên `tests/<api>/traces.json`, so với response thật của API.
-- **Test mutant:** spec (viết ở dạng decidable) phải CHẤP NHẬN các trace thật và TỪ CHỐI 5–10 response bị sửa có chủ đích trong `mutants.json`.
-- Người review **toàn bộ** spec ở đợt thử (30 API).
-
-### Cấu hình 9router cho các lần chạy tạo dataset
-
-- KHÔNG tạo combo fallback. Mỗi agent trỏ cố định vào một model ID.
-- TẮT RTK, Caveman, Ponytail và mọi tính năng tiết kiệm token.
-- Bật log để ghi model thực sự đã trả lời từng request.
-- Đặt `REQUIRE_API_KEY=true` và đổi mật khẩu dashboard mặc định.
-
-## 4. Nguồn dataset (đề xuất, chưa chốt)
-
-- **Đợt thử:** BaxBench (28 kịch bản backend, mỗi kịch bản có OpenAPI + mô tả ngôn ngữ tự nhiên + test chức năng + exploit bảo mật/CWE), chạy trên 1 framework Python. AutoBaxBuilder có thể cung cấp bản giải an toàn và bản có lỗ hổng.
-- **RQ2 (phiên bản API):** 3–5 API từ WFD (tên cũ EMB) có lịch sử commit.
-- **Related work quan trọng:** Vero (2026, repo Python → Lean 4, có formal audit), CLEVER, Verina, FVSpec, VeriBench.
+1. **Held-out tách khỏi vòng sinh/sửa.** Input trong `inputs/frozen/` không bao giờ được vào prompt hay feedback.
+   Đóng băng (sha256 trong `MANIFEST.json`) và commit **trước** khi chấm bản dịch nào.
+2. **Input đã dùng làm feedback thì không dùng để chấm.** Bộ 1033 case (viết tay + fuzz do Opus 5.5 sinh) là bộ
+   **dev**; kết quả 1033/1033 không phải bằng chứng tổng quát hóa.
+   Repo hiện chỉ còn 1255 case fuzz (98 case viết tay đã xóa 22/12/2026), chưa rõ 1033 được đếm thế nào: phải đối chiếu trước khi báo cáo.
+3. **Feedback ngữ nghĩa chỉ nêu loại sai lệch** (status, tên trường, tên bảng, số lượng), không lộ request, fixture
+   hay giá trị trong response/database.
+4. **Không cho model thấy đáp án:** không đưa bản dịch tham khảo, bảng ánh xạ tên Java → Lean, hay kết quả của lần
+   chạy khác vào prompt.
+5. **Không bỏ endpoint thất bại.** Mọi endpoint đã chọn đều nằm trong mẫu số.
+6. **Tái lập:** mỗi lần chạy có raw log, config và script; ghi model ID, temperature, phiên bản prompt, số vòng sửa,
+   token, thời gian.
+7. Bản dịch không được có `sorry`, `axiom` hay lối tắt tương đương, và phải đúng tên hàm, chữ ký của task.
+8. PASS trên test không phải là chứng minh. Không viết trong báo cáo như thể đã kiểm chứng hình thức.
 
 ## 5. Cấu trúc repo
 
 ```
-webapi-lean-bench/
-├── lean-toolchain, lakefile.lean, lake-manifest.json   # cố định phiên bản Lean/Mathlib
-├── raw/<api_id>/{source.*, openapi.yaml, PROVENANCE.md}
-├── WebApiBench/
-│   ├── Common/              # Request, Response, State dùng chung
-│   └── <ApiId>/{Spec.lean, Impl.lean, Theorem.lean}
-├── tests/<api_id>/{traces.json, mutants.json}
-├── pipeline/{prompts/, scripts/, config.example.yaml}  # KHÔNG có secret
-├── metadata/dataset.jsonl   # model, số vòng sửa, token, trạng thái review, nhãn "định lý sai"
-├── eval/                    # harness của giai đoạn 2
-└── .github/workflows/ci.yml # lake build + test mutant
+harness/                    vòng dịch T1 (translate.py), vòng verify (verify.py), agent runner, evaluator
+benchmarks/vampi/           VAmPI: source, task T1–T5, thư viện Lean VampiFormal
+  verification/differential/  verifier: chạy app thật (oracle.py) và bản dịch (lean_side.py) rồi so
+    inputs/dev/               input để phát triển và làm feedback
+    inputs/frozen/            input để chấm (chưa có dữ liệu)
+  verification/evaluators/    proof checker
+benchmarks/wfd/             dữ liệu WFD (Java/Kotlin)
+  selection/                  endpoint đã chọn (517 endpoint, 16 app)
+  raw_slices/                 code cắt lát của 16 app
+  samples/<sample>/           mẫu đã đóng gói: source, openapi.json, PROVENANCE.md, facts.json
+  scripts/                    chọn và đóng gói dữ liệu, không gọi LLM (package.py, facts.py, tier*.py)
+  lean/WebApiBench/Common/    thư viện Lean chung cho API của WFD (request, response, table, auth, route)
+docs/                       tài liệu, báo cáo, BASELINE.md
+sandbox/, skills/           môi trường chạy cách ly; skill cho agent
 ```
 
-**Không commit:** API key, `.env`, thư mục data và log request của 9router, `.lake/`, `build/`.
-**Giữ private:** chứng minh tham khảo và tập test ẩn (chống rò rỉ vào dữ liệu huấn luyện).
+Lean 4.15.0, chưa dùng Mathlib. Một `lakefile.lean` ở root; chạy `lake build` tại root. Xem `docs/BASELINE.md`.
 
-## 6. Ngân sách
+**Không commit:** API key, `.env`, `harness/config.yaml`, `.lake/`, `build/`.
+**Giữ private:** chứng minh tham khảo.
 
-Đợt thử 30 API với 2 model DeepSeek: ước lượng khoảng $5 (nếu agent chạy nhiều vòng có thể lên khoảng $15). Đo token thật ở đợt thử rồi mới mở rộng.
+## 6. Việc cần làm để đưa T1 sang WFD
 
-## 7. Câu hỏi còn mở (ĐỂ SAU, không chặn công việc tuần này)
+- [ ] Tách phần gắn cứng VAmPI trong `harness/translate.py` và `verify.py` (đường dẫn, namespace, chữ ký, prompt)
+      thành cấu hình theo từng API.
+- [ ] Oracle cho Spring: chạy app thật, nạp fixture, gửi request, đọc lại database.
+- [ ] Quy ước state: LLM tự định nghĩa `State`, nên phải kèm hàm nạp/xuất JSON theo schema cố định để so database.
+- [ ] Chạy trọn vẹn một mẫu nhỏ trước, rồi mới mở rộng.
 
-- [ ] Số lượng card A100 và VRAM (40GB/80GB)? → quyết định model nào tự host được ở giai đoạn 2 (V4-Flash cần khoảng 4× A100 80GB).
-- [ ] Danh sách model sẽ được đánh giá ở giai đoạn 2? Nếu có DeepSeek thì phải ghi nhận nguy cơ thiên vị do dataset cũng do DeepSeek sinh.
-- [ ] Chốt nguồn dataset (BaxBench?) và framework/ngôn ngữ của code raw.
-- [ ] Dùng DeepSeek Harness cho bước chuyển đổi hay script gọi API thẳng?
-- [ ] Phiên bản Lean / Mathlib.
-- [ ] Định nghĩa "audit" cho RQ2.
+## 7. Câu hỏi còn mở
 
-## 8. Lưu ý khi làm việc với repo này
+- [ ] "Qwen 35B" chính xác là bản nào?
+- [ ] Repeated Generation: sinh k lần độc lập rồi tính pass@k, cùng ngân sách gọi model?
+- [ ] Nguồn và người giữ bộ held-out cho WFD.
+- [ ] Tiêu chí phân loại độ phức tạp của endpoint.
 
-- Ưu tiên tính tái lập: ghi lại model ID, temperature, phiên bản prompt, phiên bản harness cho mỗi mẫu dữ liệu.
-- Đừng sửa Spec.lean cho khớp với Impl.lean (hoặc ngược lại) khi chưa qua bước người xử lý mâu thuẫn.
-- Giữ outline và tài liệu ở mức cơ bản; đừng tự thêm hạng mục ngoài phạm vi đã chốt.
+## 8. Lưu ý khi làm việc
+
+- Mã của WFD giữ nguyên license gốc (có app AGPL); xem `PROVENANCE.md` của từng mẫu.
+- Giữ tài liệu ở mức cơ bản; đừng tự thêm hạng mục ngoài phạm vi đã chốt.

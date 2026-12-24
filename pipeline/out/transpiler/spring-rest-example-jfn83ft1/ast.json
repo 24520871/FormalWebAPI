@@ -1,0 +1,5837 @@
+{
+  "classes": [
+    {
+      "annotations": [
+        "@SpringBootApplication"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/ProjectApiApplication.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 6,
+      "members": [
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "MEMBER_SELECT",
+                    "line": 10,
+                    "text": "ProjectApiApplication.class"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 10,
+                    "name": "args"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 10,
+                "name": "run",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 10,
+                  "name": "SpringApplication"
+                }
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 10
+            }
+          ],
+          "flags": [
+            "public",
+            "static"
+          ],
+          "kind": "METHOD",
+          "line": 9,
+          "name": "main",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 9,
+              "name": "args",
+              "type": "String[]"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "ProjectApiApplication",
+      "package": "com.sw.project"
+    },
+    {
+      "annotations": [],
+      "extends": "",
+      "file": "java/com/sw/project/aspect/RestControllerAspect.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 9,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "protected"
+          ],
+          "init": {
+            "args": [
+              {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 11,
+                "name": "getClass",
+                "owner": "java.lang.Object",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 11,
+                  "name": "this"
+                },
+                "result": "java.lang.Class<capture#629 of ? extends com.sw.project.aspect.RestControllerAspect>",
+                "signature": "getClass()"
+              }
+            ],
+            "kind": "METHOD_INVOCATION",
+            "line": 11,
+            "name": "getLogger",
+            "receiver": {
+              "kind": "IDENTIFIER",
+              "line": 11,
+              "name": "LoggerFactory"
+            }
+          },
+          "kind": "VARIABLE",
+          "line": 11,
+          "name": "log",
+          "type": "Logger"
+        }
+      ],
+      "name": "RestControllerAspect",
+      "package": "com.sw.project.aspect"
+    },
+    {
+      "annotations": [
+        "@EnableJpaAuditing",
+        "@Configuration"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/config/JpaConfiguration.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 9,
+      "members": [],
+      "name": "JpaConfiguration",
+      "package": "com.sw.project.config"
+    },
+    {
+      "annotations": [
+        "@RestController",
+        "@RequestMapping(value = \"api/problem\")"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/controller/ProblemController.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 30,
+      "members": [
+        {
+          "annotations": [
+            "@Autowired"
+          ],
+          "flags": [],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 34,
+          "name": "projectService",
+          "type": "ProjectService"
+        },
+        {
+          "annotations": [
+            "@Autowired"
+          ],
+          "flags": [],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 37,
+          "name": "problemService",
+          "type": "ProblemService"
+        },
+        {
+          "annotations": [
+            "@Autowired"
+          ],
+          "flags": [],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 40,
+          "name": "problemRepository",
+          "type": "ProblemRepository"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private"
+          ],
+          "init": {
+            "args": [
+              {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 43,
+                "name": "getClass",
+                "owner": "java.lang.Object",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 43,
+                  "name": "this"
+                },
+                "result": "java.lang.Class<capture#619 of ? extends com.sw.project.controller.ProblemController>",
+                "signature": "getClass()"
+              }
+            ],
+            "kind": "METHOD_INVOCATION",
+            "line": 43,
+            "name": "getLogger",
+            "receiver": {
+              "kind": "IDENTIFIER",
+              "line": 43,
+              "name": "LoggerFactory"
+            }
+          },
+          "kind": "VARIABLE",
+          "line": 43,
+          "name": "logger",
+          "type": "Logger"
+        },
+        {
+          "annotations": [
+            "@RequestMapping(value = \"/{code}\", method = RequestMethod.GET, produces = {\"application/json\"})",
+            "@Operation(summary = \"code\\ub85c \\ubb38\\uc81c \\uc870\\ud68c\", description = \"code\\ub294 6\\uc790\\ub9ac \\uc601\\ubb38\\uacfc \\uc22b\\uc790\\uc870\\ud569\")"
+          ],
+          "body": [
+            {
+              "kind": "IF",
+              "line": 50,
+              "text": "if (code.length() < 6 || code.equals(\"\")) throw new DataFormatException(\"Please check your code\");"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 53,
+                    "name": "code"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 53,
+                "name": "findByProblemWithCode",
+                "owner": "com.sw.project.repository.ProblemRepository",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 53,
+                  "name": "problemRepository"
+                },
+                "result": "java.util.Collection<com.sw.project.domain.Problem>",
+                "signature": "findByProblemWithCode(java.lang.String)"
+              },
+              "kind": "VARIABLE",
+              "line": 53,
+              "name": "problemCollection",
+              "type": "Collection<Problem>"
+            },
+            {
+              "kind": "IF",
+              "line": 55,
+              "text": "if (problemCollection.isEmpty()) throw new ElementNullException(\"No data with this code\");"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 58,
+                "text": "new ResponseEntity<Collection<Problem>>(problemCollection, HttpStatus.OK)"
+              },
+              "kind": "RETURN",
+              "line": 58
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 45,
+          "name": "getProblemByCode",
+          "params": [
+            {
+              "annotations": [
+                "@Valid",
+                "@PathVariable(\"code\")"
+              ],
+              "flags": [
+                "final"
+              ],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 48,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "ResponseEntity<Collection<Problem>>"
+        },
+        {
+          "annotations": [
+            "@RequestMapping(value = \"{code}\", method = RequestMethod.POST, consumes = \"application/json\")",
+            "@Operation(summary = \"\\ubb38\\uc81c \\uc0dd\\uc131\", description = \"code\\ub294 6\\uc790\\ub9ac \\uc601\\ubb38\\uacfc \\uc22b\\uc790\\uc870\\ud569, problem parameter\\ub294 \\uc0ac\\uc6a9 X\")"
+          ],
+          "body": [
+            {
+              "kind": "IF",
+              "line": 69,
+              "text": "if (code.length() < 6 || code.equals(\"\")) {\n    logger.info(\"dfsdfsdfsdfsdf\");\n    throw new DataFormatException(\"Please check your code\");\n}"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "body": {
+                      "kind": "NEW_CLASS",
+                      "line": 74,
+                      "text": "new ResourceNotFoundException(\"No Project with that Code\")"
+                    },
+                    "kind": "LAMBDA_EXPRESSION",
+                    "line": 74,
+                    "params": []
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 73,
+                "name": "orElseThrow",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "IDENTIFIER",
+                      "line": 73,
+                      "name": "code"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 73,
+                  "name": "findProjectByCode",
+                  "owner": "com.sw.project.service.ProjectService",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 73,
+                    "name": "projectService"
+                  },
+                  "result": "java.util.Optional<com.sw.project.domain.Project>",
+                  "signature": "findProjectByCode(java.lang.String)"
+                },
+                "result": "com.sw.project.domain.Project",
+                "signature": "<X>orElseThrow(java.util.function.Supplier<? extends X>)"
+              },
+              "kind": "VARIABLE",
+              "line": 73,
+              "name": "project",
+              "type": "Project"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 76,
+                    "name": "project"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 76,
+                "name": "setProject",
+                "owner": "com.sw.project.domain.Problem",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 76,
+                  "name": "problem"
+                },
+                "result": "void",
+                "signature": "setProject(com.sw.project.domain.Project)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 76
+            },
+            {
+              "kind": "IF",
+              "line": 78,
+              "text": "if (problemService.saveProblem(problem)) {\n    project.addProblem(problem);\n    URI location = ServletUriComponentsBuilder.fromCurrentRequest().buildAndExpand(problem.getTitle()).toUri();\n    return ResponseEntity.created(location).build();\n}"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "kind": "STRING_LITERAL",
+                "line": 86,
+                "text": "\"Data Not Valid, Please Check Yout title\""
+              },
+              "kind": "VARIABLE",
+              "line": 86,
+              "name": "result",
+              "type": "String"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 87,
+                "text": "new ResponseEntity<String>(getJson(result), HttpStatus.BAD_REQUEST)"
+              },
+              "kind": "RETURN",
+              "line": 87
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 63,
+          "name": "saveProblem",
+          "params": [
+            {
+              "annotations": [
+                "@Valid",
+                "@RequestBody"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 66,
+              "name": "problem",
+              "type": "Problem"
+            },
+            {
+              "annotations": [
+                "@PathVariable(\"code\")"
+              ],
+              "flags": [
+                "final"
+              ],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 67,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "ResponseEntity<?>"
+        },
+        {
+          "annotations": [
+            "@RequestMapping(value = \"/{code}\", method = RequestMethod.DELETE)",
+            "@Operation(summary = \"code\\ub85c \\ucd5c\\uadfc \\ubb38\\uc81c \\uc0ad\\uc81c\", description = \"code\\ub294 6\\uc790\\ub9ac \\uc601\\ubb38\\uacfc \\uc22b\\uc790\\uc870\\ud569\")"
+          ],
+          "body": [
+            {
+              "kind": "IF",
+              "line": 95,
+              "text": "if (code.length() < 6 || code.equals(\"\")) throw new DataFormatException(\"Please check your code\");"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 99,
+                    "name": "code"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 99,
+                "name": "deleteAllProblemWithCode",
+                "owner": "com.sw.project.service.ProblemService",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 99,
+                  "name": "problemService"
+                },
+                "result": "java.lang.Boolean",
+                "signature": "deleteAllProblemWithCode(java.lang.String)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 99
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 101,
+                "text": "new ResponseEntity<Void>(HttpStatus.OK)"
+              },
+              "kind": "RETURN",
+              "line": 101
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 90,
+          "name": "deleteProblem",
+          "params": [
+            {
+              "annotations": [
+                "@Valid",
+                "@PathVariable(\"code\")"
+              ],
+              "flags": [
+                "final"
+              ],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 92,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "ResponseEntity<?>"
+        },
+        {
+          "annotations": [
+            "@RequestMapping(value = \"/{code}/all\", method = RequestMethod.DELETE)",
+            "@Operation(summary = \"code\\ub85c \\ubaa8\\ub4e0 \\ubb38\\uc81c \\uc0ad\\uc81c, \", description = \"code\\ub294 6\\uc790\\ub9ac \\uc601\\ubb38\\uacfc \\uc22b\\uc790\\uc870\\ud569\")"
+          ],
+          "body": [
+            {
+              "kind": "IF",
+              "line": 108,
+              "text": "if (code.length() < 6 || code.equals(\"\")) throw new DataFormatException(\"Please check your code\");"
+            },
+            {
+              "kind": "IF",
+              "line": 111,
+              "text": "if (!problemService.deleteAllProblemAndSubWithCode(code)) throw new ResourceNotFoundException(\"No Problem with that code\");"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 114,
+                "text": "new ResponseEntity<Void>(HttpStatus.OK)"
+              },
+              "kind": "RETURN",
+              "line": 114
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 104,
+          "name": "deleteAllProblem",
+          "params": [
+            {
+              "annotations": [
+                "@Valid",
+                "@PathVariable(\"code\")"
+              ],
+              "flags": [
+                "final"
+              ],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 106,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "ResponseEntity<?>"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "kind": "NEW_CLASS",
+                "line": 119,
+                "text": "new JsonObject()"
+              },
+              "kind": "VARIABLE",
+              "line": 119,
+              "name": "object",
+              "type": "JsonObject"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "STRING_LITERAL",
+                    "line": 120,
+                    "text": "\"result\""
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 120,
+                    "name": "result"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 120,
+                "name": "addProperty",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 120,
+                  "name": "object"
+                }
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 120
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 121,
+                    "name": "object"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 121,
+                "name": "toJson",
+                "receiver": {
+                  "kind": "NEW_CLASS",
+                  "line": 121,
+                  "text": "new Gson()"
+                }
+              },
+              "kind": "RETURN",
+              "line": 121
+            }
+          ],
+          "flags": [
+            "static"
+          ],
+          "kind": "METHOD",
+          "line": 117,
+          "name": "getJson",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 117,
+              "name": "result",
+              "type": "String"
+            }
+          ],
+          "type": "String"
+        }
+      ],
+      "name": "ProblemController",
+      "package": "com.sw.project.controller"
+    },
+    {
+      "annotations": [
+        "@CrossOrigin(origins = \"*\")",
+        "@RequestMapping(value = \"api/project\")",
+        "@RestController"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/controller/ProjectController.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 27,
+      "members": [
+        {
+          "annotations": [
+            "@Autowired"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 32,
+          "name": "projectService",
+          "type": "ProjectService"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private"
+          ],
+          "init": {
+            "args": [
+              {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 36,
+                "name": "getClass",
+                "owner": "java.lang.Object",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 36,
+                  "name": "this"
+                },
+                "result": "java.lang.Class<capture#835 of ? extends com.sw.project.controller.ProjectController>",
+                "signature": "getClass()"
+              }
+            ],
+            "kind": "METHOD_INVOCATION",
+            "line": 36,
+            "name": "getLogger",
+            "receiver": {
+              "kind": "IDENTIFIER",
+              "line": 36,
+              "name": "LoggerFactory"
+            }
+          },
+          "kind": "VARIABLE",
+          "line": 36,
+          "name": "logger",
+          "type": "Logger"
+        },
+        {
+          "annotations": [
+            "@Autowired"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 38,
+          "name": "problemRepository",
+          "type": "ProblemRepository"
+        },
+        {
+          "annotations": [
+            "@RequestMapping(value = \"/{code}\", method = RequestMethod.GET, produces = {\"application/json\", \"application/xml\"})",
+            "@Operation(summary = \"code\\ub85c \\ud504\\ub85c\\uc81d\\ud2b8 \\uc870\\ud68c\", description = \"code\\ub294 6\\uc790\\ub9ac \\uc601\\ubb38\\uacfc \\uc22b\\uc790\\uc870\\ud569 \")"
+          ],
+          "body": [
+            {
+              "kind": "IF",
+              "line": 47,
+              "text": "if (code.length() < 6 || code.equals(\"\")) throw new DataFormatException(\"Please Check your code\");"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "body": {
+                      "kind": "NEW_CLASS",
+                      "line": 51,
+                      "text": "new ResourceNotFoundException(\"No Project with that code\")"
+                    },
+                    "kind": "LAMBDA_EXPRESSION",
+                    "line": 51,
+                    "params": []
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 50,
+                "name": "orElseThrow",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "IDENTIFIER",
+                      "line": 50,
+                      "name": "code"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 50,
+                  "name": "findProjectByCode",
+                  "owner": "com.sw.project.service.ProjectService",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 50,
+                    "name": "projectService"
+                  },
+                  "result": "java.util.Optional<com.sw.project.domain.Project>",
+                  "signature": "findProjectByCode(java.lang.String)"
+                },
+                "result": "com.sw.project.domain.Project",
+                "signature": "<X>orElseThrow(java.util.function.Supplier<? extends X>)"
+              },
+              "kind": "VARIABLE",
+              "line": 50,
+              "name": "project",
+              "type": "Project"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 54,
+                "text": "new ResponseEntity<Project>(project, HttpStatus.OK)"
+              },
+              "kind": "RETURN",
+              "line": 54
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 41,
+          "name": "getProject",
+          "params": [
+            {
+              "annotations": [
+                "@Valid",
+                "@PathVariable(\"code\")"
+              ],
+              "flags": [
+                "final"
+              ],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 44,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "ResponseEntity<?>"
+        },
+        {
+          "annotations": [
+            "@RequestMapping(value = \"\", method = RequestMethod.POST, consumes = {\"application/json\"}, produces = {\"application/json\"})",
+            "@Operation(summary = \"\\ud504\\ub85c\\uc81d\\ud2b8 \\uc0dd\\uc131\", description = \"code\\ub294 \\uc790\\ub3d9\\uc0dd\\uc131, title(String) \\ud544\\uc694\")"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 64,
+                "name": "getTitle",
+                "owner": "com.sw.project.domain.Project",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 64,
+                  "name": "project"
+                },
+                "result": "java.lang.String",
+                "signature": "getTitle()"
+              },
+              "kind": "VARIABLE",
+              "line": 64,
+              "name": "title",
+              "type": "String"
+            },
+            {
+              "kind": "IF",
+              "line": 66,
+              "text": "if (title.length() < 5) throw new DataFormatException(\"Title must be more than length 5\");"
+            },
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 69,
+                "text": "project = new Project(title)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 69
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 71,
+                    "name": "project"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 71,
+                "name": "saveProject",
+                "owner": "com.sw.project.service.ProjectService",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 71,
+                  "name": "projectService"
+                },
+                "result": "java.lang.String",
+                "signature": "saveProject(com.sw.project.domain.Project)"
+              },
+              "kind": "VARIABLE",
+              "line": 71,
+              "name": "result",
+              "type": "String"
+            },
+            {
+              "kind": "IF",
+              "line": 73,
+              "text": "if (result.equals(\"1\")) {\n    URI location = ServletUriComponentsBuilder.fromCurrentRequest().buildAndExpand(project.getTitle()).toUri();\n    return ResponseEntity.created(location).build();\n}"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 79,
+                "text": "new ResponseEntity<String>(getJson(result), HttpStatus.BAD_REQUEST)"
+              },
+              "kind": "RETURN",
+              "line": 79
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 58,
+          "name": "createProject",
+          "params": [
+            {
+              "annotations": [
+                "@Valid",
+                "@RequestBody"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 62,
+              "name": "project",
+              "type": "Project"
+            }
+          ],
+          "type": "ResponseEntity<?>"
+        },
+        {
+          "annotations": [
+            "@RequestMapping(value = \"/{code}\", method = RequestMethod.DELETE)",
+            "@Operation(summary = \"code\\ub85c \\ud504\\ub85c\\uc81d\\ud2b8 \\uc0ad\\uc81c\", description = \"code \\ud544\\uc694\")"
+          ],
+          "body": [
+            {
+              "kind": "IF",
+              "line": 87,
+              "text": "if (code.length() < 6 || code.equals(\"\")) throw new DataFormatException(\"Please Check your code\");"
+            },
+            {
+              "kind": "IF",
+              "line": 90,
+              "text": "if (!projectService.deleteProject(code)) {\n    return new ResponseEntity<>(HttpStatus.NOT_FOUND);\n}"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 94,
+                "text": "new ResponseEntity<>(HttpStatus.OK)"
+              },
+              "kind": "RETURN",
+              "line": 94
+            }
+          ],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 83,
+          "name": "deleteProject",
+          "params": [
+            {
+              "annotations": [
+                "@Valid",
+                "@PathVariable(\"code\")"
+              ],
+              "flags": [
+                "final"
+              ],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 85,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "ResponseEntity<?>"
+        },
+        {
+          "annotations": [
+            "@RequestMapping(value = \"/{code}\", method = RequestMethod.PUT, consumes = {\"application/json\"}, produces = {\"application/json\"})",
+            "@Operation(summary = \"project \\uc5c5\\ub370\\uc774\\ud2b8\", description = \"code\\ub85c project \\ubcc0\\uacbd, title \\ud544\\uc694\")"
+          ],
+          "body": [
+            {
+              "kind": "IF",
+              "line": 104,
+              "text": "if (code.length() < 6 || code.equals(\"\")) throw new DataFormatException(\"Please Check your code\");"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "body": {
+                      "kind": "NEW_CLASS",
+                      "line": 108,
+                      "text": "new ResourceNotFoundException(\"No Project with that code\")"
+                    },
+                    "kind": "LAMBDA_EXPRESSION",
+                    "line": 108,
+                    "params": []
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 107,
+                "name": "orElseThrow",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "IDENTIFIER",
+                      "line": 107,
+                      "name": "code"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 107,
+                  "name": "findProjectByCode",
+                  "owner": "com.sw.project.service.ProjectService",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 107,
+                    "name": "projectService"
+                  },
+                  "result": "java.util.Optional<com.sw.project.domain.Project>",
+                  "signature": "findProjectByCode(java.lang.String)"
+                },
+                "result": "com.sw.project.domain.Project",
+                "signature": "<X>orElseThrow(java.util.function.Supplier<? extends X>)"
+              },
+              "kind": "VARIABLE",
+              "line": 107,
+              "name": "pjt",
+              "type": "Project"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 110,
+                    "name": "getTitle",
+                    "owner": "com.sw.project.domain.Project",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 110,
+                      "name": "project"
+                    },
+                    "result": "java.lang.String",
+                    "signature": "getTitle()"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 110,
+                "name": "setTitle",
+                "owner": "com.sw.project.domain.Project",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 110,
+                  "name": "pjt"
+                },
+                "result": "void",
+                "signature": "setTitle(java.lang.String)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 110
+            },
+            {
+              "kind": "IF",
+              "line": 112,
+              "text": "if (!projectService.updateProject(pjt)) return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 115,
+                "text": "new ResponseEntity<>(HttpStatus.OK)"
+              },
+              "kind": "RETURN",
+              "line": 115
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 98,
+          "name": "updateProject",
+          "params": [
+            {
+              "annotations": [
+                "@Valid",
+                "@PathVariable(\"code\")"
+              ],
+              "flags": [
+                "final"
+              ],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 102,
+              "name": "code",
+              "type": "String"
+            },
+            {
+              "annotations": [
+                "@RequestBody"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 102,
+              "name": "project",
+              "type": "Project"
+            }
+          ],
+          "type": "ResponseEntity<?>"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "kind": "NEW_CLASS",
+                "line": 121,
+                "text": "new JsonObject()"
+              },
+              "kind": "VARIABLE",
+              "line": 121,
+              "name": "object",
+              "type": "JsonObject"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "STRING_LITERAL",
+                    "line": 122,
+                    "text": "\"result\""
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 122,
+                    "name": "ipt"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 122,
+                "name": "addProperty",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 122,
+                  "name": "object"
+                }
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 122
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 123,
+                    "name": "object"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 123,
+                "name": "toJson",
+                "receiver": {
+                  "kind": "NEW_CLASS",
+                  "line": 123,
+                  "text": "new Gson()"
+                }
+              },
+              "kind": "RETURN",
+              "line": 123
+            }
+          ],
+          "flags": [
+            "static"
+          ],
+          "kind": "METHOD",
+          "line": 119,
+          "name": "getJson",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 119,
+              "name": "ipt",
+              "type": "String"
+            }
+          ],
+          "type": "String"
+        }
+      ],
+      "name": "ProjectController",
+      "package": "com.sw.project.controller"
+    },
+    {
+      "annotations": [
+        "@RestController",
+        "@RequestMapping(value = \"api/subproblem\")"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/controller/subProblemController.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 22,
+      "members": [
+        {
+          "annotations": [
+            "@Autowired"
+          ],
+          "flags": [],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 25,
+          "name": "subproblemService",
+          "type": "subProblemService"
+        },
+        {
+          "annotations": [
+            "@Autowired"
+          ],
+          "flags": [],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 28,
+          "name": "problemService",
+          "type": "ProblemService"
+        },
+        {
+          "annotations": [
+            "@RequestMapping(value = \"\", method = RequestMethod.POST, produces = {\"application/json\"})"
+          ],
+          "body": [
+            {
+              "kind": "IF",
+              "line": 37,
+              "text": "if (problemBody.getContent().length() < 10 || problemBody.getContent().equals(\"\")) {\n    throw new DataFormatException(\"Please check your content, content must be more than 10 length\");\n}"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "body": {
+                      "kind": "NEW_CLASS",
+                      "line": 43,
+                      "text": "new ResourceNotFoundException(\"Cannot found problem with that idx\")"
+                    },
+                    "kind": "LAMBDA_EXPRESSION",
+                    "line": 43,
+                    "params": []
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 42,
+                "name": "orElseThrow",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "args": [
+                    {
+                      "args": [],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 42,
+                      "name": "getPro_idx",
+                      "owner": "com.sw.project.domain.subProblemBody",
+                      "receiver": {
+                        "kind": "IDENTIFIER",
+                        "line": 42,
+                        "name": "problemBody"
+                      },
+                      "result": "java.lang.Long",
+                      "signature": "getPro_idx()"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 42,
+                  "name": "getProblemById",
+                  "owner": "com.sw.project.service.ProblemService",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 42,
+                    "name": "problemService"
+                  },
+                  "result": "java.util.Optional<com.sw.project.domain.Problem>",
+                  "signature": "getProblemById(java.lang.Long)"
+                },
+                "result": "com.sw.project.domain.Problem",
+                "signature": "<X>orElseThrow(java.util.function.Supplier<? extends X>)"
+              },
+              "kind": "VARIABLE",
+              "line": 42,
+              "name": "problem",
+              "type": "Problem"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "kind": "NEW_CLASS",
+                "line": 45,
+                "text": "new subProblem(problemBody.getContent(), problem)"
+              },
+              "kind": "VARIABLE",
+              "line": 45,
+              "name": "subproblem",
+              "type": "subProblem"
+            },
+            {
+              "kind": "IF",
+              "line": 47,
+              "text": "if (subproblemService.saveSubProblem(subproblem)) {\n    problem.addSubProblem(subproblem);\n    URI location = ServletUriComponentsBuilder.fromCurrentRequest().buildAndExpand(subproblem.getIdx()).toUri();\n    return ResponseEntity.created(location).build();\n}"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 53,
+                "text": "new ResponseEntity<Void>(HttpStatus.INTERNAL_SERVER_ERROR)"
+              },
+              "kind": "RETURN",
+              "line": 53
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 32,
+          "name": "saveSubProblem",
+          "params": [
+            {
+              "annotations": [
+                "@Valid",
+                "@RequestBody"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 34,
+              "name": "problemBody",
+              "type": "subProblemBody"
+            }
+          ],
+          "type": "ResponseEntity<?>"
+        }
+      ],
+      "name": "subProblemController",
+      "package": "com.sw.project.controller"
+    },
+    {
+      "annotations": [
+        "@MappedSuperclass",
+        "@EntityListeners(AuditingEntityListener.class)",
+        "@JsonIgnoreProperties(value = {\"createdAt\", \"updatedAt\"}, allowGetters = true)"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/domain/AuditModel.java",
+      "flags": [
+        "abstract",
+        "public"
+      ],
+      "implements": [
+        "Serializable"
+      ],
+      "kind": "CLASS",
+      "line": 14,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "LONG_LITERAL",
+            "line": 23,
+            "text": "1L"
+          },
+          "kind": "VARIABLE",
+          "line": 23,
+          "name": "serialVersionUID",
+          "type": "long"
+        },
+        {
+          "annotations": [
+            "@Column(name = \"created_at\", nullable = false, updatable = false)",
+            "@CreatedDate"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 25,
+          "name": "createdAt",
+          "type": "Date"
+        },
+        {
+          "annotations": [
+            "@Column(name = \"updated_at\", nullable = false)",
+            "@LastModifiedDate"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 29,
+          "name": "updatedAt",
+          "type": "Date"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 34,
+                "name": "createdAt"
+              },
+              "kind": "RETURN",
+              "line": 34
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 33,
+          "name": "getCreatedAt",
+          "params": [],
+          "type": "Date"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 38,
+                "text": "this.createdAt = createdAt"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 38
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 37,
+          "name": "setCreatedAt",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 37,
+              "name": "createdAt",
+              "type": "Date"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 42,
+                "name": "updatedAt"
+              },
+              "kind": "RETURN",
+              "line": 42
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 41,
+          "name": "getUpdatedAt",
+          "params": [],
+          "type": "Date"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 46,
+                "text": "this.updatedAt = updatedAt"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 46
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 45,
+          "name": "setUpdatedAt",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 45,
+              "name": "updatedAt",
+              "type": "Date"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "AuditModel",
+      "package": "com.sw.project.domain"
+    },
+    {
+      "annotations": [],
+      "extends": "",
+      "file": "java/com/sw/project/domain/LocalDateAttributeConverter.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "AttributeConverter<LocalDate, Date>"
+      ],
+      "kind": "CLASS",
+      "line": 9,
+      "members": [
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "kind": "CONDITIONAL_EXPRESSION",
+                "line": 13,
+                "text": "locDate == null ? null : Date.valueOf(locDate)"
+              },
+              "kind": "RETURN",
+              "line": 13
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 11,
+          "name": "convertToDatabaseColumn",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 12,
+              "name": "locDate",
+              "type": "LocalDate"
+            }
+          ],
+          "type": "Date"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "kind": "CONDITIONAL_EXPRESSION",
+                "line": 18,
+                "text": "sqlDate == null ? null : sqlDate.toLocalDate()"
+              },
+              "kind": "RETURN",
+              "line": 18
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 16,
+          "name": "convertToEntityAttribute",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 17,
+              "name": "sqlDate",
+              "type": "Date"
+            }
+          ],
+          "type": "LocalDate"
+        }
+      ],
+      "name": "LocalDateAttributeConverter",
+      "package": "com.sw.project.domain"
+    },
+    {
+      "annotations": [],
+      "extends": "",
+      "file": "java/com/sw/project/domain/LocalDateTimeAttributeConverter.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "AttributeConverter<LocalDateTime, Timestamp>"
+      ],
+      "kind": "CLASS",
+      "line": 9,
+      "members": [
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "kind": "CONDITIONAL_EXPRESSION",
+                "line": 13,
+                "text": "locDateTime == null ? null : Timestamp.valueOf(locDateTime)"
+              },
+              "kind": "RETURN",
+              "line": 13
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 11,
+          "name": "convertToDatabaseColumn",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 12,
+              "name": "locDateTime",
+              "type": "LocalDateTime"
+            }
+          ],
+          "type": "Timestamp"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "kind": "CONDITIONAL_EXPRESSION",
+                "line": 18,
+                "text": "sqlTimestamp == null ? null : sqlTimestamp.toLocalDateTime()"
+              },
+              "kind": "RETURN",
+              "line": 18
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 16,
+          "name": "convertToEntityAttribute",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 17,
+              "name": "sqlTimestamp",
+              "type": "Timestamp"
+            }
+          ],
+          "type": "LocalDateTime"
+        }
+      ],
+      "name": "LocalDateTimeAttributeConverter",
+      "package": "com.sw.project.domain"
+    },
+    {
+      "annotations": [
+        "@Entity",
+        "@Table(name = \"Problem\")"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/domain/Problem.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "Serializable"
+      ],
+      "kind": "CLASS",
+      "line": 10,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "LONG_LITERAL",
+            "line": 15,
+            "text": "1L"
+          },
+          "kind": "VARIABLE",
+          "line": 15,
+          "name": "serialVersionUID",
+          "type": "long"
+        },
+        {
+          "annotations": [
+            "@Id",
+            "@Column(name = \"idx\")",
+            "@GeneratedValue(strategy = GenerationType.IDENTITY)"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 17,
+          "name": "idx",
+          "type": "Long"
+        },
+        {
+          "annotations": [
+            "@Column(name = \"title\")"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 22,
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "annotations": [
+            "@ManyToOne(cascade = CascadeType.REMOVE)",
+            "@JoinColumn(name = \"code\", referencedColumnName = \"code\", nullable = false)"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 25,
+          "name": "project",
+          "type": "Project"
+        },
+        {
+          "annotations": [
+            "@OneToMany(mappedBy = \"problem\", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)"
+          ],
+          "flags": [
+            "final",
+            "private"
+          ],
+          "init": {
+            "kind": "NEW_CLASS",
+            "line": 30,
+            "text": "new HashSet<>()"
+          },
+          "kind": "VARIABLE",
+          "line": 29,
+          "name": "subProblems",
+          "type": "Set<subProblem>"
+        },
+        {
+          "annotations": [],
+          "body": [],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 33,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 37,
+                "text": "this.project = project"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 37
+            },
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 38,
+                "text": "this.title = title"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 38
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 35,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 35,
+              "name": "title",
+              "type": "String"
+            },
+            {
+              "annotations": [],
+              "flags": [
+                "final"
+              ],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 35,
+              "name": "project",
+              "type": "Project"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 42,
+                "name": "idx"
+              },
+              "kind": "RETURN",
+              "line": 42
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 41,
+          "name": "getIdx",
+          "params": [],
+          "type": "Long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 46,
+                "name": "title"
+              },
+              "kind": "RETURN",
+              "line": 46
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 45,
+          "name": "getTitle",
+          "params": [],
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 50,
+                "text": "this.title = title"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 50
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 49,
+          "name": "setTitle",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 49,
+              "name": "title",
+              "type": "String"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 54,
+                "name": "getCode",
+                "owner": "com.sw.project.domain.Project",
+                "receiver": {
+                  "kind": "MEMBER_SELECT",
+                  "line": 54,
+                  "text": "this.project"
+                },
+                "result": "java.lang.String",
+                "signature": "getCode()"
+              },
+              "kind": "RETURN",
+              "line": 54
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 53,
+          "name": "getProblemCode",
+          "params": [],
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 58,
+                "text": "this.project = project"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 58
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 57,
+          "name": "setProject",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 57,
+              "name": "project",
+              "type": "Project"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 62,
+                    "name": "subproblem"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 62,
+                "name": "add",
+                "owner": "java.util.Set",
+                "receiver": {
+                  "kind": "MEMBER_SELECT",
+                  "line": 62,
+                  "text": "this.subProblems"
+                },
+                "result": "boolean",
+                "signature": "add(E)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 62
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 61,
+          "name": "addSubProblem",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 61,
+              "name": "subproblem",
+              "type": "subProblem"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "kind": "PLUS",
+                "line": 68,
+                "text": "\"idx : \" + idx + \" title : \" + title + \"code : \" + project.getCode()"
+              },
+              "kind": "RETURN",
+              "line": 68
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 65,
+          "name": "toString",
+          "params": [],
+          "type": "String"
+        }
+      ],
+      "name": "Problem",
+      "package": "com.sw.project.domain"
+    },
+    {
+      "annotations": [
+        "@Entity",
+        "@Table(name = \"Project\")"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/domain/Project.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "Serializable"
+      ],
+      "kind": "CLASS",
+      "line": 14,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "LONG_LITERAL",
+            "line": 18,
+            "text": "1L"
+          },
+          "kind": "VARIABLE",
+          "line": 18,
+          "name": "serialVersionUID",
+          "type": "long"
+        },
+        {
+          "annotations": [
+            "@Id",
+            "@Column(name = \"idx\")",
+            "@GeneratedValue(strategy = GenerationType.IDENTITY)"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 20,
+          "name": "idx",
+          "type": "Long"
+        },
+        {
+          "annotations": [
+            "@Size(max = 6)",
+            "@Column(name = \"code\", unique = true, nullable = false)"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 25,
+          "name": "code",
+          "type": "String"
+        },
+        {
+          "annotations": [
+            "@NotNull",
+            "@Size(max = 200)",
+            "@Column(name = \"title\", nullable = false)"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 29,
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "annotations": [
+            "@OneToMany(mappedBy = \"project\", cascade = CascadeType.REMOVE, fetch = FetchType.LAZY, orphanRemoval = true)"
+          ],
+          "flags": [
+            "final",
+            "private"
+          ],
+          "init": {
+            "kind": "NEW_CLASS",
+            "line": 35,
+            "text": "new HashSet<>()"
+          },
+          "kind": "VARIABLE",
+          "line": 34,
+          "name": "problems",
+          "type": "Set<Problem>"
+        },
+        {
+          "annotations": [],
+          "body": [],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 37,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 42,
+                "text": "this.code = firstCode()"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 42
+            },
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 43,
+                "text": "this.title = title"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 43
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 40,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [
+                "final"
+              ],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 40,
+              "name": "title",
+              "type": "String"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 48,
+                "name": "idx"
+              },
+              "kind": "RETURN",
+              "line": 48
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 47,
+          "name": "getIdx",
+          "params": [],
+          "type": "Long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 52,
+                "name": "title"
+              },
+              "kind": "RETURN",
+              "line": 52
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 51,
+          "name": "getTitle",
+          "params": [],
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 55,
+                "text": "this.title = title"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 55
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 54,
+          "name": "setTitle",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 54,
+              "name": "title",
+              "type": "String"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 59,
+                "name": "code"
+              },
+              "kind": "RETURN",
+              "line": 59
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 58,
+          "name": "getCode",
+          "params": [],
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 64,
+                "text": "this.code = randomCode()"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 64
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 62,
+          "name": "setCode",
+          "params": [],
+          "type": "void"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 68,
+                    "name": "problem"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 68,
+                "name": "add",
+                "owner": "java.util.Set",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 68,
+                  "name": "problems"
+                },
+                "result": "boolean",
+                "signature": "add(E)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 68
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 67,
+          "name": "addProblem",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 67,
+              "name": "problem",
+              "type": "Problem"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 72,
+                "name": "problems"
+              },
+              "kind": "RETURN",
+              "line": 72
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 71,
+          "name": "getProblem",
+          "params": [],
+          "type": "Set<Problem>"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "kind": "PLUS",
+                "line": 78,
+                "text": "\"idx : \" + idx + \" title : \" + title + \" code :\" + code"
+              },
+              "kind": "RETURN",
+              "line": 78
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 75,
+          "name": "toString",
+          "params": [],
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 84,
+                "name": "randomCode",
+                "owner": "com.sw.project.domain.Project",
+                "result": "java.lang.String",
+                "signature": "randomCode()"
+              },
+              "kind": "RETURN",
+              "line": 84
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 82,
+          "name": "firstCode",
+          "params": [],
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "kind": "NEW_CLASS",
+                "line": 89,
+                "text": "new Random()"
+              },
+              "kind": "VARIABLE",
+              "line": 89,
+              "name": "rnd",
+              "type": "Random"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "kind": "NEW_CLASS",
+                "line": 90,
+                "text": "new StringBuffer()"
+              },
+              "kind": "VARIABLE",
+              "line": 90,
+              "name": "buf",
+              "type": "StringBuffer"
+            },
+            {
+              "kind": "FOR_LOOP",
+              "line": 91,
+              "text": "for (int i = 0; i < 6; i++) {\n    if (rnd.nextBoolean()) buf.append((char)(rnd.nextInt(26) + 97)); else buf.append((rnd.nextInt(10)));\n}"
+            },
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 97,
+                "name": "toString",
+                "owner": "java.lang.StringBuffer",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 97,
+                  "name": "buf"
+                },
+                "result": "java.lang.String",
+                "signature": "toString()"
+              },
+              "kind": "RETURN",
+              "line": 97
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 87,
+          "name": "randomCode",
+          "params": [],
+          "type": "String"
+        }
+      ],
+      "name": "Project",
+      "package": "com.sw.project.domain"
+    },
+    {
+      "annotations": [
+        "@Entity",
+        "@Table(name = \"subproblem\")"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/domain/subProblem.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "Serializable"
+      ],
+      "kind": "CLASS",
+      "line": 10,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "LONG_LITERAL",
+            "line": 17,
+            "text": "1L"
+          },
+          "kind": "VARIABLE",
+          "line": 17,
+          "name": "serialVersionUID",
+          "type": "long"
+        },
+        {
+          "annotations": [
+            "@Id",
+            "@Column(name = \"idx\")",
+            "@GeneratedValue(strategy = GenerationType.IDENTITY)"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 19,
+          "name": "idx",
+          "type": "Long"
+        },
+        {
+          "annotations": [
+            "@ManyToOne(cascade = CascadeType.REMOVE)",
+            "@JoinColumn(name = \"pro_idx\", referencedColumnName = \"idx\", nullable = false)"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 25,
+          "name": "problem",
+          "type": "Problem"
+        },
+        {
+          "annotations": [
+            "@NotNull",
+            "@Size(max = 200)",
+            "@Column(name = \"content\", nullable = false)"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 29,
+          "name": "content",
+          "type": "String"
+        },
+        {
+          "annotations": [
+            "@Column(name = \"count\")"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": {
+            "kind": "INT_LITERAL",
+            "line": 35,
+            "text": "0"
+          },
+          "kind": "VARIABLE",
+          "line": 34,
+          "name": "count",
+          "type": "long"
+        },
+        {
+          "annotations": [],
+          "body": [],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 37,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 41,
+                "text": "this.problem = problem"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 41
+            },
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 42,
+                "text": "this.content = content"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 42
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 39,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 39,
+              "name": "content",
+              "type": "String"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 39,
+              "name": "problem",
+              "type": "Problem"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 46,
+                "name": "idx"
+              },
+              "kind": "RETURN",
+              "line": 46
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 45,
+          "name": "getIdx",
+          "params": [],
+          "type": "Long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 50,
+                "name": "content"
+              },
+              "kind": "RETURN",
+              "line": 50
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 49,
+          "name": "getContent",
+          "params": [],
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 54,
+                "text": "this.content = content"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 54
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 53,
+          "name": "setContent",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 53,
+              "name": "content",
+              "type": "String"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 58,
+                "name": "count"
+              },
+              "kind": "RETURN",
+              "line": 58
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 57,
+          "name": "getCount",
+          "params": [],
+          "type": "long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 62,
+                "text": "this.count = count"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 62
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 61,
+          "name": "setCount",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 61,
+              "name": "count",
+              "type": "long"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "subProblem",
+      "package": "com.sw.project.domain"
+    },
+    {
+      "annotations": [],
+      "extends": "",
+      "file": "java/com/sw/project/domain/subProblemBody.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 4,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 6,
+          "name": "pro_idx",
+          "type": "Long"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 7,
+          "name": "content",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 9,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 13,
+                "text": "this.pro_idx = pro_idx"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 13
+            },
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 14,
+                "text": "this.content = content"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 14
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 12,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 12,
+              "name": "pro_idx",
+              "type": "Long"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 12,
+              "name": "content",
+              "type": "String"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 17,
+                "name": "pro_idx"
+              },
+              "kind": "RETURN",
+              "line": 17
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 16,
+          "name": "getPro_idx",
+          "params": [],
+          "type": "Long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 20,
+                "text": "this.pro_idx = pro_idx"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 20
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 19,
+          "name": "setPro_idx",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 19,
+              "name": "pro_idx",
+              "type": "Long"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 23,
+                "name": "content"
+              },
+              "kind": "RETURN",
+              "line": 23
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 22,
+          "name": "getContent",
+          "params": [],
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 26,
+                "text": "this.content = content"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 26
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 25,
+          "name": "setContent",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 25,
+              "name": "content",
+              "type": "String"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "subProblemBody",
+      "package": "com.sw.project.domain"
+    },
+    {
+      "annotations": [
+        "@ControllerAdvice",
+        "@RestController"
+      ],
+      "extends": "ResponseEntityExceptionHandler",
+      "file": "java/com/sw/project/exception/CustmizeExceptionHandler.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 13,
+      "members": [
+        {
+          "annotations": [
+            "@ExceptionHandler(NotDefineException.class)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "kind": "NEW_CLASS",
+                "line": 21,
+                "text": "new CustomizeErrorDetail(new Date(), re.getMessage(), rq.getDescription(false))"
+              },
+              "kind": "VARIABLE",
+              "line": 21,
+              "name": "errDetail",
+              "type": "CustomizeErrorDetail"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 23,
+                "text": "new ResponseEntity<CustomizeErrorDetail>(errDetail, HttpStatus.NOT_FOUND)"
+              },
+              "kind": "RETURN",
+              "line": 23
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 18,
+          "name": "Exception",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 19,
+              "name": "re",
+              "type": "NotDefineException"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 19,
+              "name": "rq",
+              "type": "WebRequest"
+            }
+          ],
+          "type": "ResponseEntity<CustomizeErrorDetail>"
+        },
+        {
+          "annotations": [
+            "@ExceptionHandler(ResourceNotFoundException.class)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "kind": "NEW_CLASS",
+                "line": 29,
+                "text": "new CustomizeErrorDetail(new Date(), re.getMessage(), rq.getDescription(false))"
+              },
+              "kind": "VARIABLE",
+              "line": 29,
+              "name": "errDetail",
+              "type": "CustomizeErrorDetail"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 31,
+                "text": "new ResponseEntity<CustomizeErrorDetail>(errDetail, HttpStatus.NOT_FOUND)"
+              },
+              "kind": "RETURN",
+              "line": 31
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 26,
+          "name": "handleResourceNotFoundException",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 27,
+              "name": "re",
+              "type": "ResourceNotFoundException"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 27,
+              "name": "rq",
+              "type": "WebRequest"
+            }
+          ],
+          "type": "ResponseEntity<CustomizeErrorDetail>"
+        },
+        {
+          "annotations": [
+            "@ExceptionHandler(ElementNullException.class)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "kind": "NEW_CLASS",
+                "line": 37,
+                "text": "new CustomizeErrorDetail(new Date(), re.getMessage(), rq.getDescription(false))"
+              },
+              "kind": "VARIABLE",
+              "line": 37,
+              "name": "elementErrDetail",
+              "type": "CustomizeErrorDetail"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 39,
+                "text": "new ResponseEntity<CustomizeErrorDetail>(elementErrDetail, HttpStatus.NOT_IMPLEMENTED)"
+              },
+              "kind": "RETURN",
+              "line": 39
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 34,
+          "name": "handleElementNullException",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 35,
+              "name": "re",
+              "type": "ElementNullException"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 35,
+              "name": "rq",
+              "type": "WebRequest"
+            }
+          ],
+          "type": "ResponseEntity<CustomizeErrorDetail>"
+        },
+        {
+          "annotations": [
+            "@ExceptionHandler(DataFormatException.class)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "kind": "NEW_CLASS",
+                "line": 45,
+                "text": "new CustomizeErrorDetail(new Date(), re.getMessage(), rq.getDescription(false))"
+              },
+              "kind": "VARIABLE",
+              "line": 45,
+              "name": "dataFormatErrDetail",
+              "type": "CustomizeErrorDetail"
+            },
+            {
+              "expr": {
+                "kind": "NEW_CLASS",
+                "line": 47,
+                "text": "new ResponseEntity<CustomizeErrorDetail>(dataFormatErrDetail, HttpStatus.BAD_REQUEST)"
+              },
+              "kind": "RETURN",
+              "line": 47
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 42,
+          "name": "handlDataFormatException",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 43,
+              "name": "re",
+              "type": "DataFormatException"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 43,
+              "name": "rq",
+              "type": "WebRequest"
+            }
+          ],
+          "type": "ResponseEntity<CustomizeErrorDetail>"
+        }
+      ],
+      "name": "CustmizeExceptionHandler",
+      "package": "com.sw.project.exception"
+    },
+    {
+      "annotations": [],
+      "extends": "",
+      "file": "java/com/sw/project/exception/CustomizeErrorDetail.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 5,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 7,
+          "name": "timeStamp",
+          "type": "Date"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 8,
+          "name": "message",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 9,
+          "name": "details",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 13,
+                "text": "this.timeStamp = timeStamp"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 13
+            },
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 14,
+                "text": "this.message = message"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 14
+            },
+            {
+              "expr": {
+                "kind": "ASSIGNMENT",
+                "line": 15,
+                "text": "this.details = details"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 15
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 11,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 11,
+              "name": "timeStamp",
+              "type": "Date"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 11,
+              "name": "message",
+              "type": "String"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 11,
+              "name": "details",
+              "type": "String"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 19,
+                "name": "timeStamp"
+              },
+              "kind": "RETURN",
+              "line": 19
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 18,
+          "name": "getTimeStamp",
+          "params": [],
+          "type": "Date"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 23,
+                "name": "message"
+              },
+              "kind": "RETURN",
+              "line": 23
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 22,
+          "name": "getMessage",
+          "params": [],
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 27,
+                "name": "details"
+              },
+              "kind": "RETURN",
+              "line": 27
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 26,
+          "name": "getDetails",
+          "params": [],
+          "type": "String"
+        }
+      ],
+      "name": "CustomizeErrorDetail",
+      "package": "com.sw.project.exception"
+    },
+    {
+      "annotations": [
+        "@ResponseStatus(HttpStatus.BAD_REQUEST)"
+      ],
+      "extends": "RuntimeException",
+      "file": "java/com/sw/project/exception/DataFormatException.java",
+      "flags": [
+        "final",
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 6,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "LONG_LITERAL",
+            "line": 9,
+            "text": "1L"
+          },
+          "kind": "VARIABLE",
+          "line": 9,
+          "name": "serialVersionUID",
+          "type": "long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 12,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException()"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 12
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 11,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 17,
+                    "name": "message"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 17,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 17
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 15,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 15,
+              "name": "message",
+              "type": "String"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 22,
+                    "name": "message"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 22,
+                    "name": "cause"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 22,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String,java.lang.Throwable)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 22
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 20,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 20,
+              "name": "message",
+              "type": "String"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 20,
+              "name": "cause",
+              "type": "Throwable"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 27,
+                    "name": "cause"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 27,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.Throwable)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 27
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 25,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 25,
+              "name": "cause",
+              "type": "Throwable"
+            }
+          ],
+          "type": ""
+        }
+      ],
+      "name": "DataFormatException",
+      "package": "com.sw.project.exception"
+    },
+    {
+      "annotations": [
+        "@ResponseStatus(HttpStatus.NOT_IMPLEMENTED)"
+      ],
+      "extends": "RuntimeException",
+      "file": "java/com/sw/project/exception/ElementNullException.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 6,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "LONG_LITERAL",
+            "line": 9,
+            "text": "1L"
+          },
+          "kind": "VARIABLE",
+          "line": 9,
+          "name": "serialVersionUID",
+          "type": "long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 12,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException()"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 12
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 11,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 17,
+                    "name": "message"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 17,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 17
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 15,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 15,
+              "name": "message",
+              "type": "String"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 22,
+                    "name": "message"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 22,
+                    "name": "cause"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 22,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String,java.lang.Throwable)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 22
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 20,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 20,
+              "name": "message",
+              "type": "String"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 20,
+              "name": "cause",
+              "type": "Throwable"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 27,
+                    "name": "cause"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 27,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.Throwable)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 27
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 25,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 25,
+              "name": "cause",
+              "type": "Throwable"
+            }
+          ],
+          "type": ""
+        }
+      ],
+      "name": "ElementNullException",
+      "package": "com.sw.project.exception"
+    },
+    {
+      "annotations": [
+        "@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)"
+      ],
+      "extends": "RuntimeException",
+      "file": "java/com/sw/project/exception/InternerServerError.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 6,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "LONG_LITERAL",
+            "line": 9,
+            "text": "1L"
+          },
+          "kind": "VARIABLE",
+          "line": 9,
+          "name": "serialVersionUID",
+          "type": "long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 13,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException()"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 13
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 11,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 18,
+                    "name": "message"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 18,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 18
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 16,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 16,
+              "name": "message",
+              "type": "String"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 23,
+                    "name": "message"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 23,
+                    "name": "cause"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 23,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String,java.lang.Throwable)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 23
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 21,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 21,
+              "name": "message",
+              "type": "String"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 21,
+              "name": "cause",
+              "type": "Throwable"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 28,
+                    "name": "cause"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 28,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.Throwable)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 28
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 26,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 26,
+              "name": "cause",
+              "type": "Throwable"
+            }
+          ],
+          "type": ""
+        }
+      ],
+      "name": "InternerServerError",
+      "package": "com.sw.project.exception"
+    },
+    {
+      "annotations": [
+        "@ResponseStatus(HttpStatus.NOT_FOUND)"
+      ],
+      "extends": "RuntimeException",
+      "file": "java/com/sw/project/exception/NotDefineException.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 6,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "LONG_LITERAL",
+            "line": 9,
+            "text": "1L"
+          },
+          "kind": "VARIABLE",
+          "line": 9,
+          "name": "serialVersionUID",
+          "type": "long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 12,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException()"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 12
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 11,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 17,
+                    "name": "message"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 17,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 17
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 15,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 15,
+              "name": "message",
+              "type": "String"
+            }
+          ],
+          "type": ""
+        }
+      ],
+      "name": "NotDefineException",
+      "package": "com.sw.project.exception"
+    },
+    {
+      "annotations": [],
+      "extends": "RuntimeException",
+      "file": "java/com/sw/project/exception/NullPointerException.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 4,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "LONG_LITERAL",
+            "line": 6,
+            "text": "1L"
+          },
+          "kind": "VARIABLE",
+          "line": 6,
+          "name": "serialVersionUID",
+          "type": "long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 9,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException()"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 9
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 8,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 14,
+                    "name": "message"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 14,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 14
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 12,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 12,
+              "name": "message",
+              "type": "String"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 19,
+                    "name": "message"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 19,
+                    "name": "cause"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 19,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String,java.lang.Throwable)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 19
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 17,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 17,
+              "name": "message",
+              "type": "String"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 17,
+              "name": "cause",
+              "type": "Throwable"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 25,
+                    "name": "cause"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 25,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.Throwable)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 25
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 23,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 23,
+              "name": "cause",
+              "type": "Throwable"
+            }
+          ],
+          "type": ""
+        }
+      ],
+      "name": "NullPointerException",
+      "package": "com.sw.project.exception"
+    },
+    {
+      "annotations": [
+        "@ResponseStatus(HttpStatus.NOT_FOUND)"
+      ],
+      "extends": "RuntimeException",
+      "file": "java/com/sw/project/exception/ResourceNotFoundException.java",
+      "flags": [
+        "final",
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 6,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "LONG_LITERAL",
+            "line": 9,
+            "text": "1L"
+          },
+          "kind": "VARIABLE",
+          "line": 9,
+          "name": "serialVersionUID",
+          "type": "long"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 13,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException()"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 13
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 11,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 17,
+                    "name": "message"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 17,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 17
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 16,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 16,
+              "name": "message",
+              "type": "String"
+            }
+          ],
+          "type": ""
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 21,
+                    "name": "message"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 21,
+                    "name": "cause"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 21,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.String,java.lang.Throwable)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 21
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 20,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 20,
+              "name": "message",
+              "type": "String"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 20,
+              "name": "cause",
+              "type": "Throwable"
+            }
+          ],
+          "type": ""
+        }
+      ],
+      "name": "ResourceNotFoundException",
+      "package": "com.sw.project.exception"
+    },
+    {
+      "annotations": [
+        "@Repository"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/repository/ProblemRepository.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "JpaRepository<Problem, Long>"
+      ],
+      "kind": "INTERFACE",
+      "line": 13,
+      "members": [
+        {
+          "annotations": [
+            "@Query(value = \"SELECT * FROM problem WHERE code=?1\", nativeQuery = true)"
+          ],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 16,
+          "name": "findByProblemWithCode",
+          "params": [
+            {
+              "annotations": [
+                "@Param(\"code\")"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 17,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Collection<Problem>"
+        },
+        {
+          "annotations": [
+            "@Query(value = \"SELECT * FROM problem WHERE idx=?1\", nativeQuery = true)"
+          ],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 19,
+          "name": "getProblem",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 20,
+              "name": "idx",
+              "type": "Long"
+            }
+          ],
+          "type": "Problem"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 22,
+          "name": "findByIdx",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 22,
+              "name": "idx",
+              "type": "Long"
+            }
+          ],
+          "type": "Problem"
+        },
+        {
+          "annotations": [
+            "@Modifying",
+            "@Transactional",
+            "@Query(value = \"DELETE FROM problem WHERE code=?1\", nativeQuery = true)"
+          ],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 24,
+          "name": "deleteAllProblemByCodeInQuery",
+          "params": [
+            {
+              "annotations": [
+                "@Param(\"code\")"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 27,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [
+            "@Modifying",
+            "@Transactional",
+            "@Query(value = \"DELETE FROM subproblem WHERE pro_idx = (SELECT idx FROM problem WHERE code=?1)\", nativeQuery = true)"
+          ],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 29,
+          "name": "deleteAllSubProblemByCodeInQuery",
+          "params": [
+            {
+              "annotations": [
+                "@Param(\"code\")"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 32,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "ProblemRepository",
+      "package": "com.sw.project.repository"
+    },
+    {
+      "annotations": [
+        "@Repository"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/repository/ProjectRepository.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "JpaRepository<Project, Long>"
+      ],
+      "kind": "INTERFACE",
+      "line": 10,
+      "members": [
+        {
+          "annotations": [
+            "@Query(value = \"SELECT * FROM project WHERE code=?1\", nativeQuery = true)"
+          ],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 13,
+          "name": "getProject",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 14,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Project"
+        },
+        {
+          "annotations": [
+            "@Query(value = \"SELECT idx FROM project WHERE code=?1\", nativeQuery = true)"
+          ],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 16,
+          "name": "getKeyByCode",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 17,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Long"
+        },
+        {
+          "annotations": [
+            "@Transactional"
+          ],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 19,
+          "name": "deleteByCode",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 20,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "ProjectRepository",
+      "package": "com.sw.project.repository"
+    },
+    {
+      "annotations": [
+        "@Repository"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/repository/subProblemRepository.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "JpaRepository<subProblem, Long>"
+      ],
+      "kind": "INTERFACE",
+      "line": 9,
+      "members": [
+        {
+          "annotations": [
+            "@Query(value = \"SELECT * FROM subproblem WHERE code=?1\", nativeQuery = true)"
+          ],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 12,
+          "name": "getSubProblem",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 13,
+              "name": "idx",
+              "type": "int"
+            }
+          ],
+          "type": "subProblem"
+        }
+      ],
+      "name": "subProblemRepository",
+      "package": "com.sw.project.repository"
+    },
+    {
+      "annotations": [],
+      "extends": "",
+      "file": "java/com/sw/project/service/ProblemService.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "INTERFACE",
+      "line": 7,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 9,
+          "name": "getProblemById",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 9,
+              "name": "idx",
+              "type": "Long"
+            }
+          ],
+          "type": "Optional<Problem>"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 11,
+          "name": "saveProblem",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 11,
+              "name": "problem",
+              "type": "Problem"
+            }
+          ],
+          "type": "Boolean"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 14,
+          "name": "deleteAllProblemWithCode",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 14,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Boolean"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 16,
+          "name": "deleteSubProblemByCodeInQuery",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 16,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Boolean"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 18,
+          "name": "deleteAllProblemAndSubWithCode",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 18,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Boolean"
+        }
+      ],
+      "name": "ProblemService",
+      "package": "com.sw.project.service"
+    },
+    {
+      "annotations": [
+        "@Service(\"problemService\")"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/service/ProblemServiceImpl.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "ProblemService"
+      ],
+      "kind": "CLASS",
+      "line": 13,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": {
+            "args": [
+              {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 16,
+                "name": "getClass",
+                "owner": "java.lang.Object",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 16,
+                  "name": "this"
+                },
+                "result": "java.lang.Class<capture#413 of ? extends com.sw.project.service.ProblemServiceImpl>",
+                "signature": "getClass()"
+              }
+            ],
+            "kind": "METHOD_INVOCATION",
+            "line": 16,
+            "name": "getLogger",
+            "receiver": {
+              "kind": "IDENTIFIER",
+              "line": 16,
+              "name": "LoggerFactory"
+            }
+          },
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "logger",
+          "type": "Logger"
+        },
+        {
+          "annotations": [
+            "@Autowired"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 18,
+          "name": "problemRepository",
+          "type": "ProblemRepository"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "kind": "IDENTIFIER",
+                        "line": 25,
+                        "name": "idx"
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 25,
+                    "name": "getProblem",
+                    "owner": "com.sw.project.repository.ProblemRepository",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 25,
+                      "name": "problemRepository"
+                    },
+                    "result": "com.sw.project.domain.Problem",
+                    "signature": "getProblem(java.lang.Long)"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 25,
+                "name": "ofNullable",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 25,
+                  "name": "Optional"
+                },
+                "result": "java.util.Optional<com.sw.project.domain.Problem>",
+                "signature": "<T>ofNullable(T)"
+              },
+              "kind": "RETURN",
+              "line": 25
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 21,
+          "name": "getProblemById",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 22,
+              "name": "idx",
+              "type": "Long"
+            }
+          ],
+          "type": "Optional<Problem>"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "IF",
+              "line": 32,
+              "text": "if (problem.getTitle() == null) {\n    return false;\n}"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 35,
+                    "name": "problem"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 35,
+                "name": "saveAndFlush",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 35,
+                  "name": "problemRepository"
+                }
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 35
+            },
+            {
+              "expr": {
+                "kind": "BOOLEAN_LITERAL",
+                "line": 36,
+                "text": "true"
+              },
+              "kind": "RETURN",
+              "line": 36
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 29,
+          "name": "saveProblem",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 30,
+              "name": "problem",
+              "type": "Problem"
+            }
+          ],
+          "type": "Boolean"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 43,
+              "text": "try {\n    problemRepository.deleteAllProblemByCodeInQuery(code);\n    return true;\n} catch (Exception e) {\n    return false;\n}"
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 39,
+          "name": "deleteAllProblemWithCode",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 40,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Boolean"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 55,
+              "text": "try {\n    problemRepository.deleteAllSubProblemByCodeInQuery(code);\n    return true;\n} catch (Exception e) {\n    return false;\n}"
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 52,
+          "name": "deleteSubProblemByCodeInQuery",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 53,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Boolean"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 66,
+              "text": "try {\n    problemRepository.deleteAllSubProblemByCodeInQuery(code);\n    problemRepository.deleteAllProblemByCodeInQuery(code);\n    return true;\n} catch (Exception e) {\n    return false;\n}"
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 63,
+          "name": "deleteAllProblemAndSubWithCode",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 64,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Boolean"
+        }
+      ],
+      "name": "ProblemServiceImpl",
+      "package": "com.sw.project.service"
+    },
+    {
+      "annotations": [],
+      "extends": "",
+      "file": "java/com/sw/project/service/ProjectService.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "INTERFACE",
+      "line": 7,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 9,
+          "name": "saveProject",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 9,
+              "name": "project",
+              "type": "Project"
+            }
+          ],
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 10,
+          "name": "updateProject",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 10,
+              "name": "project",
+              "type": "Project"
+            }
+          ],
+          "type": "Boolean"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 11,
+          "name": "findProjectByCode",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 11,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Optional<Project>"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 12,
+          "name": "deleteProject",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 12,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Boolean"
+        }
+      ],
+      "name": "ProjectService",
+      "package": "com.sw.project.service"
+    },
+    {
+      "annotations": [
+        "@Service(\"projectService\")"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/service/ProjectServiceImpl.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "ProjectService"
+      ],
+      "kind": "CLASS",
+      "line": 13,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": {
+            "args": [
+              {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 16,
+                "name": "getClass",
+                "owner": "java.lang.Object",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 16,
+                  "name": "this"
+                },
+                "result": "java.lang.Class<capture#989 of ? extends com.sw.project.service.ProjectServiceImpl>",
+                "signature": "getClass()"
+              }
+            ],
+            "kind": "METHOD_INVOCATION",
+            "line": 16,
+            "name": "getLogger",
+            "receiver": {
+              "kind": "IDENTIFIER",
+              "line": 16,
+              "name": "LoggerFactory"
+            }
+          },
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "logger",
+          "type": "Logger"
+        },
+        {
+          "annotations": [
+            "@Autowired"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 17,
+          "name": "projectRepository",
+          "type": "ProjectRepository"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 24,
+              "text": "try {\n    projectRepository.saveAndFlush(project);\n    return \"1\";\n} catch (Exception e) {\n    return e.getMessage();\n}"
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 20,
+          "name": "saveProject",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 21,
+              "name": "project",
+              "type": "Project"
+            }
+          ],
+          "type": "String"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "kind": "IDENTIFIER",
+                        "line": 37,
+                        "name": "code"
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 37,
+                    "name": "getProject",
+                    "owner": "com.sw.project.repository.ProjectRepository",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 37,
+                      "name": "projectRepository"
+                    },
+                    "result": "com.sw.project.domain.Project",
+                    "signature": "getProject(java.lang.String)"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 37,
+                "name": "ofNullable",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 37,
+                  "name": "Optional"
+                },
+                "result": "java.util.Optional<com.sw.project.domain.Project>",
+                "signature": "<T>ofNullable(T)"
+              },
+              "kind": "RETURN",
+              "line": 37
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 34,
+          "name": "findProjectByCode",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 35,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Optional<Project>"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 44,
+              "text": "try {\n    projectRepository.deleteByCode(code);\n    logger.info(\"Code !!\");\n    return true;\n} catch (Exception e) {\n    logger.info(e.getMessage());\n    return false;\n}"
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 41,
+          "name": "deleteProject",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 42,
+              "name": "code",
+              "type": "String"
+            }
+          ],
+          "type": "Boolean"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "IF",
+              "line": 57,
+              "text": "if (projectRepository.saveAndFlush(project).equals(null)) return false;"
+            },
+            {
+              "expr": {
+                "kind": "BOOLEAN_LITERAL",
+                "line": 60,
+                "text": "true"
+              },
+              "kind": "RETURN",
+              "line": 60
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 54,
+          "name": "updateProject",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 55,
+              "name": "project",
+              "type": "Project"
+            }
+          ],
+          "type": "Boolean"
+        }
+      ],
+      "name": "ProjectServiceImpl",
+      "package": "com.sw.project.service"
+    },
+    {
+      "annotations": [],
+      "extends": "",
+      "file": "java/com/sw/project/service/subProblemService.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "INTERFACE",
+      "line": 7,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 9,
+          "name": "saveSubProblem",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 9,
+              "name": "subproblem",
+              "type": "subProblem"
+            }
+          ],
+          "type": "Boolean"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 10,
+          "name": "getSubProblemById",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 10,
+              "name": "idx",
+              "type": "int"
+            }
+          ],
+          "type": "Optional<subProblem>"
+        }
+      ],
+      "name": "subProblemService",
+      "package": "com.sw.project.service"
+    },
+    {
+      "annotations": [
+        "@Service(\"subProblemService\")"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/service/subProblemServiceImpl.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "subProblemService"
+      ],
+      "kind": "CLASS",
+      "line": 11,
+      "members": [
+        {
+          "annotations": [
+            "@Autowired"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 15,
+          "name": "subproblemRepository",
+          "type": "subProblemRepository"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 21,
+              "text": "try {\n    subproblemRepository.saveAndFlush(subproblem);\n    return true;\n} catch (Exception e) {\n    return false;\n}"
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 18,
+          "name": "saveSubProblem",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 19,
+              "name": "subproblem",
+              "type": "subProblem"
+            }
+          ],
+          "type": "Boolean"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "kind": "IDENTIFIER",
+                        "line": 33,
+                        "name": "idx"
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 33,
+                    "name": "getSubProblem",
+                    "owner": "com.sw.project.repository.subProblemRepository",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 33,
+                      "name": "subproblemRepository"
+                    },
+                    "result": "com.sw.project.domain.subProblem",
+                    "signature": "getSubProblem(int)"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 33,
+                "name": "ofNullable",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 33,
+                  "name": "Optional"
+                },
+                "result": "java.util.Optional<com.sw.project.domain.subProblem>",
+                "signature": "<T>ofNullable(T)"
+              },
+              "kind": "RETURN",
+              "line": 33
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 30,
+          "name": "getSubProblemById",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 31,
+              "name": "idx",
+              "type": "int"
+            }
+          ],
+          "type": "Optional<subProblem>"
+        }
+      ],
+      "name": "subProblemServiceImpl",
+      "package": "com.sw.project.service"
+    },
+    {
+      "annotations": [
+        "@Configuration"
+      ],
+      "extends": "",
+      "file": "java/com/sw/project/swagger/SwaggerConfig.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 10,
+      "members": [
+        {
+          "annotations": [
+            "@Bean"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "kind": "STRING_LITERAL",
+                            "line": 22,
+                            "text": "\"http://springdoc.org\""
+                          }
+                        ],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 22,
+                        "name": "url",
+                        "receiver": {
+                          "args": [
+                            {
+                              "kind": "STRING_LITERAL",
+                              "line": 22,
+                              "text": "\"Apache 2.0\""
+                            }
+                          ],
+                          "kind": "METHOD_INVOCATION",
+                          "line": 22,
+                          "name": "name",
+                          "receiver": {
+                            "kind": "NEW_CLASS",
+                            "line": 22,
+                            "text": "new License()"
+                          }
+                        }
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 17,
+                    "name": "license",
+                    "receiver": {
+                      "args": [
+                        {
+                          "kind": "STRING_LITERAL",
+                          "line": 21,
+                          "text": "\"http://swagger.io/terms/\""
+                        }
+                      ],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 17,
+                      "name": "termsOfService",
+                      "receiver": {
+                        "args": [
+                          {
+                            "kind": "IDENTIFIER",
+                            "line": 20,
+                            "name": "appDescription"
+                          }
+                        ],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 17,
+                        "name": "description",
+                        "receiver": {
+                          "args": [
+                            {
+                              "kind": "IDENTIFIER",
+                              "line": 19,
+                              "name": "appVersion"
+                            }
+                          ],
+                          "kind": "METHOD_INVOCATION",
+                          "line": 17,
+                          "name": "version",
+                          "receiver": {
+                            "args": [
+                              {
+                                "kind": "STRING_LITERAL",
+                                "line": 18,
+                                "text": "\"Relationship Application API\""
+                              }
+                            ],
+                            "kind": "METHOD_INVOCATION",
+                            "line": 17,
+                            "name": "title",
+                            "receiver": {
+                              "kind": "NEW_CLASS",
+                              "line": 17,
+                              "text": "new Info()"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 16,
+                "name": "info",
+                "receiver": {
+                  "kind": "NEW_CLASS",
+                  "line": 16,
+                  "text": "new OpenAPI()"
+                }
+              },
+              "kind": "RETURN",
+              "line": 16
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 13,
+          "name": "customOpenAPI",
+          "params": [
+            {
+              "annotations": [
+                "@Value(\"${application-description}\")"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 14,
+              "name": "appDescription",
+              "type": "String"
+            },
+            {
+              "annotations": [
+                "@Value(\"${application-version}\")"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 14,
+              "name": "appVersion",
+              "type": "String"
+            }
+          ],
+          "type": "OpenAPI"
+        }
+      ],
+      "name": "SwaggerConfig",
+      "package": "com.sw.project.swagger"
+    }
+  ],
+  "metrics": {
+    "analysis_errors": {
+      "compiler.err.cant.resolve": 6,
+      "compiler.err.cant.resolve.location": 29,
+      "compiler.err.cant.resolve.location.args": 4,
+      "compiler.err.doesnt.exist": 108,
+      "compiler.err.method.does.not.override.superclass": 4
+    },
+    "calls": 72,
+    "files": 31,
+    "unresolved_calls": 19
+  }
+}

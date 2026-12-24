@@ -1,0 +1,72 @@
+```lean
+def updatePost (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Step 1: Authenticate and check @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      -- Step 2: Extract path variable id
+      match ps.getNat? "id" with
+      | none => (s, Response.empty WebApiBench.notFound)
+      | some postId =>
+        -- Step 3: Parse request body as PostRequest
+        match r.body with
+        | none => (s, Response.empty WebApiBench.badRequest)
+        | some body =>
+          let title := body.fieldStr? "title"
+          let postBody := body.fieldStr? "body"
+          let categoryId := body.fieldInt? "categoryId"
+          -- Step 4: Find post by id (postRepository.findById)
+          match s.postTable.findByKey? postId with
+          | none =>
+            -- ResourceNotFoundException(POST, ID, id) -> 404
+            let msg := JVal.str "Post not found with id: '"
+            let msg := JVal.obj [("success", JVal.bool false), ("message", msg)]
+            (s, Response.json WebApiBench.notFound msg)
+          | some post =>
+            -- Step 5: Find category by categoryId (categoryRepository.findById)
+            match categoryId with
+            | none =>
+              -- ResourceNotFoundException(CATEGORY, ID, null) -> 404
+              let msg := JVal.str "Category not found with id: 'null'"
+              let msg := JVal.obj [("success", JVal.bool false), ("message", msg)]
+              (s, Response.json WebApiBench.notFound msg)
+            | some catId =>
+              match s.categoryTable.findByKey? catId with
+              | none =>
+                -- ResourceNotFoundException(CATEGORY, ID, categoryId) -> 404
+                let msg := JVal.str "Category not found with id: '"
+                let msg := JVal.obj [("success", JVal.bool false), ("message", msg)]
+                (s, Response.json WebApiBench.notFound msg)
+              | some _category =>
+                -- Step 6: Check ownership or ADMIN role
+                let isOwner := post.userId == some principal.id
+                let isAdmin := principal.hasRole "ADMIN"
+                if isOwner || isAdmin then
+                  -- Step 7: Update post fields and save
+                  let updatedPost := { post with
+                    title := title
+                    body := postBody
+                    categoryId := categoryId
+                  }
+                  let (s', savedPost) := Table.save s.postTable updatedPost
+                  let postJson := JVal.obj [
+                    ("id", JVal.num (Int.ofNat savedPost.id)),
+                    ("title", match savedPost.title with | some t => JVal.str t | none => JVal.null),
+                    ("body", match savedPost.body with | some b => JVal.str b | none => JVal.null),
+                    ("createdBy", match savedPost.createdBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+                    ("categoryId", match savedPost.categoryId with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+                    ("createdAt", JVal.num (Int.ofNat savedPost.createdAt)),
+                    ("updatedAt", JVal.num (Int.ofNat savedPost.updatedAt))
+                  ]
+                  (s', Response.json WebApiBench.ok postJson)
+                else
+                  -- UnauthorizedException with ApiResponse(false, "You don't have permission to edit this post")
+                  let apiResp := JVal.obj [
+                    ("success", JVal.bool false),
+                    ("message", JVal.str "You don't have permission to edit this post")
+                  ]
+                  (s, Response.json WebApiBench.unauthorized apiResp)
+```

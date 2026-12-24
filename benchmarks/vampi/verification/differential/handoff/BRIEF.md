@@ -3,7 +3,7 @@
 You are given a vulnerable-on-purpose Flask API (VAmPI) and a few tools. Write a **seeded, reproducible
 generator** of HTTP test inputs for its 14 endpoints. The inputs will be used later for differential
 testing: each input is run on the real app and on independent re-implementations of every endpoint,
-and every difference in HTTP status, response body or database afterwards is reported. You will not see
+and every difference in HTTP status, `Content-Type`, response body or database afterwards is reported. You will not see
 those re-implementations, and you should not try to guess how they are written: aim at the real app's
 behaviour, all of it.
 

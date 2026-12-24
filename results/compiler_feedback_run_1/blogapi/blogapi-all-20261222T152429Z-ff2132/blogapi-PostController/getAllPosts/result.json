@@ -1,0 +1,84 @@
+{
+  "endpoint": "GET /api/posts",
+  "handler": "getAllPosts",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/getAllPosts/Check.lean:46:33: error: invalid field 'toNat', the environment does not contain 'Nat.toNat'\n  totalElements\nhas type\n  Nat\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/getAllPosts/Check.lean:33:31: error: invalid field 'toNat', the environment does not contain 'Nat.toNat'\n",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 77.936,
+          "finish_reason": "stop",
+          "prompt_tokens": 8002,
+          "completion_tokens": 695,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 36.487,
+          "finish_reason": "stop",
+          "prompt_tokens": 8997,
+          "completion_tokens": 683,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 16999,
+  "completion_tokens": 1378,
+  "model_calls": 2,
+  "llm_seconds": 114.423,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/getAllPosts/Check.lean:46:33: error: invalid field 'toNat', the environment does not contain 'Nat.toNat'\n  totalElements\nhas type\n  Nat\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-PostController/getAllPosts/Check.lean:33:31: error: invalid field 'toNat', the environment does not contain 'Nat.toNat'\n",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 77.936,
+          "finish_reason": "stop",
+          "prompt_tokens": 8002,
+          "completion_tokens": 695,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 36.487,
+          "finish_reason": "stop",
+          "prompt_tokens": 8997,
+          "completion_tokens": 683,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

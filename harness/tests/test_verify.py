@@ -1,3 +1,4 @@
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -28,6 +29,41 @@ class DescribeTest(unittest.TestCase):
         self.assertNotIn("fuzz:", text)
         for expected in ("4 of 5", "message", "<field> (missing in Lean)", "status 500, Lean returns 200", "users", ".external"):
             self.assertIn(expected, text)
+
+
+class ContentTypeTest(unittest.TestCase):
+    """The header is compared by the verifier and named, without its value, in the feedback."""
+
+    def difference(self, status, lean_type, text='{"data": 1}', lean_body=None):
+        with patch.object(sys, "path", [str(verify.DIFFERENTIAL), *sys.path]):
+            import run
+        python = {"status": status, "content_type": "application/json", "text": text, "state": {}}
+        lean = {"response": {"status": status, "content_type": lean_type, "json": lean_body or {"data": 1}}, "state": {}}
+        found = run.difference(run.normalise_reference({"function": "f"}, python), run.normalise_candidate(lean))
+        return found, run.pattern(found)
+
+    def test_equal_header_passes(self):
+        self.assertEqual(self.difference(200, "application/json")[0], {})
+
+    def test_other_or_missing_header_fails(self):
+        for lean_type in ("text/SECRET", None):
+            found, label = self.difference(200, lean_type)
+            self.assertEqual(label, "same status, other Content-Type")
+            text = verify.describe(found, SOURCE)
+            self.assertIn("Content-Type headers differ", text)
+            self.assertNotIn("bodies differ", text)
+            self.assertNotIn("SECRET", text)
+            self.assertNotIn("application/json", text)
+
+    def test_header_and_body_are_both_reported(self):
+        found, label = self.difference(200, None, lean_body={"data": 2})
+        self.assertEqual(label, "same status, other Content-Type and body")
+        text = verify.describe(found, SOURCE)
+        self.assertIn("Content-Type headers differ", text)
+        self.assertIn("differing fields: data", text)
+
+    def test_framework_500_header_is_not_compared(self):
+        self.assertEqual(self.difference(500, None)[0], {})
 
 
 class LoopTest(unittest.TestCase):

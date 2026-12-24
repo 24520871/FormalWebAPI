@@ -1,0 +1,89 @@
+```lean
+def setAddress (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      match r.body with
+      | none => (s, Response.empty WebApiBench.badRequest)
+      | some body =>
+        let street := body.fieldStr? "street"
+        let suite := body.fieldStr? "suite"
+        let city := body.fieldStr? "city"
+        let zipcode := body.fieldStr? "zipcode"
+        let companyName := body.fieldStr? "companyName"
+        let catchPhrase := body.fieldStr? "catchPhrase"
+        let bs := body.fieldStr? "bs"
+        let website := body.fieldStr? "website"
+        let phone := body.fieldStr? "phone"
+        let lat := body.fieldStr? "lat"
+        let lng := body.fieldStr? "lng"
+        let username := principal.name
+        match s.userTable.findFirstBy? (fun u => u.username == username) with
+        | none => (s, Response.empty WebApiBench.notFound)
+        | some user =>
+          let now := s.oracle.now
+          let geoId := s.oracle.randoms.headD 0
+          let (_, oracle1) := (s.oracle.randoms.headD 0, s.oracle)
+          let geo : Geo := {
+            createdAt := now
+            updatedAt := now
+            createdBy := none
+            updatedBy := none
+            id := geoId
+            lat := lat
+            lng := lng
+          }
+          let (addressTable, address) := s.addressTable.insertAuto geo
+          let companyId := s.oracle.randoms.headD 0
+          let company : Company := {
+            createdAt := now
+            updatedAt := now
+            createdBy := none
+            updatedBy := none
+            id := companyId
+            name := companyName
+            catchPhrase := catchPhrase
+            bs := bs
+          }
+          let companyTable := s.companyTable.upsert company
+          let userUpdated : User := {
+            user with
+            addressId := some address.id
+            companyId := some company.id
+            website := website
+            phone := phone
+          }
+          let (userTable, savedUser) := s.userTable.save userUpdated
+          let postCount := s.postTable.countBy (fun p => p.createdBy == some (Int.ofNat savedUser.id))
+          let s' : State := { s with addressTable := addressTable, companyTable := companyTable, userTable := userTable, oracle := oracle1 }
+          let profile : JVal := JVal.obj [
+            ("id", JVal.num (Int.ofNat savedUser.id)),
+            ("username", JVal.str savedUser.username),
+            ("firstName", JVal.str savedUser.firstName),
+            ("lastName", JVal.str savedUser.lastName),
+            ("joinedAt", JVal.num (Int.ofNat savedUser.createdAt)),
+            ("email", JVal.str savedUser.email),
+            ("address", JVal.obj [
+              ("street", match address.street with | some v => JVal.str v | none => JVal.null),
+              ("suite", match address.suite with | some v => JVal.str v | none => JVal.null),
+              ("city", match address.city with | some v => JVal.str v | none => JVal.null),
+              ("zipcode", match address.zipcode with | some v => JVal.str v | none => JVal.null),
+              ("geo", JVal.obj [
+                ("lat", match geo.lat with | some v => JVal.str v | none => JVal.null),
+                ("lng", match geo.lng with | some v => JVal.str v | none => JVal.null)
+              ])
+            ]),
+            ("phone", match savedUser.phone with | some v => JVal.str v | none => JVal.null),
+            ("website", match savedUser.website with | some v => JVal.str v | none => JVal.null),
+            ("company", JVal.obj [
+              ("name", match company.name with | some v => JVal.str v | none => JVal.null),
+              ("catchPhrase", match company.catchPhrase with | some v => JVal.str v | none => JVal.null),
+              ("bs", match company.bs with | some v => JVal.str v | none => JVal.null)
+            ]),
+            ("postCount", JVal.num (Int.ofNat postCount))
+          ]
+          (s', Response.json WebApiBench.ok profile)
+```

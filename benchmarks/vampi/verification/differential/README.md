@@ -1,7 +1,7 @@
 # Differential test: bản dịch Lean so với app VAmPI thật
 
 Mỗi input nạp cùng một DB vào SQLite (app Python) và vào `State` (Lean), gửi cùng một request, rồi so
-**status, body và DB sau request**. Đây là kiểm thử: PASS không chứng minh bản dịch đúng với mọi input.
+**status, header `Content-Type`, body và DB sau request**. Đây là kiểm thử: PASS không chứng minh bản dịch đúng với mọi input.
 
 ```
 inputs/frozen/*.jsonl ──> oracle.py (app thật)            ─┐
@@ -19,7 +19,7 @@ inputs/frozen/*.jsonl ──> oracle.py (app thật)            ─┐
 | `run.py` | Ghép, so sánh, nhóm lỗi theo mẫu. Mặc định chỉ chạy `inputs/frozen` và kiểm hash |
 | `coverage_check.py` | Chỉ chạy app Python: bao nhiêu input tới được hàm xử lý, coverage dòng/nhánh |
 | `handoff/` | `BRIEF.md` và `package.py`: gói zip cho phiên độc lập viết bộ sinh input được chấm |
-| `cases.py`, `fuzz.py`, `inputs/dev/` | **Bộ dev**: viết sau khi đã đọc bản dịch, thiên về lỗi của nó. Chỉ để phát triển verifier, không dùng để chấm |
+| `fuzz.py`, `inputs/dev/` | **Bộ dev**: viết sau khi đã đọc bản dịch, thiên về lỗi của nó. Chỉ để phát triển verifier, không dùng để chấm |
 
 ## Chống thiên lệch
 
@@ -61,7 +61,8 @@ Các bản dịch sinh trước khi có chú thích đó phải đoán quy ướ
 ## Giới hạn
 
 - connexion tự trả lời một số request trước hàm xử lý; các case đó được đếm là "stopped by connexion", không chấm.
-- Body của lỗi 500 và của 204 không được so. Token đăng nhập được so theo claim.
+- Lỗi 500 do framework trả lời nên chỉ so status; 204 không so body. Header chỉ so `Content-Type`:
+  handler VAmPI không đặt header nào khác, còn `Content-Length` phụ thuộc cách viết JSON. Token đăng nhập được so theo claim.
 - Coverage không thấy exception trong biểu thức (vd. đọc thuộc tính của dòng không tồn tại): bộ dev đạt đủ
   coverage các nhánh tới được mà vẫn cần suy luận riêng cho những đường đó.
 - Lean `#eval` chạy code do model sinh ngay trên máy, chưa có sandbox.

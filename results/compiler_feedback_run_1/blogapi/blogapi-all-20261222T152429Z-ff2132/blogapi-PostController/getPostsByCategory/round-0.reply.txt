@@ -1,0 +1,66 @@
+```lean
+def getPostsByCategory (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "id"
+  match ps.getNat? "id" with
+  | none => (s, Response.json WebApiBench.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Required path variable 'id' is not present or invalid")]))
+  | some idNat =>
+    let id : Int := Int.ofNat idNat
+    -- Extract query param "page" with default 0
+    let page : Int := match r.query? "page" with
+      | some v => match parseInt? v with | some n => n | none => 0
+      | none => 0
+    -- Extract query param "size" with default 30
+    let size : Int := match r.query? "size" with
+      | some v => match parseInt? v with | some n => n | none => 30
+      | none => 30
+    -- validatePageNumberAndSize: page < 0
+    if page < 0 then
+      (s, Response.json WebApiBench.badRequest
+        (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+    -- validatePageNumberAndSize: size < 0
+    else if size < 0 then
+      (s, Response.json WebApiBench.badRequest
+        (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+    -- validatePageNumberAndSize: size > MAX_PAGE_SIZE (30)
+    else if size > 30 then
+      (s, Response.json WebApiBench.badRequest
+        (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      -- categoryRepository.findById(id)
+      match s.categoryTable.findByKey? idNat with
+      | none =>
+        -- ResourceNotFoundException(CATEGORY, ID, id)
+        let msg := s!"Category not found with id: '{id}'"
+        (s, Response.json WebApiBench.notFound
+          (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+      | some _category =>
+        -- postRepository.findByCategory(category.getId(), pageable)
+        -- Sort by createdAt DESC, paginate
+        let allPosts := s.postTable.findBy (fun p => p.categoryId == some idNat)
+        let sortedPosts := allPosts.mergeSort (fun a b => a.createdAt > b.createdAt)
+        let pageNat := page.toNat
+        let sizeNat := size.toNat
+        let totalElements := sortedPosts.length
+        let startIdx := pageNat * sizeNat
+        let pageContent := sortedPosts.drop startIdx |>.take sizeNat
+        let contentJVal := JVal.arr (pageContent.map postToJsonVal)
+        let totalPages := if totalElements == 0 then 0 else (totalElements + sizeNat - 1) / sizeNat
+        let isLast := (pageNat + 1 : Nat) >= totalPages
+        let body := JVal.obj
+          [ ("content", contentJVal)
+          , ("page", JVal.num page)
+          , ("size", JVal.num size)
+          , ("totalElements", JVal.num (Int.ofNat totalElements))
+          , ("totalPages", JVal.num (Int.ofNat totalPages))
+          , ("last", JVal.bool isLast) ]
+        (s, Response.json WebApiBench.ok body)
+where
+  postToJsonVal (p : Post) : JVal :=
+    JVal.obj
+      [ ("id", JVal.num (Int.ofNat p.id))
+      , ("title", match p.title with | some t => JVal.str t | none => JVal.null)
+      , ("body", match p.body with | some b => JVal.str b | none => JVal.null)
+      , ("createdAt", JVal.num (Int.ofNat p.createdAt))
+      , ("updatedAt", JVal.num (Int.ofNat p.updatedAt))
+      , ("category", match p.categoryId with | some cid => JVal.num (Int.ofNat cid) | none => JVal.null)
+      , ("user", match p.userId with | some uid => JVal.num (Int.ofNat uid) | none => JVal.null) ]

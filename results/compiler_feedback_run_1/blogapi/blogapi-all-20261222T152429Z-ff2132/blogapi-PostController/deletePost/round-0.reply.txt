@@ -1,0 +1,37 @@
+Looking at the Java source, the `deletePost` handler:
+
+1. Extracts `id` from path variable
+2. Authenticates via `@PreAuthorize("hasRole('USER') or hasRole('ADMIN')")`
+3. Calls `postService.deletePost(id, currentUser)` which:
+   a. Finds post by id, throws `ResourceNotFoundException` (404) if not found
+   b. Checks if `post.getUser().getId().equals(currentUser.getId())` OR user has `ROLE_ADMIN`
+   c. If authorized: deletes post, returns `ApiResponse(true, "You successfully deleted post")` with 200
+   d. If not: throws `UnauthorizedException` (401) with `ApiResponse(false, "You don't have permission to delete this post")`
+
+```lean
+def deletePost (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.getNat? "id" with
+  | none => (s, Response.empty 400)
+  | some id =>
+    match authenticate s.sessions r with
+    | none => (s, Response.empty 401)
+    | some principal =>
+      if !Principal.hasAnyRole principal ["USER", "ADMIN"] then
+        (s, Response.empty 403)
+      else
+        match s.postTable.findByKey? id with
+        | none =>
+          let msg := s"Post not found with id: '${id}'"
+          let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+          (s, Response.json 404 body)
+        | some post =>
+          let isOwner := post.userId == some principal.id
+          let isAdmin := Principal.hasRole principal "ROLE_ADMIN"
+          if isOwner || isAdmin then
+            let s' := { s with postTable := s.postTable.deleteByKey id }
+            let body := JVal.obj [("success", JVal.bool true), ("message", JVal.str "You successfully deleted post")]
+            (s', Response.json 200 body)
+          else
+            let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to delete this post")]
+            (s, Response.json 401 body)
+```

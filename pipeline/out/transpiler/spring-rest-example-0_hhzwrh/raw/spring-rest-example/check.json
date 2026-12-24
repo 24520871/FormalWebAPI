@@ -1,0 +1,50 @@
+{
+ "check_version": "check/v1",
+ "sample_id": "spring-rest-example",
+ "lean_api_id": "SpringRestExample",
+ "checked_at": "2026-12-20T21:18:24+00:00",
+ "stub": false,
+ "build": [
+  {
+   "module": "WebApiBench.SpringRestExample.Types",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "module": "WebApiBench.SpringRestExample.Impl.Handlers",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "module": "WebApiBench.SpringRestExample.Impl.Router",
+   "ok": true,
+   "errors": []
+  }
+ ],
+ "lexical": [],
+ "assumptions_in_impl": 0,
+ "axioms": [
+  "propext"
+ ],
+ "meta": [],
+ "smoke": [
+  {
+   "route": "GET /api/problem/{code}",
+   "handler": "getProblemByCode",
+   "request_path": "/api/problem/abcdef",
+   "contentType": null,
+   "status": 501,
+   "state_unchanged": true
+  },
+  {
+   "route": "GET /api/project/{code}",
+   "handler": "getProject",
+   "request_path": "/api/project/abcdef",
+   "contentType": null,
+   "status": 404,
+   "state_unchanged": true
+  }
+ ],
+ "problems": [],
+ "ok": true
+}

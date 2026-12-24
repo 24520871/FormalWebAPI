@@ -1,0 +1,49 @@
+{
+  "endpoint": "GET /api/posts",
+  "handler": "getAllPosts",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "No ```lean block found.",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 85.058,
+          "finish_reason": "stop",
+          "prompt_tokens": 8002,
+          "completion_tokens": 844,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8002,
+  "completion_tokens": 844,
+  "model_calls": 1,
+  "llm_seconds": 85.058,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "No ```lean block found.",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 85.058,
+          "finish_reason": "stop",
+          "prompt_tokens": 8002,
+          "completion_tokens": 844,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

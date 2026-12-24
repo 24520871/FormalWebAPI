@@ -1,0 +1,30 @@
+```lean
+def deletePhoto (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.json 401 (JVal.obj [("status", JVal.str "UNAUTHORIZED"), ("message", JVal.str "full authentication is required")]))
+  | some principal =>
+    if !(principal.hasAnyRole ["USER", "ADMIN"]) then
+      (s, Response.json 403 (JVal.obj [("status", JVal.str "FORBIDDEN"), ("message", JVal.str "Access Denied")]))
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.json 400 (JVal.obj [("status", JVal.str "BAD_REQUEST"), ("message", JVal.str "Required Long parameter 'id' is not present")]))
+      | some idVal =>
+        match s.photoTable.findByKey? idVal with
+        | none =>
+          let msg := s!"Photo not found with id: '{idVal}'"
+          (s, Response.json 404 (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+        | some photo =>
+          let isOwner := match photo.albumId with
+            | some albumIdVal =>
+              match s.albumTable.findByKey? albumIdVal with
+              | some album => album.userId == some principal.id
+              | none => false
+            | none => false
+          let isAdmin := principal.hasRole "ADMIN"
+          if isOwner || isAdmin then
+            let s' := { s with photoTable := s.photoTable.deleteByKey idVal }
+            (s', Response.json 200 (JVal.obj [("success", JVal.bool true), ("message", JVal.str "Photo deleted successfully")]))
+          else
+            let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to delete this photo")]
+            (s, Response.json 401 body)
+```

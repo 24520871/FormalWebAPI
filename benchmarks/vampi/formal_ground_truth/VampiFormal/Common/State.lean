@@ -115,10 +115,12 @@ def insertBook (state : State) (title secret : String) (owner : Nat) : State :=
     books := state.books ++ [{ id := state.nextBookId, bookTitle := title, secretContent := secret, userId := some owner }]
     nextBookId := state.nextBookId + 1 }
 
-def validateRequest (schema : SchemaName) (body : Value) (state : State) : Except ApiResponse Unit :=
+/-- `contentType` is the header the handler sets on its schema-error response. -/
+def validateRequest (schema : SchemaName) (contentType : Option String) (body : Value) (state : State) :
+    Except ApiResponse Unit :=
   if schemaAccepts schema body then .ok ()
   else match state.environment.validationError schema body with
-    | some message => .error (errorResponse .badRequest message)
+    | some message => .error (errorResponse .badRequest contentType message)
     | none => .error (.external "jsonschema.ValidationError.message")
 
 def initialUsers : List User :=

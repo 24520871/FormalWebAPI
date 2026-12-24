@@ -1,0 +1,96 @@
+{
+  "track": "transpiler",
+  "version": 1,
+  "sample": "blogapi-AlbumController",
+  "targets": 5,
+  "generated": 0,
+  "unsupported": 5,
+  "translation_seconds": 1.0888,
+  "frontend": {
+    "analysis_errors": {
+      "compiler.err.cant.resolve.args": 16,
+      "compiler.err.cant.resolve.location": 22,
+      "compiler.err.cant.resolve.location.args": 57,
+      "compiler.err.doesnt.exist": 246,
+      "compiler.err.method.does.not.override.superclass": 24,
+      "compiler.err.name.clash.same.erasure.no.override.1": 1
+    },
+    "calls": 119,
+    "files": 34,
+    "unresolved_calls": 79
+  },
+  "handlers": [
+    {
+      "endpoint": "GET /api/albums",
+      "lean": "getAllAlbums",
+      "consumes": [],
+      "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "lines": [
+        47,
+        54
+      ],
+      "status": "unsupported",
+      "reason": "unsupported controller annotations or base class",
+      "source": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "line": 33
+    },
+    {
+      "endpoint": "POST /api/albums",
+      "lean": "addAlbum",
+      "consumes": [],
+      "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "lines": [
+        56,
+        60
+      ],
+      "status": "unsupported",
+      "reason": "POST request bodies not supported",
+      "source": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "line": 56
+    },
+    {
+      "endpoint": "PUT /api/albums/{id}",
+      "lean": "updateAlbum",
+      "consumes": [],
+      "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "lines": [
+        67,
+        72
+      ],
+      "status": "unsupported",
+      "reason": "PUT request bodies not supported",
+      "source": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "line": 67
+    },
+    {
+      "endpoint": "DELETE /api/albums/{id}",
+      "lean": "deleteAlbum",
+      "consumes": [],
+      "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "lines": [
+        74,
+        78
+      ],
+      "status": "unsupported",
+      "reason": "unsupported controller annotations or base class",
+      "source": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "line": 33
+    },
+    {
+      "endpoint": "GET /api/albums/{id}/photos",
+      "lean": "getAllPhotosByAlbum",
+      "consumes": [],
+      "file": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "lines": [
+        80,
+        88
+      ],
+      "status": "unsupported",
+      "reason": "route contract mismatch",
+      "source": "src/main/java/com/sopromadze/blogapi/controller/AlbumController.java",
+      "line": 80
+    }
+  ],
+  "p6": "not_run",
+  "assumptions": []
+}

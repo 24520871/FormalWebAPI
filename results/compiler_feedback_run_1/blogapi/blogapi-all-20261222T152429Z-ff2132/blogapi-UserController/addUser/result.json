@@ -1,0 +1,84 @@
+{
+  "endpoint": "POST /api/users",
+  "handler": "addUser",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+  "ok": true,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/addUser/Check.lean:64:48: error: invalid field 'userTable', the environment does not contain 'WebApiBench.Table.userTable'\n  s'\nhas type\n  Table User",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 93.003,
+          "finish_reason": "stop",
+          "prompt_tokens": 9291,
+          "completion_tokens": 821,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 42.796,
+          "finish_reason": "stop",
+          "prompt_tokens": 10240,
+          "completion_tokens": 820,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 19531,
+  "completion_tokens": 1641,
+  "model_calls": 2,
+  "llm_seconds": 135.799,
+  "best_round": 1,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_translate/blogapi-all-20261222T152429Z-ff2132/blogapi-UserController/addUser/Check.lean:64:48: error: invalid field 'userTable', the environment does not contain 'WebApiBench.Table.userTable'\n  s'\nhas type\n  Table User",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 93.003,
+          "finish_reason": "stop",
+          "prompt_tokens": 9291,
+          "completion_tokens": 821,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "compiled": true,
+      "error": null,
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 42.796,
+          "finish_reason": "stop",
+          "prompt_tokens": 10240,
+          "completion_tokens": 820,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

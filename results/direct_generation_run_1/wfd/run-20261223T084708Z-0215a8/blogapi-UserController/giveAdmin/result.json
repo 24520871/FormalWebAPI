@@ -1,0 +1,49 @@
+{
+  "endpoint": "PUT /api/users/{username}/giveAdmin",
+  "handler": "giveAdmin",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/giveAdmin/Check.lean:49:15: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table User : Type\nbut is expected to have type\n  State : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 78.685,
+          "finish_reason": "stop",
+          "prompt_tokens": 8837,
+          "completion_tokens": 613,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8837,
+  "completion_tokens": 613,
+  "model_calls": 1,
+  "llm_seconds": 78.685,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-UserController/giveAdmin/Check.lean:49:15: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table User : Type\nbut is expected to have type\n  State : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 78.685,
+          "finish_reason": "stop",
+          "prompt_tokens": 8837,
+          "completion_tokens": 613,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

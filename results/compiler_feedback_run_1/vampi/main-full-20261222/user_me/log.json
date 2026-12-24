@@ -1,0 +1,30 @@
+{
+ "endpoint": "user_me",
+ "declaration": "VampiFormal.V1.handleMe",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 158,
+ "prompt_tokens": 9554,
+ "completion_tokens": 2069,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 158,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9554,
+     "completion_tokens": 2069
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

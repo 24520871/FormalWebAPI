@@ -1,0 +1,49 @@
+{
+  "endpoint": "POST /api/posts",
+  "handler": "addPost",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-PostController/addPost/Check.lean:70:22: error: unexpected token ':'; expected ')'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 102.473,
+          "finish_reason": "stop",
+          "prompt_tokens": 8762,
+          "completion_tokens": 1115,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8762,
+  "completion_tokens": 1115,
+  "model_calls": 1,
+  "llm_seconds": 102.473,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/run-20261223T084708Z-0215a8/blogapi-PostController/addPost/Check.lean:70:22: error: unexpected token ':'; expected ')'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 102.473,
+          "finish_reason": "stop",
+          "prompt_tokens": 8762,
+          "completion_tokens": 1115,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

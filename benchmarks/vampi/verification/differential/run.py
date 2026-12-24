@@ -2,8 +2,8 @@
 
 Inputs come from JSONL files in the shared format (inputs.py): by default the frozen set (inputs/frozen,
 hash-checked against its MANIFEST.json). Each case's endpoint, Python view and Lean entry point come from
-routes.py (manifest.json + T1 tasks), never from a table here. A case passes when HTTP status, body and the database afterwards are equal in
-both variants. Variants change only what cannot affect the real app for that request (parity of the clock;
+routes.py (manifest.json + T1 tasks), never from a table here. A case passes when HTTP status, Content-Type, body and the database afterwards are
+equal in both variants (a 500 is the framework's response, so only its status is compared). Variants change only what cannot affect the real app for that request (parity of the clock;
 whether a commit would succeed, for requests that write nothing), so a translation depending on them fails.
 """
 from __future__ import annotations
@@ -33,6 +33,8 @@ def parsed(text: str):
 def normalise_reference(case: dict, reference: dict) -> dict:
     status = reference["status"]
     out = {"status": status}
+    if status != 500:
+        out["content_type"] = reference["content_type"]
     if status != 500 and reference["text"]:
         text = reference["text"]
         out["body"] = parsed(decode_issued_token(text) if case["function"] == "login_user" else text)
@@ -46,6 +48,7 @@ def normalise_candidate(output: dict) -> dict:
     else:
         out = {"status": response["status"]}
         if response["status"] != 500:
+            out["content_type"] = response["content_type"]
             if "json" in response:
                 out["body"] = ["json", response["json"]]
             elif "raw" in response:
@@ -77,9 +80,14 @@ def pattern(diff) -> str:
     if isinstance(diff, str):
         return diff
     response = diff.get("response")
-    label = (f"{response['python']['status']} -> {response['lean']['status']}" if response
-             and response["python"]["status"] != response["lean"]["status"] else
-             "same status, other body" if response else "same response")
+    if not response:
+        label = "same response"
+    elif response["python"]["status"] != response["lean"]["status"]:
+        label = f"{response['python']['status']} -> {response['lean']['status']}"
+    else:
+        label = "same status, other " + " and ".join(
+            name for key, name in (("content_type", "Content-Type"), ("body", "body"))
+            if canonical(response["python"].get(key)) != canonical(response["lean"].get(key)))
     tables = [t for t in diff if t != "response"]
     return label + (f", {'/'.join(tables)} differ" if tables else "")
 

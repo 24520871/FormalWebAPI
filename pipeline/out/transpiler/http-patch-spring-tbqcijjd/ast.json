@@ -1,0 +1,4669 @@
+{
+  "classes": [
+    {
+      "annotations": [
+        "@SpringBootApplication"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/PatchApplication.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 6,
+      "members": [
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "MEMBER_SELECT",
+                    "line": 10,
+                    "text": "PatchApplication.class"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 10,
+                    "name": "args"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 10,
+                "name": "run",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 10,
+                  "name": "SpringApplication"
+                }
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 10
+            }
+          ],
+          "flags": [
+            "public",
+            "static"
+          ],
+          "kind": "METHOD",
+          "line": 9,
+          "name": "main",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 9,
+              "name": "args",
+              "type": "String[]"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "PatchApplication",
+      "package": "com.cassiomolin.patch"
+    },
+    {
+      "annotations": [
+        "@Configuration"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/config/JacksonConfig.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 10,
+      "members": [
+        {
+          "annotations": [
+            "@Bean"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 15,
+                "name": "findAndRegisterModules",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "MEMBER_SELECT",
+                      "line": 18,
+                      "text": "SerializationFeature.WRITE_DATES_AS_TIMESTAMPS"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 15,
+                  "name": "disable",
+                  "receiver": {
+                    "args": [
+                      {
+                        "kind": "MEMBER_SELECT",
+                        "line": 17,
+                        "text": "DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES"
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 15,
+                    "name": "disable",
+                    "receiver": {
+                      "args": [
+                        {
+                          "kind": "MEMBER_SELECT",
+                          "line": 16,
+                          "text": "Include.NON_NULL"
+                        }
+                      ],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 15,
+                      "name": "setDefaultPropertyInclusion",
+                      "receiver": {
+                        "kind": "NEW_CLASS",
+                        "line": 15,
+                        "text": "new ObjectMapper()"
+                      }
+                    }
+                  }
+                }
+              },
+              "kind": "RETURN",
+              "line": 15
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 13,
+          "name": "objectMapper",
+          "params": [],
+          "type": "ObjectMapper"
+        }
+      ],
+      "name": "JacksonConfig",
+      "package": "com.cassiomolin.patch.config"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor",
+        "@EqualsAndHashCode(onlyExplicitlyIncluded = true)"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/domain/Contact.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 10,
+      "members": [
+        {
+          "annotations": [
+            "@EqualsAndHashCode.Include"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 17,
+          "name": "id",
+          "type": "Long"
+        },
+        {
+          "annotations": [
+            "@NotBlank"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 20,
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 23,
+          "name": "birthday",
+          "type": "LocalDate"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 25,
+          "name": "work",
+          "type": "Work"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 27,
+          "name": "phones",
+          "type": "List<Phone>"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 29,
+          "name": "emails",
+          "type": "List<Email>"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 31,
+          "name": "groups",
+          "type": "List<String>"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 33,
+          "name": "favorite",
+          "type": "Boolean"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 35,
+          "name": "notes",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 37,
+          "name": "createdDateTime",
+          "type": "OffsetDateTime"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 39,
+          "name": "lastModifiedDateTime",
+          "type": "OffsetDateTime"
+        }
+      ],
+      "name": "Contact",
+      "package": "com.cassiomolin.patch.domain"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/domain/Email.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 8,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 14,
+          "name": "email",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "type",
+          "type": "String"
+        }
+      ],
+      "name": "Email",
+      "package": "com.cassiomolin.patch.domain"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/domain/Phone.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 8,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 14,
+          "name": "phone",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "type",
+          "type": "String"
+        }
+      ],
+      "name": "Phone",
+      "package": "com.cassiomolin.patch.domain"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/domain/Work.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 8,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 14,
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "company",
+          "type": "String"
+        }
+      ],
+      "name": "Work",
+      "package": "com.cassiomolin.patch.domain"
+    },
+    {
+      "annotations": [],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/service/ContactService.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "INTERFACE",
+      "line": 8,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 10,
+          "name": "createContact",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 10,
+              "name": "contact",
+              "type": "Contact"
+            }
+          ],
+          "type": "Contact"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 12,
+          "name": "findContacts",
+          "params": [],
+          "type": "List<Contact>"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 14,
+          "name": "findContact",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 14,
+              "name": "id",
+              "type": "Long"
+            }
+          ],
+          "type": "Optional<Contact>"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 16,
+          "name": "updateContact",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 16,
+              "name": "contact",
+              "type": "Contact"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 18,
+          "name": "deleteContact",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 18,
+              "name": "contact",
+              "type": "Contact"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "ContactService",
+      "package": "com.cassiomolin.patch.service"
+    },
+    {
+      "annotations": [
+        "@Service"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/service/impl/DefaultContactService.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [
+        "ContactService"
+      ],
+      "kind": "CLASS",
+      "line": 14,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "NEW_CLASS",
+            "line": 17,
+            "text": "new ArrayList<>()"
+          },
+          "kind": "VARIABLE",
+          "line": 17,
+          "name": "CONTACTS",
+          "type": "List<Contact>"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private",
+            "static"
+          ],
+          "init": {
+            "kind": "NEW_CLASS",
+            "line": 19,
+            "text": "new AtomicLong()"
+          },
+          "kind": "VARIABLE",
+          "line": 19,
+          "name": "ID_GENERATOR",
+          "type": "AtomicLong"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 23,
+                    "name": "incrementAndGet",
+                    "owner": "java.util.concurrent.atomic.AtomicLong",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 23,
+                      "name": "ID_GENERATOR"
+                    },
+                    "result": "long",
+                    "signature": "incrementAndGet()"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 23,
+                "name": "setId",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 23,
+                  "name": "contact"
+                }
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 23
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "kind": "MEMBER_SELECT",
+                        "line": 24,
+                        "text": "ZoneOffset.UTC"
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 24,
+                    "name": "now",
+                    "owner": "java.time.OffsetDateTime",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 24,
+                      "name": "OffsetDateTime"
+                    },
+                    "result": "java.time.OffsetDateTime",
+                    "signature": "now(java.time.ZoneId)"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 24,
+                "name": "setCreatedDateTime",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 24,
+                  "name": "contact"
+                }
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 24
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "kind": "MEMBER_SELECT",
+                        "line": 25,
+                        "text": "ZoneOffset.UTC"
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 25,
+                    "name": "now",
+                    "owner": "java.time.OffsetDateTime",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 25,
+                      "name": "OffsetDateTime"
+                    },
+                    "result": "java.time.OffsetDateTime",
+                    "signature": "now(java.time.ZoneId)"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 25,
+                "name": "setLastModifiedDateTime",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 25,
+                  "name": "contact"
+                }
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 25
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 26,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 26,
+                "name": "add",
+                "owner": "java.util.List",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 26,
+                  "name": "CONTACTS"
+                },
+                "result": "boolean",
+                "signature": "add(E)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 26
+            },
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 27,
+                "name": "contact"
+              },
+              "kind": "RETURN",
+              "line": 27
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 21,
+          "name": "createContact",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 22,
+              "name": "contact",
+              "type": "Contact"
+            }
+          ],
+          "type": "Contact"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 32,
+                "name": "CONTACTS"
+              },
+              "kind": "RETURN",
+              "line": 32
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 30,
+          "name": "findContacts",
+          "params": [],
+          "type": "List<Contact>"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 37,
+                "name": "findFirst",
+                "owner": "java.util.stream.Stream",
+                "receiver": {
+                  "args": [
+                    {
+                      "body": {
+                        "args": [
+                          {
+                            "args": [],
+                            "kind": "METHOD_INVOCATION",
+                            "line": 38,
+                            "name": "getId",
+                            "receiver": {
+                              "kind": "IDENTIFIER",
+                              "line": 38,
+                              "name": "contact"
+                            }
+                          }
+                        ],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 38,
+                        "name": "equals",
+                        "owner": "java.lang.Long",
+                        "receiver": {
+                          "kind": "IDENTIFIER",
+                          "line": 38,
+                          "name": "id"
+                        },
+                        "result": "<any>",
+                        "signature": "equals(java.lang.Object)"
+                      },
+                      "kind": "LAMBDA_EXPRESSION",
+                      "line": 38,
+                      "params": [
+                        "contact"
+                      ]
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 37,
+                  "name": "filter",
+                  "owner": "java.util.stream.Stream",
+                  "receiver": {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 37,
+                    "name": "stream",
+                    "owner": "java.util.Collection",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 37,
+                      "name": "CONTACTS"
+                    },
+                    "result": "java.util.stream.Stream<com.cassiomolin.patch.domain.Contact>",
+                    "signature": "stream()"
+                  },
+                  "result": "java.util.stream.Stream<com.cassiomolin.patch.domain.Contact>",
+                  "signature": "filter(java.util.function.Predicate<? super T>)"
+                },
+                "result": "java.util.Optional<com.cassiomolin.patch.domain.Contact>",
+                "signature": "findFirst()"
+              },
+              "kind": "RETURN",
+              "line": 37
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 35,
+          "name": "findContact",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 36,
+              "name": "id",
+              "type": "Long"
+            }
+          ],
+          "type": "Optional<Contact>"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "kind": "MEMBER_SELECT",
+                        "line": 44,
+                        "text": "ZoneOffset.UTC"
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 44,
+                    "name": "now",
+                    "owner": "java.time.OffsetDateTime",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 44,
+                      "name": "OffsetDateTime"
+                    },
+                    "result": "java.time.OffsetDateTime",
+                    "signature": "now(java.time.ZoneId)"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 44,
+                "name": "setLastModifiedDateTime",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 44,
+                  "name": "contact"
+                }
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 44
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "kind": "IDENTIFIER",
+                        "line": 45,
+                        "name": "contact"
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 45,
+                    "name": "indexOf",
+                    "owner": "java.util.List",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 45,
+                      "name": "CONTACTS"
+                    },
+                    "result": "int",
+                    "signature": "indexOf(java.lang.Object)"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 45,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 45,
+                "name": "set",
+                "owner": "java.util.List",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 45,
+                  "name": "CONTACTS"
+                },
+                "result": "com.cassiomolin.patch.domain.Contact",
+                "signature": "set(int,E)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 45
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 42,
+          "name": "updateContact",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 43,
+              "name": "contact",
+              "type": "Contact"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 50,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 50,
+                "name": "remove",
+                "owner": "java.util.List",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 50,
+                  "name": "CONTACTS"
+                },
+                "result": "boolean",
+                "signature": "remove(java.lang.Object)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 50
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 48,
+          "name": "deleteContact",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 49,
+              "name": "contact",
+              "type": "Contact"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "DefaultContactService",
+      "package": "com.cassiomolin.patch.service.impl"
+    },
+    {
+      "annotations": [],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/PatchMediaType.java",
+      "flags": [
+        "final",
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 5,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "public",
+            "static"
+          ],
+          "init": {
+            "kind": "STRING_LITERAL",
+            "line": 7,
+            "text": "\"application/json-patch+json\""
+          },
+          "kind": "VARIABLE",
+          "line": 7,
+          "name": "APPLICATION_JSON_PATCH_VALUE",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "public",
+            "static"
+          ],
+          "init": {
+            "kind": "STRING_LITERAL",
+            "line": 9,
+            "text": "\"application/merge-patch+json\""
+          },
+          "kind": "VARIABLE",
+          "line": 9,
+          "name": "APPLICATION_MERGE_PATCH_VALUE",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "public",
+            "static"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 11,
+          "name": "APPLICATION_JSON_PATCH",
+          "type": "MediaType"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "public",
+            "static"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 13,
+          "name": "APPLICATION_MERGE_PATCH",
+          "type": "MediaType"
+        },
+        {
+          "kind": "BLOCK",
+          "line": 15,
+          "text": "static {\n    APPLICATION_JSON_PATCH = MediaType.valueOf(APPLICATION_JSON_PATCH_VALUE);\n    APPLICATION_MERGE_PATCH = MediaType.valueOf(APPLICATION_MERGE_PATCH_VALUE);\n}"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "kind": "THROW",
+              "line": 21,
+              "text": "throw new AssertionError(\"No instances of PatchMediaType for you!\");"
+            }
+          ],
+          "flags": [
+            "private"
+          ],
+          "kind": "METHOD",
+          "line": 20,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        }
+      ],
+      "name": "PatchMediaType",
+      "package": "com.cassiomolin.patch.web"
+    },
+    {
+      "annotations": [
+        "@RestController",
+        "@RequestMapping(\"/contacts\")",
+        "@RequiredArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/controller/ContactController.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 23,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 28,
+          "name": "mapper",
+          "type": "ContactMapper"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 30,
+          "name": "service",
+          "type": "ContactService"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 32,
+          "name": "patchHelper",
+          "type": "PatchHelper"
+        },
+        {
+          "annotations": [
+            "@PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 37,
+                    "name": "contactResource"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 37,
+                "name": "asContact",
+                "owner": "com.cassiomolin.patch.web.mapper.ContactMapper",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 37,
+                  "name": "mapper"
+                },
+                "result": "com.cassiomolin.patch.domain.Contact",
+                "signature": "asContact(com.cassiomolin.patch.web.resource.input.ContactResourceInput)"
+              },
+              "kind": "VARIABLE",
+              "line": 37,
+              "name": "contact",
+              "type": "Contact"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 38,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 38,
+                "name": "createContact",
+                "owner": "com.cassiomolin.patch.service.ContactService",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 38,
+                  "name": "service"
+                },
+                "result": "com.cassiomolin.patch.domain.Contact",
+                "signature": "createContact(com.cassiomolin.patch.domain.Contact)"
+              },
+              "kind": "VARIABLE",
+              "line": 38,
+              "name": "contactCreated",
+              "type": "Contact"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 40,
+                "name": "toUri",
+                "receiver": {
+                  "args": [
+                    {
+                      "args": [],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 42,
+                      "name": "getId",
+                      "receiver": {
+                        "kind": "IDENTIFIER",
+                        "line": 42,
+                        "name": "contactCreated"
+                      }
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 40,
+                  "name": "buildAndExpand",
+                  "receiver": {
+                    "args": [
+                      {
+                        "kind": "STRING_LITERAL",
+                        "line": 41,
+                        "text": "\"/{id}\""
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 40,
+                    "name": "path",
+                    "receiver": {
+                      "args": [],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 40,
+                      "name": "fromCurrentRequest",
+                      "receiver": {
+                        "kind": "IDENTIFIER",
+                        "line": 40,
+                        "name": "ServletUriComponentsBuilder"
+                      }
+                    }
+                  }
+                }
+              },
+              "kind": "VARIABLE",
+              "line": 40,
+              "name": "location",
+              "type": "URI"
+            },
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 45,
+                "name": "build",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "IDENTIFIER",
+                      "line": 45,
+                      "name": "location"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 45,
+                  "name": "created",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 45,
+                    "name": "ResponseEntity"
+                  }
+                }
+              },
+              "kind": "RETURN",
+              "line": 45
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 34,
+          "name": "updateContact",
+          "params": [
+            {
+              "annotations": [
+                "@Valid",
+                "@RequestBody"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 35,
+              "name": "contactResource",
+              "type": "ContactResourceInput"
+            }
+          ],
+          "type": "ResponseEntity<Void>"
+        },
+        {
+          "annotations": [
+            "@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 51,
+                "name": "findContacts",
+                "owner": "com.cassiomolin.patch.service.ContactService",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 51,
+                  "name": "service"
+                },
+                "result": "java.util.List<com.cassiomolin.patch.domain.Contact>",
+                "signature": "findContacts()"
+              },
+              "kind": "VARIABLE",
+              "line": 51,
+              "name": "contacts",
+              "type": "List<Contact>"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 52,
+                    "name": "contacts"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 52,
+                "name": "asOutput",
+                "owner": "com.cassiomolin.patch.web.mapper.ContactMapper",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 52,
+                  "name": "mapper"
+                },
+                "result": "java.util.List<com.cassiomolin.patch.web.resource.output.ContactResourceOutput>",
+                "signature": "asOutput(java.util.List<com.cassiomolin.patch.domain.Contact>)"
+              },
+              "kind": "VARIABLE",
+              "line": 52,
+              "name": "contactResources",
+              "type": "List<ContactResourceOutput>"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 54,
+                    "name": "contactResources"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 54,
+                "name": "ok",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 54,
+                  "name": "ResponseEntity"
+                }
+              },
+              "kind": "RETURN",
+              "line": 54
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 48,
+          "name": "findContacts",
+          "params": [],
+          "type": "ResponseEntity<List<ContactResourceOutput>>"
+        },
+        {
+          "annotations": [
+            "@GetMapping(path = \"/{id}\", produces = MediaType.APPLICATION_JSON_VALUE)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "MEMBER_REFERENCE",
+                    "line": 60,
+                    "mode": "NEW",
+                    "type": "ResourceNotFoundException"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 60,
+                "name": "orElseThrow",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "IDENTIFIER",
+                      "line": 60,
+                      "name": "id"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 60,
+                  "name": "findContact",
+                  "owner": "com.cassiomolin.patch.service.ContactService",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 60,
+                    "name": "service"
+                  },
+                  "result": "java.util.Optional<com.cassiomolin.patch.domain.Contact>",
+                  "signature": "findContact(java.lang.Long)"
+                },
+                "result": "com.cassiomolin.patch.domain.Contact",
+                "signature": "<X>orElseThrow(java.util.function.Supplier<? extends X>)"
+              },
+              "kind": "VARIABLE",
+              "line": 60,
+              "name": "contact",
+              "type": "Contact"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 61,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 61,
+                "name": "asOutput",
+                "owner": "com.cassiomolin.patch.web.mapper.ContactMapper",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 61,
+                  "name": "mapper"
+                },
+                "result": "com.cassiomolin.patch.web.resource.output.ContactResourceOutput",
+                "signature": "asOutput(com.cassiomolin.patch.domain.Contact)"
+              },
+              "kind": "VARIABLE",
+              "line": 61,
+              "name": "contactResource",
+              "type": "ContactResourceOutput"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 63,
+                    "name": "contactResource"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 63,
+                "name": "ok",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 63,
+                  "name": "ResponseEntity"
+                }
+              },
+              "kind": "RETURN",
+              "line": 63
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 57,
+          "name": "findContact",
+          "params": [
+            {
+              "annotations": [
+                "@PathVariable"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 58,
+              "name": "id",
+              "type": "Long"
+            }
+          ],
+          "type": "ResponseEntity<ContactResourceOutput>"
+        },
+        {
+          "annotations": [
+            "@PutMapping(path = \"/{id}\", consumes = MediaType.APPLICATION_JSON_VALUE)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "MEMBER_REFERENCE",
+                    "line": 70,
+                    "mode": "NEW",
+                    "type": "ResourceNotFoundException"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 70,
+                "name": "orElseThrow",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "IDENTIFIER",
+                      "line": 70,
+                      "name": "id"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 70,
+                  "name": "findContact",
+                  "owner": "com.cassiomolin.patch.service.ContactService",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 70,
+                    "name": "service"
+                  },
+                  "result": "java.util.Optional<com.cassiomolin.patch.domain.Contact>",
+                  "signature": "findContact(java.lang.Long)"
+                },
+                "result": "com.cassiomolin.patch.domain.Contact",
+                "signature": "<X>orElseThrow(java.util.function.Supplier<? extends X>)"
+              },
+              "kind": "VARIABLE",
+              "line": 70,
+              "name": "contact",
+              "type": "Contact"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 71,
+                    "name": "contact"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 71,
+                    "name": "contactResource"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 71,
+                "name": "update",
+                "owner": "com.cassiomolin.patch.web.mapper.ContactMapper",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 71,
+                  "name": "mapper"
+                },
+                "result": "void",
+                "signature": "update(com.cassiomolin.patch.domain.Contact,com.cassiomolin.patch.web.resource.input.ContactResourceInput)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 71
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 72,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 72,
+                "name": "updateContact",
+                "owner": "com.cassiomolin.patch.service.ContactService",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 72,
+                  "name": "service"
+                },
+                "result": "void",
+                "signature": "updateContact(com.cassiomolin.patch.domain.Contact)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 72
+            },
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 74,
+                "name": "build",
+                "receiver": {
+                  "args": [],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 74,
+                  "name": "noContent",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 74,
+                    "name": "ResponseEntity"
+                  }
+                }
+              },
+              "kind": "RETURN",
+              "line": 74
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 66,
+          "name": "updateContact",
+          "params": [
+            {
+              "annotations": [
+                "@PathVariable"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 67,
+              "name": "id",
+              "type": "Long"
+            },
+            {
+              "annotations": [
+                "@RequestBody",
+                "@Valid"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 68,
+              "name": "contactResource",
+              "type": "ContactResourceInput"
+            }
+          ],
+          "type": "ResponseEntity<Void>"
+        },
+        {
+          "annotations": [
+            "@PatchMapping(path = \"/{id}\", consumes = PatchMediaType.APPLICATION_JSON_PATCH_VALUE)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "MEMBER_REFERENCE",
+                    "line": 81,
+                    "mode": "NEW",
+                    "type": "ResourceNotFoundException"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 81,
+                "name": "orElseThrow",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "IDENTIFIER",
+                      "line": 81,
+                      "name": "id"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 81,
+                  "name": "findContact",
+                  "owner": "com.cassiomolin.patch.service.ContactService",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 81,
+                    "name": "service"
+                  },
+                  "result": "java.util.Optional<com.cassiomolin.patch.domain.Contact>",
+                  "signature": "findContact(java.lang.Long)"
+                },
+                "result": "com.cassiomolin.patch.domain.Contact",
+                "signature": "<X>orElseThrow(java.util.function.Supplier<? extends X>)"
+              },
+              "kind": "VARIABLE",
+              "line": 81,
+              "name": "contact",
+              "type": "Contact"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 82,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 82,
+                "name": "asInput",
+                "owner": "com.cassiomolin.patch.web.mapper.ContactMapper",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 82,
+                  "name": "mapper"
+                },
+                "result": "com.cassiomolin.patch.web.resource.input.ContactResourceInput",
+                "signature": "asInput(com.cassiomolin.patch.domain.Contact)"
+              },
+              "kind": "VARIABLE",
+              "line": 82,
+              "name": "contactResource",
+              "type": "ContactResourceInput"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 83,
+                    "name": "patchDocument"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 83,
+                    "name": "contactResource"
+                  },
+                  {
+                    "kind": "MEMBER_SELECT",
+                    "line": 83,
+                    "text": "ContactResourceInput.class"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 83,
+                "name": "patch",
+                "owner": "com.cassiomolin.patch.web.util.PatchHelper",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 83,
+                  "name": "patchHelper"
+                },
+                "result": "<any>",
+                "signature": "<T>patch(javax.json.JsonPatch,T,java.lang.Class<T>)"
+              },
+              "kind": "VARIABLE",
+              "line": 83,
+              "name": "contactResourcePatched",
+              "type": "ContactResourceInput"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 85,
+                    "name": "contact"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 85,
+                    "name": "contactResourcePatched"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 85,
+                "name": "update",
+                "owner": "com.cassiomolin.patch.web.mapper.ContactMapper",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 85,
+                  "name": "mapper"
+                },
+                "result": "void",
+                "signature": "update(com.cassiomolin.patch.domain.Contact,com.cassiomolin.patch.web.resource.input.ContactResourceInput)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 85
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 86,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 86,
+                "name": "updateContact",
+                "owner": "com.cassiomolin.patch.service.ContactService",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 86,
+                  "name": "service"
+                },
+                "result": "void",
+                "signature": "updateContact(com.cassiomolin.patch.domain.Contact)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 86
+            },
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 88,
+                "name": "build",
+                "receiver": {
+                  "args": [],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 88,
+                  "name": "noContent",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 88,
+                    "name": "ResponseEntity"
+                  }
+                }
+              },
+              "kind": "RETURN",
+              "line": 88
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 77,
+          "name": "updateContact",
+          "params": [
+            {
+              "annotations": [
+                "@PathVariable"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 78,
+              "name": "id",
+              "type": "Long"
+            },
+            {
+              "annotations": [
+                "@RequestBody"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 79,
+              "name": "patchDocument",
+              "type": "JsonPatch"
+            }
+          ],
+          "type": "ResponseEntity<Void>"
+        },
+        {
+          "annotations": [
+            "@PatchMapping(path = \"/{id}\", consumes = PatchMediaType.APPLICATION_MERGE_PATCH_VALUE)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "MEMBER_REFERENCE",
+                    "line": 95,
+                    "mode": "NEW",
+                    "type": "ResourceNotFoundException"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 95,
+                "name": "orElseThrow",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "IDENTIFIER",
+                      "line": 95,
+                      "name": "id"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 95,
+                  "name": "findContact",
+                  "owner": "com.cassiomolin.patch.service.ContactService",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 95,
+                    "name": "service"
+                  },
+                  "result": "java.util.Optional<com.cassiomolin.patch.domain.Contact>",
+                  "signature": "findContact(java.lang.Long)"
+                },
+                "result": "com.cassiomolin.patch.domain.Contact",
+                "signature": "<X>orElseThrow(java.util.function.Supplier<? extends X>)"
+              },
+              "kind": "VARIABLE",
+              "line": 95,
+              "name": "contact",
+              "type": "Contact"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 96,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 96,
+                "name": "asInput",
+                "owner": "com.cassiomolin.patch.web.mapper.ContactMapper",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 96,
+                  "name": "mapper"
+                },
+                "result": "com.cassiomolin.patch.web.resource.input.ContactResourceInput",
+                "signature": "asInput(com.cassiomolin.patch.domain.Contact)"
+              },
+              "kind": "VARIABLE",
+              "line": 96,
+              "name": "contactResource",
+              "type": "ContactResourceInput"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 97,
+                    "name": "mergePatchDocument"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 97,
+                    "name": "contactResource"
+                  },
+                  {
+                    "kind": "MEMBER_SELECT",
+                    "line": 97,
+                    "text": "ContactResourceInput.class"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 97,
+                "name": "mergePatch",
+                "owner": "com.cassiomolin.patch.web.util.PatchHelper",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 97,
+                  "name": "patchHelper"
+                },
+                "result": "<any>",
+                "signature": "<T>mergePatch(javax.json.JsonMergePatch,T,java.lang.Class<T>)"
+              },
+              "kind": "VARIABLE",
+              "line": 97,
+              "name": "contactResourcePatched",
+              "type": "ContactResourceInput"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 99,
+                    "name": "contact"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 99,
+                    "name": "contactResourcePatched"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 99,
+                "name": "update",
+                "owner": "com.cassiomolin.patch.web.mapper.ContactMapper",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 99,
+                  "name": "mapper"
+                },
+                "result": "void",
+                "signature": "update(com.cassiomolin.patch.domain.Contact,com.cassiomolin.patch.web.resource.input.ContactResourceInput)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 99
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 100,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 100,
+                "name": "updateContact",
+                "owner": "com.cassiomolin.patch.service.ContactService",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 100,
+                  "name": "service"
+                },
+                "result": "void",
+                "signature": "updateContact(com.cassiomolin.patch.domain.Contact)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 100
+            },
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 102,
+                "name": "build",
+                "receiver": {
+                  "args": [],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 102,
+                  "name": "noContent",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 102,
+                    "name": "ResponseEntity"
+                  }
+                }
+              },
+              "kind": "RETURN",
+              "line": 102
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 91,
+          "name": "updateContact",
+          "params": [
+            {
+              "annotations": [
+                "@PathVariable"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 92,
+              "name": "id",
+              "type": "Long"
+            },
+            {
+              "annotations": [
+                "@RequestBody"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 93,
+              "name": "mergePatchDocument",
+              "type": "JsonMergePatch"
+            }
+          ],
+          "type": "ResponseEntity<Void>"
+        },
+        {
+          "annotations": [
+            "@DeleteMapping(path = \"/{id}\")"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "MEMBER_REFERENCE",
+                    "line": 108,
+                    "mode": "NEW",
+                    "type": "ResourceNotFoundException"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 108,
+                "name": "orElseThrow",
+                "owner": "java.util.Optional",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "IDENTIFIER",
+                      "line": 108,
+                      "name": "id"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 108,
+                  "name": "findContact",
+                  "owner": "com.cassiomolin.patch.service.ContactService",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 108,
+                    "name": "service"
+                  },
+                  "result": "java.util.Optional<com.cassiomolin.patch.domain.Contact>",
+                  "signature": "findContact(java.lang.Long)"
+                },
+                "result": "com.cassiomolin.patch.domain.Contact",
+                "signature": "<X>orElseThrow(java.util.function.Supplier<? extends X>)"
+              },
+              "kind": "VARIABLE",
+              "line": 108,
+              "name": "contact",
+              "type": "Contact"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 109,
+                    "name": "contact"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 109,
+                "name": "deleteContact",
+                "owner": "com.cassiomolin.patch.service.ContactService",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 109,
+                  "name": "service"
+                },
+                "result": "void",
+                "signature": "deleteContact(com.cassiomolin.patch.domain.Contact)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 109
+            },
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 111,
+                "name": "build",
+                "receiver": {
+                  "args": [],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 111,
+                  "name": "noContent",
+                  "receiver": {
+                    "kind": "IDENTIFIER",
+                    "line": 111,
+                    "name": "ResponseEntity"
+                  }
+                }
+              },
+              "kind": "RETURN",
+              "line": 111
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 105,
+          "name": "deleteContact",
+          "params": [
+            {
+              "annotations": [
+                "@PathVariable"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 106,
+              "name": "id",
+              "type": "Long"
+            }
+          ],
+          "type": "ResponseEntity<Void>"
+        }
+      ],
+      "name": "ContactController",
+      "package": "com.cassiomolin.patch.web.controller"
+    },
+    {
+      "annotations": [
+        "@Component"
+      ],
+      "extends": "AbstractHttpMessageConverter<JsonMergePatch>",
+      "file": "java/com/cassiomolin/patch/web/converter/JsonMergePatchHttpMessageConverter.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 21,
+      "members": [
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "MEMBER_SELECT",
+                    "line": 25,
+                    "text": "PatchMediaType.APPLICATION_MERGE_PATCH"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 25,
+                "name": "super"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 25
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 24,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 30,
+                    "name": "clazz"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 30,
+                "name": "isAssignableFrom",
+                "receiver": {
+                  "kind": "MEMBER_SELECT",
+                  "line": 30,
+                  "text": "JsonMergePatch.class"
+                }
+              },
+              "kind": "RETURN",
+              "line": 30
+            }
+          ],
+          "flags": [
+            "protected"
+          ],
+          "kind": "METHOD",
+          "line": 28,
+          "name": "supports",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 29,
+              "name": "clazz",
+              "type": "Class<?>"
+            }
+          ],
+          "type": "boolean"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 37,
+              "text": "try (JsonReader reader = Json.createReader(inputMessage.getBody());) {\n    return Json.createMergePatch(reader.readValue());\n} catch (Exception e) {\n    throw new HttpMessageNotReadableException(e.getMessage(), inputMessage);\n}"
+            }
+          ],
+          "flags": [
+            "protected"
+          ],
+          "kind": "METHOD",
+          "line": 33,
+          "name": "readInternal",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 34,
+              "name": "clazz",
+              "type": "Class<? extends JsonMergePatch>"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 34,
+              "name": "inputMessage",
+              "type": "HttpInputMessage"
+            }
+          ],
+          "type": "JsonMergePatch"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 48,
+              "text": "try (JsonWriter writer = Json.createWriter(outputMessage.getBody());) {\n    writer.write(jsonMergePatch.toJsonValue());\n} catch (Exception e) {\n    throw new HttpMessageNotWritableException(e.getMessage(), e);\n}"
+            }
+          ],
+          "flags": [
+            "protected"
+          ],
+          "kind": "METHOD",
+          "line": 44,
+          "name": "writeInternal",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 45,
+              "name": "jsonMergePatch",
+              "type": "JsonMergePatch"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 45,
+              "name": "outputMessage",
+              "type": "HttpOutputMessage"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "JsonMergePatchHttpMessageConverter",
+      "package": "com.cassiomolin.patch.web.converter"
+    },
+    {
+      "annotations": [
+        "@Component"
+      ],
+      "extends": "AbstractHttpMessageConverter<JsonPatch>",
+      "file": "java/com/cassiomolin/patch/web/converter/JsonPatchHttpMessageConverter.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 21,
+      "members": [
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "MEMBER_SELECT",
+                    "line": 25,
+                    "text": "PatchMediaType.APPLICATION_JSON_PATCH"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 25,
+                "name": "super"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 25
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 24,
+          "name": "<init>",
+          "params": [],
+          "type": ""
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 30,
+                    "name": "clazz"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 30,
+                "name": "isAssignableFrom",
+                "receiver": {
+                  "kind": "MEMBER_SELECT",
+                  "line": 30,
+                  "text": "JsonPatch.class"
+                }
+              },
+              "kind": "RETURN",
+              "line": 30
+            }
+          ],
+          "flags": [
+            "protected"
+          ],
+          "kind": "METHOD",
+          "line": 28,
+          "name": "supports",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 29,
+              "name": "clazz",
+              "type": "Class<?>"
+            }
+          ],
+          "type": "boolean"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 37,
+              "text": "try (JsonReader reader = Json.createReader(inputMessage.getBody());) {\n    return Json.createPatch(reader.readArray());\n} catch (Exception e) {\n    throw new HttpMessageNotReadableException(e.getMessage(), inputMessage);\n}"
+            }
+          ],
+          "flags": [
+            "protected"
+          ],
+          "kind": "METHOD",
+          "line": 33,
+          "name": "readInternal",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 34,
+              "name": "clazz",
+              "type": "Class<? extends JsonPatch>"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 34,
+              "name": "inputMessage",
+              "type": "HttpInputMessage"
+            }
+          ],
+          "type": "JsonPatch"
+        },
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 48,
+              "text": "try (JsonWriter writer = Json.createWriter(outputMessage.getBody());) {\n    writer.write(jsonPatch.toJsonArray());\n} catch (Exception e) {\n    throw new HttpMessageNotWritableException(e.getMessage(), e);\n}"
+            }
+          ],
+          "flags": [
+            "protected"
+          ],
+          "kind": "METHOD",
+          "line": 44,
+          "name": "writeInternal",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 45,
+              "name": "jsonPatch",
+              "type": "JsonPatch"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 45,
+              "name": "outputMessage",
+              "type": "HttpOutputMessage"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "JsonPatchHttpMessageConverter",
+      "package": "com.cassiomolin.patch.web.converter"
+    },
+    {
+      "annotations": [
+        "@ResponseStatus(value = HttpStatus.NOT_FOUND)"
+      ],
+      "extends": "RuntimeException",
+      "file": "java/com/cassiomolin/patch/web/exception/ResourceNotFoundException.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 6,
+      "members": [],
+      "name": "ResourceNotFoundException",
+      "package": "com.cassiomolin.patch.web.exception"
+    },
+    {
+      "annotations": [
+        "@ResponseStatus(value = HttpStatus.UNPROCESSABLE_ENTITY)"
+      ],
+      "extends": "RuntimeException",
+      "file": "java/com/cassiomolin/patch/web/exception/UnprocessableEntityException.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 6,
+      "members": [
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 10,
+                    "name": "cause"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 10,
+                "name": "super",
+                "owner": "java.lang.RuntimeException",
+                "result": "void",
+                "signature": "RuntimeException(java.lang.Throwable)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 10
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 9,
+          "name": "<init>",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 9,
+              "name": "cause",
+              "type": "Throwable"
+            }
+          ],
+          "type": ""
+        }
+      ],
+      "name": "UnprocessableEntityException",
+      "package": "com.cassiomolin.patch.web.exception"
+    },
+    {
+      "annotations": [
+        "@ControllerAdvice"
+      ],
+      "extends": "ResponseEntityExceptionHandler",
+      "file": "java/com/cassiomolin/patch/web/exception/WebApiExceptionHandler.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 24,
+      "members": [
+        {
+          "annotations": [
+            "@Override"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 35,
+                    "name": "toList",
+                    "owner": "java.util.stream.Collectors",
+                    "result": "java.util.stream.Collector<java.lang.Object,capture#722 of ?,java.util.List<java.lang.Object>>",
+                    "signature": "<T>toList()"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 32,
+                "name": "collect",
+                "receiver": {
+                  "args": [
+                    {
+                      "body": {
+                        "kind": "PLUS",
+                        "line": 34,
+                        "text": "error.getObjectName() + \": \" + error.getDefaultMessage()"
+                      },
+                      "kind": "LAMBDA_EXPRESSION",
+                      "line": 34,
+                      "params": [
+                        "error"
+                      ]
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 32,
+                  "name": "map",
+                  "receiver": {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 32,
+                    "name": "stream",
+                    "receiver": {
+                      "args": [],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 32,
+                      "name": "getGlobalErrors",
+                      "receiver": {
+                        "args": [],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 32,
+                        "name": "getBindingResult",
+                        "receiver": {
+                          "kind": "IDENTIFIER",
+                          "line": 32,
+                          "name": "ex"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "kind": "VARIABLE",
+              "line": 32,
+              "name": "globalErrors",
+              "type": "List<String>"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 40,
+                    "name": "toList",
+                    "owner": "java.util.stream.Collectors",
+                    "result": "java.util.stream.Collector<java.lang.Object,capture#119 of ?,java.util.List<java.lang.Object>>",
+                    "signature": "<T>toList()"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 37,
+                "name": "collect",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "MEMBER_REFERENCE",
+                      "line": 39,
+                      "mode": "INVOKE",
+                      "type": "this"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 37,
+                  "name": "map",
+                  "receiver": {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 37,
+                    "name": "stream",
+                    "receiver": {
+                      "args": [],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 37,
+                      "name": "getFieldErrors",
+                      "receiver": {
+                        "args": [],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 37,
+                        "name": "getBindingResult",
+                        "receiver": {
+                          "kind": "IDENTIFIER",
+                          "line": 37,
+                          "name": "ex"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "kind": "VARIABLE",
+              "line": 37,
+              "name": "fieldErrors",
+              "type": "List<ApiResourcePropertyError>"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 42,
+                "name": "build",
+                "receiver": {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [],
+                          "kind": "METHOD_INVOCATION",
+                          "line": 45,
+                          "name": "toList",
+                          "owner": "java.util.stream.Collectors",
+                          "result": "java.util.stream.Collector<java.lang.Object,capture#398 of ?,java.util.List<java.lang.Object>>",
+                          "signature": "<T>toList()"
+                        }
+                      ],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 45,
+                      "name": "collect",
+                      "owner": "java.util.stream.Stream",
+                      "receiver": {
+                        "args": [
+                          {
+                            "args": [],
+                            "kind": "METHOD_INVOCATION",
+                            "line": 45,
+                            "name": "stream",
+                            "owner": "java.util.Collection",
+                            "receiver": {
+                              "kind": "IDENTIFIER",
+                              "line": 45,
+                              "name": "globalErrors"
+                            },
+                            "result": "java.util.stream.Stream<java.lang.String>",
+                            "signature": "stream()"
+                          },
+                          {
+                            "args": [],
+                            "kind": "METHOD_INVOCATION",
+                            "line": 45,
+                            "name": "stream",
+                            "owner": "java.util.Collection",
+                            "receiver": {
+                              "kind": "IDENTIFIER",
+                              "line": 45,
+                              "name": "fieldErrors"
+                            },
+                            "result": "java.util.stream.Stream<com.cassiomolin.patch.web.resource.error.ApiResourcePropertyError>",
+                            "signature": "stream()"
+                          }
+                        ],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 45,
+                        "name": "concat",
+                        "owner": "java.util.stream.Stream",
+                        "receiver": {
+                          "kind": "IDENTIFIER",
+                          "line": 45,
+                          "name": "Stream"
+                        },
+                        "result": "java.util.stream.Stream<java.lang.Object>",
+                        "signature": "<T>concat(java.util.stream.Stream<? extends T>,java.util.stream.Stream<? extends T>)"
+                      },
+                      "result": "java.util.List<java.lang.Object>",
+                      "signature": "<R,A>collect(java.util.stream.Collector<? super T,A,R>)"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 42,
+                  "name": "details",
+                  "receiver": {
+                    "args": [
+                      {
+                        "kind": "CONDITIONAL_EXPRESSION",
+                        "line": 44,
+                        "text": "ex.getParameter().hasParameterAnnotation(RequestBody.class) ? HttpStatus.UNPROCESSABLE_ENTITY : HttpStatus.BAD_REQUEST"
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 42,
+                    "name": "status",
+                    "receiver": {
+                      "args": [
+                        {
+                          "kind": "STRING_LITERAL",
+                          "line": 43,
+                          "text": "\"Validation error\""
+                        }
+                      ],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 42,
+                      "name": "message",
+                      "receiver": {
+                        "args": [],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 42,
+                        "name": "builder",
+                        "receiver": {
+                          "kind": "IDENTIFIER",
+                          "line": 42,
+                          "name": "ApiError"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "kind": "VARIABLE",
+              "line": 42,
+              "name": "apiError",
+              "type": "ApiError"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 48,
+                    "name": "ex"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 48,
+                    "name": "apiError"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 48,
+                    "name": "headers"
+                  },
+                  {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 48,
+                    "name": "getStatus",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 48,
+                      "name": "apiError"
+                    }
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 48,
+                    "name": "request"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 48,
+                "name": "handleExceptionInternal"
+              },
+              "kind": "RETURN",
+              "line": 48
+            }
+          ],
+          "flags": [
+            "protected"
+          ],
+          "kind": "METHOD",
+          "line": 27,
+          "name": "handleMethodArgumentNotValid",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 28,
+              "name": "ex",
+              "type": "MethodArgumentNotValidException"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 29,
+              "name": "headers",
+              "type": "HttpHeaders"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 29,
+              "name": "status",
+              "type": "HttpStatus"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 30,
+              "name": "request",
+              "type": "WebRequest"
+            }
+          ],
+          "type": "ResponseEntity<Object>"
+        },
+        {
+          "annotations": [
+            "@ExceptionHandler(ConstraintViolationException.class)"
+          ],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 57,
+                    "name": "toList",
+                    "owner": "java.util.stream.Collectors",
+                    "result": "java.util.stream.Collector<java.lang.Object,capture#951 of ?,java.util.List<java.lang.Object>>",
+                    "signature": "<T>toList()"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 54,
+                "name": "collect",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "MEMBER_REFERENCE",
+                      "line": 56,
+                      "mode": "INVOKE",
+                      "type": "this"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 54,
+                  "name": "map",
+                  "receiver": {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 54,
+                    "name": "stream",
+                    "receiver": {
+                      "args": [],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 54,
+                      "name": "getConstraintViolations",
+                      "receiver": {
+                        "kind": "IDENTIFIER",
+                        "line": 54,
+                        "name": "ex"
+                      }
+                    }
+                  }
+                }
+              },
+              "kind": "VARIABLE",
+              "line": 54,
+              "name": "errors",
+              "type": "List<ApiResourcePropertyError>"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 59,
+                "name": "build",
+                "receiver": {
+                  "args": [
+                    {
+                      "kind": "IDENTIFIER",
+                      "line": 62,
+                      "name": "errors"
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 59,
+                  "name": "details",
+                  "receiver": {
+                    "args": [
+                      {
+                        "kind": "MEMBER_SELECT",
+                        "line": 61,
+                        "text": "HttpStatus.UNPROCESSABLE_ENTITY"
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 59,
+                    "name": "status",
+                    "receiver": {
+                      "args": [
+                        {
+                          "kind": "STRING_LITERAL",
+                          "line": 60,
+                          "text": "\"Validation error\""
+                        }
+                      ],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 59,
+                      "name": "message",
+                      "receiver": {
+                        "args": [],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 59,
+                        "name": "builder",
+                        "receiver": {
+                          "kind": "IDENTIFIER",
+                          "line": 59,
+                          "name": "ApiError"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "kind": "VARIABLE",
+              "line": 59,
+              "name": "apiError",
+              "type": "ApiError"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 65,
+                    "name": "ex"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 65,
+                    "name": "apiError"
+                  },
+                  {
+                    "kind": "NEW_CLASS",
+                    "line": 65,
+                    "text": "new HttpHeaders()"
+                  },
+                  {
+                    "args": [],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 65,
+                    "name": "getStatus",
+                    "receiver": {
+                      "kind": "IDENTIFIER",
+                      "line": 65,
+                      "name": "apiError"
+                    }
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 65,
+                    "name": "request"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 65,
+                "name": "handleExceptionInternal"
+              },
+              "kind": "RETURN",
+              "line": 65
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 51,
+          "name": "handleConstraintViolation",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 52,
+              "name": "ex",
+              "type": "ConstraintViolationException"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 52,
+              "name": "request",
+              "type": "WebRequest"
+            }
+          ],
+          "type": "ResponseEntity<Object>"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 70,
+                "name": "build",
+                "receiver": {
+                  "args": [
+                    {
+                      "args": [],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 73,
+                      "name": "getInvalidValue",
+                      "receiver": {
+                        "kind": "IDENTIFIER",
+                        "line": 73,
+                        "name": "violation"
+                      }
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 70,
+                  "name": "invalidValue",
+                  "receiver": {
+                    "args": [
+                      {
+                        "args": [],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 72,
+                        "name": "getMessage",
+                        "receiver": {
+                          "kind": "IDENTIFIER",
+                          "line": 72,
+                          "name": "violation"
+                        }
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 70,
+                    "name": "message",
+                    "receiver": {
+                      "args": [
+                        {
+                          "args": [],
+                          "kind": "METHOD_INVOCATION",
+                          "line": 71,
+                          "name": "toString",
+                          "receiver": {
+                            "args": [],
+                            "kind": "METHOD_INVOCATION",
+                            "line": 71,
+                            "name": "getPropertyPath",
+                            "receiver": {
+                              "kind": "IDENTIFIER",
+                              "line": 71,
+                              "name": "violation"
+                            }
+                          }
+                        }
+                      ],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 70,
+                      "name": "property",
+                      "receiver": {
+                        "args": [],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 70,
+                        "name": "builder",
+                        "receiver": {
+                          "kind": "IDENTIFIER",
+                          "line": 70,
+                          "name": "ApiResourcePropertyError"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "kind": "RETURN",
+              "line": 70
+            }
+          ],
+          "flags": [
+            "private"
+          ],
+          "kind": "METHOD",
+          "line": 68,
+          "name": "toResourcePropertyError",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 68,
+              "name": "violation",
+              "type": "ConstraintViolation"
+            }
+          ],
+          "type": "ApiResourcePropertyError"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "expr": {
+                "args": [],
+                "kind": "METHOD_INVOCATION",
+                "line": 79,
+                "name": "build",
+                "receiver": {
+                  "args": [
+                    {
+                      "args": [],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 82,
+                      "name": "getRejectedValue",
+                      "receiver": {
+                        "kind": "IDENTIFIER",
+                        "line": 82,
+                        "name": "fieldError"
+                      }
+                    }
+                  ],
+                  "kind": "METHOD_INVOCATION",
+                  "line": 79,
+                  "name": "invalidValue",
+                  "receiver": {
+                    "args": [
+                      {
+                        "args": [],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 81,
+                        "name": "getDefaultMessage",
+                        "receiver": {
+                          "kind": "IDENTIFIER",
+                          "line": 81,
+                          "name": "fieldError"
+                        }
+                      }
+                    ],
+                    "kind": "METHOD_INVOCATION",
+                    "line": 79,
+                    "name": "message",
+                    "receiver": {
+                      "args": [
+                        {
+                          "args": [],
+                          "kind": "METHOD_INVOCATION",
+                          "line": 80,
+                          "name": "getField",
+                          "receiver": {
+                            "kind": "IDENTIFIER",
+                            "line": 80,
+                            "name": "fieldError"
+                          }
+                        }
+                      ],
+                      "kind": "METHOD_INVOCATION",
+                      "line": 79,
+                      "name": "property",
+                      "receiver": {
+                        "args": [],
+                        "kind": "METHOD_INVOCATION",
+                        "line": 79,
+                        "name": "builder",
+                        "receiver": {
+                          "kind": "IDENTIFIER",
+                          "line": 79,
+                          "name": "ApiResourcePropertyError"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "kind": "RETURN",
+              "line": 79
+            }
+          ],
+          "flags": [
+            "private"
+          ],
+          "kind": "METHOD",
+          "line": 77,
+          "name": "toResourcePropertyError",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 77,
+              "name": "fieldError",
+              "type": "FieldError"
+            }
+          ],
+          "type": "ApiResourcePropertyError"
+        }
+      ],
+      "name": "WebApiExceptionHandler",
+      "package": "com.cassiomolin.patch.web.exception"
+    },
+    {
+      "annotations": [
+        "@Mapper"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/mapper/ContactMapper.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "INTERFACE",
+      "line": 11,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 14,
+          "name": "asContact",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 14,
+              "name": "resourceInput",
+              "type": "ContactResourceInput"
+            }
+          ],
+          "type": "Contact"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 16,
+          "name": "asInput",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 16,
+              "name": "contact",
+              "type": "Contact"
+            }
+          ],
+          "type": "ContactResourceInput"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 18,
+          "name": "update",
+          "params": [
+            {
+              "annotations": [
+                "@MappingTarget"
+              ],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 18,
+              "name": "contact",
+              "type": "Contact"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 18,
+              "name": "resourceInput",
+              "type": "ContactResourceInput"
+            }
+          ],
+          "type": "void"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 20,
+          "name": "asOutput",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 20,
+              "name": "contact",
+              "type": "Contact"
+            }
+          ],
+          "type": "ContactResourceOutput"
+        },
+        {
+          "annotations": [],
+          "flags": [],
+          "kind": "METHOD",
+          "line": 22,
+          "name": "asOutput",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 22,
+              "name": "contacts",
+              "type": "List<Contact>"
+            }
+          ],
+          "type": "List<ContactResourceOutput>"
+        }
+      ],
+      "name": "ContactMapper",
+      "package": "com.cassiomolin.patch.web.mapper"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/resource/error/ApiError.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 11,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 17,
+          "name": "status",
+          "type": "HttpStatus"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 19,
+          "name": "message",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 21,
+          "name": "details",
+          "type": "List<?>"
+        }
+      ],
+      "name": "ApiError",
+      "package": "com.cassiomolin.patch.web.resource.error"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/resource/error/ApiResourcePropertyError.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 9,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 15,
+          "name": "property",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 17,
+          "name": "message",
+          "type": "String"
+        },
+        {
+          "annotations": [
+            "@JsonInclude"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 19,
+          "name": "invalidValue",
+          "type": "Object"
+        }
+      ],
+      "name": "ApiResourcePropertyError",
+      "package": "com.cassiomolin.patch.web.resource.error"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/resource/input/ContactResourceInput.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 12,
+      "members": [
+        {
+          "annotations": [
+            "@NotBlank"
+          ],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 18,
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 21,
+          "name": "birthday",
+          "type": "LocalDate"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 23,
+          "name": "work",
+          "type": "WorkResourceInput"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 25,
+          "name": "phones",
+          "type": "List<PhoneResourceInput>"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 27,
+          "name": "emails",
+          "type": "List<EmailResourceInput>"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 29,
+          "name": "groups",
+          "type": "List<String>"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 31,
+          "name": "favorite",
+          "type": "Boolean"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 33,
+          "name": "notes",
+          "type": "String"
+        }
+      ],
+      "name": "ContactResourceInput",
+      "package": "com.cassiomolin.patch.web.resource.input"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/resource/input/EmailResourceInput.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 8,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 14,
+          "name": "email",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "type",
+          "type": "String"
+        }
+      ],
+      "name": "EmailResourceInput",
+      "package": "com.cassiomolin.patch.web.resource.input"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/resource/input/PhoneResourceInput.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 8,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 14,
+          "name": "phone",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "type",
+          "type": "String"
+        }
+      ],
+      "name": "PhoneResourceInput",
+      "package": "com.cassiomolin.patch.web.resource.input"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/resource/input/WorkResourceInput.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 8,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 14,
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "company",
+          "type": "String"
+        }
+      ],
+      "name": "WorkResourceInput",
+      "package": "com.cassiomolin.patch.web.resource.input"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/resource/output/ContactResourceOutput.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 12,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 18,
+          "name": "id",
+          "type": "Long"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 20,
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 22,
+          "name": "birthday",
+          "type": "LocalDate"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 24,
+          "name": "work",
+          "type": "WorkResourceOutput"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 26,
+          "name": "phones",
+          "type": "List<PhoneResourceOutput>"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 28,
+          "name": "emails",
+          "type": "List<EmailResourceOutput>"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 30,
+          "name": "groups",
+          "type": "List<String>"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 32,
+          "name": "favorite",
+          "type": "Boolean"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 34,
+          "name": "notes",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 36,
+          "name": "createdDateTime",
+          "type": "OffsetDateTime"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 38,
+          "name": "lastModifiedDateTime",
+          "type": "OffsetDateTime"
+        }
+      ],
+      "name": "ContactResourceOutput",
+      "package": "com.cassiomolin.patch.web.resource.output"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/resource/output/EmailResourceOutput.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 8,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 14,
+          "name": "email",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "type",
+          "type": "String"
+        }
+      ],
+      "name": "EmailResourceOutput",
+      "package": "com.cassiomolin.patch.web.resource.output"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/resource/output/PhoneResourceOutput.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 8,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 14,
+          "name": "phone",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "type",
+          "type": "String"
+        }
+      ],
+      "name": "PhoneResourceOutput",
+      "package": "com.cassiomolin.patch.web.resource.output"
+    },
+    {
+      "annotations": [
+        "@Data",
+        "@Builder",
+        "@NoArgsConstructor",
+        "@AllArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/resource/output/WorkResourceOutput.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 8,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 14,
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 16,
+          "name": "company",
+          "type": "String"
+        }
+      ],
+      "name": "WorkResourceOutput",
+      "package": "com.cassiomolin.patch.web.resource.output"
+    },
+    {
+      "annotations": [
+        "@Component",
+        "@RequiredArgsConstructor"
+      ],
+      "extends": "",
+      "file": "java/com/cassiomolin/patch/web/util/PatchHelper.java",
+      "flags": [
+        "public"
+      ],
+      "implements": [],
+      "kind": "CLASS",
+      "line": 17,
+      "members": [
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 21,
+          "name": "mapper",
+          "type": "ObjectMapper"
+        },
+        {
+          "annotations": [],
+          "flags": [
+            "final",
+            "private"
+          ],
+          "init": null,
+          "kind": "VARIABLE",
+          "line": 23,
+          "name": "validator",
+          "type": "Validator"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 35,
+                    "name": "targetBean"
+                  },
+                  {
+                    "kind": "MEMBER_SELECT",
+                    "line": 35,
+                    "text": "JsonStructure.class"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 35,
+                "name": "convertValue",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 35,
+                  "name": "mapper"
+                }
+              },
+              "kind": "VARIABLE",
+              "line": 35,
+              "name": "target",
+              "type": "JsonStructure"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 36,
+                    "name": "patch"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 36,
+                    "name": "target"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 36,
+                "name": "applyPatch",
+                "owner": "com.cassiomolin.patch.web.util.PatchHelper",
+                "result": "<any>",
+                "signature": "applyPatch(javax.json.JsonPatch,javax.json.JsonStructure)"
+              },
+              "kind": "VARIABLE",
+              "line": 36,
+              "name": "patched",
+              "type": "JsonValue"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 37,
+                    "name": "patched"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 37,
+                    "name": "beanClass"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 37,
+                "name": "convertAndValidate",
+                "owner": "com.cassiomolin.patch.web.util.PatchHelper",
+                "result": "<any>",
+                "signature": "<T>convertAndValidate(javax.json.JsonValue,java.lang.Class<T>)"
+              },
+              "kind": "RETURN",
+              "line": 37
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 34,
+          "name": "patch",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 34,
+              "name": "patch",
+              "type": "JsonPatch"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 34,
+              "name": "targetBean",
+              "type": "T"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 34,
+              "name": "beanClass",
+              "type": "Class<T>"
+            }
+          ],
+          "type": "T"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 50,
+                    "name": "targetBean"
+                  },
+                  {
+                    "kind": "MEMBER_SELECT",
+                    "line": 50,
+                    "text": "JsonValue.class"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 50,
+                "name": "convertValue",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 50,
+                  "name": "mapper"
+                }
+              },
+              "kind": "VARIABLE",
+              "line": 50,
+              "name": "target",
+              "type": "JsonValue"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 51,
+                    "name": "mergePatch"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 51,
+                    "name": "target"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 51,
+                "name": "applyMergePatch",
+                "owner": "com.cassiomolin.patch.web.util.PatchHelper",
+                "result": "<any>",
+                "signature": "applyMergePatch(javax.json.JsonMergePatch,javax.json.JsonValue)"
+              },
+              "kind": "VARIABLE",
+              "line": 51,
+              "name": "patched",
+              "type": "JsonValue"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 52,
+                    "name": "patched"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 52,
+                    "name": "beanClass"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 52,
+                "name": "convertAndValidate",
+                "owner": "com.cassiomolin.patch.web.util.PatchHelper",
+                "result": "<any>",
+                "signature": "<T>convertAndValidate(javax.json.JsonValue,java.lang.Class<T>)"
+              },
+              "kind": "RETURN",
+              "line": 52
+            }
+          ],
+          "flags": [
+            "public"
+          ],
+          "kind": "METHOD",
+          "line": 49,
+          "name": "mergePatch",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 49,
+              "name": "mergePatch",
+              "type": "JsonMergePatch"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 49,
+              "name": "targetBean",
+              "type": "T"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 49,
+              "name": "beanClass",
+              "type": "Class<T>"
+            }
+          ],
+          "type": "T"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 56,
+              "text": "try {\n    return patch.apply(target);\n} catch (Exception e) {\n    throw new UnprocessableEntityException(e);\n}"
+            }
+          ],
+          "flags": [
+            "private"
+          ],
+          "kind": "METHOD",
+          "line": 55,
+          "name": "applyPatch",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 55,
+              "name": "patch",
+              "type": "JsonPatch"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 55,
+              "name": "target",
+              "type": "JsonStructure"
+            }
+          ],
+          "type": "JsonValue"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "kind": "TRY",
+              "line": 64,
+              "text": "try {\n    return mergePatch.apply(target);\n} catch (Exception e) {\n    throw new UnprocessableEntityException(e);\n}"
+            }
+          ],
+          "flags": [
+            "private"
+          ],
+          "kind": "METHOD",
+          "line": 63,
+          "name": "applyMergePatch",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 63,
+              "name": "mergePatch",
+              "type": "JsonMergePatch"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 63,
+              "name": "target",
+              "type": "JsonValue"
+            }
+          ],
+          "type": "JsonValue"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 72,
+                    "name": "jsonValue"
+                  },
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 72,
+                    "name": "beanClass"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 72,
+                "name": "convertValue",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 72,
+                  "name": "mapper"
+                }
+              },
+              "kind": "VARIABLE",
+              "line": 72,
+              "name": "bean",
+              "type": "T"
+            },
+            {
+              "expr": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 73,
+                    "name": "bean"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 73,
+                "name": "validate",
+                "owner": "com.cassiomolin.patch.web.util.PatchHelper",
+                "result": "void",
+                "signature": "<T>validate(T)"
+              },
+              "kind": "EXPRESSION_STATEMENT",
+              "line": 73
+            },
+            {
+              "expr": {
+                "kind": "IDENTIFIER",
+                "line": 74,
+                "name": "bean"
+              },
+              "kind": "RETURN",
+              "line": 74
+            }
+          ],
+          "flags": [
+            "private"
+          ],
+          "kind": "METHOD",
+          "line": 71,
+          "name": "convertAndValidate",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 71,
+              "name": "jsonValue",
+              "type": "JsonValue"
+            },
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 71,
+              "name": "beanClass",
+              "type": "Class<T>"
+            }
+          ],
+          "type": "T"
+        },
+        {
+          "annotations": [],
+          "body": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": {
+                "args": [
+                  {
+                    "kind": "IDENTIFIER",
+                    "line": 78,
+                    "name": "bean"
+                  }
+                ],
+                "kind": "METHOD_INVOCATION",
+                "line": 78,
+                "name": "validate",
+                "receiver": {
+                  "kind": "IDENTIFIER",
+                  "line": 78,
+                  "name": "validator"
+                }
+              },
+              "kind": "VARIABLE",
+              "line": 78,
+              "name": "violations",
+              "type": "Set<ConstraintViolation<T>>"
+            },
+            {
+              "kind": "IF",
+              "line": 79,
+              "text": "if (!violations.isEmpty()) {\n    throw new ConstraintViolationException(violations);\n}"
+            }
+          ],
+          "flags": [
+            "private"
+          ],
+          "kind": "METHOD",
+          "line": 77,
+          "name": "validate",
+          "params": [
+            {
+              "annotations": [],
+              "flags": [],
+              "init": null,
+              "kind": "VARIABLE",
+              "line": 77,
+              "name": "bean",
+              "type": "T"
+            }
+          ],
+          "type": "void"
+        }
+      ],
+      "name": "PatchHelper",
+      "package": "com.cassiomolin.patch.web.util"
+    }
+  ],
+  "metrics": {
+    "analysis_errors": {
+      "compiler.err.cant.resolve": 7,
+      "compiler.err.cant.resolve.location": 16,
+      "compiler.err.cant.resolve.location.args": 12,
+      "compiler.err.doesnt.exist": 124,
+      "compiler.err.method.does.not.override.superclass": 7
+    },
+    "calls": 132,
+    "files": 27,
+    "unresolved_calls": 80
+  }
+}

@@ -1,0 +1,27 @@
+```lean
+def takeAdmin (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty unauthorized)
+  | some principal =>
+    if !principal.hasRole "ADMIN" then
+      (s, Response.empty forbidden)
+    else
+      match ps.get? "username" with
+      | none => (s, Response.empty badRequest)
+      | some username =>
+        match s.userTable.findFirstBy? (fun u => u.username == username) with
+        | none =>
+          let msg := s!"User not found with username: '{username}'"
+          let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+          (s, Response.json notFound body)
+        | some user =>
+          match s.roleTable.findFirstBy? (fun ro => ro.name == some (JVal.str "ROLE_USER")) with
+          | none =>
+            (s, Response.empty internalServerError)
+          | some role =>
+            let updatedUser := { user with roleIds := [role.id] }
+            let s' := { s with userTable := s.userTable.save updatedUser |>.1 }
+            let msg := s!"You took ADMIN role from user: {username}"
+            let body : JVal := JVal.obj [("success", JVal.bool true), ("message", JVal.str msg)]
+            (s', Response.json ok body)
+```

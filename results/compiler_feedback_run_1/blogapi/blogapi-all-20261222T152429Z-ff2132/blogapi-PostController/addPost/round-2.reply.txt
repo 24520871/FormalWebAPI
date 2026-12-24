@@ -1,0 +1,83 @@
+```lean
+def addPost (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Step 1: Authenticate and check hasRole('USER')
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      -- Step 2: Parse PostRequest from body
+      match r.body with
+      | none => (s, Response.empty WebApiBench.badRequest)
+      | some body =>
+        let title? := body.fieldStr? "title"
+        let bodyStr? := body.fieldStr? "body"
+        let categoryId? := body.fieldInt? "categoryId"
+        let tags? := match body.field? "tags" with
+          | some (JVal.arr xs) => some (List.map (fun t => match t with | JVal.str s => s | _ => "") xs)
+          | _ => none
+        match title?, bodyStr?, categoryId?, tags? with
+        | some title, some bodyStr, some catId, some tags =>
+          let postReq : PostRequest := { title := title, body := bodyStr, categoryId := catId, tags := tags }
+          -- Step 3: Find user by currentUser.getId()
+          let userId := principal.id
+          match s.userTable.findByKey? (Nat.ofInt userId) with
+          | none =>
+            -- ResourceNotFoundException("User", "id", 1L) -> 404
+            let msg := "User not found with id: '1'"
+            let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+            (s, Response.json WebApiBench.notFound respBody)
+          | some user =>
+            -- Step 4: Find category by postRequest.getCategoryId()
+            match s.categoryTable.findByKey? postReq.categoryId.toNat with
+            | none =>
+              -- ResourceNotFoundException("Category", "id", postRequest.getCategoryId()) -> 404
+              let catIdStr := toString postReq.categoryId
+              let msg := s!"Category not found with id: '{catIdStr}'"
+              let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+              (s, Response.json WebApiBench.notFound respBody)
+            | some category =>
+              -- Step 5: Process tags - find or create each tag
+              let now := s.oracle.now
+              let (tagTable, tagIds, tagNames) :=
+                postReq.tags.foldl
+                  (fun (tbl : Table Tag, ids : List Nat, names : List String) (name : String) =>
+                    match tbl.findFirstBy? (fun t => t.name = some name) with
+                    | some existingTag => (tbl, ids ++ [existingTag.id], names ++ [name])
+                    | none =>
+                      let newTag : Tag := { createdAt := now, updatedAt := now, createdBy := none, updatedBy := none, id := 0, name := some name, postIds := [] }
+                      let (tbl', savedTag) := tbl.insertAuto newTag
+                      (tbl', ids ++ [savedTag.id], names ++ [name]))
+                  (s.tagTable, [], [])
+              -- Step 6: Create and save the post
+              let newPost : Post := {
+                createdAt := now
+                updatedAt := now
+                createdBy := some (Int.ofNat principal.id)
+                updatedBy := some (Int.ofNat principal.id)
+                id := 0
+                title := some postReq.title
+                body := some postReq.body
+                userId := some user.id
+                categoryId := some category.id
+                tagIds := tagIds
+              }
+              let (postTable', savedPost) := s.postTable.insertAuto newPost
+              -- Step 7: Build PostResponse
+              let postResp : PostResponse := {
+                title := savedPost.title
+                body := savedPost.body
+                category := category.name
+                tags := tagNames
+              }
+              let respBody := JVal.obj [
+                ("title", match postResp.title with | some t => JVal.str t | none => JVal.null),
+                ("body", match postResp.body with | some b => JVal.str b | none => JVal.null),
+                ("category", match postResp.category with | some c => JVal.str c | none => JVal.null),
+                ("tags", JVal.arr (postResp.tags.map JVal.str))
+              ]
+              let s' : State := { s with tagTable := tagTable, postTable := postTable' }
+              (s', Response.json WebApiBench.created respBody)
+        | _, _, _, _ => (s, Response.empty WebApiBench.badRequest)
+```

@@ -1,0 +1,25 @@
+Looking at the Java source, the handler:
+1. Authenticates via `@PreAuthorize("hasRole('USER')")`
+2. Gets the current user principal
+3. Creates a `UserSummary` from the principal's id, username, firstName, lastName
+4. Returns 200 OK with that summary
+
+The `UserSummary` fields are all `Option` in Types.lean, and `Principal` has `id : Nat`, `name : String`.
+
+```lean
+def getCurrentUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      -- ASSUMPTION: Principal.name maps to UserPrincipal.username; UserSummary.id is Int (from Nat)
+      let summary : JVal := JVal.obj [
+        ("id", JVal.num (Int.ofNat principal.id)),
+        ("username", JVal.str principal.name),
+        ("firstName", JVal.null),
+        ("lastName", JVal.null)
+      ]
+      (s, Response.json WebApiBench.ok summary)
+```

@@ -16,6 +16,7 @@ Per endpoint (a T1 task file gives the inputs and the declaration to write):
 Usage (repo root; Windows: set PYTHONUTF8=1):
   python -m harness.translate --config harness/config.yaml [--only home,user_me] [--repairs 4]
 Output: results/raw_outputs/vampi_translate/<endpoint>/{Impl.lean,log.json} and summary.jsonl.
+Each round is kept in <endpoint>/attempts/<n>/: messages.json (exact request), reply.txt (raw answer), Impl.lean.
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -128,6 +130,7 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
               context: list[dict] | None = None) -> dict:
     """`context`: messages kept after the task in every request (harness.verify: last translation + its mismatches)."""
     out.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(out / "attempts", ignore_errors=True)     # same rule as Impl.lean and log.json: last run only
     system = {"role": "system", "content": SYSTEM}
     user = {"role": "user", "content": build_prompt(task)}
     base = [system, user, *(context or [])]
@@ -135,20 +138,27 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
     offset = HEADER.count("\n")
     for number in range(repairs + 1):
         row = {"round": number}
+        attempt = out / "attempts" / str(number)
+        attempt.mkdir(parents=True)
+        (attempt / "messages.json").write_text(json.dumps(messages, indent=1, ensure_ascii=False), encoding="utf-8")
         started = time.monotonic()
         try:
             reply = ask(client, messages)
         except RuntimeError as error:               # includes EmptyContentError
-            row["error"] = str(error)[:500]
+            row.update(error=str(error)[:500], seconds=round(time.monotonic() - started))
+            if isinstance(error, EmptyContentError):        # the model did answer: its tokens count
+                row["meta"] = getattr(client, "last_meta", None)
             rounds.append(row)
             if number == repairs or not isinstance(error, EmptyContentError):
                 break
             messages = [*base, {"role": "user", "content": f"{error}. Answer with the Lean body only, think less."}]
             continue
         row.update(seconds=round(time.monotonic() - started), meta=getattr(client, "last_meta", None))
+        (attempt / "reply.txt").write_text(reply, encoding="utf-8")
         blocks = re.findall(r"```lean\n(.*?)```", reply, re.S)
         if blocks:
-            (out / "Impl.lean").write_text(HEADER + blocks[-1] + FOOTER, encoding="utf-8")
+            for target in (out, attempt):
+                (target / "Impl.lean").write_text(HEADER + blocks[-1] + FOOTER, encoding="utf-8")
             lake_ok, errors = lean_check(out / "Impl.lean", timeout)
             banned = forbidden_words(blocks[-1])
             interface_ok, interface_errors = interface_check(out / "Impl.lean", task, timeout) if lake_ok else (False, "")
@@ -175,7 +185,9 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
         messages = [*base, {"role": "assistant", "content": reply}, {"role": "user", "content": feedback}]
     usage = [(r.get("meta") or {}).get("usage") or {} for r in rounds]
     result = {"endpoint": task["endpoint"], "declaration": task["expected_output"]["declarations"][0],
-              "model": client.model, "ok": ok, "rounds": len(rounds),
+              "model": client.model, "temperature": getattr(client, "temperature", None),
+              "max_tokens": getattr(client, "max_tokens", None), "ok": ok, "rounds": len(rounds),
+              "llm_seconds": sum(r.get("seconds", 0) for r in rounds),
               "prompt_tokens": sum(u.get("prompt_tokens", 0) for u in usage),
               "completion_tokens": sum(u.get("completion_tokens", 0) for u in usage)}
     (out / "log.json").write_text(json.dumps({**result, "attempts": rounds}, indent=1, ensure_ascii=False),

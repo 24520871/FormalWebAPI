@@ -1,0 +1,304 @@
+{
+  "track": "transpiler",
+  "version": 1,
+  "sample": "spring-rest-example",
+  "source_sha256": "e85751d431b1af44ffad37ef695db7cc9e049487d87e5b05d611f07bee938bb4",
+  "facts_sha256": "33a46d94217b40f5ed3e04c3063a797f6049ec61b7bc10694250c07e7b24de31",
+  "targets": 9,
+  "generated": 2,
+  "unsupported": 7,
+  "translation_seconds": 1.1594,
+  "frontend": {
+    "analysis_errors": {
+      "compiler.err.cant.resolve": 6,
+      "compiler.err.cant.resolve.location": 29,
+      "compiler.err.cant.resolve.location.args": 4,
+      "compiler.err.doesnt.exist": 108,
+      "compiler.err.method.does.not.override.superclass": 4
+    },
+    "calls": 140,
+    "files": 31,
+    "jdk": "27.0.1.1",
+    "unresolved_calls": 41
+  },
+  "handlers": [
+    {
+      "endpoint": "GET /api/problem/{code}",
+      "lean": "getProblemByCode",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/ProblemController.java",
+      "lines": [
+        45,
+        60
+      ],
+      "status": "generated",
+      "operations": {
+        "parameters": [
+          {
+            "op": "bind",
+            "name": "v1",
+            "value": "PathParams.get? ps \"code\"",
+            "missing": {
+              "status": 400
+            },
+            "line": 48
+          }
+        ],
+        "body": [
+          {
+            "op": "if",
+            "test": "((decide ((Int32.ofNat (utf16Units v1).length) < (6 : Int32))) || (v1 == \"\"))",
+            "yes": [
+              {
+                "op": "return",
+                "line": 51,
+                "status": 400,
+                "body": "(JVal.obj [(\"timeStamp\", JVal.str (isoMillis s.oracle.now)), (\"message\", JVal.str \"Please check your code\"), (\"details\", JVal.str (\"uri=\" ++ r.path))])",
+                "advice": "java/com/sw/project/exception/CustmizeExceptionHandler.java",
+                "advice_line": 42
+              }
+            ],
+            "no": [
+              {
+                "op": "let",
+                "name": "v2",
+                "value": "(s.problemTable.rows.filter (fun item => item.projectCode == v1))",
+                "type": "Collection<Problem>",
+                "line": 53
+              },
+              {
+                "op": "if",
+                "test": "(List.isEmpty v2)",
+                "yes": [
+                  {
+                    "op": "return",
+                    "line": 56,
+                    "status": 501,
+                    "body": "(JVal.obj [(\"timeStamp\", JVal.str (isoMillis s.oracle.now)), (\"message\", JVal.str \"No data with this code\"), (\"details\", JVal.str (\"uri=\" ++ r.path))])",
+                    "advice": "java/com/sw/project/exception/CustmizeExceptionHandler.java",
+                    "advice_line": 34
+                  }
+                ],
+                "no": [
+                  {
+                    "op": "return",
+                    "line": 58,
+                    "status": 200,
+                    "body": "(JVal.arr (v2.map (fun entity => (JVal.obj [(\"idx\", (JVal.int entity.idx)), (\"title\", ((entity.title.map JVal.str).getD JVal.null)), (\"problemCode\", (JVal.str entity.projectCode))]))))"
+                  }
+                ],
+                "line": 55
+              }
+            ],
+            "line": 50
+          }
+        ],
+        "dependencies": [
+          {
+            "class": "ProblemRepository",
+            "file": "java/com/sw/project/repository/ProblemRepository.java",
+            "method": "findByProblemWithCode",
+            "line": 16
+          }
+        ],
+        "encoders": []
+      }
+    },
+    {
+      "endpoint": "POST /api/problem/{code}",
+      "lean": "saveProblem",
+      "consumes": [
+        "application/json"
+      ],
+      "file": "java/com/sw/project/controller/ProblemController.java",
+      "lines": [
+        63,
+        88
+      ],
+      "status": "unsupported",
+      "reason": "no input decoder for Problem",
+      "source": "java/com/sw/project/controller/ProblemController.java",
+      "line": 66
+    },
+    {
+      "endpoint": "DELETE /api/problem/{code}",
+      "lean": "deleteProblem",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/ProblemController.java",
+      "lines": [
+        90,
+        102
+      ],
+      "status": "unsupported",
+      "reason": "expected deletion of a selected row",
+      "source": "java/com/sw/project/service/ProblemServiceImpl.java",
+      "line": 39
+    },
+    {
+      "endpoint": "DELETE /api/problem/{code}/all",
+      "lean": "deleteAllProblem",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/ProblemController.java",
+      "lines": [
+        104,
+        115
+      ],
+      "status": "unsupported",
+      "reason": "expected a single RETURN in deleteAllProblemAndSubWithCode",
+      "source": "java/com/sw/project/service/ProblemServiceImpl.java",
+      "line": 63
+    },
+    {
+      "endpoint": "GET /api/project/{code}",
+      "lean": "getProject",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/ProjectController.java",
+      "lines": [
+        41,
+        56
+      ],
+      "status": "generated",
+      "operations": {
+        "parameters": [
+          {
+            "op": "bind",
+            "name": "v1",
+            "value": "PathParams.get? ps \"code\"",
+            "missing": {
+              "status": 400
+            },
+            "line": 44
+          }
+        ],
+        "body": [
+          {
+            "op": "if",
+            "test": "((decide ((Int32.ofNat (utf16Units v1).length) < (6 : Int32))) || (v1 == \"\"))",
+            "yes": [
+              {
+                "op": "return",
+                "line": 48,
+                "status": 400,
+                "body": "(JVal.obj [(\"timeStamp\", JVal.str (isoMillis s.oracle.now)), (\"message\", JVal.str \"Please Check your code\"), (\"details\", JVal.str (\"uri=\" ++ r.path))])",
+                "advice": "java/com/sw/project/exception/CustmizeExceptionHandler.java",
+                "advice_line": 42
+              }
+            ],
+            "no": [
+              {
+                "op": "bind",
+                "name": "v2",
+                "value": "(s.projectTable.rows.find? (fun item => item.code == v1))",
+                "missing": {
+                  "status": 404,
+                  "body": "(JVal.obj [(\"timeStamp\", JVal.str (isoMillis s.oracle.now)), (\"message\", JVal.str \"No Project with that code\"), (\"details\", JVal.str (\"uri=\" ++ r.path))])",
+                  "advice": "java/com/sw/project/exception/CustmizeExceptionHandler.java",
+                  "advice_line": 26
+                },
+                "line": 50
+              },
+              {
+                "op": "let",
+                "name": "v3",
+                "value": "v2",
+                "type": "Project",
+                "line": 50
+              },
+              {
+                "op": "return",
+                "line": 54,
+                "status": 200,
+                "body": "(JVal.obj [(\"idx\", (JVal.int v3.idx)), (\"title\", (JVal.str v3.title)), (\"code\", (JVal.str v3.code)), (\"problem\", JVal.arr ((s.problemTable.rows.filter (fun child => child.projectCode == v3.code)).map (fun child => (JVal.obj [(\"idx\", (JVal.int child.idx)), (\"title\", ((child.title.map JVal.str).getD JVal.null)), (\"problemCode\", (JVal.str child.projectCode))]))))])"
+              }
+            ],
+            "line": 47
+          }
+        ],
+        "dependencies": [
+          {
+            "class": "ProjectService",
+            "file": "java/com/sw/project/service/ProjectService.java",
+            "method": "findProjectByCode",
+            "line": 11
+          },
+          {
+            "class": "ProjectRepository",
+            "file": "java/com/sw/project/repository/ProjectRepository.java",
+            "method": "getProject",
+            "line": 13
+          }
+        ],
+        "encoders": []
+      }
+    },
+    {
+      "endpoint": "POST /api/project",
+      "lean": "createProject",
+      "consumes": [
+        "application/json"
+      ],
+      "file": "java/com/sw/project/controller/ProjectController.java",
+      "lines": [
+        58,
+        81
+      ],
+      "status": "unsupported",
+      "reason": "no input decoder for Project",
+      "source": "java/com/sw/project/controller/ProjectController.java",
+      "line": 62
+    },
+    {
+      "endpoint": "DELETE /api/project/{code}",
+      "lean": "deleteProject",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/ProjectController.java",
+      "lines": [
+        83,
+        96
+      ],
+      "status": "unsupported",
+      "reason": "expected a single RETURN in deleteProject",
+      "source": "java/com/sw/project/service/ProjectServiceImpl.java",
+      "line": 41
+    },
+    {
+      "endpoint": "PUT /api/project/{code}",
+      "lean": "updateProject",
+      "consumes": [
+        "application/json"
+      ],
+      "file": "java/com/sw/project/controller/ProjectController.java",
+      "lines": [
+        98,
+        117
+      ],
+      "status": "unsupported",
+      "reason": "no input decoder for Project",
+      "source": "java/com/sw/project/controller/ProjectController.java",
+      "line": 102
+    },
+    {
+      "endpoint": "POST /api/subproblem",
+      "lean": "saveSubProblem",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/subProblemController.java",
+      "lines": [
+        32,
+        54
+      ],
+      "status": "unsupported",
+      "reason": "no input decoder for subProblemBody",
+      "source": "java/com/sw/project/controller/subProblemController.java",
+      "line": 34
+    }
+  ],
+  "p6": "not_run",
+  "assumptions": [
+    "Java reference fields without @Id/@NotNull/@NotBlank/@NotEmpty/nullable=false are `Option`; collections are never `Option` (null = empty)",
+    "owning @ManyToOne/@OneToOne relations are foreign keys `<field>Id` (or `<field><Column>` when @JoinColumn(referencedColumnName) names another column); inverse sides (mappedBy) are omitted",
+    "One @Service implementation per injected interface. No unmodeled filters or advice.",
+    "Lombok getters and implicit same-name MapStruct projections. Jackson NON_NULL.",
+    "Non-null lists. UTC dates 1970-9999, millisecond precision.",
+    "Signed decimal Long path parameters. Empty error bodies at the MVC boundary."
+  ]
+}

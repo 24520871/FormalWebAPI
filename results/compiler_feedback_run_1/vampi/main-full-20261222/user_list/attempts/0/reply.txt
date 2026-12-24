@@ -1,0 +1,9 @@
+```lean
+def handleListUsers : Unit → Common.State → Common.ApiResponse × Common.State :=
+  fun _ state =>
+    let userEntries : Common.Value :=
+      .array (state.users.map (fun user =>
+        .object [("username", .str user.username), ("email", .str user.email)]))
+    (Common.jsonResponse .ok (some "application/json") (.object [("users", userEntries)]), state)
+
+```

@@ -1,0 +1,25 @@
+```lean
+def deleteTag (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.json 401 (JVal.obj [("status", JVal.num 401), ("error", JVal.str "Unauthorized"), ("message", JVal.str "Full authentication is required to access this resource")]))
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.json 403 (JVal.obj [("status", JVal.num 403), ("error", JVal.str "Forbidden"), ("message", JVal.str "Access Denied")]))
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("error", JVal.str "Bad Request"), ("message", JVal.str "Required Long parameter 'id' is not present")]))
+      | some idVal =>
+        match s.tagTable.findByKey? idVal with
+        | none =>
+          let msg := s"Tag not found with id: '${idVal}'"
+          (s, Response.json 404 (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+        | some tag =>
+          let isOwner := tag.createdBy == principal.id
+          let isAdmin := principal.hasRole "ADMIN"
+          if isOwner || isAdmin then
+            let s' := { s with tagTable := s.tagTable.deleteByKey idVal }
+            (s', Response.json 200 (JVal.obj [("success", JVal.bool true), ("message", JVal.str "You successfully deleted tag")]))
+          else
+            let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to delete this tag")]
+            (s, Response.json 401 body)
+```

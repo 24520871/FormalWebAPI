@@ -1,0 +1,157 @@
+{
+  "track": "transpiler",
+  "version": 1,
+  "sample": "spring-rest-example",
+  "targets": 9,
+  "generated": 0,
+  "unsupported": 9,
+  "translation_seconds": 1.0877,
+  "frontend": {
+    "analysis_errors": {
+      "compiler.err.cant.resolve": 6,
+      "compiler.err.cant.resolve.location": 29,
+      "compiler.err.cant.resolve.location.args": 4,
+      "compiler.err.doesnt.exist": 108,
+      "compiler.err.method.does.not.override.superclass": 4
+    },
+    "calls": 72,
+    "files": 31,
+    "unresolved_calls": 19
+  },
+  "handlers": [
+    {
+      "endpoint": "GET /api/problem/{code}",
+      "lean": "getProblemByCode",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/ProblemController.java",
+      "lines": [
+        45,
+        60
+      ],
+      "status": "unsupported",
+      "reason": "unsupported controller annotations or base class",
+      "source": "java/com/sw/project/controller/ProblemController.java",
+      "line": 30
+    },
+    {
+      "endpoint": "POST /api/problem/{code}",
+      "lean": "saveProblem",
+      "consumes": [
+        "application/json"
+      ],
+      "file": "java/com/sw/project/controller/ProblemController.java",
+      "lines": [
+        63,
+        88
+      ],
+      "status": "unsupported",
+      "reason": "POST request bodies not supported",
+      "source": "java/com/sw/project/controller/ProblemController.java",
+      "line": 63
+    },
+    {
+      "endpoint": "DELETE /api/problem/{code}",
+      "lean": "deleteProblem",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/ProblemController.java",
+      "lines": [
+        90,
+        102
+      ],
+      "status": "unsupported",
+      "reason": "unsupported controller annotations or base class",
+      "source": "java/com/sw/project/controller/ProblemController.java",
+      "line": 30
+    },
+    {
+      "endpoint": "DELETE /api/problem/{code}/all",
+      "lean": "deleteAllProblem",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/ProblemController.java",
+      "lines": [
+        104,
+        115
+      ],
+      "status": "unsupported",
+      "reason": "route contract mismatch",
+      "source": "java/com/sw/project/controller/ProblemController.java",
+      "line": 104
+    },
+    {
+      "endpoint": "GET /api/project/{code}",
+      "lean": "getProject",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/ProjectController.java",
+      "lines": [
+        41,
+        56
+      ],
+      "status": "unsupported",
+      "reason": "unsupported controller annotations or base class",
+      "source": "java/com/sw/project/controller/ProjectController.java",
+      "line": 27
+    },
+    {
+      "endpoint": "POST /api/project",
+      "lean": "createProject",
+      "consumes": [
+        "application/json"
+      ],
+      "file": "java/com/sw/project/controller/ProjectController.java",
+      "lines": [
+        58,
+        81
+      ],
+      "status": "unsupported",
+      "reason": "POST request bodies not supported",
+      "source": "java/com/sw/project/controller/ProjectController.java",
+      "line": 58
+    },
+    {
+      "endpoint": "DELETE /api/project/{code}",
+      "lean": "deleteProject",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/ProjectController.java",
+      "lines": [
+        83,
+        96
+      ],
+      "status": "unsupported",
+      "reason": "unsupported controller annotations or base class",
+      "source": "java/com/sw/project/controller/ProjectController.java",
+      "line": 27
+    },
+    {
+      "endpoint": "PUT /api/project/{code}",
+      "lean": "updateProject",
+      "consumes": [
+        "application/json"
+      ],
+      "file": "java/com/sw/project/controller/ProjectController.java",
+      "lines": [
+        98,
+        117
+      ],
+      "status": "unsupported",
+      "reason": "PUT request bodies not supported",
+      "source": "java/com/sw/project/controller/ProjectController.java",
+      "line": 98
+    },
+    {
+      "endpoint": "POST /api/subproblem",
+      "lean": "saveSubProblem",
+      "consumes": [],
+      "file": "java/com/sw/project/controller/subProblemController.java",
+      "lines": [
+        32,
+        54
+      ],
+      "status": "unsupported",
+      "reason": "POST request bodies not supported",
+      "source": "java/com/sw/project/controller/subProblemController.java",
+      "line": 32
+    }
+  ],
+  "p6": "not_run",
+  "assumptions": []
+}

@@ -1,0 +1,51 @@
+```lean
+def addTag (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !(principal.hasRole "USER") then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      match r.body with
+      | none => (s, Response.empty WebApiBench.badRequest)
+      | some body =>
+        let name := body.fieldStr? "name"
+        let createdAt := match body.fieldInt? "createdAt" with
+          | some n => n.toNat
+          | none => 0
+        let updatedAt := match body.fieldInt? "updatedAt" with
+          | some n => n.toNat
+          | none => 0
+        let createdBy := body.fieldInt? "createdBy"
+        let updatedBy := body.fieldInt? "updatedBy"
+        let id := match body.fieldInt? "id" with
+          | some n => n.toNat
+          | none => 0
+        let tag : Tag := {
+          createdAt := createdAt
+          updatedAt := updatedAt
+          createdBy := createdBy
+          updatedBy := updatedBy
+          id := id
+          name := name
+          postIds := []
+        }
+        let (newTagTable, savedTag) := Table.save s.tagTable tag
+        let s' := { s with tagTable := newTagTable }
+        let bodyJson := JVal.obj [
+          ("createdAt", JVal.num (Int.ofNat savedTag.createdAt)),
+          ("updatedAt", JVal.num (Int.ofNat savedTag.updatedAt)),
+          ("createdBy", match savedTag.createdBy with
+            | some n => JVal.num n
+            | none => JVal.null),
+          ("updatedBy", match savedTag.updatedBy with
+            | some n => JVal.num n
+            | none => JVal.null),
+          ("id", JVal.num (Int.ofNat savedTag.id)),
+          ("name", match savedTag.name with
+            | some n => JVal.str n
+            | none => JVal.null),
+          ("posts", JVal.arr (savedTag.postIds.map (fun pid => JVal.num (Int.ofNat pid))))
+        ]
+        (s', Response.json WebApiBench.created bodyJson)
+```
