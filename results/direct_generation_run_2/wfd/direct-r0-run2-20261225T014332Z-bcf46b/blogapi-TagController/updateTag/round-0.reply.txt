@@ -1,0 +1,57 @@
+```lean
+def updateTag (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- Step 1: Authenticate
+  | (s, r, ps) =>
+    match authenticate s.sessions r with
+    | none => (s, Response.empty 401)
+    | some principal =>
+      -- Step 2: Check @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+      if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+        (s, Response.empty 403)
+      else
+        -- Step 3: Extract path variable id
+        match ps.getNat? "id" with
+        | none => (s, Response.empty 400)
+        | some id =>
+          -- Step 4: Extract request body as Tag
+          match r.body with
+          | none => (s, Response.empty 400)
+          | some body =>
+            -- Parse name from body
+            let newName : Option String := body.fieldStr? "name"
+            -- Step 5: Find tag by id
+            match s.tagTable.findByKey? id with
+            | none =>
+              -- ResourceNotFoundException -> 404
+              let msg := s!"Tag not found with id: '{id}'"
+              let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+              (s, Response.json 404 apiResp)
+            | some tag =>
+              -- Step 6: Check ownership or ADMIN role
+              let isOwner : Bool := match tag.createdBy with
+                | some cb => cb == principal.id
+                | none => false
+              let isAdmin : Bool := principal.hasRole "ADMIN"
+              if isOwner || isAdmin then
+                -- Step 7: Update tag name and save
+                let updatedTag := { tag with name := newName }
+                let (newTagTable, savedTag) := s.tagTable.save updatedTag
+                let s' := { s with tagTable := newTagTable }
+                -- Build response JSON for Tag
+                let tagJson := JVal.obj [
+                  ("id", JVal.num (Int.ofNat savedTag.id)),
+                  ("name", match savedTag.name with | some n => JVal.str n | none => JVal.null),
+                  ("createdAt", JVal.num (Int.ofNat savedTag.createdAt)),
+                  ("updatedAt", JVal.num (Int.ofNat savedTag.updatedAt)),
+                  ("createdBy", match savedTag.createdBy with | some cb => JVal.num (Int.ofNat cb) | none => JVal.null),
+                  ("updatedBy", match savedTag.updatedBy with | some ub => JVal.num (Int.ofNat ub) | none => JVal.null)
+                ]
+                (s', Response.json 200 tagJson)
+              else
+                -- UnauthorizedException -> 401
+                let apiResp := JVal.obj [
+                  ("success", JVal.bool false),
+                  ("message", JVal.str "You don't have permission to edit this tag")
+                ]
+                (s, Response.json 401 apiResp)
+```

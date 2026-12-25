@@ -1,0 +1,80 @@
+```lean
+def updateComment (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Authenticate the current user
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    -- @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty 403)
+    else
+      -- Extract path variables
+      match ps.getNat? "postId", ps.getNat? "id" with
+      | some postId, some commentId =>
+        -- Extract request body (CommentRequest with @Valid)
+        match r.body do
+          let bodyVal? := r.body.bind (JVal.fieldStr? "body")
+          match bodyVal? with
+          | some bodyStr =>
+            -- Look up Post by postId
+            match s.postTable.findByKey? postId with
+            | none =>
+              -- ResourceNotFoundException → 404
+              (s, Response.json 404
+                (JVal.obj [("success", JVal.bool false),
+                           ("message", JVal.str s!"Post not found with id: '{postId}'")]))
+            | some _post =>
+              -- Look up Comment by id
+              match s.commentTable.findByKey? commentId with
+              | none =>
+                -- ResourceNotFoundException → 404
+                (s, Response.json 404
+                  (JVal.obj [("success", JVal.bool false),
+                             ("message", JVal.str s!"Comment not found with id: '{commentId}'")]))
+              | some comment =>
+                -- Check comment belongs to post: comment.getPost().getId().equals(post.getId())
+                -- In Lean model, comment.postId is the foreign key to Post.id
+                if comment.postId != some postId then
+                  -- BlogapiException(HttpStatus.BAD_REQUEST, COMMENT_DOES_NOT_BELONG_TO_POST)
+                  (s, Response.json 400
+                    (JVal.obj [("success", JVal.bool false),
+                               ("message", JVal.str "Comment doesn't belong to Post")]))
+                else
+                  -- Check ownership or admin role
+                  -- comment.getUser().getId().equals(currentUser.getId())
+                  -- || currentUser.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_ADMIN"))
+                  let isOwner := comment.userId == some principal.id
+                  -- ASSUMPTION: Principal.id is Nat; comment.userId is Option Nat; comparing via some principal.id
+                  let isAdmin := principal.hasRole "ADMIN"
+                  if isOwner || isAdmin then
+                    -- Update comment body and save
+                    let updatedComment := { comment with body := bodyStr }
+                    let (newCommentTable, savedComment) := s.commentTable.save updatedComment
+                    let s' := { s with commentTable := newCommentTable }
+                    (s', Response.json 200 (commentToJson savedComment))
+                  else
+                    -- BlogapiException(HttpStatus.UNAUTHORIZED, "You don't have permission to update this comment")
+                    (s, Response.json 401
+                      (JVal.obj [("success", JVal.bool false),
+                                 ("message", JVal.str "You don't have permission to update this comment")]))
+          | none =>
+            -- @Valid body missing or body field missing/null → 400 Bad Request
+            (s, Response.empty 400)
+      | _, _ =>
+        -- Path variables missing or not parseable → 400
+        (s, Response.empty 400)
+
+/-- Helper to serialize a Comment to JVal matching Jackson output -/
+def commentToJson (c : Comment) : JVal :=
+  JVal.obj
+    [("id", JVal.num (Int.ofNat c.id)),
+     ("body", JVal.str c.body),
+     ("createdAt", JVal.num (Int.ofNat c.createdAt)),
+     ("updatedAt", JVal.num (Int.ofNat c.updatedAt)),
+     ("createdBy", match c.createdBy with
+                   | some v => JVal.num (Int.ofNat v)
+                   | none => JVal.null),
+     ("updatedBy", match c.updatedBy with
+                   | some v => JVal.num (Int.ofNat v)
+                   | none => JVal.null)]
+```

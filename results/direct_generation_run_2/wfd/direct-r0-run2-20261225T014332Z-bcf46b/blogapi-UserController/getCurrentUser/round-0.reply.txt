@@ -1,0 +1,29 @@
+Looking at the Java source, the handler:
+1. Authenticates the user via `@PreAuthorize("hasRole('USER')")`
+2. Gets the current user's principal (id, username, firstName, lastName)
+3. Constructs a `UserSummary` and returns it with HTTP 200
+
+The `UserPrincipal` is resolved from the authenticated principal. The `Principal` in Lean has `id`, `name`, and `roles`. The `UserPrincipal` fields (firstName, lastName) aren't directly on `Principal`, so I need to look up the user from the table using the principal's id.
+
+```lean
+def getCurrentUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      -- ASSUMPTION: UserPrincipal fields (firstName, lastName) are looked up from the user table
+      -- since Principal only carries id, name, and roles.
+      match s.userTable.findByKey? principal.id with
+      | none => (s, Response.empty WebApiBench.notFound)
+      | some user =>
+        let summary : JVal := JVal.obj [
+          ("id", match user.id with
+                  | i => JVal.num (Int.ofNat i)),
+          ("username", JVal.str user.username),
+          ("firstName", JVal.str user.firstName),
+          ("lastName", JVal.str user.lastName)
+        ]
+        (s, Response.json WebApiBench.ok summary)
+```

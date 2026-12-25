@@ -1,0 +1,67 @@
+```lean
+def getAllPhotos (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Parse page parameter with default "0"
+  let pageStr := match r.query? "page" with
+    | some v => v
+    | none => "0"
+  let page := match parseInt? pageStr with
+    | some v => v
+    | none => 0  -- ASSUMPTION: Spring would throw MethodArgumentTypeMismatchException (400) for non-integer; defaulting to 0
+  -- Parse size parameter with default "30"
+  let sizeStr := match r.query? "size" with
+    | some v => v
+    | none => "30"
+  let size := match parseInt? sizeStr with
+    | some v => v
+    | none => 30  -- ASSUMPTION: Spring would throw MethodArgumentTypeMismatchException (400) for non-integer; defaulting to 30
+
+  -- Validate page number (AppUtils.validatePageNumberAndSize)
+  if page < 0 then
+    (s, Response.json Status.badRequest
+      (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+  -- Validate size < 0
+  else if size < 0 then
+    (s, Response.json Status.badRequest
+      (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+  -- Validate size > MAX_PAGE_SIZE (30)
+  else if size > 30 then
+    (s, Response.json Status.badRequest
+      (JVal.obj [("status", JVal.num 400),
+        ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    -- Sort by createdAt DESC
+    let allPhotos := s.photoTable.rows.mergeSort
+      (fun a b => b.createdAt < a.createdAt)
+    let totalElements := allPhotos.length
+    -- ASSUMPTION: totalPages uses ceiling division (Math.ceil in Spring Data)
+    let totalPages := if totalElements == 0 then 0 else (totalElements + size - 1) / size
+    let startIdx := page * size
+    let pagePhotos := if startIdx >= totalElements then []
+      else allPhotos.drop startIdx |>.take size
+    let numberOfElements := pagePhotos.length
+    let isLast := (page + 1) * size >= totalElements
+    -- Build PhotoResponse list
+    let photoResponses : List JVal := pagePhotos.map fun p =>
+      JVal.obj [
+        ("id", match p.id with
+          | i => JVal.num (Int.ofNat i)),
+        ("title", JVal.str p.title),
+        ("url", JVal.str p.url),
+        ("thumbnailUrl", JVal.str p.thumbnailUrl),
+        ("albumId", match p.albumId with
+          | some aid => JVal.num (Int.ofNat aid)
+          | none => JVal.null)
+      ]
+    -- Build PagedResponse
+    let body := JVal.obj [
+      ("content", JVal.arr photoResponses),
+      ("page", JVal.num page),
+      ("size", JVal.num size),
+      ("totalElements", JVal.num (Int.ofNat totalElements)),
+      ("totalPages", JVal.num totalPages),
+      ("last", JVal.bool isLast)
+    ]
+    (s, Response.json Status.ok body)
+
+end WebApiBench.BlogapiPhotoController.Impl
+```

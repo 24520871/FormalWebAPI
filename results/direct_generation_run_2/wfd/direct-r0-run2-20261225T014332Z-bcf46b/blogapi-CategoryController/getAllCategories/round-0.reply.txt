@@ -1,0 +1,48 @@
+```lean
+def getAllCategories (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let page : Int := match r.query? "page" with
+    | some str => match parseInt? str with | some n => n | none => 0
+    | none => 0
+  let size : Int := match r.query? "size" with
+    | some str => match parseInt? str with | some n => n | none => 30
+    | none => 30
+  if page < 0 then
+    (s, Response.json badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+  else if size < 0 then
+    (s, Response.json badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+  else if size > 30 then
+    (s, Response.json badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    let allCats := s.categoryTable.rows
+    let totalElements := allCats.length
+    let sizeNat := size.toNat
+    let totalPages := if sizeNat == 0 then 1 else (totalElements + sizeNat - 1) / sizeNat
+    -- ASSUMPTION: Spring Data JPA returns totalPages = 0 when totalElements = 0, regardless of page number
+    let totalPages := if totalElements == 0 then 0 else totalPages
+    let pageNat := page.toNat
+    -- ASSUMPTION: Spring Data JPA returns an empty page when page >= totalPages (and totalPages > 0)
+    let startIdx := if totalPages > 0 && pageNat >= totalPages then totalElements else min (pageNat * sizeNat) totalElements
+    let endIdx := min (startIdx + sizeNat) totalElements
+    -- ASSUMPTION: Sort by createdAt DESC is approximated by reversing the table row order
+    let sortedCats := allCats.reverse
+    let pageCats := sortedCats.drop startIdx |>.take (endIdx - startIdx)
+    let content : List JVal := pageCats.map (fun c =>
+      JVal.obj [
+        ("id", JVal.num (Int.ofNat c.id)),
+        ("name", match c.name with | some n => JVal.str n | none => JVal.null),
+        ("createdAt", JVal.num (Int.ofNat c.createdAt)),
+        ("updatedAt", JVal.num (Int.ofNat c.updatedAt)),
+        ("createdBy", match c.createdBy with | some n => JVal.num n | none => JVal.null),
+        ("updatedBy", match c.updatedBy with | some n => JVal.num n | none => JVal.null)
+      ])
+    let isLast := pageNat + 1 >= totalPages
+    let body := JVal.obj [
+      ("content", JVal.arr content),
+      ("page", JVal.num page),
+      ("size", JVal.num size),
+      ("totalElements", JVal.num (Int.ofNat totalElements)),
+      ("totalPages", JVal.num (Int.ofNat totalPages)),
+      ("last", JVal.bool isLast)
+    ]
+    (s, Response.json ok body)
+```

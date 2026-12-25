@@ -1,0 +1,65 @@
+Looking at the Java source, the `addComment` handler:
+1. Requires `hasRole('USER')` via `@PreAuthorize`
+2. Extracts `postId` from path, `CommentRequest` from body, `UserPrincipal` from auth
+3. In the service: finds post by id (404 if not found), finds user by username (404 if not found), creates a Comment with body/name/email from inputs, saves it
+4. Returns 201 with the saved Comment
+
+I need to serialize the Comment entity matching Jackson's output (DateAudit fields visible via `allowGetters=true`, UserDateAudit fields hidden via `@JsonIgnoreProperties`).
+
+```lean
+def addComment (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- Authenticate and check role
+  | _, _ =>
+    match authenticate s.sessions r with
+    | none => (s, Response.empty 401)
+    | some principal =>
+      if !principal.hasRole "ROLE_USER" then
+        (s, Response.empty 403)
+      else
+        -- Extract postId from path
+        match ps.getNat? "postId" with
+        | none => (s, Response.empty 400)
+        | some postId =>
+          -- Extract body from request
+          let bodyStr : String :=
+            match r.body with
+            | some b =>
+              match b.fieldStr? "body" with
+              | some v => v
+              | none => ""
+            | none => ""
+          -- Find post by id
+          match s.postTable.findByKey? postId with
+          | none => (s, Response.empty 404)
+          | some _post =>
+            -- Find user by username from principal
+            match s.userTable.findBy (fun u => u.username == principal.name) with
+            | [] => (s, Response.empty 404)
+            | user :: _ =>
+              -- Build comment entity
+              let comment : Comment := {
+                createdAt := s.oracle.now
+                updatedAt := s.oracle.now
+                createdBy := some (Int.ofNat principal.id)
+                updatedBy := some (Int.ofNat principal.id)
+                id := 0
+                name := principal.name
+                email := user.email
+                body := bodyStr
+                postId := some postId
+                userId := some user.id
+              }
+              -- Save comment
+              let (s', savedComment) := s.commentTable.save comment
+              -- Serialize response matching Jackson output
+              let jsonBody : JVal := JVal.obj [
+                ("id", JVal.num (Int.ofNat savedComment.id)),
+                ("body", JVal.str savedComment.body),
+                ("name", JVal.str savedComment.name),
+                ("email", JVal.str savedComment.email),
+                ("createdAt", JVal.str (toString savedComment.createdAt)),
+                ("updatedAt", JVal.str (toString savedComment.updatedAt)),
+                ("postId", JVal.num (Int.ofNat postId))
+              ]
+              (s', Response.json 201 jsonBody)
+```

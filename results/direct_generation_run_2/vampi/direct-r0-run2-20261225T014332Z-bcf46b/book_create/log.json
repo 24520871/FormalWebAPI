@@ -1,0 +1,30 @@
+{
+ "endpoint": "book_create",
+ "declaration": "VampiFormal.V1.handleAddBook",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": false,
+ "rounds": 1,
+ "llm_seconds": 128,
+ "prompt_tokens": 9825,
+ "completion_tokens": 252,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 128,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9825,
+     "completion_tokens": 252
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "/home/seno/FormalWebAPI/results/raw_outputs/vampi_direct/direct-r0-run2-20261225T014332Z-bcf46b/book_create/Impl.lean:15:19: error: invalid field 'getD', the environment does not contain 'VampiFormal.Common.Value.getD'\n  req.body.get \"book_title\"\nhas type\n  Value\n/home/seno/FormalWebAPI/results/raw_outputs/vampi_direct/direct-r0-run2-20261225T014332Z-bcf46b/book_create/Impl.lean:16:20: error: invalid field 'getD', the environment does not contain 'VampiFormal.Common.Value.getD'\n  req.body.get \"secret\"\nhas type\n  Value",
+   "interface_errors": ""
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+```lean
+def addTodo (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !(principal.hasRole "USER") then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      match r.body with
+      | none => (s, Response.empty WebApiBench.badRequest)
+      | some body =>
+        match body.fieldStr? "title" with
+        | none => (s, Response.empty WebApiBench.badRequest)
+        | some title =>
+          let username := principal.name
+          match s.userTable.findFirstBy? (fun u => u.username == username) with
+          | none =>
+            let msg := s"User not found with username: '${username}'"
+            let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+            (s, Response.json WebApiBench.notFound respBody)
+          | some user =>
+            let completed := body.fieldBool? "completed"
+            let now := s.oracle.now
+            let todo : Todo := {
+              createdAt := now
+              updatedAt := now
+              createdBy := some (Int.ofNat principal.id)
+              updatedBy := some (Int.ofNat principal.id)
+              id := 0
+              title := title
+              completed := completed
+              userId := some user.id
+            }
+            let (todoTable, savedTodo) := s.todoTable.save todo
+            let s' := { s with todoTable := todoTable }
+            let respBody := JVal.obj [
+              ("id", JVal.num (Int.ofNat savedTodo.id)),
+              ("title", JVal.str savedTodo.title),
+              ("completed", match savedTodo.completed with | some b => JVal.bool b | none => JVal.null),
+              ("createdAt", JVal.num (Int.ofNat savedTodo.createdAt)),
+              ("updatedAt", JVal.num (Int.ofNat savedTodo.updatedAt)),
+              ("createdBy", match savedTodo.createdBy with | some i => JVal.num i | none => JVal.null),
+              ("updatedBy", match savedTodo.updatedBy with | some i => JVal.num i | none => JVal.null),
+              ("user", JVal.str user.username)
+            ]
+            (s', Response.json WebApiBench.created respBody)
+```

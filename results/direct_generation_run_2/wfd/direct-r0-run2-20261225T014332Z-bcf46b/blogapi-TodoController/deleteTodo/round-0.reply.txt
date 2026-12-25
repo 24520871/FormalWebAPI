@@ -1,0 +1,34 @@
+```lean
+def deleteTodo (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.empty WebApiBench.badRequest)
+      | some id =>
+        -- ASSUMPTION: UserPrincipal.id is Option Int; we use principal.id (Nat) as the user id for lookup
+        match s.userTable.findByKey? (Int.toNat principal.id) with
+        | none =>
+          -- ResourceNotFoundException("User", "username", username) → 404
+          let msg := JVal.obj [("success", JVal.bool false), ("message", JVal.str "User not found with username: 'null'")]
+          (s, Response.json WebApiBench.notFound msg)
+        | some user =>
+          match s.todoTable.findByKey? id with
+          | none =>
+            -- ResourceNotFoundException("Todo", "id", id) → 404
+            let msg := JVal.obj [("success", JVal.bool false), ("message", JVal.str ("Todo not found with id: '" ++ toString id ++ "'"))]
+            (s, Response.json WebApiBench.notFound msg)
+          | some todo =>
+            -- ASSUMPTION: todo.userId corresponds to todo.getUser().getId() in Java
+            if todo.userId == some user.id then
+              let s' := { s with todoTable := s.todoTable.deleteByKey id }
+              let body := JVal.obj [("success", JVal.bool true), ("message", JVal.str "You successfully deleted todo")]
+              (s', Response.json WebApiBench.ok body)
+            else
+              -- UnauthorizedException with ApiResponse(false, "You don't have permission to make this operation") → 401
+              let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to make this operation")]
+              (s, Response.json WebApiBench.unauthorized body)
+```

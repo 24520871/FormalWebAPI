@@ -1,0 +1,90 @@
+```lean
+def setAddress (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      match r.body with
+      | none => (s, Response.empty WebApiBench.badRequest)
+      | some body =>
+        let username := body.fieldStr? "username"
+        let userOpt := s.userTable.findFirstBy? (fun u => some u.username == username)
+        match userOpt with
+        | none =>
+          let uname := match username with | some u => u | none => ""
+          let msg := s!"User not found with username: '{uname}'"
+          let apiResp := ApiResponse.mk (some false) (some msg) (some (JVal.num 404))
+          (s, Response.json WebApiBench.notFound (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+        | some user =>
+          let lat := body.fieldStr? "lat"
+          let lng := body.fieldStr? "lng"
+          let street := body.fieldStr? "street"
+          let suite := body.fieldStr? "suite"
+          let city := body.fieldStr? "city"
+          let zipcode := body.fieldStr? "zipcode"
+          let companyName := body.fieldStr? "companyName"
+          let catchPhrase := body.fieldStr? "catchPhrase"
+          let bs := body.fieldStr? "bs"
+          let website := body.fieldStr? "website"
+          let phone := body.fieldStr? "phone"
+          let geoId := s.geoTable.nextId
+          let geo : Geo := { createdAt := s.oracle.now, updatedAt := s.oracle.now, createdBy := none, updatedBy := none, id := geoId, lat := lat, lng := lng }
+          let s' := { s with geoTable := s.geoTable.append geo }
+          let addressId := s'.addressTable.nextId
+          let address : Address := { createdAt := s'.oracle.now, updatedAt := s'.oracle.now, createdBy := none, updatedBy := none, id := addressId, street := street, suite := suite, city := city, zipcode := zipcode, geoId := some geoId }
+          let s'' := { s' with addressTable := s'.addressTable.append address }
+          let companyId := s''.companyTable.nextId
+          let company : Company := { createdAt := s''.oracle.now, updatedAt := s''.oracle.now, createdBy := none, updatedBy := none, id := companyId, name := companyName, catchPhrase := catchPhrase, bs := bs }
+          let s''' := { s'' with companyTable := s''.companyTable.append company }
+          let updatedUser := { user with addressId := some addressId, companyId := some companyId, website := website, phone := phone }
+          let (s4, savedUser) := s'''.userTable.save updatedUser
+          let s5 := { s4 with userTable := s4 }
+          let postCount := s5.postTable.countBy (fun p => p.userId == some savedUser.id)
+          let addrOpt := s5.addressTable.findByKey? addressId
+          let compOpt := s5.companyTable.findByKey? companyId
+          let profile : UserProfile := {
+            id := some (Int.ofNat savedUser.id)
+            username := some savedUser.username
+            firstName := some savedUser.firstName
+            lastName := some savedUser.lastName
+            joinedAt := some savedUser.createdAt
+            email := some savedUser.email
+            address := addrOpt
+            phone := savedUser.phone
+            website := savedUser.website
+            company := compOpt
+            postCount := some (Int.ofNat postCount)
+          }
+          let profileJson := JVal.obj [
+            ("id", match profile.id with | some i => JVal.num i | none => JVal.null),
+            ("username", match profile.username with | some u => JVal.str u | none => JVal.null),
+            ("firstName", match profile.firstName with | some f => JVal.str f | none => JVal.null),
+            ("lastName", match profile.lastName with | some l => JVal.str l | none => JVal.null),
+            ("joinedAt", match profile.joinedAt with | some t => JVal.num (Int.ofNat t) | none => JVal.null),
+            ("email", match profile.email with | some e => JVal.str e | none => JVal.null),
+            ("address", match profile.address with | some a => JVal.obj [
+              ("id", JVal.num (Int.ofNat a.id)),
+              ("street", match a.street with | some v => JVal.str v | none => JVal.null),
+              ("suite", match a.suite with | some v => JVal.str v | none => JVal.null),
+              ("city", match a.city with | some v => JVal.str v | none => JVal.null),
+              ("zipcode", match a.zipcode with | some v => JVal.str v | none => JVal.null),
+              ("geo", JVal.obj [
+                ("id", JVal.num (Int.ofNat geoId)),
+                ("lat", match geo.lat with | some v => JVal.str v | none => JVal.null),
+                ("lng", match geo.lng with | some v => JVal.str v | none => JVal.null)
+              ])
+            ] | none => JVal.null),
+            ("phone", match profile.phone with | some p => JVal.str p | none => JVal.null),
+            ("website", match profile.website with | some w => JVal.str w | none => JVal.null),
+            ("company", match profile.company with | some c => JVal.obj [
+              ("id", JVal.num (Int.ofNat c.id)),
+              ("name", match c.name with | some v => JVal.str v | none => JVal.null),
+              ("catchPhrase", match c.catchPhrase with | some v => JVal.str v | none => JVal.null),
+              ("bs", match c.bs with | some v => JVal.str v | none => JVal.null)
+            ] | none => JVal.null),
+            ("postCount", match profile.postCount with | some pc => JVal.num pc | none => JVal.null)
+          ]
+          (s5, Response.json WebApiBench.ok profileJson)
+```

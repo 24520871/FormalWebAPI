@@ -1,0 +1,64 @@
+```lean
+def completeTodo (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Authenticate and check role
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      -- Extract path variable "id"
+      match ps.getNat? "id" with
+      | none => (s, Response.empty WebApiBench.notFound)
+      | some todoId =>
+        -- Find todo by id; if not found, throw ResourceNotFoundException (404)
+        match s.todoTable.findByKey? todoId with
+        | none => (s, Response.empty WebApiBench.notFound)
+        | some todo =>
+          -- Get user by username from principal (getUserByName)
+          let username := principal.name
+          match s.userTable.findFirstBy? (fun u => u.username == username) with
+          | none => (s, Response.empty WebApiBench.notFound)
+          | some user =>
+            -- Check ownership: todo.getUser().getId().equals(user.getId())
+            -- todo.userId is the foreign key to User.id
+            match todo.userId with
+            | some uid =>
+              if uid == user.id then
+                -- Set completed to true and save
+                let updatedTodo := { todo with completed := some true }
+                let (newTodoTable, savedTodo) := s.todoTable.save updatedTodo
+                let s' := { s with todoTable := newTodoTable }
+                (s', Response.json WebApiBench.ok (todoToJson savedTodo))
+              else
+                -- Throw UnauthorizedException with ApiResponse(false, "You don't have permission to make this operation")
+                let apiResp := JVal.obj [
+                  ("success", JVal.bool false),
+                  ("message", JVal.str "You don't have permission to make this operation")
+                ]
+                (s, Response.json WebApiBench.unauthorized apiResp)
+            | none =>
+              -- todo.getUser() would be null, causing NPE -> 500
+              (s, Response.empty WebApiBench.internalServerError)
+
+where
+  todoToJson (t : Todo) : JVal :=
+    JVal.obj [
+      ("id", JVal.num (Int.ofNat t.id)),
+      ("title", JVal.str t.title),
+      ("completed", match t.completed with
+                    | some b => JVal.bool b
+                    | none => JVal.null),
+      ("createdAt", JVal.num (Int.ofNat t.createdAt)),
+      ("updatedAt", JVal.num (Int.ofNat t.updatedAt)),
+      ("createdBy", match t.createdBy with
+                    | some i => JVal.num (Int.ofNat i)
+                    | none => JVal.null),
+      ("updatedBy", match t.updatedBy with
+                    | some i => JVal.num (Int.ofNat i)
+                    | none => JVal.null),
+      ("userId", match t.userId with
+                 | some i => JVal.num (Int.ofNat i)
+                 | none => JVal.null)
+    ]
+```

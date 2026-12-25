@@ -1,0 +1,30 @@
+{
+ "endpoint": "user_update_password",
+ "declaration": "VampiFormal.V1.handleUpdatePassword",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": false,
+ "rounds": 1,
+ "llm_seconds": 71,
+ "prompt_tokens": 9741,
+ "completion_tokens": 233,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 71,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9741,
+     "completion_tokens": 233
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "/home/seno/FormalWebAPI/results/raw_outputs/vampi_direct/direct-r0-run2-20261225T014332Z-bcf46b/user_update_password/Impl.lean:20:64: error: application type mismatch\n  setPassword state req.username passwordVal\nargument\n  passwordVal\nhas type\n  Value : Type\nbut is expected to have type\n  String : Type",
+   "interface_errors": ""
+  }
+ ]
+}

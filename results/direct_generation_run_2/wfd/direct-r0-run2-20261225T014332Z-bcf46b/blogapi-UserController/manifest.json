@@ -1,0 +1,21 @@
+{
+  "sample": "blogapi-UserController",
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "repairs": 0,
+  "router": "benchmarks/wfd/samples/blogapi-UserController/router.json",
+  "prompt": "benchmarks/wfd/prompts/impl_translator_t1_compact.md",
+  "prompt_sha256": "8155282b420b04d2642d225dd02ef46af3d057955ef73441fa81421a1ef2cf83",
+  "started_at": "2026-12-25T03:03:24.359047+00:00",
+  "endpoints": [
+    "addUser",
+    "getCurrentUser",
+    "setAddress",
+    "updateUser",
+    "deleteUser",
+    "giveAdmin",
+    "getPostsCreatedBy",
+    "takeAdmin"
+  ]
+}

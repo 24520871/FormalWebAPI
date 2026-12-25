@@ -1,0 +1,49 @@
+{
+  "endpoint": "GET /api/posts/{postId}/comments",
+  "handler": "getAllComments",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiCommentController.State → Request → PathParams → WebApiBench.BlogapiCommentController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CommentController/getAllComments/Check.lean:10:31: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CommentController/getAllComments/Check.lean:21:24: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf4",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 90.909,
+          "finish_reason": "stop",
+          "prompt_tokens": 7914,
+          "completion_tokens": 654,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 7914,
+  "completion_tokens": 654,
+  "model_calls": 1,
+  "llm_seconds": 90.909,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CommentController/getAllComments/Check.lean:10:31: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CommentController/getAllComments/Check.lean:21:24: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf4",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 90.909,
+          "finish_reason": "stop",
+          "prompt_tokens": 7914,
+          "completion_tokens": 654,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

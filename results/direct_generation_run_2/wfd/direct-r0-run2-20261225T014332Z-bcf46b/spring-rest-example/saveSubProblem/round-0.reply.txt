@@ -1,0 +1,100 @@
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract the request body as a JVal
+  match r.body with
+  | none =>
+    -- No body provided; Jackson would fail to deserialize
+    (s, Response.empty badRequest)
+  | some bodyVal =>
+    -- Extract pro_idx (Option Int) and content (Option String) from the body
+    let proIdxOpt := bodyVal.fieldInt? "pro_idx"
+    let contentOpt := bodyVal.fieldStr? "content"
+
+    -- Java: if(problemBody.getContent().length() < 10 || problemBody.getContent().equals(""))
+    -- If content is null, Java would throw NullPointerException (500).
+    -- ASSUMPTION: null content is treated as failing the length check (badRequest)
+    match contentOpt with
+    | none => (s, Response.empty badRequest)
+    | some contentStr =>
+      if contentStr.length < 10 || contentStr == "" then
+        -- DataFormatException → 400 BAD_REQUEST
+        (s, Response.empty badRequest)
+      else
+        -- Java: problemService.getProblemById(problemBody.getPro_idx())
+        -- If pro_idx is null, getProblem(null) returns null → Optional.empty → ResourceNotFoundException
+        match proIdxOpt with
+        | none =>
+          -- ResourceNotFoundException → 404 NOT_FOUND
+          (s, Response.empty notFound)
+        | some proIdxVal =>
+          -- Convert Int to Nat for table lookup (negative values won't match any row)
+          let proIdxNat := if proIdxVal >= 0 then Int.toNat proIdxVal else 0
+          -- Look up the problem by idx
+          match s.problemTable.findByKey? proIdxNat with
+          | none =>
+            -- ResourceNotFoundException → 404 NOT_FOUND
+            (s, Response.empty notFound)
+          | some problem =>
+            -- Java: subProblem subproblem = new subProblem(problemBody.getContent(), problem);
+            -- New subProblem with count = 0 (default), idx will be auto-generated
+            let newSub := {
+              idx := 0,  -- placeholder, will be set by insertAuto
+              problemIdx := problem.idx,
+              content := contentStr,
+              count := 0
+            }
+            -- Java: subProblemService.saveSubProblem(subproblem)
+            -- saveAndFlush in a try-catch; assume it always succeeds
+            let (newTable, savedSub) := s.subProblemTable.insertAuto newSub
+            let s' := { s with subProblemTable := newTable }
+            -- Java: problem.addSubProblem(subproblem) — in-memory only, no DB write
+            -- Java: return ResponseEntity.created(location).build() — 201 with Location header
+            let location := "/api/subproblem/" ++ toString savedSub.idx
+            (s', Response.empty created |>.setField "Location" (JVal.str location) |> fun _ =>
+              { status := created, body := none, headers := [("Location", location)] })
+
+where
+  -- Helper to set a header on a Response (not available in Common)
+  Response.setHeader (resp : Response) (k v : String) : Response :=
+    { resp with headers := resp.headers ++ [(k, v)] }
+```
+
+Wait, I need to reconsider. The `Response.setHeader` is defined in a `where` clause but used before it's defined. Let me restructure this properly.
+
+Also, looking more carefully at the Java code: `ResponseEntity.created(location).build()` returns a 201 with a `Location` header and no body. Let me fix the implementation.
+
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none =>
+    (s, Response.empty badRequest)
+  | some bodyVal =>
+    let proIdxOpt := bodyVal.fieldInt? "pro_idx"
+    let contentOpt := bodyVal.fieldStr? "content"
+    -- ASSUMPTION: null content treated as badRequest (Java would NPE → 500)
+    match contentOpt with
+    | none => (s, Response.empty badRequest)
+    | some contentStr =>
+      if contentStr.length < 10 || contentStr == "" then
+        (s, Response.empty badRequest)
+      else
+        match proIdxOpt with
+        | none =>
+          (s, Response.empty notFound)
+        | some proIdxVal =>
+          let proIdxNat := if proIdxVal >= 0 then Int.toNat proIdxVal else 0
+          match s.problemTable.findByKey? proIdxNat with
+          | none =>
+            (s, Response.empty notFound)
+          | some problem =>
+            let newSub : SubProblem := {
+              idx := 0,
+              problemIdx := problem.idx,
+              content := contentStr,
+              count := 0
+            }
+            let (newTable, savedSub) := s.subProblemTable.insertAuto newSub
+            let s' := { s with subProblemTable := newTable }
+            let location := "/api/subproblem/" ++ toString savedSub.idx
+            (s', { status := created, body := none, headers := [("Location", location)] })
+```

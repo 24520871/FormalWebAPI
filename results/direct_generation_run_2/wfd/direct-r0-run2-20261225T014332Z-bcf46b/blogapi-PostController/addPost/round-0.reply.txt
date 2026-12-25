@@ -1,0 +1,77 @@
+```lean
+def addPost (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty 403)
+    else
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        match body.fieldStr? "title", body.fieldStr? "body", body.fieldInt? "categoryId", body.fieldStr? "tags" with
+        | _, _, _, _ =>
+          let title := body.fieldStr? "title"
+          let postBody := body.fieldStr? "body"
+          let categoryId := body.fieldInt? "categoryId"
+          let tagsStr := body.fieldStr? "tags"
+          let tagsList : List String := match tagsStr with
+            | some s => [s]
+            | none => []
+          -- ASSUMPTION: tags field is a List<String> in Java but we extract as string; using empty list as fallback
+          match categoryId with
+          | none => (s, Response.empty 400)
+          | some catId =>
+            let userId := principal.id
+            match s.userTable.findByKey? userId with
+            | none => (s, Response.empty 404)
+            | some user =>
+              match s.categoryTable.findByKey? catId.toNat with
+              | none => (s, Response.empty 404)
+              | some category =>
+                -- Process tags: find or create each tag
+                let tagResults := tagsList.foldl (fun (accTags : List Tag × State) (tagName : String) =>
+                  let (tagsAcc, st) := accTags
+                  match st.tagTable.findFirstBy? (fun t => t.name == some tagName) with
+                  | some existingTag => (tagsAcc ++ [existingTag], st)
+                  | none =>
+                    let newTag : Tag := {
+                      createdAt := st.oracle.now
+                      updatedAt := st.oracle.now
+                      createdBy := some userId
+                      updatedBy := some userId
+                      id := 0  -- will be set by insertAuto
+                      name := some tagName
+                      postIds := []
+                    }
+                    let (newTagTable, savedTag) := st.tagTable.insertAuto newTag
+                    (tagsAcc ++ [savedTag], { st with tagTable := newTagTable })
+                ) ([], s)
+                let (processedTags, s1) := tagResults
+                let tagIds := processedTags.map (·.id)
+                -- Create the post
+                let newPost : Post := {
+                  createdAt := s1.oracle.now
+                  updatedAt := s1.oracle.now
+                  createdBy := some userId
+                  updatedBy := some userId
+                  id := 0  -- will be set by insertAuto
+                  title := title
+                  body := postBody
+                  userId := some userId
+                  categoryId := some catId.toNat
+                  tagIds := tagIds
+                }
+                let (postTable', savedPost) := s1.postTable.insertAuto newPost
+                let s2 := { s1 with postTable := postTable' }
+                -- Build response
+                let categoryName := category.name
+                let tagNames := processedTags.map (fun t => match t.name with | some n => n | none => "")
+                let responseJson := JVal.obj [
+                  ("title", match savedPost.title with | some t => JVal.str t | none => JVal.null),
+                  ("body", match savedPost.body with | some b => JVal.str b | none => JVal.null),
+                  ("category", match categoryName with | some c => JVal.str c | none => JVal.null),
+                  ("tags", JVal.arr (tagNames.map JVal.str))
+                ]
+                (s2, Response.json 201 responseJson)
+```

@@ -1,0 +1,212 @@
+{
+  "started_at": "2026-12-25T02:23:23.718596+00:00",
+  "sample": "blogapi-CategoryController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllCategories",
+    "addCategory",
+    "updateCategory",
+    "deleteCategory"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/categories",
+      "handler": "getAllCategories",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCategoryController.State → Request → PathParams → WebApiBench.BlogapiCategoryController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CategoryController/getAllCategories/Check.lean:16:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CategoryController/getAllCategories/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 70.822,
+              "finish_reason": "stop",
+              "prompt_tokens": 6406,
+              "completion_tokens": 762,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 6406,
+      "completion_tokens": 762,
+      "model_calls": 1,
+      "llm_seconds": 70.822,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CategoryController/getAllCategories/Check.lean:16:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CategoryController/getAllCategories/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 70.822,
+              "finish_reason": "stop",
+              "prompt_tokens": 6406,
+              "completion_tokens": 762,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/categories",
+      "handler": "addCategory",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCategoryController.State → Request → PathParams → WebApiBench.BlogapiCategoryController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 58.548,
+              "finish_reason": "stop",
+              "prompt_tokens": 6084,
+              "completion_tokens": 559,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 6084,
+      "completion_tokens": 559,
+      "model_calls": 1,
+      "llm_seconds": 58.548,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 58.548,
+              "finish_reason": "stop",
+              "prompt_tokens": 6084,
+              "completion_tokens": 559,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/categories/{id}",
+      "handler": "updateCategory",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCategoryController.State → Request → PathParams → WebApiBench.BlogapiCategoryController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CategoryController/updateCategory/Check.lean:13:23: error: unknown identifier 'unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CategoryController/updateCategory/Check.lean:17:25: error: unknown identifier 'forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-b",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 68.594,
+              "finish_reason": "stop",
+              "prompt_tokens": 6764,
+              "completion_tokens": 675,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 6764,
+      "completion_tokens": 675,
+      "model_calls": 1,
+      "llm_seconds": 68.594,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CategoryController/updateCategory/Check.lean:13:23: error: unknown identifier 'unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CategoryController/updateCategory/Check.lean:17:25: error: unknown identifier 'forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-b",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 68.594,
+              "finish_reason": "stop",
+              "prompt_tokens": 6764,
+              "completion_tokens": 675,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/categories/{id}",
+      "handler": "deleteCategory",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiCategoryController.State → Request → PathParams → WebApiBench.BlogapiCategoryController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CategoryController/deleteCategory/Check.lean:31:47: error: type mismatch\n  principal.id\nhas type\n  Nat : Type\nbut is expected to have type\n  Option Int : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 57.829,
+              "finish_reason": "stop",
+              "prompt_tokens": 6845,
+              "completion_tokens": 437,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 6845,
+      "completion_tokens": 437,
+      "model_calls": 1,
+      "llm_seconds": 57.829,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-CategoryController/deleteCategory/Check.lean:31:47: error: type mismatch\n  principal.id\nhas type\n  Nat : Type\nbut is expected to have type\n  Option Int : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 57.829,
+              "finish_reason": "stop",
+              "prompt_tokens": 6845,
+              "completion_tokens": 437,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-25T02:27:45.795059+00:00",
+  "ok_count": 1
+}

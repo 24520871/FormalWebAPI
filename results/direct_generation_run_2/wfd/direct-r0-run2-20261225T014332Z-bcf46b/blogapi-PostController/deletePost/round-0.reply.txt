@@ -1,0 +1,39 @@
+Looking at the Java source, I need to translate the `deletePost` handler which:
+
+1. Authenticates and checks `@PreAuthorize("hasRole('USER') or hasRole('ADMIN')")`
+2. Extracts path variable `id` (Long)
+3. Finds post by id → 404 if not found
+4. Checks ownership (`post.getUser().getId().equals(currentUser.getId())`) or admin role
+5. If authorized: deletes post, returns 200 with `ApiResponse(true, "You successfully deleted post")`
+6. If not: throws `UnauthorizedException` → 401 with `ApiResponse(false, "You don't have permission to delete this post")`
+
+```lean
+def deletePost (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty 403)
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.empty 400)
+      | some idNat =>
+        match s.postTable.findByKey? idNat with
+        | none =>
+          let msg := s"Post not found with id: '${idNat}'"
+          let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+          (s, Response.json 404 body)
+        | some post =>
+          -- ASSUMPTION: Post.userId is the foreign key to User.id, representing post.getUser().getId()
+          let isOwner := match post.userId with
+            | some uid => uid == principal.id
+            | none => false
+          let isAdmin := principal.hasRole "ADMIN"
+          if isOwner || isAdmin then
+            let s' := { s with postTable := s.postTable.deleteByKey idNat }
+            let body := JVal.obj [("success", JVal.bool true), ("message", JVal.str "You successfully deleted post")]
+            (s', Response.json 200 body)
+          else
+            let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to delete this post")]
+            (s, Response.json 401 body)
+```

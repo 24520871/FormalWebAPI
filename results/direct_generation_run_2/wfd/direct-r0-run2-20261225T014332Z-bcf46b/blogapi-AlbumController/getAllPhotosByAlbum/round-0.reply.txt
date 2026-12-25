@@ -1,0 +1,58 @@
+```lean
+def getAllPhotosByAlbum (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "id"
+  match ps.getNat? "id" with
+  | none => (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Missing required path variable: id")]))
+  | some albumId =>
+    -- Extract query param "page" with default 0
+    let page : Nat := match r.query? "page" with
+      | some s => match parseNat? s with
+        | some n => n
+        | none => 0  -- ASSUMPTION: non-numeric page defaults to 0 (Spring would throw MethodArgumentTypeMismatchException)
+      | none => 0
+    -- Extract query param "size" with default 30
+    let size : Nat := match r.query? "size" with
+      | some s => match parseNat? s with
+        | some n => n
+        | none => 30  -- ASSUMPTION: non-numeric size defaults to 30 (Spring would throw MethodArgumentTypeMismatchException)
+      | none => 30
+    -- validatePageNumberAndSize: page < 0 check (page is Nat so always >= 0, but keep for faithfulness)
+    if page < 0 then
+      (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+    else if size < 0 then
+      (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+    else if size > 30 then
+      (s, Response.json Status.badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      -- findByAlbumId with sort by createdAt DESC
+      let allPhotos := s.photoTable.findBy (fun p => p.albumId == some albumId)
+      let sortedPhotos := List.mergeSort allPhotos (fun a b => a.createdAt >= b.createdAt)
+      let totalElements := sortedPhotos.length
+      let totalPages := if size == 0 then 0 else (totalElements + size - 1) / size
+      -- Apply pagination: skip page*size elements, take size elements
+      let startIndex := page * size
+      let pagePhotos := if startIndex >= totalElements then []
+        else (sortedPhotos.drop startIndex).take size
+      let isLast := (page + 1 >= totalPages) || (totalPages == 0)
+      -- Build PhotoResponse list
+      let photoResponses : List JVal := pagePhotos.map (fun p =>
+        JVal.obj [
+          ("id", JVal.num (Int.ofNat p.id)),
+          ("title", JVal.str p.title),
+          ("url", JVal.str p.url),
+          ("thumbnailUrl", JVal.str p.thumbnailUrl),
+          ("albumId", match p.albumId with
+            | some aid => JVal.num (Int.ofNat aid)
+            | none => JVal.null)
+        ])
+      -- Build PagedResponse
+      let body := JVal.obj [
+        ("content", JVal.arr photoResponses),
+        ("page", JVal.num (Int.ofNat page)),
+        ("size", JVal.num (Int.ofNat size)),
+        ("totalElements", JVal.num (Int.ofNat totalElements)),
+        ("totalPages", JVal.num (Int.ofNat totalPages)),
+        ("last", JVal.bool isLast)
+      ]
+      (s, Response.json Status.ok body)
+```

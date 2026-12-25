@@ -1,0 +1,338 @@
+{
+  "as_of": "2026-12-25 (after origin/main merge e7b8581)",
+  "scope": "T1 only; weighted rubric-based completeness, not final research metric values",
+  "repo_snapshot": {
+    "origin_main": "e7b8581 Merge restructure-wfd into main",
+    "local_head": "947f0d1",
+    "local_behind_origin": 11,
+    "local_dirty": true,
+    "direct_run3_paused_pids": [
+      252,
+      610
+    ],
+    "frozen_files": [
+      ".gitkeep"
+    ],
+    "merged_capabilities": [
+      "benchmarks/complexity.py + benchmarks/complexity.csv (65 endpoints) + harness/tests/test_complexity.py",
+      "benchmarks/vampi/verification/differential/coverage_check.py (branch=True) + excused.json",
+      "results/compiler_fuzz_run_1 (VAmPI 14/14 compile, 13/14 full fuzz dev, 647196 tokens, 48 calls, 9928s)",
+      "docs/reports/2026-12-25/report25-12.md"
+    ],
+    "missing": [
+      "inputs/frozen data + MANIFEST sha256",
+      "Java/Spring differential verifier and oracle",
+      "Qwen3.5-9B experiment runs",
+      "Repeated Generation experimental results",
+      "CI fix/confirmation and local sync with origin/main"
+    ]
+  },
+  "completed_runs": [
+    {
+      "run": "Compiler Feedback Run 1",
+      "method": "Compiler Feedback",
+      "repairs": 2,
+      "vampi_pass": 14,
+      "vampi_total": 14,
+      "wfd_pass": 39,
+      "wfd_total": 51,
+      "total_pass": 53,
+      "total_endpoints": 65,
+      "prompt_tokens": 1096391,
+      "completion_tokens": 113156,
+      "total_tokens": 1209547,
+      "model_calls": 124,
+      "llm_seconds": 10801.92
+    },
+    {
+      "run": "Compiler Feedback Run 2",
+      "method": "Compiler Feedback",
+      "repairs": 2,
+      "vampi_pass": 14,
+      "vampi_total": 14,
+      "wfd_pass": 36,
+      "wfd_total": 51,
+      "total_pass": 50,
+      "total_endpoints": 65,
+      "prompt_tokens": 1104595,
+      "completion_tokens": 88376,
+      "total_tokens": 1192971,
+      "model_calls": 131,
+      "llm_seconds": 7625.993
+    },
+    {
+      "run": "Compiler Feedback Run 3",
+      "method": "Compiler Feedback",
+      "repairs": 2,
+      "vampi_pass": 14,
+      "vampi_total": 14,
+      "wfd_pass": 41,
+      "wfd_total": 51,
+      "total_pass": 55,
+      "total_endpoints": 65,
+      "prompt_tokens": 1057515,
+      "completion_tokens": 86081,
+      "total_tokens": 1143596,
+      "model_calls": 125,
+      "llm_seconds": 7408.921
+    },
+    {
+      "run": "Direct Generation Run 1",
+      "method": "Direct Generation",
+      "repairs": 0,
+      "vampi_pass": 11,
+      "vampi_total": 14,
+      "wfd_pass": 11,
+      "wfd_total": 51,
+      "total_pass": 22,
+      "total_endpoints": 65,
+      "prompt_tokens": 526700,
+      "completion_tokens": 42400,
+      "total_tokens": 569100,
+      "model_calls": 65,
+      "llm_seconds": 5025.531
+    },
+    {
+      "run": "Direct Generation Run 2",
+      "method": "Direct Generation",
+      "repairs": 0,
+      "vampi_pass": 10,
+      "vampi_total": 14,
+      "wfd_pass": 8,
+      "wfd_total": 51,
+      "total_pass": 18,
+      "total_endpoints": 65,
+      "prompt_tokens": 526700,
+      "completion_tokens": 43783,
+      "total_tokens": 570483,
+      "model_calls": 65,
+      "llm_seconds": 5351.295
+    },
+    {
+      "run": "Compiler + Semantic (fuzz) Feedback Run 1",
+      "method": "Compiler + Semantic Feedback",
+      "vampi_compile_pass": 14,
+      "vampi_total": 14,
+      "vampi_full_fuzz_pass": 13,
+      "wfd_total": 0,
+      "total_tokens": 647196,
+      "model_calls": 48,
+      "llm_seconds": 9928,
+      "note": "costs include Direct baseline; dev fuzz only, not frozen"
+    }
+  ],
+  "coverage_evidence": {
+    "vampi_python_line": {
+      "taken": 265,
+      "total": 293,
+      "percent": 90.4,
+      "excluding_excused": "265/279 = 95.0%"
+    },
+    "vampi_python_branch": {
+      "taken": 75,
+      "total": 89,
+      "percent": 84.3,
+      "excluding_excused": "75/78 = 96.2%"
+    },
+    "endpoints_full_except_excused": "9/14",
+    "java_spring": "not implemented"
+  },
+  "items": [
+    {
+      "id": "B1",
+      "name": "Benchmark 50–100 endpoint, ≥3 hệ thống",
+      "percent": 100,
+      "formula": "0.40*100 + 0.30*100 + 0.30*100 = 100"
+    },
+    {
+      "id": "B2",
+      "name": "Harness dịch + compile + chữ ký/từ khóa",
+      "percent": 85,
+      "formula": "0.20*100 + 0.20*100 + 0.25*100 + 0.15*80 + 0.20*40 = 85"
+    },
+    {
+      "id": "B3",
+      "name": "Log thực nghiệm + Lean sau repair",
+      "percent": 80,
+      "formula": "0.75*83.3 + 0.25*70 = 80"
+    },
+    {
+      "id": "B4",
+      "name": "Source mới nhất trên repo + CI + dependency + số liệu khớp báo cáo",
+      "percent": 63,
+      "formula": "0.25*85 + 0.10*0 + 0.15*25 + 0.15*80 + 0.15*90 + 0.20*60 = 62.5 ≈ 63"
+    },
+    {
+      "id": "V1",
+      "name": "Differential verifier VAmPI (Python)",
+      "percent": 80,
+      "formula": "0.40*100 + 0.25*100 + 0.15*100 + 0.20*0 = 80"
+    },
+    {
+      "id": "V2",
+      "name": "Differential verifier Java/Spring cho WFD",
+      "percent": 0,
+      "formula": "0/4 mục = 0"
+    },
+    {
+      "id": "V3",
+      "name": "Đối chiếu 4 tiêu chí HTTP/DB cho cả Python + Java",
+      "percent": 40,
+      "formula": "0.50*80 + 0.50*0 = 40"
+    },
+    {
+      "id": "V4",
+      "name": "Held-out độc lập, đóng băng trước đánh giá",
+      "percent": 10,
+      "formula": "0.20*50 + 0.35*0 + 0.25*0 + 0.20*0 = 10"
+    },
+    {
+      "id": "V5",
+      "name": "Generalization gap",
+      "percent": 0,
+      "formula": "chưa có frozen được chấm = 0"
+    },
+    {
+      "id": "V6",
+      "name": "Line coverage",
+      "percent": 50,
+      "formula": "0.50*100 (Python VAmPI 265/293 dòng = 90.4%; 95.0% trừ excused; đã merge main) + 0.50*0 (Java/Spring) = 50"
+    },
+    {
+      "id": "V7",
+      "name": "Branch coverage",
+      "percent": 50,
+      "formula": "0.50*100 (Python VAmPI 75/89 nhánh = 84.3%; 96.2% trừ excused; đã merge main) + 0.50*0 (Java/Spring) = 50"
+    },
+    {
+      "id": "V8",
+      "name": "Phân loại độ phức tạp endpoint",
+      "percent": 100,
+      "formula": "0.60*100 + 0.20*100 + 0.20*100 = 100 (complexity.py, complexity.csv 65 endpoint, test đã merge main; level low/medium/high có trong CSV)"
+    },
+    {
+      "id": "M1",
+      "name": "Direct Generation",
+      "percent": 67,
+      "formula": "2/3 lượt độc lập = 66.7 ≈ 67"
+    },
+    {
+      "id": "M2",
+      "name": "Compiler Feedback",
+      "percent": 85,
+      "formula": "0.70*100 + 0.30*50 = 85"
+    },
+    {
+      "id": "M3",
+      "name": "Compiler + Semantic Feedback",
+      "percent": 51,
+      "formula": "0.25*100 + 0.20*100 + 0.35*16.7 (1/6 lượt chuẩn 2 API × 3) + 0.20*0 = 50.8 ≈ 51"
+    },
+    {
+      "id": "M4",
+      "name": "Repeated Generation",
+      "percent": 25,
+      "formula": "0.25*100 + 0.75*0 = 25"
+    },
+    {
+      "id": "L1",
+      "name": "Qwen 35B — đủ 4 phương pháp × 3 lượt",
+      "percent": 42,
+      "formula": "5/12 slot = 41.7 ≈ 42"
+    },
+    {
+      "id": "L2",
+      "name": "Qwen3.5-9B — đủ 4 phương pháp × 3 lượt",
+      "percent": 0,
+      "formula": "0/12 slot = 0"
+    },
+    {
+      "id": "L3",
+      "name": "Ma trận 2 LLM × 3 lượt độc lập",
+      "percent": 21,
+      "formula": "5/24 = 20.8 ≈ 21"
+    },
+    {
+      "id": "S1",
+      "name": "Chuẩn hóa task/prompt/budget/số lần gọi",
+      "percent": 55,
+      "formula": "0.20*100 + 0.20*40 + 0.35*35 + 0.25*60 = 55.25 ≈ 55"
+    },
+    {
+      "id": "P1",
+      "name": "Compilation rate — mức sẵn sàng",
+      "percent": 68,
+      "formula": "0.60*100 + 0.40*21 = 68.4 ≈ 68"
+    },
+    {
+      "id": "P2",
+      "name": "Behavioral pass rate — mức sẵn sàng",
+      "percent": 22,
+      "formula": "14/65 endpoint dev-only = 21.5 ≈ 22"
+    },
+    {
+      "id": "P3",
+      "name": "Repair success rate — mức sẵn sàng",
+      "percent": 63,
+      "formula": "0.55*100 + 0.30*0 + 0.15*50 = 62.5 ≈ 63"
+    },
+    {
+      "id": "P4",
+      "name": "Token/time/số lần gọi — mức sẵn sàng",
+      "percent": 68,
+      "formula": "0.60*100 + 0.40*21 = 68.4 ≈ 68"
+    },
+    {
+      "id": "P5",
+      "name": "Phân tích failure/complexity/cost-benefit",
+      "percent": 40,
+      "formula": "0.35*80 + 0.35*0 + 0.30*40 = 40"
+    },
+    {
+      "id": "P6",
+      "name": "Báo cáo thực nghiệm/thống kê cuối",
+      "percent": 43,
+      "formula": "0.40*85 + 0.35*25 + 0.25*0 = 42.75 ≈ 43"
+    }
+  ],
+  "groups": {
+    "platform": {
+      "weight": 0.25,
+      "score": 80.15,
+      "formula": "0.20*100 + 0.25*85 + 0.25*80 + 0.30*63 = 80.15"
+    },
+    "verifier_frozen_coverage": {
+      "weight": 0.2,
+      "score": 39.0,
+      "formula": "0.40*40 + 0.30*10 + 0.30*mean(50,50,100) = 39.0"
+    },
+    "experiments": {
+      "weight": 0.35,
+      "score": 39.0,
+      "formula": "0.50*mean(67,85,51,25) + 0.50*21 = 39.0"
+    },
+    "standardization_metrics_report": {
+      "weight": 0.2,
+      "score": 47.75,
+      "formula": "0.20*55 + 0.10*68 + 0.20*22 + 0.10*63 + 0.10*68 + 0.15*40 + 0.15*43 = 47.75"
+    }
+  },
+  "overall_percent": 51.04,
+  "overall_range": [
+    50,
+    52
+  ],
+  "conservative_verified_only_range": [
+    40,
+    45
+  ],
+  "caveats": [
+    "1.033/1.033 is dev oracle replay only, not frozen held-out.",
+    "Compiler + fuzz feedback results are dev-fuzz feedback cases, not frozen; 13/14 full fuzz pass.",
+    "WFD has compile + signature checks only; no Java/Spring differential verifier.",
+    "Direct Run 3 is paused after starting user_update_email; no completed endpoint.",
+    "Qwen3.5-9B has no runs; Repeated Generation has no runs; Semantic Feedback has no standardized 3-run matrix.",
+    "Local main is behind origin/main 11 commits and has uncommitted changes; CI not fixed/verified.",
+    "CLAUDE.md still notes unresolved discrepancy 1033 dev cases versus 1255 remaining repo fuzz cases."
+  ]
+}

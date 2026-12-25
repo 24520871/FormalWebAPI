@@ -1,0 +1,130 @@
+```lean
+def saveProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "code"
+  match ps.get? "code" with
+  | none =>
+    -- Path variable is required; Spring would return 400 for missing path variable
+    (s, Response.empty badRequest)
+  | some code =>
+    -- Check: if(code.length() < 6 || code.equals("")) throw DataFormatException (400)
+    if code.length < 6 || code == "" then
+      (s, Response.empty badRequest)
+    else
+      -- Find project by code: projectService.findProjectByCode(code)
+      -- which calls projectRepository.getProject(code) -> SELECT * FROM project WHERE code=?1
+      match s.projectTable.findFirstBy? (fun p => p.code == code) with
+      | none =>
+        -- orElseThrow -> ResourceNotFoundException (404)
+        (s, Response.empty notFound)
+      | some project =>
+        -- Parse the request body as Problem
+        -- problem.setProject(project) sets the project's code as foreign key
+        match r.body with
+        | none =>
+          -- @RequestBody required; missing body -> 400
+          (s, Response.empty badRequest)
+        | some body =>
+          let title := body.fieldStr? "title"
+          let problem : Problem := {
+            idx := 0
+            title := title
+            projectCode := project.code
+          }
+          -- problemService.saveProblem(problem):
+          --   if(problem.getTitle() == null) return false;
+          --   problemRepository.saveAndFlush(problem); return true;
+          match title with
+          | none =>
+            -- saveProblem returns false -> BAD_REQUEST with JSON body
+            let result := "Data Not Valid, Please Check Yout title"
+            let jsonBody := JVal.obj [("result", JVal.str result)]
+            (s, Response.json badRequest jsonBody)
+          | some _t =>
+            -- saveProblem returns true: save the problem
+            let (newProblemTable, savedProblem) := s.problemTable.save problem
+            let s' := { s with problemTable := newProblemTable }
+            -- project.addProblem(problem) - in-memory only, no DB write for the inverse side
+            -- Return 201 Created with Location header
+            -- URI built from ServletUriComponentsBuilder.fromCurrentRequest().buildAndExpand(problem.getTitle())
+            -- ASSUMPTION: Location URI uses the problem title as path segment per buildAndExpand
+            let location := "/api/problem/" ++ savedProblem.title.getD ""
+            (s', Response.empty created |>.setField "Location" (JVal.str location) |> fun _ =>
+              { status := created, body := none, headers := [("Location", location)] })
+
+-- Helper to set a header on Response (not available in Common, so inline)
+-- Actually, let me just construct the response directly.
+```
+
+Wait, I need to reconsider. `Response` doesn't have a `setField` method for headers. Let me just construct the response directly.
+
+```lean
+def saveProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.get? "code" with
+  | none =>
+    (s, Response.empty badRequest)
+  | some code =>
+    if code.length < 6 || code == "" then
+      (s, Response.empty badRequest)
+    else
+      match s.projectTable.findFirstBy? (fun p => p.code == code) with
+      | none =>
+        (s, Response.empty notFound)
+      | some project =>
+        match r.body with
+        | none =>
+          (s, Response.empty badRequest)
+        | some body =>
+          let title := body.fieldStr? "title"
+          let problem : Problem := {
+            idx := 0
+            title := title
+            projectCode := project.code
+          }
+          match title with
+          | none =>
+            let result := "Data Not Valid, Please Check Yout title"
+            let jsonBody := JVal.obj [("result", JVal.str result)]
+            (s, Response.json badRequest jsonBody)
+          | some _t =>
+            let (newProblemTable, _savedProblem) := s.problemTable.save problem
+            let s' := { s with problemTable := newProblemTable }
+            (s', { status := created, body := none, headers := [] })
+```
+
+Hmm, but the Java code returns `ResponseEntity.created(location).build()` which sets a Location header. Let me include that.
+
+```lean
+def saveProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.get? "code" with
+  | none =>
+    (s, Response.empty badRequest)
+  | some code =>
+    if code.length < 6 || code == "" then
+      (s, Response.empty badRequest)
+    else
+      match s.projectTable.findFirstBy? (fun p => p.code == code) with
+      | none =>
+        (s, Response.empty notFound)
+      | some project =>
+        match r.body with
+        | none =>
+          (s, Response.empty badRequest)
+        | some body =>
+          let title := body.fieldStr? "title"
+          let problem : Problem := {
+            idx := 0
+            title := title
+            projectCode := project.code
+          }
+          match title with
+          | none =>
+            let result := "Data Not Valid, Please Check Yout title"
+            let jsonBody := JVal.obj [("result", JVal.str result)]
+            (s, Response.json badRequest jsonBody)
+          | some _t =>
+            let (newProblemTable, savedProblem) := s.problemTable.save problem
+            let s' := { s with problemTable := newProblemTable }
+            -- ASSUMPTION: Location header uses problem title as path segment per ServletUriComponentsBuilder.buildAndExpand
+            let location := "/api/problem/" ++ savedProblem.title.getD ""
+            (s', { status := created, body := none, headers := [("Location", location)] })
+```

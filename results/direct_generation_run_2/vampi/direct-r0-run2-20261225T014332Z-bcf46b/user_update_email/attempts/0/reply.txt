@@ -1,0 +1,274 @@
+```lean
+def handleUpdateEmail : Common.UpdateRequest → Common.State → Common.ApiResponse × Common.State
+  | req, state =>
+    let ct : Option String := some "application/json"
+    match Common.validateRequest .updateEmail ct req.body state with
+    | .error err => (err, state)
+    | .ok () =>
+      match Common.authenticate req.authorization state with
+      | .rejected msg => (Common.errorResponse .unauthorized ct msg, state)
+      | .accepted token =>
+        match token.subject with
+        | none => (Common.errorResponse .unauthorized ct (Common.error_message_helper_resp token), state)
+        | some sub =>
+          match Common.findUser state sub with
+          | none => (Common.errorResponse .unauthorized ct "User not found", state)
+          | some user =>
+            let emailVal := req.body.get "email"
+            let emailStr := match emailVal with
+              | .str s => s
+              | other => toString other
+            let vuln : Bool := true
+            let regexResult := state.environment.regexSearch emailStr
+            match regexResult with
+            | none => (Common.external "regexSearch", state)
+            | some matched =>
+              if matched then
+                let newState := if state.environment.commitAllowed .updateEmail
+                  then Common.setEmail state sub emailStr
+                  else state
+                let respBody : Common.Value :=
+                  .object [("status", .str "success"),
+                    ("data", .object [("username", .str user.username), ("email", .str emailStr)])]
+                (Common.jsonResponse .noContent ct respBody, newState)
+              else
+                (Common.errorResponse .badRequest ct "Please Provide a valid email address.", state)
+```
+
+Wait, I need to reconsider. The `Common.error_message_helper_resp` doesn't exist. Let me also re-examine the Python code more carefully.
+
+In the Python code, when `token_validator` returns a dict with `"error"` key, the code does `error_message_helper(resp)` where `resp` is a dict. The `error_message_helper` function checks `isinstance(msg, dict)` and uses `msg['error']`. In the Lean model, `authenticate` already returns `.rejected message` with the error message string, so I should use that directly.
+
+Also, when `resp['sub']` is used but the user is not found, the Python code would get `None` from `User.query.filter_by(...).first()` and then crash with an AttributeError. But in the Lean model, I need to handle this. Let me look at what the Python code does - it doesn't check if user is None, so it would crash. But in the Lean model, I should model this faithfully.
+
+Actually, looking more carefully at the Python code: after `token_validator` succeeds (no "error" in resp), it does `user = User.query.filter_by(username=resp['sub']).first()`. If user is None, then `user.email = ...` would raise an AttributeError. But the token's `sub` should correspond to a valid user since it was created by `encode_auth_token`. However, a user could have been deleted. In the Lean model, I should handle the `none` case.
+
+But wait - the Python code doesn't handle this case explicitly. It would crash. In the Lean model, I should probably use `serverError` or model it as an external operation failure. Let me reconsider.
+
+Actually, looking at the Lean helpers, `tokenUser` returns `Option User`. The Python code would crash if user is None. Let me model this as the Python would - it would raise an exception. But since we can't use `sorry`, I'll handle it gracefully.
+
+Let me also reconsider the `resp['sub']` access. In the Python code, `token_validator` returns the decoded JWT payload which has a `sub` field. If `sub` is not present, `resp['sub']` would raise a KeyError. But in the Lean model, `token.subject` is `Option String`.
+
+Let me rewrite this more carefully:
+
+```lean
+def handleUpdateEmail : Common.UpdateRequest → Common.State → Common.ApiResponse × Common.State
+  | req, state =>
+    let ct : Option String := some "application/json"
+    match Common.validateRequest .updateEmail ct req.body state with
+    | .error err => (err, state)
+    | .ok () =>
+      match Common.authenticate req.authorization state with
+      | .rejected msg => (Common.errorResponse .unauthorized ct msg, state)
+      | .accepted token =>
+        match token.subject with
+        | none => (Common.errorResponse .unauthorized ct "Invalid token. Please log in again.", state)
+        | some sub =>
+          match Common.findUser state sub with
+          | none => (Common.serverError, state)
+          | some user =>
+            let emailVal := req.body.get "email"
+            let emailStr := match emailVal with
+              | .str s => s
+              | other => toString other
+            let regexResult := state.environment.regexSearch emailStr
+            match regexResult with
+            | none => (Common.external "regexSearch", state)
+            | some matched =>
+              if matched then
+                let newState := if state.environment.commitAllowed .updateEmail
+                  then Common.setEmail state sub emailStr
+                  else state
+                let respBody : Common.Value :=
+                  .object [("status", .str "success"),
+                    ("data", .object [("username", .str user.username), ("email", .str emailStr)])]
+                (Common.jsonResponse .noContent ct respBody, newState)
+              else
+                (Common.errorResponse .badRequest ct "Please Provide a valid email address.", state)
+```
+
+Hmm, but I need to think about what happens when `sub` is `none`. In the Python code, `resp['sub']` would raise a KeyError if `sub` is not in the decoded payload. This would be an unhandled exception. But actually, looking at the `token_validator` function, it returns `User.decode_auth_token(auth_token)` which returns the JWT payload. If the token is valid but has no `sub` claim, `resp['sub']` would raise a KeyError.
+
+But wait - in the Lean model, `authenticate` already validates the token. If the token is accepted, it means the JWT was valid. The `sub` field might still be missing though. In that case, the Python code would crash with a KeyError.
+
+Actually, let me re-read the Python code more carefully. The `token_validator` function returns the result of `User.decode_auth_token(auth_token)`. If the token is invalid, it returns `{'error': '...'}`. If valid, it returns the payload dict. The code then checks `if "error" in resp`. If no error, it accesses `resp['sub']`.
+
+In the Lean model, `authenticate` returns `.accepted token` where `token.subject` is `Option String`. If `subject` is `none`, the Python code would crash. I should model this as `serverError`.
+
+But actually, I realize I'm overcomplicating this. Let me look at what the Python code actually does step by step and map it faithfully.
+
+Let me also reconsider: the `str(request_data.get('email'))` in the vulnerable path. In Python, `str(None)` gives `"None"`, `str(123)` gives `"123"`, etc. The `request_data.get('email')` could be any value since the schema validation only checks that the key exists and is a string (via `update_email_schema`). Wait, actually the schema says `"email": {"type": "string"}` and `"required": ["email"]`. So `jsonschema.validate` would reject non-string emails. But the `try/except` catches all exceptions, so if validation fails, it returns the error message.
+
+Actually wait - the schema validation in the Python code uses `jsonschema.validate(request_data, update_email_schema)`. The schema requires `email` to be a string. So after validation passes, `request_data.get('email')` is guaranteed to be a string. So `str(request_data.get('email'))` is just the email string itself.
+
+But in the Lean model, `schemaAccepts` checks that the field exists and is a string (via `.string?.isSome`). So after validation, `emailVal` should be a `.str`. But I should still handle the case faithfully.
+
+Actually, looking at `schemaAccepts`:
+```lean
+def schemaAccepts (schema : SchemaName) (body : Value) : Bool :=
+  body.isObject && schema.requiredFields.all (fun key => (body.get key).string?.isSome)
+```
+
+This checks that each required field exists AND is a string. So after `validateRequest` succeeds, `req.body.get "email"` is guaranteed to be `.str s` for some `s`. But I should still pattern match safely.
+
+Let me also think about the `str()` conversion in the vulnerable path. Since the schema guarantees it's a string, `str(request_data.get('email'))` is just the string value. In the non-vulnerable path, `request_data.get('email')` is used directly in `re.search(regex, ...)`.
+
+OK, I think my model is mostly correct. Let me also handle the case where `token.subject` is `none` - in Python this would be a KeyError which would be an unhandled exception. I'll model it as `serverError`.
+
+Actually, wait. Let me re-read the Python code one more time. The `token_validator` returns the decoded JWT payload. In PyJWT, `jwt.decode` returns a dict with the claims. The `sub` claim is set by `encode_auth_token` to the username. If someone crafts a token without `sub`, `resp['sub']` would raise a KeyError. But in the Lean model, `authenticate` would accept such a token (since it only checks algorithm, signing key, and time claims). So `token.subject` could be `none`.
+
+In that case, the Python code would crash. I'll model this as `serverError`.
+
+But actually, I just realized - in the Lean `validateDecoded`, there's no check for `sub` being present. So a token without `sub` would be accepted. Then `token.subject` is `none`, and the Python code would crash trying to access `resp['sub']`.
+
+Let me finalize my implementation:
+
+```lean
+def handleUpdateEmail : Common.UpdateRequest → Common.State → Common.ApiResponse × Common.State
+  | req, state =>
+    let ct : Option String := some "application/json"
+    match Common.validateRequest .updateEmail ct req.body state with
+    | .error err => (err, state)
+    | .ok () =>
+      match Common.authenticate req.authorization state with
+      | .rejected msg => (Common.errorResponse .unauthorized ct msg, state)
+      | .accepted token =>
+        match token.subject with
+        | none => (Common.serverError, state)
+        | some sub =>
+          match Common.findUser state sub with
+          | none => (Common.serverError, state)
+          | some user =>
+            let emailVal := req.body.get "email"
+            let emailStr := match emailVal with
+              | .str s => s
+              | _ => ""
+            let regexResult := state.environment.regexSearch emailStr
+            match regexResult with
+            | none => (Common.external "regexSearch", state)
+            | some matched =>
+              if matched then
+                let newState := if state.environment.commitAllowed .updateEmail
+                  then Common.setEmail state sub emailStr
+                  else state
+                let respBody : Common.Value :=
+                  .object [("status", .str "success"),
+                    ("data", .object [("username", .str user.username), ("email", .str emailStr)])]
+                (Common.jsonResponse .noContent ct respBody, newState)
+              else
+                (Common.errorResponse .badRequest ct "Please Provide a valid email address.", state)
+```
+
+Wait, I need to double-check: in the Python code, when `vuln` is true, it uses `str(request_data.get('email'))` for the regex search. When `vuln` is false, it uses `request_data.get('email')` directly. Since the schema guarantees it's a string, both are equivalent. In the Lean model with `vuln = true`, I use `emailStr` which is the string value.
+
+Also, I need to check: does the Python code use `user.username` or `resp['sub']` in the success response? Looking at the code:
+```python
+responseObject = {
+    'status': 'success',
+    'data': {
+        'username': user.username,
+        'email': user.email
+    }
+}
+```
+
+It uses `user.username` and `user.email`. Since `user` was found by `resp['sub']`, `user.username` should equal `resp['sub']` (which is `sub`). And `user.email` is the newly set email. So using `user.username` and `emailStr` is correct.
+
+Actually wait - `user.email` is set to `request_data.get('email')` before the response is built. So `user.email` equals `emailStr`. My model is correct.
+
+One more thing: the `commitAllowed` check. In the Python code, `db.session.commit()` is always called. In the Lean model, I check `commitAllowed` to determine if the state is actually updated. If commit is not allowed, the state is unchanged but the response still indicates success. This faithfully models the case where the commit might fail (though in practice it wouldn't in the Python code).
+
+Actually, looking at the Python code more carefully, `db.session.commit()` is always called and never fails (no try/except around it). So `commitAllowed` should always be true for `.updateEmail`. But the Lean model has this check, so I'll keep it.
+
+Let me also verify: the response status is 204 (noContent) for success, 400 (badRequest) for invalid email, 401 (unauthorized) for auth failure, and 400 for schema validation failure. This matches the Python code.
+
+I think my implementation is correct. Let me clean it up one final time.
+
+```lean
+def handleUpdateEmail : Common.UpdateRequest → Common.State → Common.ApiResponse × Common.State
+  | req, state =>
+    let ct : Option String := some "application/json"
+    match Common.validateRequest .updateEmail ct req.body state with
+    | .error err => (err, state)
+    | .ok () =>
+      match Common.authenticate req.authorization state with
+      | .rejected msg => (Common.errorResponse .unauthorized ct msg, state)
+      | .accepted token =>
+        match token.subject with
+        | none => (Common.serverError, state)
+        | some sub =>
+          match Common.findUser state sub with
+          | none => (Common.serverError, state)
+          | some user =>
+            let emailVal := req.body.get "email"
+            let emailStr := match emailVal with
+              | .str s => s
+              | _ => ""
+            let regexResult := state.environment.regexSearch emailStr
+            match regexResult with
+            | none => (Common.external "regexSearch", state)
+            | some matched =>
+              if matched then
+                let newState := if state.environment.commitAllowed .updateEmail
+                  then Common.setEmail state sub emailStr
+                  else state
+                let respBody : Common.Value :=
+                  .object [("status", .str "success"),
+                    ("data", .object [("username", .str user.username), ("email", .str emailStr)])]
+                (Common.jsonResponse .noContent ct respBody, newState)
+              else
+                (Common.errorResponse .badRequest ct "Please Provide a valid email address.", state)
+```
+
+This looks good. Let me verify once more against the Python code:
+
+1. Schema validation: ✓ (using `validateRequest` with `.updateEmail`)
+2. Token validation: ✓ (using `authenticate`)
+3. User lookup by `sub`: ✓ (using `findUser`)
+4. Email extraction: ✓ (using `req.body.get "email"`)
+5. Regex search: ✓ (using `state.environment.regexSearch`)
+6. Success response: ✓ (204 with username and email)
+7. Failure response: ✓ (400 with error message)
+8. Auth failure: ✓ (401 with error message)
+9. Schema failure: ✓ (400 with error message)
+
+The `vuln` flag is set to 1 (true) as specified, so we use the vulnerable regex path. The `tokentimetolive` is 60, which is the default in the `Environment` structure.
+
+I'm satisfied with this implementation.
+
+
+```lean
+def handleUpdateEmail : Common.UpdateRequest → Common.State → Common.ApiResponse × Common.State
+  | req, state =>
+    let ct : Option String := some "application/json"
+    match Common.validateRequest .updateEmail ct req.body state with
+    | .error err => (err, state)
+    | .ok () =>
+      match Common.authenticate req.authorization state with
+      | .rejected msg => (Common.errorResponse .unauthorized ct msg, state)
+      | .accepted token =>
+        match token.subject with
+        | none => (Common.serverError, state)
+        | some sub =>
+          match Common.findUser state sub with
+          | none => (Common.serverError, state)
+          | some user =>
+            let emailVal := req.body.get "email"
+            let emailStr := match emailVal with
+              | .str s => s
+              | _ => ""
+            let regexResult := state.environment.regexSearch emailStr
+            match regexResult with
+            | none => (Common.external "regexSearch", state)
+            | some matched =>
+              if matched then
+                let newState := if state.environment.commitAllowed .updateEmail
+                  then Common.setEmail state sub emailStr
+                  else state
+                let respBody : Common.Value :=
+                  .object [("status", .str "success"),
+                    ("data", .object [("username", .str user.username), ("email", .str emailStr)])]
+                (Common.jsonResponse .noContent ct respBody, newState)
+              else
+                (Common.errorResponse .badRequest ct "Please Provide a valid email address.", state)
+```

@@ -1,0 +1,79 @@
+```lean
+def updateTodo (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- Authenticate and check role
+  | match authenticate s.sessions r with
+    | none => (s, Response.empty WebApiBench.unauthorized)
+    | some principal =>
+      if !principal.hasRole "USER" then
+        (s, Response.empty WebApiBench.unauthorized)
+      else
+        -- Parse path variable id
+        match ps.getNat? "id" with
+        | none => (s, Response.empty WebApiBench.badRequest)
+        | some todoId =>
+          -- Get user by username (userRepository.getUser(currentUser))
+          let username := principal.name
+          match s.userTable.findFirstBy? (fun u => u.username == username) with
+          | none =>
+            -- ResourceNotFoundException("User", "username", username) -> 404
+            let msg := s"User not found with username: '${username}'"
+            let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+            (s, Response.json WebApiBench.notFound body)
+          | some user =>
+            -- Find todo by id
+            match s.todoTable.findByKey? todoId with
+            | none =>
+              -- ResourceNotFoundException("Todo", "id", id) -> 404
+              let msg := s"Todo not found with id: '${todoId}'"
+              let body := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+              (s, Response.json WebApiBench.notFound body)
+            | some todo =>
+              -- Check ownership: todo.getUser().getId().equals(user.getId())
+              match todo.userId with
+              | some uid =>
+                if uid == user.id then
+                  -- Parse newTodo from request body
+                  let title := match r.body with
+                    | some b => match b.fieldStr? "title" with
+                      | some t => t
+                      | none => ""
+                    | none => ""
+                  let completed := match r.body with
+                    | some b => b.fieldBool? "completed"
+                    | none => none
+                  -- Update todo fields
+                  let updatedTodo := { todo with title := title, completed := completed }
+                  -- Save todo
+                  let (newTodoTable, savedTodo) := s.todoTable.save updatedTodo
+                  let s' := { s with todoTable := newTodoTable }
+                  -- Build response JSON
+                  let respBody := JVal.obj [
+                    ("id", JVal.num (Int.ofNat savedTodo.id)),
+                    ("title", JVal.str savedTodo.title),
+                    ("completed", match savedTodo.completed with
+                      | some b => JVal.bool b
+                      | none => JVal.null),
+                    ("createdAt", JVal.num (Int.ofNat savedTodo.createdAt)),
+                    ("updatedAt", JVal.num (Int.ofNat savedTodo.updatedAt)),
+                    ("createdBy", match savedTodo.createdBy with
+                      | some i => JVal.num (Int.ofNat i)
+                      | none => JVal.null),
+                    ("updatedBy", match savedTodo.updatedBy with
+                      | some i => JVal.num (Int.ofNat i)
+                      | none => JVal.null),
+                    ("user", match savedTodo.userId with
+                      | some uid => JVal.str (toString uid)
+                      | none => JVal.null)
+                  ]
+                  (s', Response.json WebApiBench.ok respBody)
+                else
+                  -- UnauthorizedException with ApiResponse(false, "You don't have permission to make this operation")
+                  let body := JVal.obj [
+                    ("success", JVal.bool false),
+                    ("message", JVal.str "You don't have permission to make this operation")
+                  ]
+                  (s, Response.json WebApiBench.unauthorized body)
+              | none =>
+                -- todo.getUser() would be null, causing NullPointerException -> 500
+                (s, Response.empty WebApiBench.internalServerError)
+```

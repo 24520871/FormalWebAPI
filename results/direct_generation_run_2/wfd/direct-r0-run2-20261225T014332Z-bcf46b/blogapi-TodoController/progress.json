@@ -1,0 +1,359 @@
+{
+  "started_at": "2026-12-25T02:53:42.549748+00:00",
+  "sample": "blogapi-TodoController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllTodos",
+    "addTodo",
+    "getTodo",
+    "updateTodo",
+    "deleteTodo",
+    "completeTodo",
+    "unCompleteTodo"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/todos",
+      "handler": "getAllTodos",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getAllTodos/Check.lean:19:30: error: type mismatch\n  (parseInt? v).getD 30\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getAllTodos/Check.lean:16:30: error: type mismatch\n  (parseInt? v).getD 0\nhas type\n  Int : Type\nbut is",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 81.267,
+              "finish_reason": "stop",
+              "prompt_tokens": 8333,
+              "completion_tokens": 729,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8333,
+      "completion_tokens": 729,
+      "model_calls": 1,
+      "llm_seconds": 81.267,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getAllTodos/Check.lean:19:30: error: type mismatch\n  (parseInt? v).getD 30\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getAllTodos/Check.lean:16:30: error: type mismatch\n  (parseInt? v).getD 0\nhas type\n  Int : Type\nbut is",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 81.267,
+              "finish_reason": "stop",
+              "prompt_tokens": 8333,
+              "completion_tokens": 729,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/todos",
+      "handler": "addTodo",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/addTodo/Check.lean:24:24: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 68.443,
+              "finish_reason": "stop",
+              "prompt_tokens": 7739,
+              "completion_tokens": 547,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 7739,
+      "completion_tokens": 547,
+      "model_calls": 1,
+      "llm_seconds": 68.443,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/addTodo/Check.lean:24:24: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 68.443,
+              "finish_reason": "stop",
+              "prompt_tokens": 7739,
+              "completion_tokens": 547,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/todos/{id}",
+      "handler": "getTodo",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getTodo/Check.lean:37:90: error: application type mismatch\n  Int.ofNat i\nargument\n  i\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getTodo/Check.lean:38:90: error: application type mismatch\n  Int.ofNat i\nargument\n  i\nhas t",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 74.993,
+              "finish_reason": "stop",
+              "prompt_tokens": 8215,
+              "completion_tokens": 506,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8215,
+      "completion_tokens": 506,
+      "model_calls": 1,
+      "llm_seconds": 74.993,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getTodo/Check.lean:37:90: error: application type mismatch\n  Int.ofNat i\nargument\n  i\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getTodo/Check.lean:38:90: error: application type mismatch\n  Int.ofNat i\nargument\n  i\nhas t",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 74.993,
+              "finish_reason": "stop",
+              "prompt_tokens": 8215,
+              "completion_tokens": 506,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/todos/{id}",
+      "handler": "updateTodo",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/updateTodo/Check.lean:25:24: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 87.865,
+              "finish_reason": "stop",
+              "prompt_tokens": 8182,
+              "completion_tokens": 887,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8182,
+      "completion_tokens": 887,
+      "model_calls": 1,
+      "llm_seconds": 87.865,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/updateTodo/Check.lean:25:24: error: expected ';' or line break",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 87.865,
+              "finish_reason": "stop",
+              "prompt_tokens": 8182,
+              "completion_tokens": 887,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/todos/{id}",
+      "handler": "deleteTodo",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/deleteTodo/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/deleteTodo/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T0",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 69.812,
+              "finish_reason": "stop",
+              "prompt_tokens": 8242,
+              "completion_tokens": 501,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8242,
+      "completion_tokens": 501,
+      "model_calls": 1,
+      "llm_seconds": 69.812,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/deleteTodo/Check.lean:10:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/deleteTodo/Check.lean:13:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T0",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 69.812,
+              "finish_reason": "stop",
+              "prompt_tokens": 8242,
+              "completion_tokens": 501,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/todos/{id}/complete",
+      "handler": "completeTodo",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/completeTodo/Check.lean:61:52: error: application type mismatch\n  Int.ofNat i\nargument\n  i\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/completeTodo/Check.lean:64:52: error: application type mismatch\n  Int.ofNat i\nargument",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 94.239,
+              "finish_reason": "stop",
+              "prompt_tokens": 8109,
+              "completion_tokens": 711,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8109,
+      "completion_tokens": 711,
+      "model_calls": 1,
+      "llm_seconds": 94.239,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/completeTodo/Check.lean:61:52: error: application type mismatch\n  Int.ofNat i\nargument\n  i\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/completeTodo/Check.lean:64:52: error: application type mismatch\n  Int.ofNat i\nargument",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 94.239,
+              "finish_reason": "stop",
+              "prompt_tokens": 8109,
+              "completion_tokens": 711,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/todos/{id}/unComplete",
+      "handler": "unCompleteTodo",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/unCompleteTodo/Check.lean:20:22: error: expected ';' or line break\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/unCompleteTodo/Check.lean:58:41: error: application type mismatch\n  Int.ofNat cb\nargument\n  cb\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/Form",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 94.035,
+              "finish_reason": "stop",
+              "prompt_tokens": 8123,
+              "completion_tokens": 706,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8123,
+      "completion_tokens": 706,
+      "model_calls": 1,
+      "llm_seconds": 94.035,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/unCompleteTodo/Check.lean:20:22: error: expected ';' or line break\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/unCompleteTodo/Check.lean:58:41: error: application type mismatch\n  Int.ofNat cb\nargument\n  cb\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/Form",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 94.035,
+              "finish_reason": "stop",
+              "prompt_tokens": 8123,
+              "completion_tokens": 706,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

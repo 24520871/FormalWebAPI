@@ -1,0 +1,28 @@
+```lean
+def getProblemByCode (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- ASSUMPTION: Path variable "code" is required; missing path param is modeled as a 400 Bad Request.
+  | (s, _) =>
+    match ps.get? "code" with
+    | none => (s, Response.json 400 (JVal.str "Required path variable 'code' is not present"))
+    | some code =>
+      -- ASSUMPTION: Java String.length() is modeled as code.length (Unicode scalar count).
+      if code.length < 6 || code = "" then
+        (s, Response.json 400 (JVal.str "Please check your code"))
+      else
+        -- ASSUMPTION: Native query SELECT * FROM problem WHERE code=?1 is modeled by filtering Problem.projectCode.
+        let problems := s.problemTable.findBy (fun p => p.projectCode == code)
+        if problems.isEmpty then
+          (s, Response.json 501 (JVal.str "No data with this code"))
+        else
+          -- ASSUMPTION: Jackson serializes the returned Problem collection with idx, title, and projectCode fields.
+          let body : JVal :=
+            JVal.arr (problems.map (fun p =>
+              JVal.obj
+                [ ("idx", JVal.num (Int.ofNat p.idx))
+                , ("title", match p.title with
+                    | none => JVal.null
+                    | some t => JVal.str t)
+                , ("projectCode", JVal.str p.projectCode)
+                ]))
+          (s, Response.json 200 body)
+```

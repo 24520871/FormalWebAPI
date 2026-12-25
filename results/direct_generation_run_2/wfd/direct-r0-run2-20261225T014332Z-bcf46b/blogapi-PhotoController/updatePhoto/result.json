@@ -1,0 +1,49 @@
+{
+  "endpoint": "PUT /api/photos/{id}",
+  "handler": "updatePhoto",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-PhotoController/updatePhoto/Check.lean:84:19: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Photo : Type\nbut is expected to have type\n  State : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 97.478,
+          "finish_reason": "stop",
+          "prompt_tokens": 8181,
+          "completion_tokens": 1090,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8181,
+  "completion_tokens": 1090,
+  "model_calls": 1,
+  "llm_seconds": 97.478,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-PhotoController/updatePhoto/Check.lean:84:19: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Photo : Type\nbut is expected to have type\n  State : Type",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 97.478,
+          "finish_reason": "stop",
+          "prompt_tokens": 8181,
+          "completion_tokens": 1090,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

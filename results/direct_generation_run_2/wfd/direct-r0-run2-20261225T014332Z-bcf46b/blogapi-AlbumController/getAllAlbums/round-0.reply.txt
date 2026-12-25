@@ -1,0 +1,79 @@
+```lean
+def getAllAlbums (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let page : Nat := match r.query? "page" with
+    | some qs => match qs.toInt?.toNat? with
+      | some n => n
+      | none => 0
+    | none => 0
+  let size : Nat := match r.query? "size" with
+    | some qs => match qs.toInt?.toNat? with
+      | some n => n
+      | none => 30
+    | none => 30
+  -- validatePageNumberAndSize: page < 0 check (always false for Nat)
+  if false then
+    (s, Response.json badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page number cannot be less than zero.")]))
+  -- validatePageNumberAndSize: size < 0 check (always false for Nat)
+  else if false then
+    (s, Response.json badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Size number cannot be less than zero.")]))
+  -- validatePageNumberAndSize: size > MAX_PAGE_SIZE (30) check
+  else if size > 30 then
+    (s, Response.json badRequest (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    -- albumService.getAllAlbums(page, size)
+    -- Sort by createdAt DESC
+    let allAlbums := s.albumTable.all
+    let sortedAlbums := allAlbums.mergeSort (fun (a b : Album) => a.createdAt >= b.createdAt)
+    let totalElements := sortedAlbums.length
+    -- totalPages = ceil(totalElements / size)
+    let totalPages := if size == 0 then 0 else (totalElements + size - 1) / size
+    -- Apply pagination
+    let startIndex := page * size
+    let endIndex := startIndex + size
+    let pageContent := if startIndex >= totalElements then []
+      else sortedAlbums.drop startIndex |>.take size
+    let isLast := pageContent.length < size
+    -- Map Album to AlbumResponse (modelMapper.map)
+    let albumResponses : List JVal := pageContent.map fun a =>
+      let userOpt := s.userTable.findByKey? a.userId
+      let userJVal : JVal := match userOpt with
+        | some u => JVal.obj [
+            ("id", JVal.num (Int.ofNat u.id)),
+            ("firstName", JVal.str u.firstName),
+            ("lastName", JVal.str u.lastName),
+            ("username", JVal.str u.username),
+            ("email", JVal.str u.email),
+            ("phone", match u.phone with | some p => JVal.str p | none => JVal.null),
+            ("website", match u.website with | some w => JVal.str w | none => JVal.null)
+          ]
+        | none => JVal.null
+      let photos := s.photoTable.findBy (fun p => p.albumId == a.userId)
+      -- ASSUMPTION: filtering photos by albumId == a.userId (assuming userId is the album FK)
+      let photoJVals : List JVal := photos.map fun p =>
+        JVal.obj [
+          ("id", JVal.num (Int.ofNat p.id)),
+          ("title", JVal.str p.title),
+          ("url", JVal.str p.url),
+          ("thumbnailUrl", JVal.str p.thumbnailUrl)
+        ]
+      JVal.obj [
+        ("id", JVal.num (Int.ofNat a.id)),
+        ("title", JVal.str a.title),
+        ("createdAt", JVal.num (Int.ofNat a.createdAt)),
+        ("updatedAt", JVal.num (Int.ofNat a.updatedAt)),
+        ("createdBy", match a.createdBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+        ("updatedBy", match a.updatedBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+        ("user", userJVal),
+        ("photo", JVal.arr photoJVals)
+      ]
+    -- Build PagedResponse
+    let body := JVal.obj [
+      ("content", JVal.arr albumResponses),
+      ("page", JVal.num (Int.ofNat page)),
+      ("size", JVal.num (Int.ofNat size)),
+      ("totalElements", JVal.num (Int.ofNat totalElements)),
+      ("totalPages", JVal.num (Int.ofNat totalPages)),
+      ("last", JVal.bool isLast)
+    ]
+    (s, Response.json ok body)
+```

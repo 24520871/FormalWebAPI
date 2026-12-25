@@ -1,0 +1,47 @@
+```lean
+def getAllComments (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.getNat? "postId" with
+  | none => (s, Response.empty badRequest)
+  | some postId =>
+    let page : Nat := match r.query? "page" with
+      | some v => match parseNat? v with | some n => n | none => 0
+      | none => 0
+    let size : Nat := match r.query? "size" with
+      | some v => match parseNat? v with | some n => n | none => 30
+      | none => 30
+    -- ASSUMPTION: Java int is signed; negative values are possible but not representable as Nat.
+    -- We treat them as 0 (the default), which is the closest observable effect.
+    if size > 30 then
+      (s, Response.json badRequest
+        (JVal.obj [("status", JVal.num 400),
+                    ("message", JVal.str ("Page size must not be greater than 30"))]))
+    else
+      let allComments := s.commentTable.findBy (fun c => c.postId == some postId)
+      -- ASSUMPTION: Spring Data sorts by createdAt DESC; we replicate that ordering.
+      let sorted := List.mergeSort allComments (fun a b => a.createdAt >= b.createdAt)
+      let totalElements := sorted.length
+      -- ASSUMPTION: totalPages = ceil(totalElements / size); when size = 0, totalPages = 0.
+      let totalPages := if size == 0 then 0 else (totalElements + size - 1) / size
+      let startIdx := page * size
+      let content := if startIdx >= totalElements then []
+                     else List.take size (List.drop startIdx sorted)
+      let last := content.length < size
+      let body := JVal.obj [
+        ("content", JVal.arr (content.map (fun c =>
+          JVal.obj [
+            ("id", JVal.num (Int.ofNat c.id)),
+            ("name", JVal.str c.name),
+            ("email", JVal.str c.email),
+            ("body", JVal.str c.body),
+            ("createdAt", JVal.num (Int.ofNat c.createdAt)),
+            ("postId", match c.postId with | some pid => JVal.num (Int.ofNat pid) | none => JVal.null),
+            ("userId", match c.userId with | some uid => JVal.num (Int.ofNat uid) | none => JVal.null)
+          ]))),
+        ("page", JVal.num (Int.ofNat page)),
+        ("size", JVal.num (Int.ofNat size)),
+        ("totalElements", JVal.num (Int.ofNat totalElements)),
+        ("totalPages", JVal.num (Int.ofNat totalPages)),
+        ("last", JVal.bool last)
+      ]
+      (s, Response.json ok body)
+```

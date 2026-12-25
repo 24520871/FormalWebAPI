@@ -1,0 +1,49 @@
+{
+  "endpoint": "GET /api/todos",
+  "handler": "getAllTodos",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiTodoController.State → Request → PathParams → WebApiBench.BlogapiTodoController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getAllTodos/Check.lean:19:30: error: type mismatch\n  (parseInt? v).getD 30\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getAllTodos/Check.lean:16:30: error: type mismatch\n  (parseInt? v).getD 0\nhas type\n  Int : Type\nbut is",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 81.267,
+          "finish_reason": "stop",
+          "prompt_tokens": 8333,
+          "completion_tokens": 729,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8333,
+  "completion_tokens": 729,
+  "model_calls": 1,
+  "llm_seconds": 81.267,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getAllTodos/Check.lean:19:30: error: type mismatch\n  (parseInt? v).getD 30\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-TodoController/getAllTodos/Check.lean:16:30: error: type mismatch\n  (parseInt? v).getD 0\nhas type\n  Int : Type\nbut is",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 81.267,
+          "finish_reason": "stop",
+          "prompt_tokens": 8333,
+          "completion_tokens": 729,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

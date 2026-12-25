@@ -1,0 +1,49 @@
+{
+  "endpoint": "GET /api/posts/category/{id}",
+  "handler": "getPostsByCategory",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-PostController/getPostsByCategory/Check.lean:59:33: error: application type mismatch\n  List.map (fun t => JVal.num t) p.tagIds\nargument\n  p.tagIds\nhas type\n  List Nat : Type\nbut is expected to have type\n  List Int : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-PostController/getPostsByCategory/Check.lean:15:25",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 91.082,
+          "finish_reason": "stop",
+          "prompt_tokens": 8545,
+          "completion_tokens": 895,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 8545,
+  "completion_tokens": 895,
+  "model_calls": 1,
+  "llm_seconds": 91.082,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-PostController/getPostsByCategory/Check.lean:59:33: error: application type mismatch\n  List.map (fun t => JVal.num t) p.tagIds\nargument\n  p.tagIds\nhas type\n  List Nat : Type\nbut is expected to have type\n  List Int : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-PostController/getPostsByCategory/Check.lean:15:25",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 91.082,
+          "finish_reason": "stop",
+          "prompt_tokens": 8545,
+          "completion_tokens": 895,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

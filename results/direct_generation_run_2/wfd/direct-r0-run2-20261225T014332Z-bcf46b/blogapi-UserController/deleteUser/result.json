@@ -1,0 +1,49 @@
+{
+  "endpoint": "DELETE /api/users/{username}",
+  "handler": "deleteUser",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-UserController/deleteUser/Check.lean:20:22: error: expected ';' or line break",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 70.275,
+          "finish_reason": "stop",
+          "prompt_tokens": 9230,
+          "completion_tokens": 375,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 9230,
+  "completion_tokens": 375,
+  "model_calls": 1,
+  "llm_seconds": 70.275,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-UserController/deleteUser/Check.lean:20:22: error: expected ';' or line break",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 70.275,
+          "finish_reason": "stop",
+          "prompt_tokens": 9230,
+          "completion_tokens": 375,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

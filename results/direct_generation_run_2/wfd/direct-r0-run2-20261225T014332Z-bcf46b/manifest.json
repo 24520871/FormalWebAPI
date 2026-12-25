@@ -1,0 +1,25 @@
+{
+  "run": 2,
+  "method": "Direct Generation",
+  "repairs": 0,
+  "max_rounds_per_handler": 1,
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "config": "harness/config.qwen4.yaml",
+  "samples": [
+    "spring-rest-example",
+    "blogapi-AlbumController",
+    "blogapi-CategoryController",
+    "blogapi-CommentController",
+    "blogapi-PhotoController",
+    "blogapi-PostController",
+    "blogapi-TagController",
+    "blogapi-TodoController",
+    "blogapi-UserController"
+  ],
+  "prompt": "benchmarks/wfd/prompts/impl_translator_t1_compact.md",
+  "prompt_sha256": "8155282b420b04d2642d225dd02ef46af3d057955ef73441fa81421a1ef2cf83",
+  "scope": "compile + signature/keyword check only; not behavioral oracle or frozen proof",
+  "started_at": "2026-12-25T02:05:09.811941+00:00"
+}

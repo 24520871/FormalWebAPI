@@ -1,0 +1,85 @@
+```lean
+def updatePhoto (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Step 1: Authenticate and check @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+  match authenticate s.sessions r with
+  | none => (s, Response.json 401 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "")]))
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.json 403 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Access Denied")]))
+    else
+      -- Step 2: Extract path variable id
+      match ps.getNat? "id" with
+      | none => (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("error", JVal.str "Bad Request")]))
+      | some photoId =>
+        -- Step 3: Parse request body as PhotoRequest
+        match r.body with
+        | none => (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("error", JVal.str "Bad Request")]))
+        | some body =>
+          let title := match body.fieldStr? "title" with
+                       | some t => t
+                       | none => ""
+          let url := match body.fieldStr? "url" with
+                     | some u => u
+                     | none => ""
+          let thumbnailUrl := match body.fieldStr? "thumbnailUrl" with
+                              | some t => t
+                              | none => ""
+          let albumIdOpt := body.fieldInt? "albumId"
+          match albumIdOpt with
+          | none => (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("error", JVal.str "Bad Request")]))
+          | some albumIdInt =>
+            -- Step 4: Find album by albumId (from photoRequest.getAlbumId())
+            let albumIdNat := if albumIdInt >= 0 then albumIdInt.toNat else 0
+            match s.albumTable.findByKey? albumIdNat with
+            | none =>
+              -- ResourceNotFoundException for Album
+              let msg := s!"Album not found with id: '{albumIdInt}'"
+              (s, Response.json 404 (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+            | some _album =>
+              -- Step 5: Find photo by id
+              match s.photoTable.findByKey? photoId with
+              | none =>
+                -- ResourceNotFoundException for Photo
+                let msg := s!"Photo not found with id: '{photoId}'"
+                (s, Response.json 404 (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+              | some photo =>
+                -- Step 6: Check ownership or ADMIN role
+                -- Java: photo.getAlbum().getUser().getId().equals(currentUser.getId())
+                --       || currentUser.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_ADMIN"))
+                let isOwner := match photo.albumId with
+                  | some aId =>
+                    match s.albumTable.findByKey? aId with
+                    | some album =>
+                      match album.userId with
+                      | some uId => uId == principal.id
+                      | none => false
+                    | none => false
+                  | none => false
+                let isAdmin := principal.hasRole "ADMIN"
+                if isOwner || isAdmin then
+                  -- Step 7: Update photo fields
+                  let updatedPhoto : Photo := { photo with
+                    title := title
+                    thumbnailUrl := thumbnailUrl
+                    albumId := some albumIdNat
+                  }
+                  -- Step 8: Save photo (photo has existing id, so update)
+                  let (s', savedPhoto) := (Table.save s.photoTable updatedPhoto)
+                  -- Step 9: Build PhotoResponse and return 200 OK
+                  let resp : JVal := JVal.obj [
+                    ("id", JVal.num (Int.ofNat savedPhoto.id)),
+                    ("title", JVal.str savedPhoto.title),
+                    ("url", JVal.str savedPhoto.url),
+                    ("thumbnailUrl", JVal.str savedPhoto.thumbnailUrl),
+                    ("albumId", match savedPhoto.albumId with
+                      | some aid => JVal.num (Int.ofNat aid)
+                      | none => JVal.null)
+                  ]
+                  (s', Response.json 200 resp)
+                else
+                  -- UnauthorizedException with ApiResponse(false, "You don't have permission to update this photo")
+                  (s, Response.json 401 (JVal.obj [
+                    ("success", JVal.bool false),
+                    ("message", JVal.str "You don't have permission to update this photo")
+                  ]))
+```

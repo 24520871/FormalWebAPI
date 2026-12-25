@@ -1,0 +1,49 @@
+{
+  "endpoint": "POST /api/users",
+  "handler": "addUser",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-UserController/addUser/Check.lean:51:56: error: application type mismatch\n  s.userTable.save s.userTable\nargument\n  s.userTable\nhas type\n  Table User : Type\nbut is expected to have type\n  User : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-UserController/addUser/Check.lean:54:41: error: invalid field notation,",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 95.376,
+          "finish_reason": "stop",
+          "prompt_tokens": 9291,
+          "completion_tokens": 679,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 9291,
+  "completion_tokens": 679,
+  "model_calls": 1,
+  "llm_seconds": 95.376,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-UserController/addUser/Check.lean:51:56: error: application type mismatch\n  s.userTable.save s.userTable\nargument\n  s.userTable\nhas type\n  Table User : Type\nbut is expected to have type\n  User : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run2-20261225T014332Z-bcf46b/blogapi-UserController/addUser/Check.lean:54:41: error: invalid field notation,",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 95.376,
+          "finish_reason": "stop",
+          "prompt_tokens": 9291,
+          "completion_tokens": 679,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

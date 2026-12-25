@@ -1,0 +1,57 @@
+```lean
+def getAllTodos (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty 403)
+    else
+      let page := match r.query? "page" with
+                  | some v => (parseInt? v).getD 0
+                  | none => 0
+      let size := match r.query? "size" with
+                  | some v => (parseInt? v).getD 30
+                  | none => 30
+      if page < 0 then
+        (s, Response.json 400 (JVal.obj [("message", JVal.str "Page number cannot be less than zero.")]))
+      else if size < 0 then
+        (s, Response.json 400 (JVal.obj [("message", JVal.str "Size number cannot be less than zero.")]))
+      else if size > 30 then
+        (s, Response.json 400 (JVal.obj [("message", JVal.str "Page size must not be greater than 30")]))
+      else
+        let userId := principal.id
+        -- ASSUMPTION: findByCreatedBy queries Todo.createdBy (from UserDateAudit), not Todo.userId
+        let allTodos := s.todoTable.findBy (fun t => t.createdBy == some (Int.ofNat userId))
+        -- ASSUMPTION: sorted by createdAt descending (Sort.Direction.DESC, "createdAt")
+        let sortedTodos := allTodos.mergeSort (fun a b => a.createdAt > b.createdAt)
+        let totalElements := sortedTodos.length
+        let totalPages := if size == 0 then 0 else (totalElements + size - 1) / size
+        let startIdx := page * size
+        let pageTodos := if startIdx >= totalElements then [] else sortedTodos.drop startIdx |>.take size
+        let content := pageTodos.map (fun t =>
+          JVal.obj [
+            ("id", JVal.num (Int.ofNat t.id)),
+            ("title", JVal.str t.title),
+            ("completed", match t.completed with
+                         | some b => JVal.bool b
+                         | none => JVal.null),
+            ("createdAt", JVal.num (Int.ofNat t.createdAt)),
+            ("updatedAt", JVal.num (Int.ofNat t.updatedAt)),
+            ("createdBy", match t.createdBy with
+                         | some v => JVal.num v
+                         | none => JVal.null),
+            ("updatedBy", match t.updatedBy with
+                         | some v => JVal.num v
+                         | none => JVal.null)
+          ])
+        let isLast := (page + 1) >= totalPages
+        let body := JVal.obj [
+          ("content", JVal.arr content),
+          ("page", JVal.num (Int.ofNat page)),
+          ("size", JVal.num (Int.ofNat size)),
+          ("totalElements", JVal.num (Int.ofNat totalElements)),
+          ("totalPages", JVal.num (Int.ofNat totalPages)),
+          ("last", JVal.bool isLast)
+        ]
+        (s, Response.json 200 body)
+```

@@ -1,0 +1,27 @@
+Looking at the Java source, the handler:
+1. Extracts `code` from path variable
+2. Validates `code.length() < 6 || code.equals("")` → throws `DataFormatException` (400)
+3. Calls `deleteAllProblemAndSubWithCode(code)` which deletes sub-problems (by problem idx matching code) then problems (by code), returns `true` on success, `false` on exception
+4. If returns `false` → throws `ResourceNotFoundException` (404)
+5. Returns 200 OK with no body
+
+The `deleteAllSubProblemByCodeInQuery` uses a subquery `SELECT idx FROM problem WHERE code=?1` to find problem indices, then deletes sub-problems with those indices. The `deleteAllProblemByCodeInQuery` deletes problems where code matches.
+
+```lean
+def deleteAllProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.get? "code" with
+  | none =>
+    -- ASSUMPTION: Missing path variable treated as empty string, triggering DataFormatException (400)
+    (s, Response.empty badRequest)
+  | some code =>
+    if code.length < 6 || code = "" then
+      (s, Response.empty badRequest)
+    else
+      -- deleteAllSubProblemByCodeInQuery: DELETE FROM subproblem WHERE pro_idx = (SELECT idx FROM problem WHERE code=?1)
+      let problemIdxs := s.problemTable.findBy (fun p => p.projectCode = code) |>.map (·.idx)
+      let s' := { s with subProblemTable := s.subProblemTable.deleteBy (fun sp => problemIdxs.contains sp.problemIdx) }
+      -- deleteAllProblemByCodeInQuery: DELETE FROM problem WHERE code=?1
+      let s'' := { s' with problemTable := s'.problemTable.deleteBy (fun p => p.projectCode = code) }
+      -- deleteAllProblemAndSubWithCode returns true (no exception in normal flow)
+      (s'', Response.empty ok)
+```
