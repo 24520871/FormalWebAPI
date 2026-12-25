@@ -1,0 +1,2085 @@
+{
+ "inputs": {
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\auth_register\\auth_register\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_create\\book_create\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_get_details\\book_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_list\\book_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\database_populate\\database_populate\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\home\\home\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_debug\\user_debug\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_delete\\user_delete\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_get_details\\user_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_list\\user_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_me\\user_me\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_email\\user_update_email\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_password\\user_update_password\\cases.jsonl": "not frozen"
+ },
+ "book_create": {
+  "passed": 96,
+  "failed": [
+   {
+    "case": "cases:book_create/0003",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0004",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0007",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'secret' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0008",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'secret' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0013",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0014",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0024",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": 2
+       },
+       {
+        "id": 2,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": 2
+       },
+       {
+        "id": 3,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": 3
+       },
+       {
+        "id": 4,
+        "book_title": "bookE",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 2,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookE"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "s",
+        "id": 5,
+        "book_title": "bookE"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0025",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 3,
+        "book_title": "bookD",
+        "secret_content": "old",
+        "user_id": 2
+       },
+       {
+        "id": 4,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookD"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret1",
+        "id": 5,
+        "book_title": "bookB"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0026",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 3,
+        "book_title": "bookD",
+        "secret_content": "old",
+        "user_id": 2
+       },
+       {
+        "id": 4,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookD"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "secret1",
+        "id": 5,
+        "book_title": "bookB"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0027",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 3,
+        "book_title": "bookD",
+        "secret_content": "old",
+        "user_id": 2
+       },
+       {
+        "id": 4,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": 2,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookD"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "secret1",
+        "id": 5,
+        "book_title": "bookB"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0029",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0030",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0031",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0043",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0044",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0045",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0046",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0047",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0048",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0059",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'secret' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0060",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'secret' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0061",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'secret' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0065",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0066",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0117",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0118",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0119",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0120",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0121",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0122",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0123",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Please provide a proper JSON body."
+        }
+       ]
+      },
+      "lean": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "'book_title' is a required property"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0129",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "400 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Book Already exists!"
+        }
+       ]
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0130",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "400 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Book Already exists!"
+        }
+       ]
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0131",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": 2
+       },
+       {
+        "id": 2,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 3,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": null
+       },
+       {
+        "id": 4,
+        "book_title": "bookD",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 2,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookD"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "abc123",
+        "id": 5,
+        "book_title": "bookD"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0132",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": 2
+       },
+       {
+        "id": 2,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 3,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": null
+       },
+       {
+        "id": 4,
+        "book_title": "bookD",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 2,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookD"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "topsecret",
+        "id": 5,
+        "book_title": "bookD"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0133",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": 2
+       },
+       {
+        "id": 2,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 3,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": null
+       },
+       {
+        "id": 4,
+        "book_title": "bookD",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 2,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookD"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "topsecret",
+        "id": 5,
+        "book_title": "bookD"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0134",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 3,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": null
+       },
+       {
+        "id": 4,
+        "book_title": "bookD",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookD"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "topsecret",
+        "id": 5,
+        "book_title": "bookD"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0135",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 3,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": null
+       },
+       {
+        "id": 4,
+        "book_title": "bookD",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookD"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "topsecret",
+        "id": 5,
+        "book_title": "bookD"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0136",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 3,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": null
+       },
+       {
+        "id": 4,
+        "book_title": "bookD",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookD"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "topsecret",
+        "id": 5,
+        "book_title": "bookD"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0137",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200, books differ",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "success",
+         "message": "Book has been added."
+        }
+       ]
+      }
+     },
+     "books": {
+      "python": [
+       {
+        "id": 1,
+        "book_title": "bookB",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 2,
+        "book_title": "bookC",
+        "secret_content": "old",
+        "user_id": 1
+       },
+       {
+        "id": 3,
+        "book_title": "bookD",
+        "secret_content": "old",
+        "user_id": null
+       },
+       {
+        "id": 4,
+        "book_title": "bookA",
+        "secret_content": "old",
+        "user_id": null
+       }
+      ],
+      "lean": [
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 1,
+        "book_title": "bookB"
+       },
+       {
+        "user_id": 1,
+        "secret_content": "old",
+        "id": 2,
+        "book_title": "bookC"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 3,
+        "book_title": "bookD"
+       },
+       {
+        "user_id": null,
+        "secret_content": "old",
+        "id": 4,
+        "book_title": "bookA"
+       },
+       {
+        "user_id": 3,
+        "secret_content": "topsecret",
+        "id": 5,
+        "book_title": "bookA"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0138",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "400 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Book Already exists!"
+        }
+       ]
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0139",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "400 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Book Already exists!"
+        }
+       ]
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0140",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "400 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Book Already exists!"
+        }
+       ]
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0141",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "400 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Book Already exists!"
+        }
+       ]
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_create/0142",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "400 -> 401",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 400,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Book Already exists!"
+        }
+       ]
+      },
+      "lean": {
+       "status": 401,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "status": "fail",
+         "message": "Invalid token. Please log in again."
+        }
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "not_reached": 7
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "endpoint": "database_populate",
+ "declaration": "VampiFormal.V1.handlePopulate",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": false,
+ "rounds": 2,
+ "llm_seconds": 2120,
+ "prompt_tokens": 9795,
+ "completion_tokens": 6589,
+ "attempts": [
+  {
+   "round": 0,
+   "error": "Model returned no content (finish_reason=length) (prompt_tokens=9795) (completion_tokens=6589)",
+   "seconds": 348,
+   "meta": {
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 6589,
+     "prompt_tokens": 9795,
+     "total_tokens": 16384,
+     "prompt_tokens_details": {
+      "cached_tokens": 9238
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 24990
+   }
+  },
+  {
+   "round": 1,
+   "error": "stream broken after 0 s, 0 characters, 0 of reasoning: <urlopen error [Errno 11001] getaddrinfo failed>",
+   "seconds": 1772
+  }
+ ]
+}

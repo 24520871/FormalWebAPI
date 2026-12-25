@@ -14,7 +14,7 @@ Per endpoint (a T1 task file gives the inputs and the declaration to write):
      last answer + its errors), at most --repairs times.
 
 Usage (repo root; Windows: set PYTHONUTF8=1):
-  python -m harness.translate --config harness/config.yaml [--only home,user_me] [--repairs 4]
+  python -m harness.translate --config harness/config.qwen.yaml [--only home,user_me] [--repairs 4]
 Output: results/raw_outputs/vampi_translate/<endpoint>/{Impl.lean,log.json} and summary.jsonl.
 Each round is kept in <endpoint>/attempts/<n>/: messages.json (exact request), reply.txt (raw answer), Impl.lean.
 """
@@ -137,6 +137,27 @@ def forbidden_words(body: str) -> list[str]:
     return sorted(set(FORBIDDEN.findall(NOT_CODE.sub(" ", body))))
 
 
+def judge(impl: Path, body: str, task: dict, timeout: float) -> tuple[bool, dict, str]:
+    """Compile, signature and keyword check of `impl`, whose body is `body`: (accepted, log fields, message to the model)."""
+    lake_ok, errors = lean_check(impl, timeout)
+    banned = forbidden_words(body)
+    interface_ok, interface_errors = interface_check(impl, task, timeout) if lake_ok else (False, "")
+    checks = {"lake_ok": lake_ok, "forbidden": banned, "interface_ok": interface_ok, "errors": errors[:3000],
+              "interface_errors": interface_errors[:2000]}
+    feedback, offset = "", HEADER.count("\n")
+    if not lake_ok:
+        feedback += (f"lake errors (line numbers are of the full file; your body starts at line {offset + 1}):\n"
+                     + errors[:4000] + "\n")
+    if banned:
+        feedback += f"Forbidden keyword(s) in your body: {', '.join(banned)}. Write complete definitions without them.\n"
+    if lake_ok and not interface_ok:
+        declaration, signature = interface(task)
+        feedback += (f"The file compiles, but `{declaration}` must exist with exactly the type `{signature}`:\n"
+                     + interface_errors[-2000:] + "\n")
+    feedback += "Return the full corrected body in one ```lean block, without the header."
+    return lake_ok and not banned and interface_ok, checks, feedback
+
+
 def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: float,
               context: list[dict] | None = None) -> dict:
     """`context`: messages kept after the task in every request (harness.verify: last translation + its mismatches)."""
@@ -146,7 +167,6 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
     user = {"role": "user", "content": build_prompt(task)}
     base = [system, user, *(context or [])]
     messages, rounds, ok = base, [], False
-    offset = HEADER.count("\n")
     for number in range(repairs + 1):
         row = {"round": number}
         attempt = out / "attempts" / str(number)
@@ -170,23 +190,8 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
         if blocks:
             for target in (out, attempt):
                 (target / "Impl.lean").write_text(HEADER + blocks[-1] + FOOTER, encoding="utf-8")
-            lake_ok, errors = lean_check(out / "Impl.lean", timeout)
-            banned = forbidden_words(blocks[-1])
-            interface_ok, interface_errors = interface_check(out / "Impl.lean", task, timeout) if lake_ok else (False, "")
-            ok = lake_ok and not banned and interface_ok
-            row.update(lake_ok=lake_ok, forbidden=banned, interface_ok=interface_ok, errors=errors[:3000],
-                       interface_errors=interface_errors[:2000])
-            feedback = ""
-            if not lake_ok:
-                feedback += (f"lake errors (line numbers are of the full file; your body starts at line {offset + 1}):\n"
-                             + errors[:4000] + "\n")
-            if banned:
-                feedback += f"Forbidden keyword(s) in your body: {', '.join(banned)}. Write complete definitions without them.\n"
-            if lake_ok and not interface_ok:
-                declaration, signature = interface(task)
-                feedback += (f"The file compiles, but `{declaration}` must exist with exactly the type `{signature}`:\n"
-                             + interface_errors[-2000:] + "\n")
-            feedback += "Return the full corrected body in one ```lean block, without the header."
+            ok, checks, feedback = judge(out / "Impl.lean", blocks[-1], task, timeout)
+            row.update(checks)
         else:
             feedback = "No ```lean block found. Return the body in one ```lean block."
             row["error"] = "no lean block"
@@ -209,7 +214,7 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", type=Path, default=Path("harness/config.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("harness/config.qwen.yaml"))
     parser.add_argument("--only", help="comma-separated endpoints")
     parser.add_argument("--repairs", type=int, default=4, help="max repair rounds after the first answer")
     parser.add_argument("--timeout", type=float, default=300, help="seconds for one lake check")

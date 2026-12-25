@@ -1,7 +1,7 @@
 """Run the ReAct agent on every VAmPI translation task, then grade each run with the independent evaluator.
 
 Usage (repo root, Windows needs PYTHONUTF8=1):
-  python -m harness.translate_all --config harness/config.yaml [--only home,user_me] [--max-steps 20]
+  python -m harness.translate_all --config harness/config.qwen.yaml [--only home,user_me] [--max-steps 20]
 
 Tasks: T1_vampi_001 (user_update_email, with fixtures) + T1_translate_<endpoint> (13 others).
 Writes results/raw_outputs/vampi_batch/summary.json (task, run dir, agent status, evaluator status).
@@ -27,7 +27,7 @@ def last_json(text: str) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", type=Path, default=Path("harness/config.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("harness/config.qwen.yaml"))
     parser.add_argument("--only", help="comma-separated endpoint names (e.g. home,user_me)")
     parser.add_argument("--max-steps", type=int, default=20)
     parser.add_argument("--timeout", type=float, default=300, help="per evaluator command, seconds")

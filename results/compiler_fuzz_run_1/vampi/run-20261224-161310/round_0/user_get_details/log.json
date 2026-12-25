@@ -1,0 +1,15 @@
+{
+ "endpoint": "user_get_details",
+ "model": "qwen4-35b-a3b-agx",
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 65,
+ "prompt_tokens": 9459,
+ "completion_tokens": 173,
+ "reused_from": "D:/abcdefgh/Research/githubdemo/FormalWebAPI/results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc/user_get_details",
+ "lake_ok": true,
+ "forbidden": [],
+ "interface_ok": true,
+ "errors": "",
+ "interface_errors": ""
+}

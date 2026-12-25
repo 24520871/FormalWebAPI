@@ -1,0 +1,2317 @@
+{
+ "inputs": {
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\auth_register\\auth_register\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_create\\book_create\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_get_details\\book_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_list\\book_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\database_populate\\database_populate\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\home\\home\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_debug\\user_debug\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_delete\\user_delete\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_get_details\\user_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_list\\user_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_me\\user_me\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_email\\user_update_email\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_password\\user_update_password\\cases.jsonl": "not frozen"
+ },
+ "book_list": {
+  "passed": 74,
+  "failed": [
+   {
+    "case": "cases:book_list/0001",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0002",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Clean Code"
+          },
+          {
+           "user": "",
+           "book_title": "Structure and Interpretation"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0006",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Structure and Interpretation"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0009",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          },
+          {
+           "user": "",
+           "book_title": "Dune"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0010",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0011",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0012",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0013",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0014",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0022",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Unicodé Tïtle ✓"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          },
+          {
+           "user": "",
+           "book_title": "1984"
+          },
+          {
+           "user": "",
+           "book_title": "Neuromancer"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0023",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Clean Code"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "Neuromancer"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0024",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0025",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0026",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "Dune"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0027",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          },
+          {
+           "user": "",
+           "book_title": "Clean Code"
+          },
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0037",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          },
+          {
+           "user": "erin",
+           "book_title": "Neuromancer"
+          },
+          {
+           "user": "erin",
+           "book_title": "bookTitle85"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0038",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0039",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0040",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0041",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Neuromancer"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0049",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "1984"
+          },
+          {
+           "user": "alice",
+           "book_title": "bookTitle77"
+          },
+          {
+           "user": "bob",
+           "book_title": "Unicodé Tïtle ✓"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0050",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          },
+          {
+           "user": "alice",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "bob",
+           "book_title": "Unicodé Tïtle ✓"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0051",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Dune"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0052",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0063",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "Unicodé Tïtle ✓"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0067",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Clean Code"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0068",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Clean Code"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0069",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0070",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0071",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0072",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0073",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0080",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "grace",
+           "book_title": "Neuromancer"
+          },
+          {
+           "user": "grace",
+           "book_title": "Dune"
+          },
+          {
+           "user": "grace",
+           "book_title": "Structure and Interpretation"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0081",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "grace",
+           "book_title": "Neuromancer"
+          },
+          {
+           "user": "grace",
+           "book_title": "Snow Crash"
+          },
+          {
+           "user": "grace",
+           "book_title": "Structure and Interpretation"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0082",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "erin",
+           "book_title": "The Pragmatic Programmer"
+          },
+          {
+           "user": "erin",
+           "book_title": "bookTitle47"
+          },
+          {
+           "user": "erin",
+           "book_title": "Snow Crash"
+          },
+          {
+           "user": "",
+           "book_title": "Clean Code"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0083",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "erin",
+           "book_title": "The Pragmatic Programmer"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0084",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "erin",
+           "book_title": "bookTitle47"
+          },
+          {
+           "user": "",
+           "book_title": "Dune"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0085",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "erin",
+           "book_title": "bookTitle47"
+          },
+          {
+           "user": "",
+           "book_title": "Dune"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0088",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Structure and Interpretation"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0089",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0090",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0091",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0092",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0093",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "alice",
+           "book_title": "bookTitle77"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0094",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "carol",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0095",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "carol",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0096",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "dave",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0097",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "bob",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle77"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0098",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Dune"
+          },
+          {
+           "user": "carol",
+           "book_title": "Neuromancer"
+          },
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          },
+          {
+           "user": "alice",
+           "book_title": "A Very Long Book Title That Goes On And On"
+          },
+          {
+           "user": "carol",
+           "book_title": "Unicodé Tïtle ✓"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0099",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "Dune"
+          },
+          {
+           "user": "alice",
+           "book_title": "Neuromancer"
+          },
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          },
+          {
+           "user": "alice",
+           "book_title": "A Very Long Book Title That Goes On And On"
+          },
+          {
+           "user": "carol",
+           "book_title": "Unicodé Tïtle ✓"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0100",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0101",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0102",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "bookTitle47"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0103",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "bookTitle85"
+          },
+          {
+           "user": "",
+           "book_title": "Clean Code"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0112",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "mallory",
+           "book_title": "Dune"
+          },
+          {
+           "user": "",
+           "book_title": "Structure and Interpretation"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          },
+          {
+           "user": "grace",
+           "book_title": "Neuromancer"
+          },
+          {
+           "user": "grace",
+           "book_title": "Clean Code"
+          },
+          {
+           "user": "",
+           "book_title": "Unicodé Tïtle ✓"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0113",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "mallory",
+           "book_title": "Dune"
+          },
+          {
+           "user": "",
+           "book_title": "Structure and Interpretation"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          },
+          {
+           "user": "grace",
+           "book_title": "Neuromancer"
+          },
+          {
+           "user": "grace",
+           "book_title": "Clean Code"
+          },
+          {
+           "user": "",
+           "book_title": "Unicodé Tïtle ✓"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0114",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "mallory",
+           "book_title": "Dune"
+          },
+          {
+           "user": "",
+           "book_title": "Structure and Interpretation"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          },
+          {
+           "user": "grace",
+           "book_title": "Neuromancer"
+          },
+          {
+           "user": "grace",
+           "book_title": "Clean Code"
+          },
+          {
+           "user": "",
+           "book_title": "Unicodé Tïtle ✓"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0115",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "mallory",
+           "book_title": "Dune"
+          },
+          {
+           "user": "",
+           "book_title": "Structure and Interpretation"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          },
+          {
+           "user": "grace",
+           "book_title": "Neuromancer"
+          },
+          {
+           "user": "grace",
+           "book_title": "Clean Code"
+          },
+          {
+           "user": "",
+           "book_title": "Unicodé Tïtle ✓"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0116",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "mallory",
+           "book_title": "Dune"
+          },
+          {
+           "user": "",
+           "book_title": "Structure and Interpretation"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          },
+          {
+           "user": "grace",
+           "book_title": "Neuromancer"
+          },
+          {
+           "user": "grace",
+           "book_title": "Clean Code"
+          },
+          {
+           "user": "",
+           "book_title": "Unicodé Tïtle ✓"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0133",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0134",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0135",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0136",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0137",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_list/0138",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "Books": [
+          {
+           "user": "",
+           "book_title": "The Pragmatic Programmer"
+          },
+          {
+           "user": "",
+           "book_title": "Snow Crash"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "not_reached": 0
+ }
+}

@@ -1,0 +1,69 @@
+{
+  "method": "Compiler + Semantic Feedback",
+  "started_at": "2026-12-24T14:07:56+0700",
+  "rounds": 5,
+  "repairs": 2,
+  "start_from": "results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc",
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 16384,
+  "inputs": {
+    "results/raw_outputs/vampi_fuzzgen/20261222-142940/auth_login/attempts/1/cases.jsonl": "d3b4449b5718b8fd1119414727f2f6a509673851ba46f16d3057e36c84d37374",
+    "results/raw_outputs/vampi_fuzzgen/default/auth_register/auth_register/cases.jsonl": "f4dcf2c5fac1e8e0168f9fe2fa8190608fff61a9b6a5d020d89c716abe07f897",
+    "results/raw_outputs/vampi_fuzzgen/default/book_create/book_create/cases.jsonl": "6721b956fc17597bf5538ad03342a471cd490e3fdd59906d6fcf10c99a0828f4",
+    "results/raw_outputs/vampi_fuzzgen/default/book_get_details/book_get_details/cases.jsonl": "ac277695f335c2eab2e9212fa7549130509b274136bef724ab2010a01aafac4e",
+    "results/raw_outputs/vampi_fuzzgen/default/book_list/book_list/cases.jsonl": "17a027e5ee46b294f493505098dc5bd5c5eeb7270edb8e55d7fd96bc8f264e92",
+    "results/raw_outputs/vampi_fuzzgen/default/database_populate/database_populate/cases.jsonl": "d7181ab672c9c774423a56644eb04ced372772ce274c379ccfadb244079e4776",
+    "results/raw_outputs/vampi_fuzzgen/default/home/home/cases.jsonl": "29a69af1adc4b9f26192c9ee5da950e3458e793d123c59834e61e0374d43778d",
+    "results/raw_outputs/vampi_fuzzgen/default/user_debug/user_debug/cases.jsonl": "6914f4392741e5d0fcabf81e12b26b463c1cef5950cb9c2cc76189f4886639bf",
+    "results/raw_outputs/vampi_fuzzgen/default/user_delete/user_delete/cases.jsonl": "25bff597a7f6d292f87edee817f737ca80d84cc3a55366098fc4732a37ad63a0",
+    "results/raw_outputs/vampi_fuzzgen/default/user_get_details/user_get_details/cases.jsonl": "59e46247b5e36875e412e3af9599a32a2fbb44490b328d3c3afdc9a027b19a8f",
+    "results/raw_outputs/vampi_fuzzgen/default/user_list/user_list/cases.jsonl": "2ed95df23d474267ee47145497ddc12b636a931991888596c32c981615c6ad25",
+    "results/raw_outputs/vampi_fuzzgen/default/user_me/user_me/cases.jsonl": "2a73e1014892ded918eb8cdab32373599b061f89b71226132111bd32fabe7317",
+    "results/raw_outputs/vampi_fuzzgen/default/user_update_email/user_update_email/cases.jsonl": "c60918a458de218d7bdee5f5572b68214093885a9627255b96b89dd962fb6adf",
+    "results/raw_outputs/vampi_fuzzgen/default/user_update_password/user_update_password/cases.jsonl": "7b1021d1fc68c6e76326e8f11c08fd906f919e8124901fcb5543f7e3dd725528"
+  },
+  "scope": "compile + signature/keyword check, and the dev cases used as feedback; not a frozen score or a proof",
+  "updated_at": "2026-12-24T14:37:40+0700",
+  "completed": 3,
+  "ok": 3,
+  "fail": 0,
+  "verified": 3,
+  "prompt_tokens": 83295,
+  "completion_tokens": 20117,
+  "total_tokens": 103412,
+  "model_calls": 8,
+  "llm_seconds": 1820,
+  "endpoints": [
+    {
+      "endpoint": "user_update_email",
+      "ok": true,
+      "verified": true,
+      "rounds": 3,
+      "prompt_tokens": 41627,
+      "completion_tokens": 12699,
+      "model_calls": 4,
+      "llm_seconds": 969
+    },
+    {
+      "endpoint": "auth_login",
+      "ok": true,
+      "verified": true,
+      "rounds": 2,
+      "prompt_tokens": 31967,
+      "completion_tokens": 7136,
+      "model_calls": 3,
+      "llm_seconds": 777
+    },
+    {
+      "endpoint": "auth_register",
+      "ok": true,
+      "verified": true,
+      "rounds": 1,
+      "prompt_tokens": 9701,
+      "completion_tokens": 282,
+      "model_calls": 1,
+      "llm_seconds": 74
+    }
+  ]
+}

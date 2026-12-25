@@ -1,0 +1,2542 @@
+{
+ "inputs": {
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\auth_register\\auth_register\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_create\\book_create\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_get_details\\book_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_list\\book_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\database_populate\\database_populate\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\home\\home\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_debug\\user_debug\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_delete\\user_delete\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_get_details\\user_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_list\\user_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_me\\user_me\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_email\\user_update_email\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_password\\user_update_password\\cases.jsonl": "not frozen"
+ },
+ "database_populate": {
+  "passed": 94,
+  "failed": [
+   {
+    "case": "cases:database_populate/0001",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0015",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0016",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0017",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0018",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0019",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0020",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0034",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0035",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0036",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0056",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0057",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0058",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0059",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0060",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0061",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0062",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0063",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0064",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0065",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0066",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0067",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0068",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0069",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0078",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0079",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0080",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0081",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0082",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0083",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0084",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0085",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0086",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0087",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0088",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0089",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0090",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0091",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0092",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0093",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0117",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0118",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0119",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0120",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0127",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0128",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0129",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "id": 2,
+        "username": "name2",
+        "password": "pass2",
+        "email": "mail2@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0139",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0140",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0141",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0142",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "case": "cases:database_populate/0143",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "same response, users differ",
+    "difference": {
+     "users": {
+      "python": [
+       {
+        "id": 1,
+        "username": "name1",
+        "password": "pass1",
+        "email": "mail1@mail.com",
+        "admin": false
+       }
+      ],
+      "lean": [
+       {
+        "username": "name1",
+        "password": "pass1",
+        "id": 1,
+        "email": "mail1@mail.com",
+        "admin": false
+       },
+       {
+        "username": "name2",
+        "password": "pass2",
+        "id": 2,
+        "email": "mail2@mail.com",
+        "admin": false
+       },
+       {
+        "username": "admin",
+        "password": "pass1",
+        "id": 3,
+        "email": "admin@mail.com",
+        "admin": true
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "not_reached": 0
+ }
+}

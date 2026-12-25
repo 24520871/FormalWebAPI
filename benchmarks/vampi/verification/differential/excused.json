@@ -1,0 +1,51 @@
+{
+ "unreachable": {
+  "auth_login": {
+   "User.encode_auth_token:42": "key, algorithm and lifetime are constants and the username is a string from the database, so jwt.encode cannot fail",
+   "User.encode_auth_token:43": "same as line 42",
+   "login_user:105->exit": "needs a user whose password is neither equal to nor different from the one sent",
+   "error_message_helper:14": "login, register and lookup only pass strings to error_message_helper; a dict only comes from token_validator",
+   "error_message_helper:13->14": "login, register and lookup only pass strings to error_message_helper; a dict only comes from token_validator"
+  },
+  "auth_register": {
+   "error_message_helper:14": "login, register and lookup only pass strings to error_message_helper; a dict only comes from token_validator",
+   "error_message_helper:13->14": "login, register and lookup only pass strings to error_message_helper; a dict only comes from token_validator"
+  },
+  "user_get_details": {
+   "error_message_helper:14": "login, register and lookup only pass strings to error_message_helper; a dict only comes from token_validator",
+   "error_message_helper:13->14": "login, register and lookup only pass strings to error_message_helper; a dict only comes from token_validator"
+  },
+  "user_me": {
+   "error_message_helper:16": "me only passes the dict of token_validator",
+   "error_message_helper:13->16": "me only passes the dict of token_validator",
+   "token_validator:124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty",
+   "token_validator:118->124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty"
+  },
+  "user_update_email": {
+   "token_validator:124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty",
+   "token_validator:118->124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty"
+  },
+  "user_update_password": {
+   "token_validator:124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty",
+   "token_validator:118->124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty"
+  },
+  "user_delete": {
+   "token_validator:124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty",
+   "token_validator:118->124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty"
+  },
+  "book_get_details": {
+   "token_validator:124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty",
+   "token_validator:118->124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty"
+  },
+  "book_create": {
+   "token_validator:124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty",
+   "token_validator:118->124": "the OpenAPI document requires bearerAuth: connexion answers 401 before the handler when the header is missing or empty"
+  }
+ },
+ "outside_format": {
+  "auth_login": {
+   "login_user:113": "reached by a username with a lone surrogate (\\ud800), which a Lean String cannot hold; generate.py drops such cases",
+   "login_user:114": "reached by a username with a lone surrogate (\\ud800), which a Lean String cannot hold; generate.py drops such cases"
+  }
+ }
+}

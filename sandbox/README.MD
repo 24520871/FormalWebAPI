@@ -125,8 +125,7 @@ mới; không dùng key cũ từng để plaintext trong `chat.py`.
 
 ## 4. Cấu hình model và chạy agent
 
-Tạo `harness/config.yaml` từ `harness/config.example.yaml` trong repo; file
-này được Git ignore. Ví dụ **không chứa secret**:
+Tạo `harness/config.yaml` (được Git ignore) với nội dung dưới đây. Ví dụ **không chứa secret**:
 
 ```yaml
 endpoint:

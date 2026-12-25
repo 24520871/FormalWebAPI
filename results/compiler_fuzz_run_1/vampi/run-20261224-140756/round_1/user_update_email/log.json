@@ -1,0 +1,36 @@
+{
+ "endpoint": "user_update_email",
+ "declaration": "VampiFormal.V1.handleUpdateEmail",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 111,
+ "prompt_tokens": 10517,
+ "completion_tokens": 907,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 111,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 907,
+     "prompt_tokens": 10517,
+     "total_tokens": 11424,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 1877
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

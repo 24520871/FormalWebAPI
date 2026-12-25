@@ -1,0 +1,15 @@
+{
+ "endpoint": "user_list",
+ "model": "qwen4-35b-a3b-agx",
+ "ok": false,
+ "rounds": 1,
+ "llm_seconds": 61,
+ "prompt_tokens": 9328,
+ "completion_tokens": 107,
+ "reused_from": "D:/abcdefgh/Research/githubdemo/FormalWebAPI/results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc/user_list",
+ "lake_ok": false,
+ "forbidden": [],
+ "interface_ok": false,
+ "errors": "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-161310\\round_0\\user_list\\Impl.lean:14:6: error: invalid dotted identifier notation, unknown identifier `VampiFormal.Common.ApiResponse.jsonResponse` from expected type\n  ApiResponse",
+ "interface_errors": ""
+}

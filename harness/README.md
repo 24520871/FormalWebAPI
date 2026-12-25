@@ -15,12 +15,11 @@ Sau khi agent dừng, chấm các task VAmPI T1–T5 bằng
 ở [EVALUATION.md](EVALUATION.md).
 
 ```bash
-cp harness/config.example.yaml harness/config.yaml
-# Chỉnh endpoint.base_url và endpoint.model trong config.yaml.
+# Dùng endpoint khác: đổi endpoint.base_url, model, api_key_env trong config.qwen.yaml.
 # Riêng lệnh agent: có thể bỏ model nếu /v1/models trả đúng một model.
-export WEBAPI_MODEL_API_KEY='your-rotated-key'
+export LLMPROXY_API_KEY='your-key'
 python -m harness agent \
-  --config harness/config.yaml \
+  --config harness/config.qwen.yaml \
   --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
   --max-steps 15
 ```
@@ -103,11 +102,10 @@ Task T4 chỉ có V1 + property nên không nhận V2. T3/T5 có V2 nếu nó th
 ## Cấu hình endpoint và chạy
 
 ```bash
-cp harness/config.example.yaml harness/config.yaml
-# Sửa model/base_url/context_window theo deployment thật.
-export WEBAPI_MODEL_API_KEY='your-key'
+# Dùng deployment khác: sửa model/base_url/api_key_env/context_window trong config.qwen.yaml.
+export LLMPROXY_API_KEY='your-key'
 python -m harness run \
-  --config harness/config.yaml \
+  --config harness/config.qwen.yaml \
   --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
   --attempts 3
 ```
@@ -118,9 +116,9 @@ python -m harness run \
 | Self-hosted | `http://127.0.0.1:8000/v1` | ID được serving engine công bố |
 | Modal | `https://YOUR-APP.modal.run/v1` | ID được endpoint Modal phục vụ |
 
-Đặt key ở biến môi trường được `api_key_env` chỉ định, hoặc thêm
-`endpoint.api_key: 'your-key'` vào `harness/config.yaml` (đã được Git ignore).
-`api_key_env` luôn là tên biến, ví dụ `WEBAPI_MODEL_API_KEY`, không phải key thật.
+Đặt key ở biến môi trường được `api_key_env` chỉ định. Không ghi key vào `config.qwen.yaml` vì file này được
+commit; `endpoint.api_key` chỉ dùng trong file riêng `harness/config.yaml` (đã được Git ignore).
+`api_key_env` luôn là tên biến, ví dụ `LLMPROXY_API_KEY`, không phải key thật.
 Nếu có `api_key`, loader nạp giá trị này vào biến môi trường của process, ghi đè
 giá trị cũ; key không được đưa vào Settings, manifest hoặc runtime patch.
 Không cần `export` khi dùng `api_key` trong YAML. Với server không yêu cầu
@@ -130,10 +128,9 @@ Không fallback sang model khác hoặc tự đổi endpoint.
 
 ### UIT Hacking: Qwen và output stream dạng văn bản
 
-Copy `harness/config.uithacking.example.yaml` sang `harness/config.yaml` để dùng
-`https://llm.uithacking.club/v1`, model `qwen3.5-9b`, reasoning `medium` và
-giới hạn output 8192 token.
-Đặt `UITHACKING_API_KEY` trong file `.env` đã được Git ignore rồi nạp vào shell:
+`harness/config.qwen.yaml` dùng `https://llm.uithacking.club/v1`, model `qwen4-35b-a3b-agx` và
+giới hạn output 16384 token.
+Đặt `LLMPROXY_API_KEY` trong file `.env` đã được Git ignore rồi nạp vào shell:
 
 ```bash
 source .venv/bin/activate
@@ -141,7 +138,7 @@ set -a
 source .env
 set +a
 
-python -m harness chat --config harness/config.yaml --prompt 'What is 17 * 23?'
+python -m harness chat --config harness/config.qwen.yaml --prompt 'What is 17 * 23?'
 ```
 
 Lệnh chat gửi `stream: true`, đọc các frame SSE và nối `choices[0].delta.content`
@@ -174,19 +171,19 @@ trực tiếp, chưa phải chạy agent trong Docker Sandboxes.
 
 ### Modal: model `formal`
 
-Có sẵn cấu hình cho deployment Modal phục vụ model `formal`:
+Với deployment Modal phục vụ model `formal`, sửa `model`, `base_url` và `api_key_env` trong
+`harness/config.qwen.yaml`, rồi chạy:
 
 ```bash
 source .venv/bin/activate
 source harness/env.sh  # Sau khi chạy bash harness/setup-lean.sh.
-cp harness/config.modal.example.yaml harness/config.yaml
-# Đặt WEBAPI_MODEL_API_KEY trong .env tại root repository.
+# Đặt key trong .env tại root repository.
 set -a
 source .env
 set +a
 python -m harness doctor
 python -m harness run \
-  --config harness/config.yaml \
+  --config harness/config.qwen.yaml \
   --task benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json \
   --dry-run
 ```
@@ -249,7 +246,7 @@ from harness.skills import SkillNetSkills
 
 # route_with_skillnet là adapter của experiment, trả list[harness.interfaces.Skill].
 # Adapter phải ghi nhận corpus/index snapshot, selection trace và routing cost.
-settings = load_settings(Path("harness/config.yaml"))
+settings = load_settings(Path("harness/config.qwen.yaml"))
 provider = SkillNetSkills(route_with_skillnet)
 prepared = prepare(Path("benchmarks/vampi/benchmark_tasks/T3_proof_generation/task_proof_bola_001.json"), settings, provider)
 result = DeepSeekRunner().run(prepared, settings)
@@ -302,7 +299,7 @@ reviewer hay vòng evaluator–repair độc lập ở bên ngoài runtime.
 ### Pilot RQ1 có chấm độc lập
 
 ```bash
-python -m harness.rq1 --config harness/config.yaml --attempts 1 --max-repairs 2
+python -m harness.rq1 --config harness/config.qwen.yaml --attempts 1 --max-repairs 2
 ```
 
 Pilot hiện chỉ chạy seed `T3_proof_bola_001` cho `none` và `static`; chưa chấm

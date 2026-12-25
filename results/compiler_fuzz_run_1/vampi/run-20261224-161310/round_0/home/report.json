@@ -1,0 +1,22 @@
+{
+ "inputs": {
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\auth_register\\auth_register\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_create\\book_create\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_get_details\\book_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_list\\book_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\database_populate\\database_populate\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\home\\home\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_debug\\user_debug\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_delete\\user_delete\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_get_details\\user_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_list\\user_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_me\\user_me\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_email\\user_update_email\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_password\\user_update_password\\cases.jsonl": "not frozen"
+ },
+ "home": {
+  "passed": 143,
+  "failed": [],
+  "not_reached": 0
+ }
+}

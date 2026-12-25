@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -76,15 +77,19 @@ class LoopTest(unittest.TestCase):
             contexts.append(context)
             out.mkdir(parents=True)
             (out / "Impl.lean").write_text(verify.HEADER + f"-- v{number}\n" + verify.FOOTER, encoding="utf-8")
-            return {"ok": failures[number] is not None, "rounds": 1, "prompt_tokens": 1, "completion_tokens": 1}
+            return {"ok": failures[number] is not None, "rounds": 2, "prompt_tokens": 10,
+                    "completion_tokens": 3, "llm_seconds": 7}
 
         def check(endpoint, round_dir, inputs):
             count = failures[int(round_dir.name.split("_")[1])]
+            if count == "broken":
+                raise RuntimeError("verifier failed")
             bad = {"case": "c", "difference": {"response": {"python": response(500), "lean": response(200)}}}
             return {"passed": 5 - count, "failed": [bad] * count}
 
         client = type("Client", (), {"model": "fake"})()
-        with tempfile.TemporaryDirectory() as tmp, patch.object(verify, "translate", translate):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verify, "translate", translate), \
+                patch.object(verify, "judge", lambda *_: (False, {}, "errors")):
             result = verify.verify_endpoint(client, {"endpoint": "home"}, Path(tmp), rounds, 1, 1, [], SOURCE, check)
             final = Path(tmp, "final/home/Impl.lean")
             return result, contexts, final.read_text(encoding="utf-8") if final.exists() else None
@@ -103,6 +108,67 @@ class LoopTest(unittest.TestCase):
         self.assertEqual((result["best_round"], result["best_failed"]), (1, 1))
         self.assertIn("-- v1", final)
         self.assertEqual(contexts[2], contexts[3])   # a round that does not compile adds nothing
+        self.assertTrue(result["ok"])
+
+    def test_starts_from_an_existing_translation(self):
+        """Round 0 costs what its log says and asks for nothing; its errors or mismatches open round 1."""
+        verdicts = []
+
+        def translate(client, task, out, repairs, timeout, context):
+            contexts.append(context)
+            out.mkdir(parents=True)
+            (out / "Impl.lean").write_text(verify.HEADER + "-- corrected\n" + verify.FOOTER, encoding="utf-8")
+            return {"ok": True, "rounds": 2, "prompt_tokens": 10, "completion_tokens": 3, "llm_seconds": 7}
+
+        def judge(impl, body, task, timeout):
+            return verdicts[0], {"lake_ok": verdicts[0]}, "LAKE ERRORS"
+
+        def check(endpoint, round_dir, inputs):
+            count = 0 if perfect or round_dir.name == "round_1" else 2
+            bad = {"case": "c", "difference": {"response": {"python": response(500), "lean": response(200)}}}
+            return {"passed": 5 - count, "failed": [bad] * count}
+
+        client = type("Client", (), {"model": "fake"})()
+        for compiles, perfect, told, calls in ((False, False, "LAKE ERRORS", 3), (True, False, "2 of 5", 3), (True, True, None, 1)):
+            contexts, verdicts[:] = [], [compiles]
+            with tempfile.TemporaryDirectory() as tmp, patch.object(verify, "translate", translate), \
+                    patch.object(verify, "judge", judge):
+                start = Path(tmp, "start")
+                (start / "home").mkdir(parents=True)
+                (start / "home/Impl.lean").write_text(verify.HEADER + "-- direct\n" + verify.FOOTER, encoding="utf-8")
+                (start / "home/log.json").write_text(json.dumps({
+                    "model": "fake", "rounds": 1, "llm_seconds": 60, "prompt_tokens": 100, "completion_tokens": 20}))
+                result = verify.verify_endpoint(client, {"endpoint": "home"}, Path(tmp, "out"), 5, 2, 1, [], SOURCE,
+                                                check, start)
+                final = Path(tmp, "out/final/home/Impl.lean").read_text(encoding="utf-8")
+            self.assertTrue(result["verified"])
+            self.assertEqual(result["model_calls"], calls)
+            self.assertEqual(result["prompt_tokens"], 110 if told else 100)
+            self.assertEqual(len(contexts), 1 if told else 0)
+            self.assertIn("-- corrected" if told else "-- direct", final)
+            if told:
+                self.assertIn("-- direct", contexts[0][0]["content"])
+                self.assertIn(told, contexts[0][1]["content"])
+
+    def test_every_call_is_paid_for(self):
+        """Rounds that do not compile, and an endpoint whose verifier breaks, keep their cost."""
+        for failures, rounds in (([None, None, None], 3), ([3, None, "broken", 0], 3)):
+            result, _, _ = self.run_loop(failures, 5 if "broken" in failures else 3)
+            self.assertFalse(result["verified"])
+            self.assertEqual([result[k] for k in verify.COST], [10 * rounds, 3 * rounds, 2 * rounds, 7 * rounds])
+        self.assertFalse(self.run_loop([None], 1)[0]["ok"])
+
+
+class CostTest(unittest.TestCase):
+    def test_totals(self):
+        translated = {"endpoint": "a", "ok": False, "rounds": 3, "prompt_tokens": 5, "completion_tokens": 1, "llm_seconds": 9}
+        verified = {"endpoint": "b", "ok": True, "verified": True, "rounds": [{}, {}], "prompt_tokens": 7,
+                    "completion_tokens": 2, "model_calls": 4, "llm_seconds": 8}
+        total = verify.collect([translated, verified])
+        self.assertEqual({k: v for k, v in total.items() if k != "endpoints"},
+                         {"completed": 2, "ok": 1, "fail": 1, "verified": 1, "prompt_tokens": 12, "completion_tokens": 3,
+                          "total_tokens": 15, "model_calls": 7, "llm_seconds": 17})
+        self.assertEqual(total["endpoints"][1]["rounds"], 2)
 
 
 if __name__ == "__main__":

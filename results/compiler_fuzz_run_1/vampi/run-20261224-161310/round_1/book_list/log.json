@@ -1,0 +1,76 @@
+{
+ "endpoint": "book_list",
+ "declaration": "VampiFormal.V1.handleListBooks",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 3,
+ "llm_seconds": 501,
+ "prompt_tokens": 29388,
+ "completion_tokens": 8927,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 159,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 2029,
+     "prompt_tokens": 9666,
+     "total_tokens": 11695,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 7098
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-161310\\round_1\\book_list\\Impl.lean:15:26: error: application type mismatch\n  Value.str (Option.map (fun u => ?m.179) (bookOwner state book)).getD\nargument\n  (Option.map (fun u => ?m.179) (bookOwner state book)).getD\nhas type\n  ?m.186 → ?m.186 : Type ?u.182\nbut is expected to have type\n  String : Type",
+   "interface_errors": ""
+  },
+  {
+   "round": 1,
+   "error": "Model returned no content (finish_reason=length) (prompt_tokens=10013) (completion_tokens=6371)",
+   "seconds": 315,
+   "meta": {
+    "finish_reason": "length",
+    "usage": {
+     "completion_tokens": 6371,
+     "prompt_tokens": 10013,
+     "total_tokens": 16384,
+     "prompt_tokens_details": {
+      "cached_tokens": 9662
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 23859
+   }
+  },
+  {
+   "round": 2,
+   "seconds": 27,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 527,
+     "prompt_tokens": 9709,
+     "total_tokens": 10236,
+     "prompt_tokens_details": {
+      "cached_tokens": 9662
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 1120
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

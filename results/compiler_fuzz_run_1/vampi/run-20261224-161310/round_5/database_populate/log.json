@@ -1,0 +1,19 @@
+{
+ "endpoint": "database_populate",
+ "declaration": "VampiFormal.V1.handlePopulate",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": false,
+ "rounds": 1,
+ "llm_seconds": 0,
+ "prompt_tokens": 0,
+ "completion_tokens": 0,
+ "attempts": [
+  {
+   "round": 0,
+   "error": "stream broken after 0 s, 0 characters, 0 of reasoning: <urlopen error [Errno 11001] getaddrinfo failed>",
+   "seconds": 0
+  }
+ ]
+}

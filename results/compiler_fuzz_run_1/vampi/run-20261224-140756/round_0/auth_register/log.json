@@ -1,0 +1,15 @@
+{
+ "endpoint": "auth_register",
+ "model": "qwen4-35b-a3b-agx",
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 74,
+ "prompt_tokens": 9701,
+ "completion_tokens": 282,
+ "reused_from": "D:/abcdefgh/Research/githubdemo/FormalWebAPI/results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc/auth_register",
+ "lake_ok": true,
+ "forbidden": [],
+ "interface_ok": true,
+ "errors": "",
+ "interface_errors": ""
+}

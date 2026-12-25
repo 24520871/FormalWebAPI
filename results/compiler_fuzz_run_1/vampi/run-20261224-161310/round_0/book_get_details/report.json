@@ -1,0 +1,347 @@
+{
+ "inputs": {
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\auth_register\\auth_register\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_create\\book_create\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_get_details\\book_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_list\\book_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\database_populate\\database_populate\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\home\\home\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_debug\\user_debug\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_delete\\user_delete\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_get_details\\user_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_list\\user_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_me\\user_me\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_email\\user_update_email\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_password\\user_update_password\\cases.jsonl": "not frozen"
+ },
+ "book_get_details": {
+  "passed": 110,
+  "failed": [
+   {
+    "case": "cases:book_get_details/0020",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "shhh",
+         "owner": "",
+         "book_title": "My Diary"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0021",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "shhh",
+         "owner": "",
+         "book_title": "My Diary"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0022",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "top secret 42",
+         "owner": "",
+         "book_title": "bookTitle77"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0070",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "shhh",
+         "owner": "",
+         "book_title": "Secret Plans"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0071",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "shhh",
+         "owner": "",
+         "book_title": "Secret Plans"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0072",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "shhh",
+         "owner": "",
+         "book_title": "alpha"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0073",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "shhh",
+         "owner": "",
+         "book_title": "alpha"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0074",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789",
+         "owner": "",
+         "book_title": "alpha"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0097",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "top secret 42",
+         "owner": "",
+         "book_title": "Ünïcodé Tïtle"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0098",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "top secret 42",
+         "owner": "",
+         "book_title": "Ünïcodé Tïtle"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0099",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "secret for bookTitle77",
+         "owner": "",
+         "book_title": "Ünïcodé Tïtle"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:book_get_details/0115",
+    "variants": [
+     "even clock",
+     "odd clock"
+    ],
+    "pattern": "500 -> 200",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 500
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "secret": "secret for bookTitle77",
+         "owner": "",
+         "book_title": "Secret Plans"
+        }
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "not_reached": 9
+ }
+}

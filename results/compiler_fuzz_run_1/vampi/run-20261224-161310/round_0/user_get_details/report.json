@@ -1,0 +1,1927 @@
+{
+ "inputs": {
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\auth_register\\auth_register\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_create\\book_create\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_get_details\\book_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\book_list\\book_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\database_populate\\database_populate\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\home\\home\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_debug\\user_debug\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_delete\\user_delete\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_get_details\\user_get_details\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_list\\user_list\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_me\\user_me\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_email\\user_update_email\\cases.jsonl": "not frozen",
+  "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_fuzzgen\\default\\user_update_password\\user_update_password\\cases.jsonl": "not frozen"
+ },
+ "user_get_details": {
+  "passed": 81,
+  "failed": [
+   {
+    "case": "cases:user_get_details/0000",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "mail1@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"mail1@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0005",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "inj_user",
+         "email": "inj@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"inj_user\", \"email\": \"inj@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0006",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "inj_user",
+         "email": "inj@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"inj_user\", \"email\": \"inj@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0009",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "text",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0010",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "text",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0011",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "text",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0012",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "text",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0013",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "text",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0014",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "text",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"books\", \"email\": \"CREATE TABLE books (\n\tid INTEGER NOT NULL, \n\tbook_title VARCHAR(128) NOT NULL, \n\tsecret_content VARCHAR(128) NOT NULL, \n\tuser_id INTEGER, \n\tPRIMARY KEY (id), \n\tUNIQUE (book_title), \n\tFOREIGN KEY(user_id) REFERENCES users (id)\n)\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0015",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "root",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"root\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0025",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0026",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0027",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0028",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "alice",
+         "email": "mail1@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"alice\", \"email\": \"mail1@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0029",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "alice",
+         "email": "mail1@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"alice\", \"email\": \"mail1@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0030",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "alice",
+         "email": "a@b.c"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"alice\", \"email\": \"a@b.c\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0031",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "alice",
+         "email": "x.y@z.org"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"alice\", \"email\": \"x.y@z.org\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0036",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "admin",
+         "email": "zz@mail.gov"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"admin\", \"email\": \"zz@mail.gov\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0037",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "admin",
+         "email": "zz@mail.gov"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"admin\", \"email\": \"zz@mail.gov\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0038",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name2",
+         "email": "zz@mail.gov"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name2\", \"email\": \"zz@mail.gov\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0039",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name2",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name2\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0040",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0047",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "a@b.c"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"a@b.c\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0048",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "x.y@z.org"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"x.y@z.org\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0049",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "x.y@z.org"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"x.y@z.org\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0050",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "bob",
+         "email": "mail1@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"bob\", \"email\": \"mail1@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0051",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "zz@mail.gov"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"zz@mail.gov\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0052",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "alice",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"alice\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0053",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "alice",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"alice\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0054",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "alice",
+         "email": "a@b.c"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"alice\", \"email\": \"a@b.c\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0055",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "alice",
+         "email": "mail1@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"alice\", \"email\": \"mail1@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0056",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "alice",
+         "email": "mail1@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"alice\", \"email\": \"mail1@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0057",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "alice",
+         "email": "mail1@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"alice\", \"email\": \"mail1@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0058",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "admin",
+         "email": "x.y@z.org"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"admin\", \"email\": \"x.y@z.org\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0059",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "a@b.c"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"a@b.c\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0060",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "a@b.c"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"a@b.c\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0066",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name2",
+         "email": "mail1@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name2\", \"email\": \"mail1@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0072",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "eve",
+         "email": "mail1@mail.com"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"eve\", \"email\": \"mail1@mail.com\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0073",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "admin",
+         "email": "zz@mail.gov"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"admin\", \"email\": \"zz@mail.gov\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0074",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "guest",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"guest\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0096",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "user_1",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"user_1\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0106",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "name1",
+         "email": "a@b.c"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"name1\", \"email\": \"a@b.c\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0107",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0108",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0109",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0110",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0111",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0131",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "user_1",
+         "email": "zz@mail.gov"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"user_1\", \"email\": \"zz@mail.gov\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0132",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "user_1",
+         "email": "zz@mail.gov"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"user_1\", \"email\": \"zz@mail.gov\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0133",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "user_1",
+         "email": "zz@mail.gov"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"user_1\", \"email\": \"zz@mail.gov\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0134",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "user_1",
+         "email": "zz@mail.gov"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"user_1\", \"email\": \"zz@mail.gov\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0135",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "user_1",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"user_1\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0136",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "bob",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"bob\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0137",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "bob",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"bob\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0138",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0139",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0140",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0141",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0142",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0143",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "null_user",
+         "email": "None"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"null_user\", \"email\": \"None\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0144",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "user_1",
+         "email": "x.y@z.org"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"user_1\", \"email\": \"x.y@z.org\"}"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "case": "cases:user_get_details/0145",
+    "variants": [
+     "even clock",
+     "odd clock, commit fails"
+    ],
+    "pattern": "same status, other body",
+    "difference": {
+     "response": {
+      "python": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        {
+         "username": "bob",
+         "email": "u@vampi.io"
+        }
+       ]
+      },
+      "lean": {
+       "status": 200,
+       "content_type": "application/json",
+       "body": [
+        "json",
+        "{\"username\": \"bob\", \"email\": \"u@vampi.io\"}"
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "not_reached": 3
+ }
+}

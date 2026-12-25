@@ -1,0 +1,15 @@
+{
+ "endpoint": "user_update_password",
+ "model": "qwen4-35b-a3b-agx",
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 72,
+ "prompt_tokens": 9741,
+ "completion_tokens": 283,
+ "reused_from": "D:/abcdefgh/Research/githubdemo/FormalWebAPI/results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc/user_update_password",
+ "lake_ok": true,
+ "forbidden": [],
+ "interface_ok": true,
+ "errors": "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-161310\\round_0\\user_update_password\\Impl.lean:14:16: warning: unused variable `token`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+ "interface_errors": "D:\\abcdefgh\\Research\\githubdemo\\FormalWebAPI\\results\\raw_outputs\\vampi_verify\\20261224-161310\\round_0\\user_update_password\\Interface.lean:14:16: warning: unused variable `token`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+}
