@@ -1,4 +1,82 @@
-# Compiler + Fuzz Feedback — Run 1 (24/12/2026)
+# Báo cáo 25/12/2026: dịch Web API sang Lean (T1)
+
+Ba phương pháp đã chạy, cùng model `qwen4-35b-a3b-agx`, temperature 0.2:
+
+| Phương pháp | Số lượt | Endpoint | Đã kiểm tra |
+| --- | ---: | --- | --- |
+| 1. Direct Generation | 2 | 65 (VAmPI 14, `spring-rest-example` 9, `blogapi` 42) | Compile + chữ ký; riêng VAmPI run 1 có thêm fuzz (mục 3) |
+| 2. Compiler Feedback | 3 | 65 | Compile + chữ ký |
+| 3. Compiler + Fuzz Feedback | 1 | 14 (VAmPI) | Compile + chữ ký, fuzz |
+
+Trong mục 1 và 2, **PASS chỉ có nghĩa là bản Lean compile được, đúng chữ ký và không có từ khóa cấm** (`sorry`, `axiom`...).
+Nó chưa cho biết bản dịch có hành vi giống API thật không, nên không so trực tiếp với PASS của mục 3.
+
+## 1. Direct Generation — Run 1, 2 (23–25/12/2026)
+
+Mỗi endpoint chỉ gọi model một lần, không gửi lỗi lại để sửa (`--repairs 0`). Hai lượt độc lập, cùng cấu hình.
+
+| Lượt | Hệ thống | PASS | Prompt tokens | Completion tokens | Tổng token | Lần gọi | `llm_seconds` |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Run 1 | VAmPI | 11/14 | 134.499 | 3.551 | 138.050 | 14 | 985 |
+| | `spring-rest-example` | 1/9 | 52.079 | 7.722 | 59.801 | 9 | 651 |
+| | `blogapi` | 10/42 | 340.122 | 31.127 | 371.249 | 42 | 3.390 |
+| | **Tổng** | **22/65 (33,8%)** | **526.700** | **42.400** | **569.100** | **65** | **5.026** |
+| Run 2 | VAmPI | 10/14 | 134.499 | 6.746 | 141.245 | 14 | 1.217 |
+| | `spring-rest-example` | 0/9 | 52.079 | 6.186 | 58.265 | 9 | 617 |
+| | `blogapi` | 8/42 | 340.122 | 30.851 | 370.973 | 42 | 3.518 |
+| | **Tổng** | **18/65 (27,7%)** | **526.700** | **43.783** | **570.483** | **65** | **5.351** |
+
+- VAmPI FAIL ở run 1: `user_update_email`, `auth_login`, `user_list`; ở run 2: `user_update_email`, `book_create`,
+  `user_list`, `user_update_password`.
+- Mọi lần FAIL đều do Lean không compile, trừ `blogapi-PostController/getAllPosts` ở run 1: câu trả lời không có khối Lean.
+- Vòng lặp fuzz ở mục 3 bắt đầu từ bản dịch của run 1.
+
+## 2. Compiler Feedback — Run 1, 2, 3 (22–24/12/2026)
+
+Dịch từ đầu, nếu không đạt thì gửi lỗi compiler lại cho model sửa. Run 2 và 3 cho sửa tối đa 2 lần, tức tối đa 3 lần gọi
+mỗi endpoint.
+
+Số endpoint PASS:
+
+| Hệ thống | Direct run 1 | Direct run 2 | Compiler run 1 | Compiler run 2 | Compiler run 3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| VAmPI | 11/14 | 10/14 | 14/14 | 14/14 | 14/14 |
+| `spring-rest-example` | 1/9 | 0/9 | 8/9 | 5/9 | 8/9 |
+| `blogapi` | 10/42 | 8/42 | 31/42 | 31/42 | 33/42 |
+| **Tổng** | **22/65 (33,8%)** | **18/65 (27,7%)** | **53/65 (81,5%)** | **50/65 (76,9%)** | **55/65 (84,6%)** |
+
+Chi phí:
+
+| Lượt | Hệ thống | Prompt tokens | Completion tokens | Tổng token | Lần gọi | `llm_seconds` |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Run 1 | VAmPI | 164.857 | 38.680 | 203.537 | 22 | 4.321 |
+| | `spring-rest-example` | 124.458 | 5.915 | 130.373 | 10 | 1.006 |
+| | `blogapi` | 807.076 | 68.561 | 875.637 | 92 | 5.475 |
+| | **Tổng** | **1.096.391** | **113.156** | **1.209.547** | **124** | **10.802** |
+| Run 2 | VAmPI | 155.468 | 4.027 | 159.495 | 16 | 1.014 |
+| | `spring-rest-example` | 136.865 | 8.195 | 145.060 | 22 | 732 |
+| | `blogapi` | 812.262 | 76.154 | 888.416 | 93 | 5.880 |
+| | **Tổng** | **1.104.595** | **88.376** | **1.192.971** | **131** | **7.626** |
+| Run 3 | VAmPI | 167.644 | 6.823 | 174.467 | 17 | 1.156 |
+| | `spring-rest-example` | 119.445 | 9.871 | 129.316 | 19 | 791 |
+| | `blogapi` | 770.426 | 69.387 | 839.813 | 89 | 5.462 |
+| | **Tổng** | **1.057.515** | **86.081** | **1.143.596** | **125** | **7.409** |
+
+- **So với direct:** số endpoint PASS tăng từ 18–22 lên 50–55, tổng token gấp khoảng 2,0–2,1 lần.
+- **Endpoint khó:** `blogapi-TagController/getAllTags` không PASS ở lượt nào, kể cả direct. `blogapi-PostController/addPost`
+  chỉ PASS ở direct run 2, không PASS ở cả ba lượt compiler feedback.
+- **Dao động giữa các lượt:** `spring-rest-example` đạt 5/9 ở run 2 nhưng 8/9 ở run 3 dù cùng cấu hình, nên một lượt chạy là chưa đủ.
+
+Lưu ý khi dùng số của run 1:
+
+- `spring-rest-example` ở run 1 dùng prompt khác (`impl_translator_v2.md`, các lượt còn lại dùng
+  `impl_translator_t1_compact.md`). Vì vậy không lấy trung bình cả ba lượt như ba lần lặp của một cấu hình.
+- Token của VAmPI ở run 1 thấp hơn thực tế: 5 lần gọi bị cắt vì hết độ dài và log không ghi token của chúng.
+
+Danh sách FAIL và số liệu từng controller: `README.md` và `reports/` trong `results/direct_generation_run_1/`, `_2/` và
+`results/compiler_feedback_run_1/`, `_2/`, `_3/`.
+
+## 3. Compiler + Fuzz Feedback — Run 1 (24/12/2026), chỉ VAmPI
 
 Vòng lặp sửa bản dịch VAmPI bằng lỗi compiler và kết quả fuzz (`harness/verify.py`). Không dịch lại: vòng 0 là bản
 Direct Generation có sẵn (`results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc`), Qwen chỉ sửa từ đó.
@@ -7,7 +85,7 @@ Direct Generation có sẵn (`results/direct_generation_run_1/vampi/run-20261223
 - **Ngân sách:** tối đa 5 vòng fuzz, mỗi vòng tối đa 3 lần gọi để ra bản compile được. Đúng hết case thì dừng.
 - **Feedback:** lỗi compiler, hoặc loại sai lệch (status, tên trường, tên bảng). Không lộ request, fixture hay giá trị.
 
-## Kết quả
+### Kết quả
 
 | | Direct | Sau vòng lặp |
 | --- | ---: | ---: |
@@ -39,7 +117,7 @@ Chi phí sau vòng lặp đã gồm chi phí của lượt direct. Cách tính g
 Trong 34 lần gọi sửa: 9 lần compile được, 2 lần lỗi compile, 1 lần không có khối Lean, 22 lần trả về rỗng vì hết token
 khi suy nghĩ. `book_create` rỗng cả 15 lần, nên bản cuối của nó vẫn là bản direct.
 
-## Coverage của bộ fuzz
+### Coverage của bộ fuzz
 
 Đo trên **app Python thật** (`coverage_check.py`, `coverage.py` có bật nhánh), không phải trên bản dịch Lean. Phạm vi mỗi
 endpoint là hàm xử lý và các hàm của app mà nó gọi, chỉ tính request của chính endpoint đó. Nhánh `else` của `if vuln`
@@ -88,11 +166,11 @@ Chạy lại, tại root của repo:
 benchmarks/vampi/.venv/Scripts/python benchmarks/vampi/verification/differential/coverage_check.py results/compiler_fuzz_run_1/inputs/*.jsonl
 ```
 
-## Vì sao chưa có endpoint Java/Spring
+### Vì sao chưa chạy fuzz cho endpoint Java/Spring
 
 Lượt này chỉ có 14 endpoint VAmPI. 51 endpoint Java/Spring trong dataset (`spring-rest-example` 9, `blogapi` 42) **chưa có
-bộ fuzz, chưa đo coverage và chưa chạy vòng lặp này**. Chúng vẫn nằm trong dataset 65 endpoint, không bị loại. Lý do là hạ
-tầng hiện tại chỉ dùng được cho VAmPI:
+bộ fuzz, chưa đo coverage và chưa chạy vòng lặp này**. Chúng vẫn nằm trong dataset 65 endpoint, không bị loại. Bản dịch
+Java đã có ở mục 1 và 2, nhưng hạ tầng sinh fuzz và so hành vi hiện chỉ dùng được cho VAmPI:
 
 | Phần | VAmPI đang có | Java/Spring còn thiếu |
 | --- | --- | --- |
@@ -104,7 +182,7 @@ tầng hiện tại chỉ dùng được cho VAmPI:
 Phải có oracle trước: fuzz cần chạy trên app thật mới biết kết quả đúng và coverage. Vì vậy phần Java được để lại sau khi
 xong VAmPI. Không có số liệu nào ở trên áp dụng cho Java/Spring.
 
-## Giới hạn
+### Giới hạn
 
 - Các case này được dùng làm feedback (bộ dev), nên điểm ở đây **không phải điểm cuối** và không đo khả năng tổng quát
   hóa. Cần chấm trên bộ frozen riêng. PASS không phải chứng minh hình thức.
@@ -115,7 +193,7 @@ xong VAmPI. Không có số liệu nào ở trên áp dụng cho Java/Spring.
 - Chi phí sinh bộ fuzz không nằm trong bảng.
 - Mới một lượt chạy, một model.
 
-## Các lượt chạy (`results/compiler_fuzz_run_1/vampi/`)
+### Các lượt chạy (`results/compiler_fuzz_run_1/vampi/`)
 
 | Thư mục | Dùng cho | Ghi chú |
 | --- | --- | --- |
@@ -126,7 +204,7 @@ xong VAmPI. Không có số liệu nào ở trên áp dụng cho Java/Spring.
 `book_create` được chạy lại từ bản direct, đủ 5 vòng, trong `run-20261224-161310`. Một lượt khác (`20261224-161147`) dừng
 ngay ở vòng 0, chưa gọi model nên không chép vào đây.
 
-## Dữ liệu trong `results/compiler_fuzz_run_1/`
+### Dữ liệu trong `results/compiler_fuzz_run_1/`
 
 ```text
 summary.json    tổng hợp: cấu hình, chi phí, kết quả từng endpoint, sha256 của bộ fuzz
