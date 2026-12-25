@@ -39,6 +39,71 @@ Chi phí sau vòng lặp đã gồm chi phí của lượt direct. Cách tính g
 Trong 34 lần gọi sửa: 9 lần compile được, 2 lần lỗi compile, 1 lần không có khối Lean, 22 lần trả về rỗng vì hết token
 khi suy nghĩ. `book_create` rỗng cả 15 lần, nên bản cuối của nó vẫn là bản direct.
 
+## Coverage của bộ fuzz
+
+Đo trên **app Python thật** (`coverage_check.py`, `coverage.py` có bật nhánh), không phải trên bản dịch Lean. Phạm vi mỗi
+endpoint là hàm xử lý và các hàm của app mà nó gọi, chỉ tính request của chính endpoint đó. Nhánh `else` của `if vuln`
+không tính, vì app chạy với `vulnerable=1`.
+
+| Endpoint | Case sinh ra | Tới hàm xử lý | Dòng | Nhánh | Dòng/nhánh được miễn | Dòng/nhánh còn thiếu |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `user_update_email` | 129 | 116 | 32/36 | 10/11 | 1 / 1 | **3 / 0** |
+| `auth_login` | 139 | 129 | 20/25 | 7/9 | 5 / 2 | 0 / 0 |
+| `auth_register` | 120 | 115 | 24/25 | 7/8 | 1 / 1 | 0 / 0 |
+| `book_create` | 148 | 141 | 35/39 | 8/10 | 1 / 1 | **3 / 1** |
+| `book_get_details` | 131 | 122 | 25/28 | 10/11 | 1 / 1 | **2 / 0** |
+| `book_list` | 139 | 139 | 4/4 | không có | 0 / 0 | 0 / 0 |
+| `database_populate` | 146 | 146 | 21/21 | không có | 0 / 0 | 0 / 0 |
+| `home` | 143 | 143 | 3/3 | không có | 0 / 0 | 0 / 0 |
+| `user_debug` | 142 | 142 | 4/4 | không có | 0 / 0 | 0 / 0 |
+| `user_delete` | 137 | 130 | 28/32 | 10/12 | 1 / 1 | **3 / 1** |
+| `user_get_details` | 146 | 143 | 13/14 | 6/7 | 1 / 1 | 0 / 0 |
+| `user_list` | 138 | 138 | 4/4 | không có | 0 / 0 | 0 / 0 |
+| `user_me` | 132 | 132 | 20/25 | 5/8 | 2 / 2 | **3 / 1** |
+| `user_update_password` | 140 | 121 | 32/33 | 12/13 | 1 / 1 | 0 / 0 |
+| **Tổng** | **1.930** | **1.857** | **265/293 (90,4%)** | **75/89 (84,3%)** | **14 / 11** | **14 / 3** |
+
+- Tổng cộng theo từng endpoint, nên hàm dùng chung (vd. `token_validator`) được đếm lại ở mỗi endpoint gọi nó.
+- Case không tới hàm xử lý bị connexion trả lời trước. Verifier chỉ chấm case tới được, nên cột này là mẫu số của bảng kết quả.
+- **Được miễn** là chỗ không thể tới, hoặc tới được nhưng định dạng input không biểu diễn được. Lý do từng chỗ ghi trong
+  `benchmarks/vampi/verification/differential/excused.json`. Chúng vẫn nằm trong mẫu số ở trên. Nếu bỏ ra: 265/279 dòng
+  (95,0%) và 75/78 nhánh (96,2%).
+- 9/14 endpoint đủ mọi dòng và nhánh, trừ chỗ được miễn.
+
+Chỗ còn thiếu đều tới được, nhưng Qwen không sinh ra case nào chạm tới:
+
+| Chỗ thiếu | Cần input | Endpoint |
+| --- | --- | --- |
+| `token_validator:121-122` | header `Authorization` không có dấu cách | `user_delete`, `user_me`, `book_get_details`, `book_create` |
+| `token_validator:129`, nhánh `125->129` | token rỗng sau khi tách header | `user_delete`, `user_me`, `book_create` |
+| `update_email:136-137` | body sai schema | `user_update_email` |
+| `User.decode_auth_token:51` | token đã hết hạn | `user_update_email` |
+
+Hành vi của bản dịch ở những chỗ này chưa được kiểm tra, kể cả khi endpoint đạt PASS. Bộ fuzz được giữ nguyên, không bổ
+sung case để lấp chỗ thiếu.
+
+Chạy lại, tại root của repo:
+
+```bash
+benchmarks/vampi/.venv/Scripts/python benchmarks/vampi/verification/differential/coverage_check.py results/compiler_fuzz_run_1/inputs/*.jsonl
+```
+
+## Vì sao chưa có endpoint Java/Spring
+
+Lượt này chỉ có 14 endpoint VAmPI. 51 endpoint Java/Spring trong dataset (`spring-rest-example` 9, `blogapi` 42) **chưa có
+bộ fuzz, chưa đo coverage và chưa chạy vòng lặp này**. Chúng vẫn nằm trong dataset 65 endpoint, không bị loại. Lý do là hạ
+tầng hiện tại chỉ dùng được cho VAmPI:
+
+| Phần | VAmPI đang có | Java/Spring còn thiếu |
+| --- | --- | --- |
+| Chạy app thật | `oracle.py` nạp app Flask ngay trong Python, dùng SQLite | Oracle cho Spring: build và khởi động app, nạp fixture, gửi HTTP, đọc lại MySQL. Repo mới có source đã cắt, chưa có file build |
+| Sinh fuzz | `fuzzgen.py` gắn với route, schema và database của VAmPI | Prompt, định dạng fixture và cách đăng nhập cho từng app |
+| Đo coverage | `coverage.py`, chỉ đo được Python | Công cụ cho JVM, dự kiến JaCoCo |
+| So với bản dịch | `lean_side.py` và `State` cố định của VAmPI | Hàm nạp/xuất `State` ra JSON theo schema cố định để so database |
+
+Phải có oracle trước: fuzz cần chạy trên app thật mới biết kết quả đúng và coverage. Vì vậy phần Java được để lại sau khi
+xong VAmPI. Không có số liệu nào ở trên áp dụng cho Java/Spring.
+
 ## Giới hạn
 
 - Các case này được dùng làm feedback (bộ dev), nên điểm ở đây **không phải điểm cuối** và không đo khả năng tổng quát
