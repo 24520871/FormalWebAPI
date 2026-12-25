@@ -115,7 +115,7 @@ xong VAmPI. Không có số liệu nào ở trên áp dụng cho Java/Spring.
 - Chi phí sinh bộ fuzz không nằm trong bảng.
 - Mới một lượt chạy, một model.
 
-## Các lượt chạy
+## Các lượt chạy (`results/compiler_fuzz_run_1/vampi/`)
 
 | Thư mục | Dùng cho | Ghi chú |
 | --- | --- | --- |
@@ -126,7 +126,7 @@ xong VAmPI. Không có số liệu nào ở trên áp dụng cho Java/Spring.
 `book_create` được chạy lại từ bản direct, đủ 5 vòng, trong `run-20261224-161310`. Một lượt khác (`20261224-161147`) dừng
 ngay ở vòng 0, chưa gọi model nên không chép vào đây.
 
-## Nội dung
+## Dữ liệu trong `results/compiler_fuzz_run_1/`
 
 ```text
 summary.json    tổng hợp: cấu hình, chi phí, kết quả từng endpoint, sha256 của bộ fuzz
