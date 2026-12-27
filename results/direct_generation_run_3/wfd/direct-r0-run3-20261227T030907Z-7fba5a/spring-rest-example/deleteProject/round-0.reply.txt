@@ -1,0 +1,13 @@
+```lean
+def deleteProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.get? "code" with
+  | none => (s, Response.empty badRequest)
+  | some code =>
+    if code.length < 6 || code == "" then
+      (s, Response.empty badRequest)
+    else
+      -- ASSUMPTION: Java's deleteByCode always returns true (no exception thrown for non-existent code),
+      -- so we always return 200 OK regardless of whether the project exists.
+      let s' := { s with projectTable := s.projectTable.deleteBy (fun p => p.code == code) }
+      (s', Response.empty ok)
+```

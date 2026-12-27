@@ -1,0 +1,53 @@
+```lean
+def addCategory (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(Principal.hasRole principal "USER") then
+      (s, Response.empty 403)
+    else
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        let name := body.fieldStr? "name"
+        let createdAt := match body.fieldInt? "createdAt" with
+          | some n => Int.toNat n
+          | none => s.oracle.now
+        let updatedAt := match body.fieldInt? "updatedAt" with
+          | some n => Int.toNat n
+          | none => s.oracle.now
+        let createdBy := match body.fieldInt? "createdBy" with
+          | some n => some n
+          | none => some (Int.ofNat principal.id)
+        let updatedBy := match body.fieldInt? "updatedBy" with
+          | some n => some n
+          | none => some (Int.ofNat principal.id)
+        let id := match body.fieldInt? "id" with
+          | some n => Int.toNat n
+          | none => 0
+        let category : Category := {
+          createdAt := createdAt
+          updatedAt := updatedAt
+          createdBy := createdBy
+          updatedBy := updatedBy
+          id := id
+          name := name
+        }
+        let (newTable, savedCategory) := Table.save s.categoryTable category
+        let s' := { s with categoryTable := newTable }
+        let respBody := JVal.obj [
+          ("id", JVal.num (Int.ofNat savedCategory.id)),
+          ("name", match savedCategory.name with
+            | some n => JVal.str n
+            | none => JVal.null),
+          ("createdAt", JVal.num (Int.ofNat savedCategory.createdAt)),
+          ("updatedAt", JVal.num (Int.ofNat savedCategory.updatedAt)),
+          ("createdBy", match savedCategory.createdBy with
+            | some n => JVal.num n
+            | none => JVal.null),
+          ("updatedBy", match savedCategory.updatedBy with
+            | some n => JVal.num n
+            | none => JVal.null)
+        ]
+        (s', Response.json 201 respBody)
+```

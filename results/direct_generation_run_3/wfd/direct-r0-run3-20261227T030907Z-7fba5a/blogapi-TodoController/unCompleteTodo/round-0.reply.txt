@@ -1,0 +1,64 @@
+```lean
+def unCompleteTodo (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- Step 1: Authenticate and check role (PreAuthorize("hasRole('USER')"))
+  | match authenticate s.sessions r with
+    | none => (s, Response.empty WebApiBench.unauthorized)
+    | some principal =>
+      if !(Principal.hasRole principal "USER") then
+        (s, Response.empty WebApiBench.forbidden)
+      else
+        -- Step 2: Extract path variable id
+        match ps.getNat? "id" with
+        | none => (s, Response.empty WebApiBench.notFound)
+        | some todoId =>
+          -- Step 3: Find todo by id (todoRepository.findById)
+          match s.todoTable.findByKey? todoId with
+          | none => (s, Response.empty WebApiBench.notFound)
+          | some todo =>
+            -- Step 4: Get user from userRepository.getUser(currentUser)
+            -- getUser looks up by username from the principal
+            let username := principal.name
+            match s.userTable.findFirstBy? (fun u => u.username == username) with
+            | none => (s, Response.empty WebApiBench.notFound)
+            | some user =>
+              -- Step 5: Check ownership: todo.getUser().getId().equals(user.getId())
+              -- In Lean model, todo.userId is the foreign key to User.id
+              match todo.userId with
+              | none =>
+                -- ASSUMPTION: userId is None means no owner, ownership check fails
+                let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to make this operation")]
+                (s, Response.json WebApiBench.unauthorized body)
+              | some uid =>
+                if uid == user.id then
+                  -- Step 6: Set completed to false and save
+                  let updatedTodo := { todo with completed := some false }
+                  let (newTodoTable, savedTodo) := s.todoTable.save updatedTodo
+                  let s' := { s with todoTable := newTodoTable }
+                  let body := todoToJson savedTodo
+                  (s', Response.json WebApiBench.ok body)
+                else
+                  -- Step 7: Throw UnauthorizedException with ApiResponse
+                  let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to make this operation")]
+                  (s, Response.json WebApiBench.unauthorized body)
+where
+  /-- Convert a Todo to JVal matching Jackson serialization -/
+  todoToJson (t : WebApiBench.BlogapiTodoController.Todo) : JVal :=
+    JVal.obj
+      [ ("id", JVal.num (Int.ofNat t.id))
+      , ("title", JVal.str t.title)
+      , ("completed", match t.completed with
+                      | some b => JVal.bool b
+                      | none => JVal.null)
+      , ("userId", match t.userId with
+                   | some uid => JVal.num (Int.ofNat uid)
+                   | none => JVal.null)
+      , ("createdAt", JVal.num (Int.ofNat t.createdAt))
+      , ("updatedAt", JVal.num (Int.ofNat t.updatedAt))
+      , ("createdBy", match t.createdBy with
+                      | some cid => JVal.num (Int.ofNat cid)
+                      | none => JVal.null)
+      , ("updatedBy", match t.updatedBy with
+                      | some uid => JVal.num (Int.ofNat uid)
+                      | none => JVal.null)
+      ]
+```

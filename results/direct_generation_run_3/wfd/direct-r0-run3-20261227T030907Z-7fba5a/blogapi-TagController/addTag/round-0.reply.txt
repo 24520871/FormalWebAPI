@@ -1,0 +1,57 @@
+```lean
+def addTag (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(Principal.hasRole principal "USER") then
+      (s, Response.empty 403)
+    else
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        let nameVal := body.field? "name"
+        let name := match nameVal with
+          | some (JVal.str s) => some s
+          | _ => none
+        let createdAt := match body.field? "createdAt" with
+          | some (JVal.str s) => s.toNat.toNat
+          | _ => 0
+        let updatedAt := match body.field? "updatedAt" with
+          | some (JVal.str s) => s.toNat.toNat
+          | _ => 0
+        let id := match body.field? "id" with
+          | some (JVal.num n _) => n.toNat
+          | _ => 0
+        let createdBy := match body.field? "createdBy" with
+          | some (JVal.num n _) => some n
+          | _ => none
+        let updatedBy := match body.field? "updatedBy" with
+          | some (JVal.num n _) => some n
+          | _ => none
+        let tag : Tag := {
+          name := name
+          createdAt := createdAt
+          updatedAt := updatedAt
+          id := id
+          createdBy := createdBy
+          updatedBy := updatedBy
+          postIds := []
+        }
+        let (newTagTable, savedTag) := Table.save s.tagTable tag
+        let s' := { s with tagTable := newTagTable }
+        let respBody := JVal.obj [
+          ("id", JVal.num (Int.ofNat savedTag.id)),
+          ("name", match savedTag.name with
+            | some n => JVal.str n
+            | none => JVal.null),
+          ("createdAt", JVal.str (toString savedTag.createdAt)),
+          ("updatedAt", JVal.str (toString savedTag.updatedAt)),
+          ("createdBy", match savedTag.createdBy with
+            | some n => JVal.num n
+            | none => JVal.null),
+          ("updatedBy", match savedTag.updatedBy with
+            | some n => JVal.num n
+            | none => JVal.null)
+        ]
+        (s', Response.json 201 respBody)
+```

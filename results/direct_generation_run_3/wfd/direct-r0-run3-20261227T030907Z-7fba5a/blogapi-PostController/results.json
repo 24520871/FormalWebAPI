@@ -1,0 +1,312 @@
+{
+  "started_at": "2026-12-27T03:57:21.148011+00:00",
+  "sample": "blogapi-PostController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllPosts",
+    "addPost",
+    "getPostsByCategory",
+    "getPostsByTag",
+    "updatePost",
+    "deletePost"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/posts",
+      "handler": "getAllPosts",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getAllPosts/Check.lean:51:75: error: application type mismatch\n  Int.ofNat c\nargument\n  c\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getAllPosts/Check.lean:52:75: error: application type mismatch\n  Int.ofNat c\nargument\n ",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 83.793,
+              "finish_reason": "stop",
+              "prompt_tokens": 8002,
+              "completion_tokens": 818,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8002,
+      "completion_tokens": 818,
+      "model_calls": 1,
+      "llm_seconds": 83.793,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getAllPosts/Check.lean:51:75: error: application type mismatch\n  Int.ofNat c\nargument\n  c\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getAllPosts/Check.lean:52:75: error: application type mismatch\n  Int.ofNat c\nargument\n ",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 83.793,
+              "finish_reason": "stop",
+              "prompt_tokens": 8002,
+              "completion_tokens": 818,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/posts",
+      "handler": "addPost",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/addPost/Check.lean:11:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/addPost/Check.lean:14:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 95.096,
+              "finish_reason": "stop",
+              "prompt_tokens": 8762,
+              "completion_tokens": 964,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8762,
+      "completion_tokens": 964,
+      "model_calls": 1,
+      "llm_seconds": 95.096,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/addPost/Check.lean:11:31: error: unknown identifier 'WebApiBench.unauthorized'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/addPost/Check.lean:14:25: error: unknown identifier 'WebApiBench.forbidden'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 95.096,
+              "finish_reason": "stop",
+              "prompt_tokens": 8762,
+              "completion_tokens": 964,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/posts/category/{id}",
+      "handler": "getPostsByCategory",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getPostsByCategory/Check.lean:65:81: error: application type mismatch\n  Int.ofNat c\nargument\n  c\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getPostsByCategory/Check.lean:66:81: error: application type mismatch\n  Int.ofNa",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 94.064,
+              "finish_reason": "stop",
+              "prompt_tokens": 8545,
+              "completion_tokens": 956,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8545,
+      "completion_tokens": 956,
+      "model_calls": 1,
+      "llm_seconds": 94.064,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getPostsByCategory/Check.lean:65:81: error: application type mismatch\n  Int.ofNat c\nargument\n  c\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getPostsByCategory/Check.lean:66:81: error: application type mismatch\n  Int.ofNa",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 94.064,
+              "finish_reason": "stop",
+              "prompt_tokens": 8545,
+              "completion_tokens": 956,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/posts/tag/{id}",
+      "handler": "getPostsByTag",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getPostsByTag/Check.lean:57:81: error: application type mismatch\n  Int.ofNat c\nargument\n  c\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getPostsByTag/Check.lean:58:81: error: application type mismatch\n  Int.ofNat c\nargume",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 95.447,
+              "finish_reason": "stop",
+              "prompt_tokens": 8553,
+              "completion_tokens": 981,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8553,
+      "completion_tokens": 981,
+      "model_calls": 1,
+      "llm_seconds": 95.447,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getPostsByTag/Check.lean:57:81: error: application type mismatch\n  Int.ofNat c\nargument\n  c\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/getPostsByTag/Check.lean:58:81: error: application type mismatch\n  Int.ofNat c\nargume",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 95.447,
+              "finish_reason": "stop",
+              "prompt_tokens": 8553,
+              "completion_tokens": 981,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/posts/{id}",
+      "handler": "updatePost",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/updatePost/Check.lean:66:32: error: unknown identifier 'postToJsonVal'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/updatePost/Check.lean:67:17: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Post : Type\nbut is expected to have type\n  State : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 94.437,
+              "finish_reason": "stop",
+              "prompt_tokens": 8684,
+              "completion_tokens": 956,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8684,
+      "completion_tokens": 956,
+      "model_calls": 1,
+      "llm_seconds": 94.437,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/updatePost/Check.lean:66:32: error: unknown identifier 'postToJsonVal'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PostController/updatePost/Check.lean:67:17: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Post : Type\nbut is expected to have type\n  State : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 94.437,
+              "finish_reason": "stop",
+              "prompt_tokens": 8684,
+              "completion_tokens": 956,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/posts/{id}",
+      "handler": "deletePost",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPostController.State → Request → PathParams → WebApiBench.BlogapiPostController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 77.885,
+              "finish_reason": "stop",
+              "prompt_tokens": 8660,
+              "completion_tokens": 609,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8660,
+      "completion_tokens": 609,
+      "model_calls": 1,
+      "llm_seconds": 77.885,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 77.885,
+              "finish_reason": "stop",
+              "prompt_tokens": 8660,
+              "completion_tokens": 609,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-27T04:06:31.543161+00:00",
+  "ok_count": 1
+}

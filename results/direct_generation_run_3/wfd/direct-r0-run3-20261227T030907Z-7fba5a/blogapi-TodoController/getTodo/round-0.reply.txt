@@ -1,0 +1,75 @@
+Looking at the Java source, the `getTodo` handler:
+1. Requires `hasRole('USER')` via `@PreAuthorize`
+2. Extracts `id` from path variable
+3. Looks up user by username from `currentUser` (via `userRepository.getUser`)
+4. Finds todo by id (throws `ResourceNotFoundException` → 404 if missing)
+5. Checks ownership (`todo.getUser().getId().equals(user.getId())`) — throws `UnauthorizedException` → 401 if not owner
+6. Returns the todo with 200
+
+```lean
+def getTodo (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- ASSUMPTION: authenticate returns none for unauthenticated users; Spring returns 401
+  | _, _ =>
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    -- ASSUMPTION: @PreAuthorize("hasRole('USER')") returns 403 when role check fails
+    if !(Principal.hasRole principal "USER") then
+      (s, Response.empty 403)
+    else
+      match ps.getNat? "id" with
+      | none => (s, Response.empty 400)
+      | some todoId =>
+        -- userRepository.getUser(currentUser): findByUsername(currentUser.getUsername())
+        -- ASSUMPTION: Principal.name corresponds to UserPrincipal.getUsername()
+        match s.userTable.findFirstBy? (fun u => u.username == principal.name) with
+        | none =>
+          -- ResourceNotFoundException("User", "username", username) → 404
+          let msg := JVal.str ("User not found with username: '" ++ principal.name ++ "'")
+          let body := JVal.obj [("success", JVal.bool false), ("message", msg)]
+          (s, Response.json 404 body)
+        | some user =>
+          -- todoRepository.findById(id)
+          match s.todoTable.findByKey? todoId with
+          | none =>
+            -- ResourceNotFoundException("Todo", "id", id) → 404
+            let idStr := toString todoId
+            let msg := JVal.str ("Todo not found with id: '" ++ idStr ++ "'")
+            let body := JVal.obj [("success", JVal.bool false), ("message", msg)]
+            (s, Response.json 404 body)
+          | some todo =>
+            -- todo.getUser().getId().equals(user.getId())
+            match todo.userId with
+            | some uid =>
+              if uid == user.id then
+                -- Return the todo as JSON with 200
+                let body := JVal.obj [
+                  ("id", JVal.num (Int.ofNat todo.id)),
+                  ("title", JVal.str todo.title),
+                  ("completed", match todo.completed with
+                    | some b => JVal.bool b
+                    | none => JVal.null),
+                  ("userId", match todo.userId with
+                    | some uid => JVal.num (Int.ofNat uid)
+                    | none => JVal.null),
+                  ("createdBy", match todo.createdBy with
+                    | some cb => JVal.num (Int.ofNat cb)
+                    | none => JVal.null),
+                  ("updatedBy", match todo.updatedBy with
+                    | some ub => JVal.num (Int.ofNat ub)
+                    | none => JVal.null),
+                  ("createdAt", JVal.num (Int.ofNat todo.createdAt)),
+                  ("updatedAt", JVal.num (Int.ofNat todo.updatedAt))
+                ]
+                (s, Response.json 200 body)
+              else
+                -- UnauthorizedException with ApiResponse(false, "You don't have permission to make this operation") → 401
+                let body := JVal.obj [
+                  ("success", JVal.bool false),
+                  ("message", JVal.str "You don't have permission to make this operation")
+                ]
+                (s, Response.json 401 body)
+            | none =>
+              -- ASSUMPTION: if todo.userId is none, getUser() would NPE → 500
+              (s, Response.empty 500)
+```

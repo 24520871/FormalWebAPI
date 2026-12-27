@@ -1,0 +1,95 @@
+```lean
+def setAddress (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty WebApiBench.unauthorized)
+    else
+      match r.body with
+      | none => (s, Response.empty WebApiBench.badRequest)
+      | some body =>
+        let username := principal.name
+        match s.userTable.findBy (fun u => u.username == username) with
+        | [] =>
+          -- ASSUMPTION: ResourceNotFoundException mapped to 404 with no response body (apiResponse is transient/null)
+          (s, Response.empty WebApiBench.notFound)
+        | [user] =>
+          let userId := user.id
+          let isAdmin := principal.hasRole "ADMIN"
+          if user.id == principal.id || isAdmin then
+            -- Parse InfoRequest fields from body
+            let street := body.fieldStr? "street"
+            let suite := body.fieldStr? "suite"
+            let city := body.fieldStr? "city"
+            let zipcode := body.fieldStr? "zipcode"
+            let lat := body.fieldStr? "lat"
+            let lng := body.fieldStr? "lng"
+            let companyName := body.fieldStr? "companyName"
+            let catchPhrase := body.fieldStr? "catchPhrase"
+            let bs := body.fieldStr? "bs"
+            let website := body.fieldStr? "website"
+            let phone := body.fieldStr? "phone"
+            -- Create Geo
+            let (geoTable, geo) := s.geoTable.insertAuto
+              { createdAt := s.oracle.now, updatedAt := s.oracle.now, createdBy := none, updatedBy := none,
+                id := 0, lat := lat, lng := lng }
+            -- Create Address
+            let (addressTable, address) := geoTable.insertAuto
+              { createdAt := s.oracle.now, updatedAt := s.oracle.now, createdBy := none, updatedBy := none,
+                id := 0, street := street, suite := suite, city := city, zipcode := zipcode,
+                geoId := some geo.id }
+            -- Create Company
+            let (companyTable, company) := addressTable.insertAuto
+              { createdAt := s.oracle.now, updatedAt := s.oracle.now, createdBy := none, updatedBy := none,
+                id := 0, name := companyName, catchPhrase := catchPhrase, bs := bs }
+            -- Update user
+            let updatedUser := { user with
+              addressId := some address.id,
+              companyId := some company.id,
+              website := website,
+              phone := phone }
+            let (userTable, savedUser) := companyTable.save s.userTable updatedUser
+            -- Count posts by createdBy
+            let postCount := userTable.countBy (fun p => p.createdBy == some (Int.ofNat savedUser.id))
+            -- Build UserProfile response
+            let addressOpt := addressTable.findByKey? address.id
+            let companyOpt := companyTable.findByKey? company.id
+            let profile : JVal := JVal.obj [
+              ("id", JVal.num (Int.ofNat savedUser.id)),
+              ("username", JVal.str savedUser.username),
+              ("firstName", JVal.str savedUser.firstName),
+              ("lastName", JVal.str savedUser.lastName),
+              ("joinedAt", JVal.num (Int.ofNat savedUser.createdAt)),
+              ("email", JVal.str savedUser.email),
+              ("address", match addressOpt with | some a => JVal.obj [
+                  ("id", JVal.num (Int.ofNat a.id)),
+                  ("street", match a.street with | some v => JVal.str v | none => JVal.null),
+                  ("suite", match a.suite with | some v => JVal.str v | none => JVal.null),
+                  ("city", match a.city with | some v => JVal.str v | none => JVal.null),
+                  ("zipcode", match a.zipcode with | some v => JVal.str v | none => JVal.null),
+                  ("geo", JVal.obj [
+                    ("id", JVal.num (Int.ofNat geo.id)),
+                    ("lat", match geo.lat with | some v => JVal.str v | none => JVal.null),
+                    ("lng", match geo.lng with | some v => JVal.str v | none => JVal.null)
+                  ])
+                ] | none => JVal.null),
+              ("phone", match savedUser.phone with | some v => JVal.str v | none => JVal.null),
+              ("website", match savedUser.website with | some v => JVal.str v | none => JVal.null),
+              ("company", match companyOpt with | some c => JVal.obj [
+                  ("id", JVal.num (Int.ofNat c.id)),
+                  ("name", match c.name with | some v => JVal.str v | none => JVal.null),
+                  ("catchPhrase", match c.catchPhrase with | some v => JVal.str v | none => JVal.null),
+                  ("bs", match c.bs with | some v => JVal.str v | none => JVal.null)
+                ] | none => JVal.null),
+              ("postCount", JVal.num (Int.ofNat postCount))
+            ]
+            let finalState := { s with userTable := userTable, addressTable := addressTable, geoTable := geoTable, companyTable := companyTable }
+            (finalState, Response.json WebApiBench.ok profile)
+          else
+            -- ASSUMPTION: AccessDeniedException annotated @ResponseStatus(UNAUTHORIZED) returns 401 with no body
+            (s, Response.empty WebApiBench.unauthorized)
+        | _ =>
+          -- ASSUMPTION: findByUsername returns at most one user; multiple matches not expected
+          (s, Response.empty WebApiBench.notFound)
+```

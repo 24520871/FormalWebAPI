@@ -1,0 +1,49 @@
+{
+  "endpoint": "PUT /api/users/setOrUpdateInfo",
+  "handler": "setAddress",
+  "model": "qwen4-35b-a3b-agx",
+  "signature": "WebApiBench.BlogapiUserController.State → Request → PathParams → WebApiBench.BlogapiUserController.State × Response",
+  "ok": false,
+  "rounds": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-UserController/setAddress/Check.lean:82:17: error: unexpected token '|'; expected ')'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 117.797,
+          "finish_reason": "stop",
+          "prompt_tokens": 9451,
+          "completion_tokens": 1320,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ],
+  "prompt_tokens": 9451,
+  "completion_tokens": 1320,
+  "model_calls": 1,
+  "llm_seconds": 117.797,
+  "attempts": [
+    {
+      "round": 0,
+      "compiled": false,
+      "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-UserController/setAddress/Check.lean:82:17: error: unexpected token '|'; expected ')'",
+      "forbidden": [],
+      "calls": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "seconds": 117.797,
+          "finish_reason": "stop",
+          "prompt_tokens": 9451,
+          "completion_tokens": 1320,
+          "model_reported": "qwen4-35b-a3b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+```lean
+def getAllComments (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.getNat? "postId" with
+  | none => (s, Response.empty badRequest)
+  | some postId =>
+    let page : Nat := match r.query? "page" with
+      | some v => match parseNat? v with | some n => n | none => 0
+      | none => 0
+    let size : Nat := match r.query? "size" with
+      | some v => match parseNat? v with | some n => n | none => 30
+      | none => 30
+    -- validatePageNumberAndSize: page < 0 and size < 0 are impossible for Nat
+    if size > 30 then
+      (s, Response.json badRequest
+        (JVal.obj [("status", JVal.num 400),
+                    ("message", JVal.str ("Page size must not be greater than 30"))]))
+    else
+      -- findByPostId with PageRequest.of(page, size, Sort.Direction.DESC, "createdAt")
+      let allComments := s.commentTable.findBy (fun c => c.postId == some postId)
+      let sorted := List.mergeSort allComments (fun a b => a.createdAt >= b.createdAt)
+      let totalElements := sorted.length
+      let totalPages := if size == 0 then 0 else (totalElements + size - 1) / size
+      let startIdx := page * size
+      let content := if startIdx >= totalElements then []
+                     else List.take size (List.drop startIdx sorted)
+      let isLast := (page + 1 : Nat) >= totalPages
+      let contentJson := JVal.arr (content.map (fun c =>
+        JVal.obj [
+          ("id", JVal.num (Int.ofNat c.id)),
+          ("body", JVal.str c.body),
+          ("email", JVal.str c.email),
+          ("name", JVal.str c.name),
+          ("createdAt", JVal.num (Int.ofNat c.createdAt)),
+          ("updatedAt", JVal.num (Int.ofNat c.updatedAt)),
+          ("createdBy", match c.createdBy with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+          ("updatedBy", match c.updatedBy with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+          ("postId", match c.postId with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+          ("userId", match c.userId with | some v => JVal.num (Int.ofNat v) | none => JVal.null)
+        ]))
+      let body := JVal.obj [
+        ("content", contentJson),
+        ("page", JVal.num (Int.ofNat page)),
+        ("size", JVal.num (Int.ofNat size)),
+        ("totalElements", JVal.num (Int.ofNat totalElements)),
+        ("totalPages", JVal.num (Int.ofNat totalPages)),
+        ("last", JVal.bool isLast)
+      ]
+      (s, Response.json ok body)
+```

@@ -1,0 +1,210 @@
+{
+  "started_at": "2026-12-27T03:51:51.936390+00:00",
+  "sample": "blogapi-PhotoController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllPhotos",
+    "addPhoto",
+    "updatePhoto",
+    "deletePhoto"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/photos",
+      "handler": "getAllPhotos",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PhotoController/getAllPhotos/Check.lean:48:24: error: invalid field 'toNat', the environment does not contain 'Nat.toNat'\n  p.id\nhas type\n  Nat\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PhotoController/getAllPhotos/Check.lean:53:33: error: invalid field 'toNat', the environment does not contain 'Nat.toNat'\n  aid",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 78.768,
+              "finish_reason": "stop",
+              "prompt_tokens": 7754,
+              "completion_tokens": 757,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 7754,
+      "completion_tokens": 757,
+      "model_calls": 1,
+      "llm_seconds": 78.768,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PhotoController/getAllPhotos/Check.lean:48:24: error: invalid field 'toNat', the environment does not contain 'Nat.toNat'\n  p.id\nhas type\n  Nat\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PhotoController/getAllPhotos/Check.lean:53:33: error: invalid field 'toNat', the environment does not contain 'Nat.toNat'\n  aid",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 78.768,
+              "finish_reason": "stop",
+              "prompt_tokens": 7754,
+              "completion_tokens": 757,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/photos",
+      "handler": "addPhoto",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PhotoController/addPhoto/Check.lean:46:42: error: application type mismatch\n  Int.ofNat savedPhoto.albumId.getD\nargument\n  savedPhoto.albumId.getD\nhas type\n  Nat → Nat : Type\nbut is expected to have type\n  Nat : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 73.199,
+              "finish_reason": "stop",
+              "prompt_tokens": 8137,
+              "completion_tokens": 592,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8137,
+      "completion_tokens": 592,
+      "model_calls": 1,
+      "llm_seconds": 73.199,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PhotoController/addPhoto/Check.lean:46:42: error: application type mismatch\n  Int.ofNat savedPhoto.albumId.getD\nargument\n  savedPhoto.albumId.getD\nhas type\n  Nat → Nat : Type\nbut is expected to have type\n  Nat : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 73.199,
+              "finish_reason": "stop",
+              "prompt_tokens": 8137,
+              "completion_tokens": 592,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/photos/{id}",
+      "handler": "updatePhoto",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PhotoController/updatePhoto/Check.lean:85:17: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Photo : Type\nbut is expected to have type\n  State : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 92.294,
+              "finish_reason": "stop",
+              "prompt_tokens": 8181,
+              "completion_tokens": 978,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8181,
+      "completion_tokens": 978,
+      "model_calls": 1,
+      "llm_seconds": 92.294,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-PhotoController/updatePhoto/Check.lean:85:17: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\nhas type\n  Table Photo : Type\nbut is expected to have type\n  State : Type",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 92.294,
+              "finish_reason": "stop",
+              "prompt_tokens": 8181,
+              "completion_tokens": 978,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/photos/{id}",
+      "handler": "deletePhoto",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiPhotoController.State → Request → PathParams → WebApiBench.BlogapiPhotoController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 77.37,
+              "finish_reason": "stop",
+              "prompt_tokens": 8103,
+              "completion_tokens": 679,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8103,
+      "completion_tokens": 679,
+      "model_calls": 1,
+      "llm_seconds": 77.37,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 77.37,
+              "finish_reason": "stop",
+              "prompt_tokens": 8103,
+              "completion_tokens": 679,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

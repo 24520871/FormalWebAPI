@@ -1,0 +1,53 @@
+```lean
+def getAllTags (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  let page : Int := match r.query? "page" with
+    | some v => match parseInt? v with | some n => n | none => 0
+    | none => 0
+  let size : Int := match r.query? "size" with
+    | some v => match parseInt? v with | some n => n | none => 30
+    | none => 30
+  -- validatePageNumberAndSize: page < 0
+  if page < 0 then
+    (s, Response.json badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page number cannot be less than zero.")]))
+  -- validatePageNumberAndSize: size < 0
+  else if size < 0 then
+    (s, Response.json badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Size number cannot be less than zero.")]))
+  -- validatePageNumberAndSize: size > MAX_PAGE_SIZE (30)
+  else if size > 30 then
+    (s, Response.json badRequest (JVal.obj [("status", JVal.num 400), ("message", JVal.str "Page size must not be greater than 30")]))
+  else
+    -- PageRequest.of(page, size, Sort.Direction.DESC, "createdAt")
+    let allTags : List Tag := List.mergeSort (Table.all s.tagTable) (fun a b => a.createdAt > b.createdAt)
+    let totalElements : Nat := allTags.length
+    let sizeNat : Nat := size.toNat
+    -- totalPages = (int) Math.ceil((double) totalElements / (double) size)
+    let totalPages : Nat := if sizeNat > 0 then (totalElements + sizeNat - 1) / sizeNat else 0
+    -- page >= totalPages => empty content (Spring Data behavior)
+    let content : List Tag :=
+      if page.toNat >= totalPages then []
+      else allTags.drop (page.toNat * sizeNat) |>.take sizeNat
+    let pageInt : Int := if page.toNat >= totalPages then totalPages.toNat else page.toNat
+    let last : Bool := pageInt >= totalPages
+    let contentJson : JVal := JVal.arr (content.map tagToJson)
+    let body : JVal := JVal.obj [
+      ("content", contentJson),
+      ("page", JVal.num pageInt),
+      ("size", JVal.num size),
+      ("totalElements", JVal.num (Int.ofNat totalElements)),
+      ("totalPages", JVal.num (Int.ofNat totalPages)),
+      ("last", JVal.bool last)
+    ]
+    (s, Response.json ok body)
+where
+  tagToJson (t : Tag) : JVal :=
+    JVal.obj [
+      ("id", JVal.num (Int.ofNat t.id)),
+      ("name", match t.name with | some n => JVal.str n | none => JVal.null),
+      ("createdAt", JVal.num (Int.ofNat t.createdAt)),
+      ("updatedAt", JVal.num (Int.ofNat t.updatedAt)),
+      ("createdBy", match t.createdBy with | some c => JVal.num c | none => JVal.null),
+      ("updatedBy", match t.updatedBy with | some c => JVal.num c | none => JVal.null)
+    ]
+
+end WebApiBench.BlogapiTagController.Impl
+```

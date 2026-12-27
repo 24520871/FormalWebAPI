@@ -1,0 +1,56 @@
+```lean
+def saveProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "code"
+  match ps.get? "code" with
+  | none =>
+    -- Path variable is required; Spring would return 400 for missing required path variable
+    (s, Response.empty badRequest)
+  | some code =>
+    -- Check: if(code.length() < 6 || code.equals("")) throw DataFormatException (400)
+    if code.length < 6 || code = "" then
+      (s, Response.empty badRequest)
+    else
+      -- Find project by code: projectService.findProjectByCode(code)
+      -- which calls projectRepository.getProject(code) -> SELECT * FROM project WHERE code=?1
+      match s.projectTable.findFirstBy? (fun p => p.code == code) with
+      | none =>
+        -- orElseThrow -> ResourceNotFoundException (404)
+        (s, Response.empty notFound)
+      | some project =>
+        -- Parse the request body as Problem
+        -- problem.setProject(project) sets the foreign key
+        -- problemService.saveProblem(problem): if title is null return false, else saveAndFlush and return true
+        match r.body with
+        | none =>
+          -- No body provided; @RequestBody required, Spring returns 400
+          (s, Response.empty badRequest)
+        | some body =>
+          let title := body.fieldStr? "title"
+          match title with
+          | none =>
+            -- title is null -> saveProblem returns false
+            -- Returns BAD_REQUEST with JSON {"result": "Data Not Valid, Please Check Yout title"}
+            let resultJson := JVal.obj [("result", JVal.str "Data Not Valid, Please Check Yout title")]
+            (s, Response.json badRequest resultJson)
+          | some titleVal =>
+            -- title is not null, save the problem
+            -- Generate a new idx via Table.save (AutoId)
+            let newProblem : Problem := {
+              idx := 0  -- will be assigned by insertAuto
+              title := some titleVal
+              projectCode := project.code
+            }
+            let (s', savedProblem) := s.problemTable.save newProblem
+            -- project.addProblem(problem) - in JPA this is just adding to the in-memory set,
+            -- no additional DB write needed since the FK is on the problem side
+            -- Return 201 Created with Location header
+            -- URI built from ServletUriComponentsBuilder.fromCurrentRequest().buildAndExpand(problem.getTitle())
+            -- ASSUMPTION: Location header uses the request path with the problem title appended
+            let locationUri := r.path
+            let resp : Response := {
+              status := created
+              body := none
+              headers := [("Location", locationUri)]
+            }
+            (s', resp)
+```

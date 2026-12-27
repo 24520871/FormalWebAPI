@@ -1,0 +1,71 @@
+```lean
+def addTodo (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty 403)
+    else
+      match r.body with
+      | none => (s, Response.empty 400)
+      | some body =>
+        let title := match body.fieldStr? "title" with
+          | some t => t
+          | none => ""
+        let completed := body.fieldBool? "completed"
+        let inputId := body.fieldInt? "id"
+        let inputCreatedAt := body.fieldInt? "createdAt"
+        let inputUpdatedAt := body.fieldInt? "updatedAt"
+        let inputCreatedBy := body.fieldInt? "createdBy"
+        let inputUpdatedBy := body.fieldInt? "updatedBy"
+        let inputUserId := body.fieldInt? "userId"
+        -- ASSUMPTION: Jackson deserializes missing required String as null; we default to ""
+        -- ASSUMPTION: @Valid on Todo with no explicit validation annotations passes; no validation errors
+        -- ASSUMPTION: createdAt/updatedAt/createdBy/updatedBy from request body are overwritten by JPA auditing (@CreatedDate, @LastModifiedDate, @CreatedBy, @LastModifiedBy)
+        let username := principal.name
+        match s.userTable.findFirstBy? (fun u => u.username == username) with
+        | none =>
+          let msg := s"User not found with username: '${username}'"
+          let respBody := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+          (s, Response.json 404 respBody)
+        | some user =>
+          let now := s.oracle.now
+          let todoId : Nat := match inputId with
+            | some i => if i > 0 then i.toNat else 0
+            | none => 0
+          let newTodo : Todo := {
+            createdAt := match inputCreatedAt with
+              | some i => if i >= 0 then i.toNat else now
+              | none => now
+            updatedAt := match inputUpdatedAt with
+              | some i => if i >= 0 then i.toNat else now
+              | none => now
+            createdBy := some (Int.ofNat principal.id)
+            updatedBy := some (Int.ofNat principal.id)
+            id := todoId
+            title := title
+            completed := completed
+            userId := some user.id
+          }
+          let (todoTable', savedTodo) := s.todoTable.save s.todoTable newTodo
+          let s' := { s with todoTable := todoTable' }
+          let respBody := JVal.obj [
+            ("id", JVal.num (Int.ofNat savedTodo.id)),
+            ("title", JVal.str savedTodo.title),
+            ("completed", match savedTodo.completed with
+              | some b => JVal.bool b
+              | none => JVal.null),
+            ("createdAt", JVal.num (Int.ofNat savedTodo.createdAt)),
+            ("updatedAt", JVal.num (Int.ofNat savedTodo.updatedAt)),
+            ("createdBy", match savedTodo.createdBy with
+              | some i => JVal.num i
+              | none => JVal.null),
+            ("updatedBy", match savedTodo.updatedBy with
+              | some i => JVal.num i
+              | none => JVal.null),
+            ("userId", match savedTodo.userId with
+              | some uid => JVal.num (Int.ofNat uid)
+              | none => JVal.null)
+          ]
+          (s', Response.json 201 respBody)
+```

@@ -1,0 +1,66 @@
+```lean
+def getPostsByTag (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "id"
+  match ps.getNat? "id" with
+  | none =>
+    -- ASSUMPTION: Spring returns 400 when a required @PathVariable is missing or unparseable
+    (s, Response.empty 400)
+  | some tagId =>
+    -- Extract query param "page" with default 0
+    let page : Nat := match r.query? "page" with
+      | some v => match v.toInt? with | some n => n.toNat | none => 0
+      | none => 0
+    -- Extract query param "size" with default 30
+    let size : Nat := match r.query? "size" with
+      | some v => match v.toInt? with | some n => n.toNat | none => 30
+      | none => 30
+    -- validatePageNumberAndSize: page < 0 check (page is Nat so always >= 0, skip)
+    -- validatePageNumberAndSize: size < 0 check (size is Nat so always >= 0, skip)
+    -- validatePageNumberAndSize: size > MAX_PAGE_SIZE (30)
+    if size > 30 then
+      (s, Response.json 400 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      -- tagRepository.findById(id)
+      match s.tagTable.findByKey? tagId with
+      | none =>
+        -- ResourceNotFoundException("Tag", "id", id)
+        let msg := s!"Tag not found with id: '{tagId}'"
+        (s, Response.json 404 (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+      | some _tag =>
+        -- postRepository.findByTags(Collections.singletonList(tag), pageable)
+        -- Pageable: page, size, sort by createdAt DESC
+        let allPosts := s.postTable.all
+        -- Filter posts that contain the tag in their tagIds
+        let matching := allPosts.filter (fun p => p.tagIds.contains tagId)
+        -- Sort by createdAt descending
+        let sorted := matching.mergeSort (fun a b => a.createdAt > b.createdAt)
+        -- Paginate
+        let startIdx := page * size
+        let pageContent := if startIdx >= sorted.length then [] else sorted.drop startIdx |>.take size
+        let totalElements := sorted.length
+        let totalPages := if totalElements == 0 then 0 else (totalElements + size - 1) / size
+        let isLast := page + 1 >= totalPages
+        -- Build content as JSON array of posts
+        let contentJson : JVal := JVal.arr (pageContent.map (fun p =>
+          JVal.obj [
+            ("id", JVal.num (Int.ofNat p.id)),
+            ("title", match p.title with | some t => JVal.str t | none => JVal.null),
+            ("body", match p.body with | some b => JVal.str b | none => JVal.null),
+            ("createdAt", JVal.num (Int.ofNat p.createdAt)),
+            ("updatedAt", JVal.num (Int.ofNat p.updatedAt)),
+            ("createdBy", match p.createdBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+            ("updatedBy", match p.updatedBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+            ("userId", match p.userId with | some u => JVal.num (Int.ofNat u) | none => JVal.null),
+            ("categoryId", match p.categoryId with | some c => JVal.num (Int.ofNat c) | none => JVal.null)
+          ]))
+        -- Build PagedResponse
+        let body := JVal.obj [
+          ("content", contentJson),
+          ("page", JVal.num (Int.ofNat page)),
+          ("size", JVal.num (Int.ofNat size)),
+          ("totalElements", JVal.num (Int.ofNat totalElements)),
+          ("totalPages", JVal.num (Int.ofNat totalPages)),
+          ("last", JVal.bool isLast)
+        ]
+        (s, Response.json 200 body)
+```

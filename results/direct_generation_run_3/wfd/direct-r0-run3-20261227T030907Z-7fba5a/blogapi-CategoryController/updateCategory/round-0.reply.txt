@@ -1,0 +1,61 @@
+```lean
+def updateCategory (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Step 1: Authenticate the current user (Spring Security @PreAuthorize)
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    -- Step 2: Check @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+    if !(principal.hasRole "USER" || principal.hasRole "ADMIN") then
+      (s, Response.empty 403)
+    else
+      -- Step 3: Extract path variable id
+      match ps.getNat? "id" with
+      | none => (s, Response.empty 400)
+      | some id =>
+        -- Step 4: categoryRepository.findById(id)
+        match s.categoryTable.findByKey? id with
+        | none =>
+          -- ResourceNotFoundException → 404
+          let msg := s!"Category not found with id: '{id}'"
+          let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+          (s, Response.json 404 body)
+        | some category =>
+          -- Step 5: Parse request body to get newCategory name
+          let newName : Option String :=
+            match r.body with
+            | some b => b.fieldStr? "name"
+            | none => none
+          -- Step 6: Check ownership or ADMIN role
+          -- Java: category.getCreatedBy().equals(currentUser.getId()) || currentUser.getAuthorities().contains(new SimpleGrantedAuthority("ROLE_ADMIN"))
+          let isOwner : Bool :=
+            match category.createdBy with
+            | some cb => cb == principal.id
+            | none => false
+          let isAdmin : Bool := principal.hasRole "ADMIN"
+          if isOwner || isAdmin then
+            -- Step 7: category.setName(newCategory.getName())
+            let updatedCategory := { category with name := newName }
+            -- Step 8: categoryRepository.save(category)
+            let (s', savedCategory) := Table.save s.categoryTable updatedCategory
+            -- Step 9: Return 200 OK with updated category
+            let body : JVal := JVal.obj
+              [ ("id", JVal.num (Int.ofNat savedCategory.id))
+              , ("name", match savedCategory.name with
+                         | some n => JVal.str n
+                         | none => JVal.null)
+              , ("createdAt", JVal.num (Int.ofNat savedCategory.createdAt))
+              , ("updatedAt", JVal.num (Int.ofNat savedCategory.updatedAt))
+              , ("createdBy", match savedCategory.createdBy with
+                              | some cb => JVal.num (Int.ofNat cb)
+                              | none => JVal.null)
+              , ("updatedBy", match savedCategory.updatedBy with
+                              | some ub => JVal.num (Int.ofNat ub)
+                              | none => JVal.null)
+              ]
+            (s', Response.json 200 body)
+          else
+            -- UnauthorizedException → 401
+            let msg := "You don't have permission to edit this category"
+            let body : JVal := JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]
+            (s, Response.json 401 body)
+```

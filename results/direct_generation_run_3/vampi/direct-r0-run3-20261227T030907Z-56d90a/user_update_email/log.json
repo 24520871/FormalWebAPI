@@ -1,0 +1,30 @@
+{
+ "endpoint": "user_update_email",
+ "declaration": "VampiFormal.V1.handleUpdateEmail",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": false,
+ "rounds": 1,
+ "llm_seconds": 79,
+ "prompt_tokens": 9977,
+ "completion_tokens": 356,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 79,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9977,
+     "completion_tokens": 356
+    }
+   },
+   "lake_ok": false,
+   "forbidden": [],
+   "interface_ok": false,
+   "errors": "/home/seno/FormalWebAPI/results/raw_outputs/vampi_direct/direct-r0-run3-20261227T030907Z-56d90a/user_update_email/Impl.lean:26:21: error: unknown identifier 'Common.external'\n/home/seno/FormalWebAPI/results/raw_outputs/vampi_direct/direct-r0-run3-20261227T030907Z-56d90a/user_update_email/Impl.lean:24:23: error: failed to synthesize\n  ToString Value\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.",
+   "interface_errors": ""
+  }
+ ]
+}

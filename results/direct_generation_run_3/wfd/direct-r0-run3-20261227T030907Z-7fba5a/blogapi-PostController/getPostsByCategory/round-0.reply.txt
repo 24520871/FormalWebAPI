@@ -1,0 +1,72 @@
+```lean
+def getPostsByCategory (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "id"
+  match ps.getNat? "id" with
+  | none =>
+    -- ASSUMPTION: Missing or non-numeric path variable results in 400 Bad Request
+    (s, Response.json 400 (JVal.obj [("status", JVal.num 400), ("error", JVal.str "Bad Request")]))
+  | some idNat =>
+    -- Extract query param "page" with default 0
+    let page : Nat := match r.query? "page" with
+      | some v => match parseNat? v with
+        | some n => n
+        | none => 0  -- ASSUMPTION: non-numeric page defaults to 0
+      | none => 0
+    -- Extract query param "size" with default 30
+    let size : Nat := match r.query? "size" with
+      | some v => match parseNat? v with
+        | some n => n
+        | none => 30  -- ASSUMPTION: non-numeric size defaults to 30
+      | none => 30
+    -- Validate page number (page < 0 impossible since page : Nat)
+    -- Validate size: size < 0 impossible since size : Nat
+    -- Validate size > MAX_PAGE_SIZE (30)
+    if size > 30 then
+      (s, Response.json 400 (JVal.obj [
+        ("status", JVal.num 400),
+        ("error", JVal.str "Bad Request"),
+        ("message", JVal.str "Page size must not be greater than 30")
+      ]))
+    else
+      -- Look up category by id
+      match s.categoryTable.findByKey? idNat with
+      | none =>
+        -- ResourceNotFoundException: "Category not found with id: '<id>'"
+        (s, Response.json 404 (JVal.obj [
+          ("success", JVal.bool false),
+          ("message", JVal.str ("Category not found with id: '" ++ toString idNat ++ "'"))
+        ]))
+      | some _category =>
+        -- Find posts by category, sorted by createdAt descending
+        let allPosts := s.postTable.findBy (fun p => p.categoryId == some idNat)
+        let sortedPosts := allPosts.mergeSort (fun a b => a.createdAt >= b.createdAt)
+        -- Paginate
+        let startIdx := page * size
+        let pageContent := if startIdx >= sortedPosts.length then []
+          else sortedPosts.drop startIdx |>.take size
+        let totalElements := sortedPosts.length
+        let totalPages := if totalElements == 0 then 0
+          else (totalElements + size - 1) / size
+        let isLast := page + 1 >= totalPages
+        -- Build content as JSON array of posts
+        let contentJson : JVal := JVal.arr (pageContent.map (fun p =>
+          JVal.obj [
+            ("id", JVal.num (Int.ofNat p.id)),
+            ("title", match p.title with | some t => JVal.str t | none => JVal.null),
+            ("body", match p.body with | some b => JVal.str b | none => JVal.null),
+            ("createdAt", JVal.num (Int.ofNat p.createdAt)),
+            ("updatedAt", JVal.num (Int.ofNat p.updatedAt)),
+            ("createdBy", match p.createdBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+            ("updatedBy", match p.updatedBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null)
+          ]))
+        -- Build PagedResponse
+        let pagedResponse := JVal.obj [
+          ("content", contentJson),
+          ("page", JVal.num (Int.ofNat page)),
+          ("size", JVal.num (Int.ofNat size)),
+          ("totalElements", JVal.num (Int.ofNat totalElements)),
+          ("totalPages", JVal.num (Int.ofNat totalPages)),
+          ("last", JVal.bool isLast)
+        ]
+        (s, Response.json 200 pagedResponse)
+```

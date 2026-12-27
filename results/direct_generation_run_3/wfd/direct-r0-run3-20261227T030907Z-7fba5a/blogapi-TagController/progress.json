@@ -1,0 +1,211 @@
+{
+  "started_at": "2026-12-27T04:06:32.501738+00:00",
+  "sample": "blogapi-TagController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllTags",
+    "addTag",
+    "updateTag",
+    "deleteTag"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/tags",
+      "handler": "getAllTags",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-TagController/getAllTags/Check.lean:17:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-TagController/getAllTags/Check.lean:20:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-TagCo",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 72.61,
+              "finish_reason": "stop",
+              "prompt_tokens": 6475,
+              "completion_tokens": 791,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 6475,
+      "completion_tokens": 791,
+      "model_calls": 1,
+      "llm_seconds": 72.61,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-TagController/getAllTags/Check.lean:17:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-TagController/getAllTags/Check.lean:20:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-TagCo",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 72.61,
+              "finish_reason": "stop",
+              "prompt_tokens": 6475,
+              "completion_tokens": 791,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/tags",
+      "handler": "addTag",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-TagController/addTag/Check.lean:23:33: error: invalid field 'toNat', the environment does not contain 'String.toNat'\n  s\nhas type\n  String\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-TagController/addTag/Check.lean:26:33: error: invalid field 'toNat', the environment does not contain 'String.toNat'\n  s\nhas type\n  ",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 59.412,
+              "finish_reason": "stop",
+              "prompt_tokens": 6135,
+              "completion_tokens": 572,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 6135,
+      "completion_tokens": 572,
+      "model_calls": 1,
+      "llm_seconds": 59.412,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-TagController/addTag/Check.lean:23:33: error: invalid field 'toNat', the environment does not contain 'String.toNat'\n  s\nhas type\n  String\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-TagController/addTag/Check.lean:26:33: error: invalid field 'toNat', the environment does not contain 'String.toNat'\n  s\nhas type\n  ",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 59.412,
+              "finish_reason": "stop",
+              "prompt_tokens": 6135,
+              "completion_tokens": 572,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/tags/{id}",
+      "handler": "updateTag",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 70.339,
+              "finish_reason": "stop",
+              "prompt_tokens": 6822,
+              "completion_tokens": 706,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 6822,
+      "completion_tokens": 706,
+      "model_calls": 1,
+      "llm_seconds": 70.339,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 70.339,
+              "finish_reason": "stop",
+              "prompt_tokens": 6822,
+              "completion_tokens": 706,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/tags/{id}",
+      "handler": "deleteTag",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiTagController.State → Request → PathParams → WebApiBench.BlogapiTagController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 54.706,
+              "finish_reason": "stop",
+              "prompt_tokens": 6910,
+              "completion_tokens": 358,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 6910,
+      "completion_tokens": 358,
+      "model_calls": 1,
+      "llm_seconds": 54.706,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 54.706,
+              "finish_reason": "stop",
+              "prompt_tokens": 6910,
+              "completion_tokens": 358,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

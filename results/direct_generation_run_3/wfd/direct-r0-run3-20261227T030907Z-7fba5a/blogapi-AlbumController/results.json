@@ -1,0 +1,263 @@
+{
+  "started_at": "2026-12-27T03:34:31.159022+00:00",
+  "sample": "blogapi-AlbumController",
+  "model": "qwen4-35b-a3b-agx",
+  "completed": [
+    "getAllAlbums",
+    "addAlbum",
+    "updateAlbum",
+    "deleteAlbum",
+    "getAllPhotosByAlbum"
+  ],
+  "results": [
+    {
+      "endpoint": "GET /api/albums",
+      "handler": "getAllAlbums",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/getAllAlbums/Check.lean:16:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/getAllAlbums/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/bloga",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 98.933,
+              "finish_reason": "stop",
+              "prompt_tokens": 7945,
+              "completion_tokens": 1052,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 7945,
+      "completion_tokens": 1052,
+      "model_calls": 1,
+      "llm_seconds": 98.933,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/getAllAlbums/Check.lean:16:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/getAllAlbums/Check.lean:18:22: error: unknown identifier 'badRequest'\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/bloga",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 98.933,
+              "finish_reason": "stop",
+              "prompt_tokens": 7945,
+              "completion_tokens": 1052,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "POST /api/albums",
+      "handler": "addAlbum",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/addAlbum/Check.lean:43:73: error: invalid field 'userTable', the environment does not contain 'WebApiBench.Table.userTable'\n  s'\nhas type\n  Table Album\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/addAlbum/Check.lean:45:13: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\n",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 76.93,
+              "finish_reason": "stop",
+              "prompt_tokens": 8161,
+              "completion_tokens": 582,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8161,
+      "completion_tokens": 582,
+      "model_calls": 1,
+      "llm_seconds": 76.93,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/addAlbum/Check.lean:43:73: error: invalid field 'userTable', the environment does not contain 'WebApiBench.Table.userTable'\n  s'\nhas type\n  Table Album\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/addAlbum/Check.lean:45:13: error: application type mismatch\n  Prod.mk s'\nargument\n  s'\n",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 76.93,
+              "finish_reason": "stop",
+              "prompt_tokens": 8161,
+              "completion_tokens": 582,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "PUT /api/albums/{id}",
+      "handler": "updateAlbum",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+      "ok": false,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/updateAlbum/Check.lean:64:50: error: application type mismatch\n  Int.ofNat v\nargument\n  v\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/updateAlbum/Check.lean:67:50: error: application type mismatch\n  Int.ofNat v\nargument",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 93.579,
+              "finish_reason": "stop",
+              "prompt_tokens": 8621,
+              "completion_tokens": 938,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8621,
+      "completion_tokens": 938,
+      "model_calls": 1,
+      "llm_seconds": 93.579,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": false,
+          "error": "Lean compilation failed: /home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/updateAlbum/Check.lean:64:50: error: application type mismatch\n  Int.ofNat v\nargument\n  v\nhas type\n  Int : Type\nbut is expected to have type\n  Nat : Type\n/home/seno/FormalWebAPI/results/raw_outputs/wfd_direct/direct-r0-run3-20261227T030907Z-7fba5a/blogapi-AlbumController/updateAlbum/Check.lean:67:50: error: application type mismatch\n  Int.ofNat v\nargument",
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 93.579,
+              "finish_reason": "stop",
+              "prompt_tokens": 8621,
+              "completion_tokens": 938,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/albums/{id}",
+      "handler": "deleteAlbum",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 83.503,
+              "finish_reason": "stop",
+              "prompt_tokens": 8646,
+              "completion_tokens": 735,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8646,
+      "completion_tokens": 735,
+      "model_calls": 1,
+      "llm_seconds": 83.503,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 83.503,
+              "finish_reason": "stop",
+              "prompt_tokens": 8646,
+              "completion_tokens": 735,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "GET /api/albums/{id}/photos",
+      "handler": "getAllPhotosByAlbum",
+      "model": "qwen4-35b-a3b-agx",
+      "signature": "WebApiBench.BlogapiAlbumController.State → Request → PathParams → WebApiBench.BlogapiAlbumController.State × Response",
+      "ok": true,
+      "rounds": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 82.147,
+              "finish_reason": "stop",
+              "prompt_tokens": 8082,
+              "completion_tokens": 767,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ],
+      "prompt_tokens": 8082,
+      "completion_tokens": 767,
+      "model_calls": 1,
+      "llm_seconds": 82.147,
+      "best_round": 0,
+      "attempts": [
+        {
+          "round": 0,
+          "compiled": true,
+          "error": null,
+          "forbidden": [],
+          "calls": [
+            {
+              "attempt": 1,
+              "ok": true,
+              "seconds": 82.147,
+              "finish_reason": "stop",
+              "prompt_tokens": 8082,
+              "completion_tokens": 767,
+              "model_reported": "qwen4-35b-a3b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finished_at": "2026-12-27T03:41:54.572534+00:00",
+  "ok_count": 2
+}

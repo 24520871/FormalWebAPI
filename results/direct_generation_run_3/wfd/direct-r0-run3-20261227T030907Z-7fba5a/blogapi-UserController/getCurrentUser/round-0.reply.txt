@@ -1,0 +1,20 @@
+```lean
+def getCurrentUser (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match authenticate s.sessions r with
+  | none => (s, Response.empty WebApiBench.unauthorized)
+  | some principal =>
+    if !principal.hasRole "USER" then
+      (s, Response.empty WebApiBench.forbidden)
+    else
+      -- ASSUMPTION: Principal.id is Nat; UserPrincipal.id is Option Int, so we wrap it
+      let summary := JVal.obj [
+        ("id", match principal.id with
+               | n => JVal.num (Int.ofNat n)
+               | _ => JVal.null),
+        ("username", JVal.str principal.name),
+        ("firstName", JVal.null),
+        ("lastName", JVal.null)
+      ]
+      -- ASSUMPTION: firstName and lastName are not available from Principal; set to null
+      (s, Response.json WebApiBench.ok summary)
+```

@@ -1,0 +1,29 @@
+```lean
+def getProblemByCode (s : State) (r : Request) (ps : PathParams) : State × Response
+  -- ASSUMPTION: code is always present as a path variable; if missing, Spring would return 404 before handler invocation
+  match ps.get? "code" with
+  | none => (s, Response.empty 404)
+  | some code =>
+    -- Check: if(code.length() < 6 || code.equals("")) throw DataFormatException (400 BAD_REQUEST)
+    if code.length < 6 || code == "" then
+      (s, Response.json 400 (JVal.obj [("message", JVal.str "Please check your code")]))
+    else
+      -- Query: problemRepository.findByProblemWithCode(code) -> SELECT * FROM problem WHERE code=?1
+      -- In Lean, Problem.projectCode is the foreign key to Project.code
+      let matchingProblems := s.problemTable.findBy (fun p => p.projectCode == code)
+      -- Check: if(problemCollection.isEmpty()) throw ElementNullException (501 NOT_IMPLEMENTED)
+      if matchingProblems.isEmpty then
+        (s, Response.json 501 (JVal.obj [("message", JVal.str "No data with this code")]))
+      else
+        -- Return 200 OK with array of problems
+        -- ASSUMPTION: Jackson serializes Problem with fields idx, title, and project (nested object with code field)
+        let problemJsons := matchingProblems.map (fun p =>
+          JVal.obj [
+            ("idx", JVal.num (Int.ofNat p.idx)),
+            ("title", match p.title with
+                      | some t => JVal.str t
+                      | none => JVal.null),
+            ("project", JVal.obj [("code", JVal.str p.projectCode)])
+          ])
+        (s, Response.json 200 (JVal.arr problemJsons))
+```

@@ -1,0 +1,30 @@
+```lean
+def updateProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "code"
+  match ps.get? "code" with
+  | none => (s, Response.empty badRequest)
+  | some code =>
+    -- Check: code.length() < 6 || code.equals("") → DataFormatException (400)
+    if code.length < 6 || code = "" then
+      (s, Response.empty badRequest)
+    else
+      -- findProjectByCode: projectRepository.getProject(code) → SELECT * FROM project WHERE code=?1
+      match s.projectTable.findFirstBy? (fun p => p.code == code) with
+      | none =>
+        -- orElseThrow → ResourceNotFoundException (404)
+        (s, Response.empty notFound)
+      | some pjt =>
+        -- Extract title from request body (Jackson deserialization of Project)
+        let title :=
+          match r.body with
+          | some b => b.fieldStr? "title" |>.getD ""
+          | none => ""
+        -- pjt.setTitle(project.getTitle())
+        let updatedPjt := { pjt with title := title }
+        -- projectService.updateProject(pjt): saveAndFlush(project)
+        -- saveAndFlush returns the saved entity (never null), so updateProject returns true
+        let newTable := s.projectTable.update updatedPjt
+        let s' := { s with projectTable := newTable }
+        -- return new ResponseEntity<>(HttpStatus.OK)
+        (s', Response.empty ok)
+```

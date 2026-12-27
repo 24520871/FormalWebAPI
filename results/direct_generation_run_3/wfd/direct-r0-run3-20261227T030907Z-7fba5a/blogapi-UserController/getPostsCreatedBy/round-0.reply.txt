@@ -1,0 +1,76 @@
+```lean
+def getPostsCreatedBy (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract path variable "username"
+  match ps.get? "username" with
+  | none => (s, Response.json 400 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Required path variable 'username' is not present.")]))
+  | some username =>
+    -- Extract query param "page" with default 0
+    let page : Int :=
+      match r.query? "page" with
+      | some qs => match parseInt? qs with
+                    | some n => n
+                    | none => 0
+                    -- ASSUMPTION: non-integer page defaults to 0 (Spring would throw MethodArgumentTypeMismatchException → 400)
+      | none => 0
+    -- Extract query param "size" with default 30
+    let size : Int :=
+      match r.query? "size" with
+      | some qs => match parseInt? qs with
+                    | some n => n
+                    | none => 30
+                    -- ASSUMPTION: non-integer size defaults to 30 (Spring would throw MethodArgumentTypeMismatchException → 400)
+      | none => 30
+    -- validatePageNumberAndSize: page < 0
+    if page < 0 then
+      (s, Response.json 400 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page number cannot be less than zero.")]))
+    -- validatePageNumberAndSize: size < 0
+    else if size < 0 then
+      (s, Response.json 400 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Size number cannot be less than zero.")]))
+    -- validatePageNumberAndSize: size > MAX_PAGE_SIZE (30)
+    else if size > 30 then
+      (s, Response.json 400 (JVal.obj [("success", JVal.bool false), ("message", JVal.str "Page size must not be greater than 30")]))
+    else
+      -- userRepository.getUserByName(username) — throws ResourceNotFoundException if not found
+      match s.userTable.findFirstBy? (fun u => u.username == username) with
+      | none =>
+        let msg := s!"User not found with username: '{username}'"
+        (s, Response.json 404 (JVal.obj [("success", JVal.bool false), ("message", JVal.str msg)]))
+      | some user =>
+        let userId := user.id
+        -- postRepository.findByCreatedBy(user.getId(), pageable)
+        -- Sort by createdAt DESC
+        let allPosts := s.postTable.findBy (fun p => p.createdBy == some userId)
+        let sortedPosts := allPosts.mergeSort (fun a b => a.createdAt > b.createdAt)
+        let totalElements := sortedPosts.length
+        let pageNat := page.toNat
+        let sizeNat := size.toNat
+        let totalPages := if totalElements == 0 then 0 else (totalElements + sizeNat - 1) / sizeNat
+        let startIdx := pageNat * sizeNat
+        let pageContent := sortedPosts.drop startIdx |>.take sizeNat
+        let isLast := (pageNat + 1) >= totalPages
+        -- Build content JSON array for posts
+        let contentJson : JVal :=
+          JVal.arr (pageContent.map (fun p =>
+            JVal.obj [
+              ("id", JVal.num (Int.ofNat p.id)),
+              ("title", match p.title with | some t => JVal.str t | none => JVal.null),
+              ("body", match p.body with | some b => JVal.str b | none => JVal.null),
+              ("createdAt", JVal.num (Int.ofNat p.createdAt)),
+              ("updatedAt", JVal.num (Int.ofNat p.updatedAt)),
+              ("createdBy", match p.createdBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+              ("updatedBy", match p.updatedBy with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+              ("userId", match p.userId with | some u => JVal.num (Int.ofNat u) | none => JVal.null),
+              ("categoryId", match p.categoryId with | some c => JVal.num (Int.ofNat c) | none => JVal.null),
+              ("tagIds", JVal.arr (p.tagIds.map (fun t => JVal.num (Int.ofNat t))))
+            ]))
+        -- Build PagedResponse JSON
+        let body := JVal.obj [
+          ("content", contentJson),
+          ("page", JVal.num page),
+          ("size", JVal.num size),
+          ("totalElements", JVal.num (Int.ofNat totalElements)),
+          ("totalPages", JVal.num (Int.ofNat totalPages)),
+          ("last", JVal.bool isLast)
+        ]
+        (s, Response.json 200 body)
+```

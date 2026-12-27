@@ -1,0 +1,30 @@
+{
+ "endpoint": "database_populate",
+ "declaration": "VampiFormal.V1.handlePopulate",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "ok": true,
+ "rounds": 1,
+ "llm_seconds": 64,
+ "prompt_tokens": 9303,
+ "completion_tokens": 181,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 64,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "prompt_tokens": 9303,
+     "completion_tokens": 181
+    }
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "/home/seno/FormalWebAPI/results/raw_outputs/vampi_direct/direct-r0-run3-20261227T030907Z-56d90a/database_populate/Impl.lean:10:8: warning: unused variable `empty`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+   "interface_errors": "/home/seno/FormalWebAPI/results/raw_outputs/vampi_direct/direct-r0-run3-20261227T030907Z-56d90a/database_populate/Interface.lean:10:8: warning: unused variable `empty`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  }
+ ]
+}

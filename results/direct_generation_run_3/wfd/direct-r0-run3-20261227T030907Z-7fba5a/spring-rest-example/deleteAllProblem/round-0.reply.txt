@@ -1,0 +1,18 @@
+```lean
+def deleteAllProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match ps.get? "code" with
+  | none =>
+    -- ASSUMPTION: Spring returns 400 for a missing required @PathVariable
+    (s, Response.empty 400)
+  | some code =>
+    if code.length < 6 || code = "" then
+      (s, Response.empty 400)
+    else
+      -- deleteAllSubProblemByCodeInQuery: DELETE FROM subproblem WHERE pro_idx = (SELECT idx FROM problem WHERE code=?1)
+      let problemIdxs := s.problemTable.findBy (fun p => p.projectCode == code) |>.map (·.idx)
+      let s := { s with subProblemTable := s.subProblemTable.deleteBy (fun sp => problemIdxs.contains sp.problemIdx) }
+      -- deleteAllProblemByCodeInQuery: DELETE FROM problem WHERE code=?1
+      let s := { s with problemTable := s.problemTable.deleteBy (fun p => p.projectCode == code) }
+      -- The Java service wraps both deletes in try/catch; with in-memory tables no exception is thrown, so it always returns true
+      (s, Response.empty 200)
+```

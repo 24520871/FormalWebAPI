@@ -1,0 +1,52 @@
+```lean
+def updateTodo (s : State) (r : Request) (ps : PathParams) : State × Response
+  let some principal := authenticate s.sessions r
+  | (s, Response.json WebApiBench.unauthorized JVal.null)
+  if ¬principal.hasRole "USER" then
+    (s, Response.json WebApiBench.forbidden JVal.null)
+  else
+    let some id := ps.getNat? "id"
+    | (s, Response.json WebApiBench.notFound JVal.null)
+    let some body := r.body
+    | (s, Response.json WebApiBench.badRequest JVal.null)
+    -- Look up user by username from the authenticated principal
+    let some user := s.userTable.findFirstBy? (fun u => u.username = principal.name)
+    | (s, Response.json WebApiBench.notFound JVal.null)
+    -- Look up todo by id
+    let some todo := s.todoTable.findByKey? id
+    | (s, Response.json WebApiBench.notFound JVal.null)
+    -- Check ownership: todo.userId must equal user.id
+    if todo.userId != some user.id then
+      let apiResp := JVal.obj [("success", JVal.bool false), ("message", JVal.str "You don't have permission to make this operation")]
+      (s, Response.json WebApiBench.unauthorized apiResp)
+    else
+      -- Extract title and completed from request body
+      let newTitle := match body.fieldStr? "title" with
+                       | some t => t
+                       | none => ""
+      let newCompleted := body.fieldBool? "completed"
+      -- Update the todo
+      let updatedTodo := { todo with title := newTitle, completed := newCompleted }
+      let (newTodoTable, savedTodo) := s.todoTable.save updatedTodo
+      let s' := { s with todoTable := newTodoTable }
+      -- Build response JSON for Todo
+      let todoJson := JVal.obj [
+        ("id", JVal.num (Int.ofNat savedTodo.id)),
+        ("title", JVal.str savedTodo.title),
+        ("completed", match savedTodo.completed with
+                      | some b => JVal.bool b
+                      | none => JVal.null),
+        ("createdAt", JVal.num (Int.ofNat savedTodo.createdAt)),
+        ("updatedAt", JVal.num (Int.ofNat savedTodo.updatedAt)),
+        ("createdBy", match savedTodo.createdBy with
+                      | some v => JVal.num (Int.ofNat v)
+                      | none => JVal.null),
+        ("updatedBy", match savedTodo.updatedBy with
+                      | some v => JVal.num (Int.ofNat v)
+                      | none => JVal.null),
+        ("user", match savedTodo.userId with
+                 | some uid => JVal.num (Int.ofNat uid)
+                 | none => JVal.null)
+      ]
+      (s', Response.json WebApiBench.ok todoJson)
+```

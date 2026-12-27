@@ -1,0 +1,48 @@
+```lean
+def createProject (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- Extract title from request body
+  match r.body with
+  | none =>
+    -- ASSUMPTION: Spring returns 400 when @RequestBody is missing
+    (s, Response.empty badRequest)
+  | some body =>
+    match body.fieldStr? "title" with
+    | none =>
+      -- ASSUMPTION: title is @NotNull, Jackson/Spring validation returns 400
+      (s, Response.empty badRequest)
+    | some title =>
+      -- Check: if(title.length() < 5) throw new DataFormatException(...)
+      if title.length < 5 then
+        (s, Response.empty badRequest)
+      else
+        -- project = new Project(title) which calls firstCode() -> randomCode()
+        -- randomCode generates 6 chars: each is either lowercase letter (a-z) or digit (0-9)
+        let o := s.oracle
+        let (r0, o1) := o.nextBelow 2
+        let (v0, o2) := o1.nextBelow 26
+        let (r1, o3) := o2.nextBelow 2
+        let (v1, o4) := o3.nextBelow 10
+        let (r2, o5) := o4.nextBelow 2
+        let (v2, o6) := o5.nextBelow 26
+        let (r3, o7) := o6.nextBelow 2
+        let (v3, o8) := o7.nextBelow 10
+        let (r4, o9) := o8.nextBelow 2
+        let (v4, o10) := o9.nextBelow 26
+        let (r5, o11) := o10.nextBelow 2
+        let (v5, o12) := o11.nextBelow 10
+        let c0 := if r0 == 0 then String.ofChar (Char.ofNat (97 + v0)) else toString v0
+        let c1 := if r1 == 0 then String.ofChar (Char.ofNat (97 + v1)) else toString v1
+        let c2 := if r2 == 0 then String.ofChar (Char.ofNat (97 + v2)) else toString v2
+        let c3 := if r3 == 0 then String.ofChar (Char.ofNat (97 + v3)) else toString v3
+        let c4 := if r4 == 0 then String.ofChar (Char.ofNat (97 + v4)) else toString v4
+        let c5 := if r5 == 0 then String.ofChar (Char.ofNat (97 + v5)) else toString v5
+        let code := c0 ++ c1 ++ c2 ++ c3 ++ c4 ++ c5
+        let newProject : Project := { idx := 0, code := code, title := title }
+        -- projectService.saveProject(project) -> projectRepository.saveAndFlush(project)
+        let (pt, savedProject) := Table.insertAuto s.projectTable newProject
+        let s' := { s with projectTable := pt, oracle := o12 }
+        -- result.equals("1") is true (save succeeded)
+        -- return ResponseEntity.created(location).build()
+        (s', Response.empty created)
+
+```

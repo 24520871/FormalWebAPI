@@ -1,0 +1,55 @@
+```lean
+def updateComment (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  -- @PreAuthorize("hasRole('USER') or hasRole('ADMIN')")
+  match authenticate s.sessions r with
+  | none => (s, Response.empty 401)
+  | some principal =>
+    if !(Principal.hasAnyRole principal ["USER", "ADMIN"]) then
+      (s, Response.empty 403)
+    else
+      match ps.getNat? "postId" with
+      | none => (s, Response.empty 400)
+      | some postId =>
+        match ps.getNat? "id" with
+        | none => (s, Response.empty 400)
+        | some commentId =>
+          match r.body with
+          | none => (s, Response.empty 400)
+          | some bodyVal =>
+            match bodyVal.fieldStr? "body" with
+            | none => (s, Response.empty 400)
+            | some bodyStr =>
+              -- postRepository.findById(postId).orElseThrow(...)
+              match s.postTable.findByKey? postId with
+              | none => (s, Response.empty 404)
+              | some _post =>
+                -- commentRepository.findById(id).orElseThrow(...)
+                match s.commentTable.findByKey? commentId with
+                | none => (s, Response.empty 404)
+                | some comment =>
+                  -- if (!comment.getPost().getId().equals(post.getId()))
+                  if comment.postId != some postId then
+                    (s, Response.empty 400)
+                  else
+                    -- if (comment.getUser().getId().equals(currentUser.getId()) || currentUser.getAuthorities().contains(new SimpleGrantedAuthority(RoleName.ROLE_ADMIN.toString())))
+                    let isOwner := comment.userId == some principal.id
+                    let isAdmin := Principal.hasRole principal "ADMIN"
+                    if isOwner || isAdmin then
+                      let updatedComment := { comment with body := bodyStr }
+                      let (newCommentTable, savedComment) := s.commentTable.save updatedComment
+                      let newState := { s with commentTable := newCommentTable }
+                      (newState, Response.json 200 (JVal.obj [
+                        ("id", JVal.num (Int.ofNat savedComment.id)),
+                        ("body", JVal.str savedComment.body),
+                        ("name", JVal.str savedComment.name),
+                        ("email", JVal.str savedComment.email),
+                        ("postId", match savedComment.postId with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                        ("userId", match savedComment.userId with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                        ("createdBy", match savedComment.createdBy with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                        ("updatedBy", match savedComment.updatedBy with | some v => JVal.num (Int.ofNat v) | none => JVal.null),
+                        ("createdAt", JVal.num (Int.ofNat savedComment.createdAt)),
+                        ("updatedAt", JVal.num (Int.ofNat savedComment.updatedAt))
+                      ]))
+                    else
+                      (s, Response.empty 401)
+```

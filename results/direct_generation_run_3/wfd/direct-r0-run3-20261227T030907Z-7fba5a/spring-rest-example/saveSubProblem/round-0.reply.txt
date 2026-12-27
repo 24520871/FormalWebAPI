@@ -1,0 +1,74 @@
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none => (s, Response.empty badRequest)
+  | some body =>
+    let pro_idx := body.fieldInt? "pro_idx"
+    let content := body.fieldStr? "content"
+    -- Validate content: length < 10 or equals "" → DataFormatException (400)
+    match content with
+    | none => (s, Response.empty badRequest)
+    | some c =>
+      if c.length < 10 || c = "" then
+        (s, Response.empty badRequest)
+      else
+        match pro_idx with
+        | none => (s, Response.empty badRequest)
+        | some pid =>
+          -- Look up problem by idx (native query: SELECT * FROM problem WHERE idx=?1)
+          match s.problemTable.findByKey? (Nat.ofInt pid) with
+          | none => (s, Response.empty notFound)
+          | some _problem =>
+            -- Create new subProblem with content and problem reference
+            let newSP : SubProblem := {
+              idx := 0
+              problemIdx := Nat.ofInt pid
+              content := c
+              count := 0
+            }
+            -- saveAndFlush: insert with auto-generated id
+            let (s', savedSP) := s.subProblemTable.insertAuto newSP
+            -- saveAndFlush succeeds (returns true), so add subProblem to problem and return 201
+            -- problem.addSubProblem(subproblem) is a no-op on state since subProblems is derived
+            -- Build Location header URI
+            let location := "/api/subproblem/" ++ toString savedSP.idx
+            (s', Response.empty created |>.setHeader "Location" location)
+```
+
+Wait, I need to check how to set headers on Response. Let me look at the Response structure again - it has `headers : List (String × String)`. I should construct it directly.
+
+Also, `Nat.ofInt` might not exist. Let me use a different approach for converting Int to Nat.
+
+Let me also reconsider: the `Response.empty` returns a Response with empty headers. I need to add the Location header.
+
+```lean
+def saveSubProblem (s : State) (r : Request) (ps : PathParams) : State × Response :=
+  match r.body with
+  | none => (s, Response.empty badRequest)
+  | some body =>
+    let pro_idx := body.fieldInt? "pro_idx"
+    let content := body.fieldStr? "content"
+    match content with
+    | none => (s, Response.empty badRequest)
+    | some c =>
+      if c.length < 10 || c = "" then
+        (s, Response.empty badRequest)
+      else
+        match pro_idx with
+        | none => (s, Response.empty badRequest)
+        | some pid =>
+          -- ASSUMPTION: pro_idx is non-negative; negative values won't match any problem
+          let pidNat := if pid < 0 then 0 else pid.toNat
+          match s.problemTable.findByKey? pidNat with
+          | none => (s, Response.empty notFound)
+          | some _problem =>
+            let newSP : SubProblem := {
+              idx := 0
+              problemIdx := pidNat
+              content := c
+              count := 0
+            }
+            let (s', savedSP) := s.subProblemTable.insertAuto newSP
+            let location := "/api/subproblem/" ++ toString savedSP.idx
+            (s', { status := created, body := none, headers := [("Location", location)] })
+```

@@ -1,0 +1,126 @@
+{
+  "completed": 14,
+  "ok": 11,
+  "fail": 3,
+  "prompt_tokens": 134499,
+  "completion_tokens": 3200,
+  "model_calls": 14,
+  "llm_seconds": 971,
+  "endpoints": [
+    {
+      "endpoint": "user_update_email",
+      "ok": false,
+      "rounds": 1,
+      "prompt_tokens": 9977,
+      "completion_tokens": 356,
+      "llm_seconds": 79
+    },
+    {
+      "endpoint": "auth_login",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9902,
+      "completion_tokens": 473,
+      "llm_seconds": 85
+    },
+    {
+      "endpoint": "auth_register",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9701,
+      "completion_tokens": 278,
+      "llm_seconds": 74
+    },
+    {
+      "endpoint": "book_create",
+      "ok": false,
+      "rounds": 1,
+      "prompt_tokens": 9825,
+      "completion_tokens": 252,
+      "llm_seconds": 73
+    },
+    {
+      "endpoint": "book_get_details",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9837,
+      "completion_tokens": 203,
+      "llm_seconds": 69
+    },
+    {
+      "endpoint": "book_list",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9373,
+      "completion_tokens": 170,
+      "llm_seconds": 64
+    },
+    {
+      "endpoint": "database_populate",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9303,
+      "completion_tokens": 181,
+      "llm_seconds": 64
+    },
+    {
+      "endpoint": "home",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9454,
+      "completion_tokens": 163,
+      "llm_seconds": 64
+    },
+    {
+      "endpoint": "user_debug",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9358,
+      "completion_tokens": 138,
+      "llm_seconds": 63
+    },
+    {
+      "endpoint": "user_delete",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9686,
+      "completion_tokens": 227,
+      "llm_seconds": 70
+    },
+    {
+      "endpoint": "user_get_details",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9459,
+      "completion_tokens": 173,
+      "llm_seconds": 65
+    },
+    {
+      "endpoint": "user_list",
+      "ok": false,
+      "rounds": 1,
+      "prompt_tokens": 9328,
+      "completion_tokens": 107,
+      "llm_seconds": 61
+    },
+    {
+      "endpoint": "user_me",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9555,
+      "completion_tokens": 209,
+      "llm_seconds": 68
+    },
+    {
+      "endpoint": "user_update_password",
+      "ok": true,
+      "rounds": 1,
+      "prompt_tokens": 9741,
+      "completion_tokens": 270,
+      "llm_seconds": 72
+    }
+  ],
+  "run": 3,
+  "exit_code": 0,
+  "finished_at": "2026-12-27T03:26:32.592465+00:00"
+}
