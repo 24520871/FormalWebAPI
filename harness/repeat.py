@@ -30,7 +30,7 @@ from pathlib import Path
 
 from .config import load_settings
 from .tasks import ROOT
-from .translate import load_tasks, make_client, read, translate
+from .translate import load_tasks, make_client, translate
 from .verify import DEV_INPUTS, DIFFERENTIAL, PYTHON, differential
 
 
@@ -38,12 +38,6 @@ def select(samples: list[dict]) -> dict | None:
     """Best accepted sample: most dev cases passed, then earliest. A sample the verifier could not score ranks last."""
     accepted = [s for s in samples if s["accepted"]]
     return min(accepted, key=lambda s: (-s.get("passed", -1), s["sample"]), default=None)
-
-
-def request_error(log: Path) -> str | None:
-    """The error of a call that got no answer from the model (network, gateway), which is not a bad translation."""
-    call = json.loads(read(log))["attempts"][0]
-    return call["error"] if "error" in call and "meta" not in call else None
 
 
 def repeat_endpoint(client, task: dict, out: Path, k: int, timeout: float, inputs: list[Path],
@@ -58,7 +52,7 @@ def repeat_endpoint(client, task: dict, out: Path, k: int, timeout: float, input
         samples.append(row)
         if implementation.is_file():
             row["sha256"] = hashlib.sha256(implementation.read_bytes()).hexdigest()
-        if error := request_error(sample_dir / endpoint / "log.json"):
+        if error := result["request_error"]:
             row["error"] = f"model call failed: {error}"
         elif result["ok"]:
             try:

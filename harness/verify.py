@@ -156,17 +156,23 @@ def reuse(task: dict, start: Path, out: Path, timeout: float) -> dict:
 
 
 def verify_endpoint(client, task: dict, out: Path, rounds: int, repairs: int, timeout: float,
-                    inputs: list[Path], source: str, check=differential, start: Path | None = None) -> dict:
+                    inputs: list[Path], source: str, check=differential, start: Path | None = None,
+                    max_calls: int | None = None) -> dict:
+    """`max_calls`: limit on model calls over all rounds, compile repairs and a reused translation included."""
     endpoint, context, previous, best, history = task["endpoint"], None, None, None, []
+    left = float("inf") if max_calls is None else max_calls
     for number in range(rounds + (start is not None)):
+        if left < 1:
+            break
         round_dir = out / f"round_{number}"
         reused = start is not None and number == 0
         result = (reuse(task, start, round_dir / endpoint, timeout) if reused
-                  else translate(client, task, round_dir / endpoint, repairs, timeout, context))
+                  else translate(client, task, round_dir / endpoint, min(repairs, left - 1), timeout, context))
+        left -= result["rounds"]
         row = {"round": number, **({"reused": True} if reused else {}), "compiled": result["ok"],
                "prompt_tokens": result["prompt_tokens"],
                "completion_tokens": result["completion_tokens"], "model_calls": result["rounds"],
-               "llm_seconds": result["llm_seconds"]}
+               "llm_seconds": result["llm_seconds"], "request_error": result.get("request_error")}
         history.append(row)
         implementation = round_dir / endpoint / "Impl.lean"
         if not result["ok"]:            # nothing to test; ask again from the last version that compiled
@@ -222,6 +228,7 @@ def main() -> int:
     parser.add_argument("--only", help="comma-separated endpoints")
     parser.add_argument("--rounds", type=int, default=5, help="max fuzz rounds per endpoint")
     parser.add_argument("--repairs", type=int, default=2, help="max compile repairs inside one fuzz round")
+    parser.add_argument("--max-calls", type=int, help="max model calls per endpoint over all rounds, compile repairs included")
     parser.add_argument("--start-from", type=Path, help="directory holding <endpoint>/{Impl.lean,log.json} to correct")
     parser.add_argument("--timeout", type=float, default=300, help="seconds for one lake check")
     parser.add_argument("--inputs", type=Path, action="append", help="dev JSONL; repeatable (default: inputs/dev/fuzz.jsonl)")
@@ -244,7 +251,7 @@ def main() -> int:
              for p in inputs}
     out.mkdir(parents=True)
     setup = {"method": "Compiler + Semantic Feedback", "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-             "rounds": args.rounds, "repairs": args.repairs,
+             "rounds": args.rounds, "repairs": args.repairs, "max_calls": args.max_calls,
              "start_from": start and (start.relative_to(ROOT) if start.is_relative_to(ROOT) else start).as_posix(), "model": client.model, "temperature": client.temperature,
              "max_tokens": client.max_tokens, "inputs": names,
              "scope": "compile + signature/keyword check, and the dev cases used as feedback; not a frozen score or a proof"}
@@ -253,7 +260,7 @@ def main() -> int:
     for endpoint in wanted:
         print(f"=== {endpoint}", flush=True)
         rows.append(verify_endpoint(client, tasks[endpoint], out, args.rounds, args.repairs, args.timeout, inputs, source,
-                                    start=start))
+                                    start=start, max_calls=args.max_calls))
         with (out / "summary.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(rows[-1], ensure_ascii=False) + "\n")
         results = {**setup, "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **collect(rows)}

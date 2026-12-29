@@ -50,6 +50,8 @@ và mức cải thiện so với chi phí.
 
 1. **Held-out tách khỏi vòng sinh/sửa.** Input trong `inputs/frozen/` không bao giờ được vào prompt hay feedback.
    Đóng băng (sha256 trong `MANIFEST.json`) và commit **trước** khi chấm bản dịch nào.
+   Mọi việc liên quan đến bộ held-out (mục đích, cách viết, đóng băng, chấm, đọc gap): đọc `docs/heldout.md` trước.
+   Trạng thái và quy tắc ngắn: `benchmarks/vampi/verification/differential/inputs/frozen/README.md`.
 2. **Input đã dùng làm feedback thì không dùng để chấm.** Bộ 1033 case (viết tay + fuzz do Opus 5.5 sinh) là bộ
    **dev**; kết quả 1033/1033 không phải bằng chứng tổng quát hóa.
    Repo hiện chỉ còn 1255 case fuzz (98 case viết tay đã xóa 22/12/2026), chưa rõ 1033 được đếm thế nào: phải đối chiếu trước khi báo cáo.
@@ -70,7 +72,7 @@ harness/                    vòng dịch T1 (translate.py), vòng verify (verify
 benchmarks/vampi/           VAmPI: source, task T1–T5, thư viện Lean VampiFormal
   verification/differential/  verifier: chạy app thật (oracle.py) và bản dịch (lean_side.py) rồi so
     inputs/dev/               input để phát triển và làm feedback
-    inputs/frozen/            input để chấm (chưa có dữ liệu)
+    inputs/frozen/            input để chấm, đã đóng băng 29/12/2026 (2259 input, không sửa)
   verification/evaluators/    proof checker
 benchmarks/wfd/             dữ liệu WFD (Java/Kotlin)
   selection/                  endpoint đã chọn (517 endpoint, 16 app)

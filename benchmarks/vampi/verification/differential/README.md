@@ -22,6 +22,8 @@ inputs/frozen/*.jsonl ──> oracle.py (app thật)            ─┐
 | `handoff/` | `BRIEF.md` và `package.py`: gói zip cho phiên độc lập viết bộ sinh input được chấm |
 | `fuzz.py`, `inputs/dev/` | **Bộ dev**: viết sau khi đã đọc bản dịch, thiên về lỗi của nó. Chỉ để phát triển verifier, không dùng để chấm |
 
+Bộ held-out (`inputs/frozen/`) và generalization gap: xem [docs/heldout.md](../../../../docs/heldout.md).
+
 ## Chống thiên lệch
 
 1. **Entry point khóa lúc dịch:** `harness.translate` chỉ chấp nhận bản dịch có đúng tên hàm và chữ ký trong

@@ -1,0 +1,14 @@
+# Qwen3.5-9B on Modal (class Server in modal_bench.py). No key here: MODAL_PROXY_TOKEN is "<token id>.<token secret>"
+# from `modal workspace proxy-tokens create`. Compare base_url with the URL printed by `modal deploy`.
+endpoint:
+  model: Qwen/Qwen3.5-9B
+  base_url: https://nguyenhongquan-work--fv-bench-server.us-east.modal.direct/v1
+  api_key_env: MODAL_PROXY_TOKEN
+  context_window: 32768
+  reasoning_effort: "none"    # only recorded in the logs: thinking is turned off by the server's own setting
+
+budget:
+  wall_seconds: 600
+  max_output_tokens: 16384
+
+output_dir: results/raw_outputs/harness
