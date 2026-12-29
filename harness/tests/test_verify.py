@@ -68,16 +68,18 @@ class ContentTypeTest(unittest.TestCase):
 
 
 class LoopTest(unittest.TestCase):
-    def run_loop(self, failures, rounds):
+    def run_loop(self, failures, rounds, repairs=1, max_calls=None):
         """Fake model and verifier: round n compiles and fails failures[n] cases (None: does not compile)."""
         contexts, numbers = [], iter(range(99))
+        allowed = self.allowed = []     # the repairs each round was given
 
         def translate(client, task, out, repairs, timeout, context):
             number = next(numbers)
             contexts.append(context)
+            allowed.append(repairs)
             out.mkdir(parents=True)
             (out / "Impl.lean").write_text(verify.HEADER + f"-- v{number}\n" + verify.FOOTER, encoding="utf-8")
-            return {"ok": failures[number] is not None, "rounds": 2, "prompt_tokens": 10,
+            return {"ok": failures[number] is not None, "rounds": min(2, repairs + 1), "prompt_tokens": 10,
                     "completion_tokens": 3, "llm_seconds": 7}
 
         def check(endpoint, round_dir, inputs):
@@ -90,7 +92,8 @@ class LoopTest(unittest.TestCase):
         client = type("Client", (), {"model": "fake"})()
         with tempfile.TemporaryDirectory() as tmp, patch.object(verify, "translate", translate), \
                 patch.object(verify, "judge", lambda *_: (False, {}, "errors")):
-            result = verify.verify_endpoint(client, {"endpoint": "home"}, Path(tmp), rounds, 1, 1, [], SOURCE, check)
+            result = verify.verify_endpoint(client, {"endpoint": "home"}, Path(tmp), rounds, repairs, 1, [], SOURCE, check,
+                                            max_calls=max_calls)
             final = Path(tmp, "final/home/Impl.lean")
             return result, contexts, final.read_text(encoding="utf-8") if final.exists() else None
 
@@ -109,6 +112,12 @@ class LoopTest(unittest.TestCase):
         self.assertIn("-- v1", final)
         self.assertEqual(contexts[2], contexts[3])   # a round that does not compile adds nothing
         self.assertTrue(result["ok"])
+
+    def test_max_calls_covers_the_repairs_of_every_round(self):
+        result, _, _ = self.run_loop([3, 2, 1, 0], 10, repairs=4, max_calls=5)
+        self.assertEqual(self.allowed, [4, 2, 0])       # 5 calls left, then 3, then 1
+        self.assertEqual(result["model_calls"], 5)
+        self.assertFalse(result["verified"])
 
     def test_starts_from_an_existing_translation(self):
         """Round 0 costs what its log says and asks for nothing; its errors or mismatches open round 1."""

@@ -199,11 +199,14 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
         if ok:
             break
         messages = [*base, {"role": "assistant", "content": reply}, {"role": "user", "content": feedback}]
+    # A call that got no answer (network, gateway) is not a bad translation; "meta" means that the model answered.
+    failed_call = next((r["error"] for r in rounds if "error" in r and "meta" not in r), None)
     usage = [(r.get("meta") or {}).get("usage") or {} for r in rounds]
     result = {"endpoint": task["endpoint"], "declaration": task["expected_output"]["declarations"][0],
               "model": client.model, "temperature": getattr(client, "temperature", None),
               "max_tokens": getattr(client, "max_tokens", None),
               "reasoning_effort": getattr(client, "reasoning_effort", None), "ok": ok, "rounds": len(rounds),
+              "request_error": failed_call,
               "llm_seconds": sum(r.get("seconds", 0) for r in rounds),
               "prompt_tokens": sum(u.get("prompt_tokens", 0) for u in usage),
               "completion_tokens": sum(u.get("completion_tokens", 0) for u in usage)}

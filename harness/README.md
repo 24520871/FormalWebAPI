@@ -372,6 +372,20 @@ python -m harness.repeat --config harness/config.qwen.yaml --k 5
 Kết quả ở `results/raw_outputs/vampi_repeat/<time>/`: `final/` là các bản được chọn, `summary.jsonl` có điểm của
 từng lần dịch. Bộ dev đã dùng để chọn nên không dùng để báo cáo điểm cuối; chấm `final/` bằng `inputs/frozen`.
 
+## Chạy bốn phương pháp T1 với Qwen3.5-9B trên Modal
+
+`modal_bench.py` (class `Server`) mở API kiểu OpenAI; harness gọi như mọi endpoint khác, Lean và verifier vẫn chạy ở máy.
+
+```bash
+modal run modal_bench.py::setup       # một lần: tải model vào Volume
+modal deploy modal_bench.py           # so URL in ra với base_url trong harness/config.qwen9b.yaml
+export MODAL_PROXY_TOKEN='wk-....ws-...'
+bash harness/run_t1.sh harness/config.qwen9b.yaml qwen9b
+modal app stop fv-bench
+```
+
+Mỗi endpoint được gọi model tối đa 5 lần ở mỗi phương pháp (Direct Generation: 1). Kết quả ở `results/raw_outputs/t1/<tên>/<time>/`.
+
 ## Kiểm thử
 
 ```bash
