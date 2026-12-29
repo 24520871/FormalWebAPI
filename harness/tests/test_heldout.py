@@ -110,7 +110,12 @@ class ScoreTest(unittest.TestCase):
             accept = lambda impl, body, task, timeout: ("bad" not in impl.read_text(encoding="utf-8"), {}, "")
             for _ in range(2):      # the second call reuses the reports
                 scored = heldout.score_run(run, dict.fromkeys(("good", "bad", "missing")), [held], 1, Path(tmp, "work"), verifier, accept)
-        self.assertEqual(calls, [[dev], [held]])
+            again = heldout.score_run(run, dict.fromkeys(("good",)), [], 1, Path(tmp, "work"), verifier, accept)
+        self.assertEqual(calls, [[dev], [held]])      # neither the repeat nor the dev-only pass tested anything again
+        self.assertEqual([e["heldout"] for e in again], [None])
+        table = heldout.dev_table([("r", heldout.summarise(again))])
+        self.assertIn("100.0%", table)
+        self.assertNotIn("gap", table)
         self.assertEqual([e["accepted"] for e in scored], [True, False, False])
         self.assertEqual(scored[0]["heldout"], {"passed": 3, "total": 4, "mismatches": {"500 -> 200": 1}})
         text = heldout.report({"scored_at": "t", "heldout": {"commit": "c" * 40},

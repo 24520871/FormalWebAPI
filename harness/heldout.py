@@ -3,6 +3,7 @@ What the held-out set is, who may write it and how to read the numbers: docs/hel
 
   python -m harness.heldout check  [--drop]     # before freezing. --drop removes repeated and dev inputs from the files
   python -m harness.heldout freeze              # check, then write inputs/frozen/MANIFEST.json (sha256). Commit it
+  python -m harness.heldout dev   [--only NAME,...]   # dev inputs only: needs no frozen set, prints the scores
   python -m harness.heldout score --out results/heldout_run_1 [--runs benchmarks/vampi/heldout_runs.json] [--only NAME,...]
 
 `score` refuses to start unless inputs/frozen and its manifest are committed and unchanged. It never calls a model and
@@ -12,6 +13,7 @@ never sends anything to one. For each run in the --runs file and each of the 14 
 A missing or rejected translation scores 0 on both sets: it stays in the denominator.
 Output in --out: results.json (no request, fixture or response value) and report.md. Full verifier reports, which do hold
 such values, stay in results/raw_outputs/heldout/ (Git ignored); a second call reuses them, so an interrupted run resumes.
+`dev` does the same without the held-out inputs and fills the same cache: `score` does not repeat that part.
 """
 from __future__ import annotations
 
@@ -151,6 +153,7 @@ def test(impl: Path, endpoint: str, inputs: list[Path], work: Path, verifier=dif
 
 def score_run(run: dict, tasks: dict, heldout: list[Path], timeout: float, work: Path = WORK,
               verifier=differential, judge=judge) -> list[dict]:
+    """One row per endpoint. With no held-out file, only the dev inputs are tested."""
     dev, out = jsonl([ROOT / p for p in run["dev"]]), []
     for endpoint, task in tasks.items():
         source = ROOT / run["translations"] / endpoint / "Impl.lean"
@@ -167,9 +170,10 @@ def score_run(run: dict, tasks: dict, heldout: list[Path], timeout: float, work:
             row["accepted"] = json.loads(read(verdict))
             if row["accepted"]:
                 row["dev"] = test(impl, endpoint, dev, here, verifier)
-                row["heldout"] = test(impl, endpoint, heldout, here, verifier)
+                row["heldout"] = test(impl, endpoint, heldout, here, verifier) if heldout else None
         shown = [f"{r['passed']}/{r['total']}" if (r := row[s]) else "-" for s in ("dev", "heldout")]
-        print(f"  {endpoint:22} {'accepted' if row['accepted'] else 'REJECTED':8}  dev {shown[0]:>9}  held-out {shown[1]:>9}", flush=True)
+        print(f"  {endpoint:22} {'accepted' if row['accepted'] else 'REJECTED':8}  dev {shown[0]:>9}"
+              + (f"  held-out {shown[1]:>9}" if heldout else ""), flush=True)
     return out
 
 
@@ -224,16 +228,26 @@ def report(results: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def dev_table(scored: list[tuple[str, dict]]) -> str:
+    """Scores on the dev inputs only; no held-out column and no gap, which were not measured."""
+    lines = [f"{'run':12} {'accepted':>8} {'all dev correct':>15} {'dev pass rate':>13}"]
+    for name, s in scored:
+        n = s["endpoints"]
+        lines.append(f"{name:12} {s['accepted']:>5}/{n} {s['perfect_dev']:>12}/{n} {s['pass_rate_dev']:>12.1f}%")
+    return "\n".join(lines)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check").add_argument("--drop", action="store_true")
     commands.add_parser("freeze")
     scoring = commands.add_parser("score")
-    scoring.add_argument("--runs", type=Path, default=RUNS)
-    scoring.add_argument("--only", help="comma-separated run names")
     scoring.add_argument("--out", type=Path, required=True, help="new directory for results.json and report.md")
-    scoring.add_argument("--timeout", type=float, default=300, help="seconds for one lake check")
+    for command in (commands.add_parser("dev"), scoring):
+        command.add_argument("--runs", type=Path, default=RUNS)
+        command.add_argument("--only", help="comma-separated run names")
+        command.add_argument("--timeout", type=float, default=300, help="seconds for one lake check")
     args = parser.parse_args()
     if args.command == "check":
         problems = check(drop=args.drop)
@@ -244,7 +258,7 @@ def main() -> int:
         return 0
     if not PYTHON.is_file():
         raise SystemExit(f"verifier environment not found ({PYTHON}); see {DIFFERENTIAL / 'README.md'}")
-    if (args.out / "results.json").exists():
+    if args.command == "score" and (args.out / "results.json").exists():
         raise SystemExit(f"{args.out} already holds a score")
     runs = json.loads(read(args.runs))["runs"]
     if args.only:
@@ -254,6 +268,13 @@ def main() -> int:
         runs = [r for r in runs if r["name"] in wanted]
     if missing := [r["name"] for r in runs if not (ROOT / r["translations"]).is_dir()]:
         raise SystemExit(f"translations not found for: {missing}")
+    if args.command == "dev":
+        tasks, scored = load_tasks(), []
+        for number, run in enumerate(runs, 1):
+            print(f"=== {run['name']} ({number}/{len(runs)})", flush=True)
+            scored.append((run["name"], summarise(score_run(run, tasks, [], args.timeout))))
+        print("\n" + dev_table(scored))
+        return 0
     commit, heldout, tasks = require_committed(), jsonl([FROZEN]), load_tasks()
     results = {"scored_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                "heldout": {"commit": commit, "files": json.loads(read(FROZEN / "MANIFEST.json"))}, "runs": []}

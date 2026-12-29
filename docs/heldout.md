@@ -108,7 +108,7 @@ Lệnh này không gọi model. Các bản dịch được chấm khai báo tron
 Với mỗi endpoint: kiểm tra lại compile, chữ ký, từ khóa cấm; bản hợp lệ được chạy trên bộ dev và bộ held-out bằng cùng verifier.
 
 Muốn chấm thêm phương pháp, model hay lượt chạy: thêm một mục vào `heldout_runs.json`, rồi chấm vào thư mục `--out` mới. Dùng `--only tên1,tên2`
-để chấm một phần. Lệnh bị ngắt thì chạy lại, phần đã chấm được dùng lại từ `results/raw_outputs/heldout/`.
+để chấm một phần. Khi chưa có bộ held-out, `python -m harness.heldout dev [--only ...]` chấm riêng phần dev; `score` về sau dùng lại phần đó. Lệnh bị ngắt thì chạy lại, phần đã chấm được dùng lại từ `results/raw_outputs/heldout/`.
 
 ## 7. Đọc kết quả
 
@@ -148,7 +148,7 @@ vào `DEV` trong `harness/heldout.py`, ghi lý do trong commit, rồi làm lại
 
 | File | Vai trò |
 |---|---|
-| `harness/heldout.py` | `check`, `freeze`, `score` |
+| `harness/heldout.py` | `check`, `freeze`, `dev`, `score` |
 | `harness/tests/test_heldout.py` | test của công cụ trên, không gọi model |
 | `benchmarks/vampi/heldout_runs.json` | các run được chấm |
 | `benchmarks/vampi/verification/differential/inputs/frozen/README.md` | trạng thái hiện tại và quy tắc khi đụng vào bộ held-out |
