@@ -1,0 +1,28 @@
+{
+ "method": "Repeated Generation",
+ "k": 5,
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "reasoning_effort": "off",
+ "endpoints": [
+  "user_update_email",
+  "auth_login",
+  "auth_register",
+  "book_create",
+  "book_get_details",
+  "book_list",
+  "database_populate",
+  "home",
+  "user_debug",
+  "user_delete",
+  "user_get_details",
+  "user_list",
+  "user_me",
+  "user_update_password"
+ ],
+ "started": "2026-12-24 19:06:09",
+ "inputs": {
+  "fuzz.jsonl": "3dba7f0075c5cf406c628024bb4e14d23323acf5668ad78aed79b03c6b9eb767"
+ }
+}
