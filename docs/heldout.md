@@ -76,6 +76,10 @@ Kết quả cần có, trong `benchmarks/vampi/verification/differential/`:
 
 Người hoặc phiên agent đã đọc bản dịch Lean hay `results/` thì không được viết bộ này.
 
+**Bộ hiện tại (29/12/2026):** do một phiên agent Claude (`claude-opus-5-6`) mới viết, ngoài repo, chỉ từ gói zip, seed 20261229. Bộ sinh ra 2263
+input; bước kiểm tra bỏ 4 input trùng với bộ dev, còn 2259 (2177 tới được handler). Coverage đủ 14/14 endpoint, trừ các chỗ trong `excused.json`.
+`home` chỉ có 23 input vì luôn trả về cùng một kết quả. Chi tiết và hạn chế: `HELDOUT_NOTES.md` (số liệu ở đó tính trước khi bỏ 4 input).
+
 ## 5. Kiểm tra và đóng băng
 
 Chạy tại root, sau khi đã cài môi trường (README trong `verification/differential/`, và `source harness/env.sh`).

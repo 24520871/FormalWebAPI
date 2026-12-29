@@ -72,7 +72,7 @@ harness/                    vòng dịch T1 (translate.py), vòng verify (verify
 benchmarks/vampi/           VAmPI: source, task T1–T5, thư viện Lean VampiFormal
   verification/differential/  verifier: chạy app thật (oracle.py) và bản dịch (lean_side.py) rồi so
     inputs/dev/               input để phát triển và làm feedback
-    inputs/frozen/            input để chấm (chưa có dữ liệu)
+    inputs/frozen/            input để chấm, đã đóng băng 29/12/2026 (2259 input, không sửa)
   verification/evaluators/    proof checker
 benchmarks/wfd/             dữ liệu WFD (Java/Kotlin)
   selection/                  endpoint đã chọn (517 endpoint, 16 app)
