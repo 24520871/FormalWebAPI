@@ -7,11 +7,12 @@ and every difference in HTTP status, `Content-Type`, response body or database a
 those re-implementations, and you should not try to guess how they are written: aim at the real app's
 behaviour, all of it.
 
-**Work only from this archive.** Do not open the project's repository, its results, its other test inputs or its
-history, and do not search for them: a set written after seeing any of them is not independent and cannot be used.
-If you have already seen a re-implementation, stop and say so.
+**Read only the files in the table below.** If you were given an archive, it holds nothing else. If you work inside
+the project's repository, the same list is the limit: do not open `results/`, `inputs/dev/`, `fuzz.py`, `harness/`,
+`docs/reports/`, any `*.lean` file or the git history, and do not search the whole repository. A set written after
+seeing any of them is not independent and cannot be used. If you have already seen a re-implementation, stop and say so.
 
-## What is in this archive
+## What you may read
 
 | Path | Content |
 |---|---|
@@ -71,12 +72,13 @@ If you have already seen a re-implementation, stop and say so.
 2. `benchmarks/vampi/verification/differential/inputs/frozen/*.jsonl`: its output, in the `inputs.py`
    format, one file per endpoint. Roughly 100 to 200 inputs per endpoint that reach the view, at most about 3000
    in total. **Do not write a `MANIFEST.json`:** the project removes inputs it already has, then freezes the files.
-3. `benchmarks/vampi/verification/differential/HELDOUT_NOTES.md`: who or what wrote the generator (model and version), the date, the seed; for each endpoint, the behaviours
+3. `benchmarks/vampi/verification/differential/HELDOUT_NOTES.md`: who or what wrote the generator (model and version), the date, the seed, every file that was read; for each endpoint, the behaviours
    you targeted, how the generator reaches them and how many inputs reach each outcome (rule 3); the `coverage_check.py` output; known gaps.
 
 ## Running
 
 ```
+# inside the repository, skip the first two lines and use benchmarks/vampi/.venv
 python3.11 -m venv .venv          # Windows: py -3.11 -m venv .venv, then .venv/Scripts/python
 .venv/bin/python -m pip install -r benchmarks/vampi/verification/differential/requirements.txt
 cd benchmarks/vampi/verification/differential
