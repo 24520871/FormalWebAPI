@@ -1,0 +1,77 @@
+{
+ "about": "Runs scored by `python -m harness.heldout score`. dev: the inputs used for the run's feedback or selection; for methods that use none, the set of semantic-1, as a reference. See docs/heldout.md.",
+ "runs": [
+  {
+   "name": "direct-1",
+   "method": "Direct Generation",
+   "translations": "results/direct_generation_run_1/vampi/run-20261223T082553Z-5b40fc",
+   "dev": [
+    "results/compiler_fuzz_run_1/inputs"
+   ]
+  },
+  {
+   "name": "direct-2",
+   "method": "Direct Generation",
+   "translations": "results/direct_generation_run_2/vampi/direct-r0-run2-20261225T014332Z-bcf46b",
+   "dev": [
+    "results/compiler_fuzz_run_1/inputs"
+   ]
+  },
+  {
+   "name": "direct-3",
+   "method": "Direct Generation",
+   "translations": "results/direct_generation_run_3/vampi/direct-r0-run3-20261227T030907Z-56d90a",
+   "dev": [
+    "results/compiler_fuzz_run_1/inputs"
+   ]
+  },
+  {
+   "name": "compiler-1",
+   "method": "Compiler Feedback",
+   "translations": "results/compiler_feedback_run_1/vampi/main-full-20261222",
+   "dev": [
+    "results/compiler_fuzz_run_1/inputs"
+   ]
+  },
+  {
+   "name": "compiler-2",
+   "method": "Compiler Feedback",
+   "translations": "results/compiler_feedback_run_2/vampi/compiler-feedback-r2-run2-20261224T141728Z-998a68",
+   "dev": [
+    "results/compiler_fuzz_run_1/inputs"
+   ]
+  },
+  {
+   "name": "compiler-3",
+   "method": "Compiler Feedback",
+   "translations": "results/compiler_feedback_run_3/vampi/compiler-feedback-r2-run3-20261224T164611Z-fedafe",
+   "dev": [
+    "results/compiler_fuzz_run_1/inputs"
+   ]
+  },
+  {
+   "name": "semantic-1",
+   "method": "Compiler + Semantic Feedback",
+   "translations": "results/compiler_fuzz_run_1/final",
+   "dev": [
+    "results/compiler_fuzz_run_1/inputs"
+   ]
+  },
+  {
+   "name": "repeated-1",
+   "method": "Repeated Generation (k=5)",
+   "translations": "results/repeated_generation_run_1/final",
+   "dev": [
+    "benchmarks/vampi/verification/differential/inputs/dev/fuzz.jsonl"
+   ]
+  },
+  {
+   "name": "repeated-2",
+   "method": "Repeated Generation (k=5)",
+   "translations": "results/repeated_generation_run_2/final",
+   "dev": [
+    "benchmarks/vampi/verification/differential/inputs/dev/fuzz.jsonl"
+   ]
+  }
+ ]
+}

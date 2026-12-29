@@ -17,6 +17,11 @@ setup, locked toolchain image, offline smoke tests, and isolated command executo
 for exported public benchmark inputs. The agent harness does not yet select this
 executor automatically.
 
+## Held-out evaluation
+
+[docs/heldout.md](docs/heldout.md) describes the held-out VAmPI inputs, how they are written blind and frozen, and how
+`python -m harness.heldout` scores translations and computes the generalization gap.
+
 ## Self-verifiable benchmarks
 
 | Benchmark | Lean | Contents | Guide |
