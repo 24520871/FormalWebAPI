@@ -30,7 +30,7 @@ from pathlib import Path
 
 from .config import load_settings
 from .tasks import ROOT
-from .translate import load_tasks, make_client, translate
+from .translate import PROTOCOL, load_tasks, make_client, prompt_meta, translate
 from .verify import DEV_INPUTS, DIFFERENTIAL, PYTHON, differential
 
 
@@ -101,9 +101,14 @@ def main() -> int:
     client = make_client(settings)
     out = args.out.resolve()
     out.mkdir(parents=True)
+    meta = prompt_meta(tasks, wanted)
     (out / "manifest.json").write_text(json.dumps({
+        "protocol": PROTOCOL,
         "method": "Repeated Generation", "k": args.k, "model": client.model, "temperature": client.temperature,
-        "max_tokens": client.max_tokens, "reasoning_effort": client.reasoning_effort, "endpoints": wanted, "started": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "max_tokens": client.max_tokens, "reasoning_effort": client.reasoning_effort,
+        "config": args.config.as_posix(), "endpoints": wanted, "started": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "prompt_source": meta["prompt_source"], "system_sha256": meta["system_sha256"],
+        "prompt_sha256": meta["prompt_sha256"],
         "inputs": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}}, indent=1), encoding="utf-8")
     print(f"model {client.model}, k={args.k}, output {out}", flush=True)
     selected = perfect = errors = 0

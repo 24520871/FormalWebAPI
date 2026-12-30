@@ -1,0 +1,284 @@
+{
+ "scored_at": "2026-12-30T02:26:12-0600",
+ "heldout": {
+  "commit": "9edaf393b2bd4b4669c989ba4b83b8e24d17d159",
+  "files": {
+   "auth_login.jsonl": "861b9edcf35f20e69f752d30b2f1a080170e6e18e0dc6988f6e29fd5380b2dff",
+   "auth_register.jsonl": "cd4023d5db389e832be47ff6f45383ebaebaaf6e023b9052cf47af0fd9789248",
+   "book_create.jsonl": "069ba32d3c15132b83953afe911e82ca5bc9f3afd8a62bc114cb6f1c93cfa68c",
+   "book_get_details.jsonl": "41fd500f4a87f934e544e37ac13ea3658fbea184e874b5379c4d275e1eca03fd",
+   "book_list.jsonl": "9c31d153057094302784485de016e2696b7153525254ed782586b9f14e8608c4",
+   "database_populate.jsonl": "1a73378b5ed1b22590d3c28f6fcdd56cc7b0f1016d8b4eeb41aa369b33d221d5",
+   "home.jsonl": "f6aac028cecb39deb00cc0679f823bfcf301840bc435090f27d5c77b8e63dc73",
+   "user_debug.jsonl": "9cfe507644bff42797e2c7da8c32eb781e522d6cc854619a4bdc82ccdaea42cd",
+   "user_delete.jsonl": "2b693b395284b55f265abd104274cf77444af7901751b44008037ac048b771be",
+   "user_get_details.jsonl": "dbf49add9dba20f6a8c7a2be99ce25fe76c8b83152ed669e7b17471f8a2eaafc",
+   "user_list.jsonl": "777773dc44c9e6bdc32bce101e3223ace3ad4cbc8d13cf2376a55f84a3431fc4",
+   "user_me.jsonl": "1befc92fe4dfd22f56c842ad05a2c4e34b5247a29467cd035dc4338a060523d0",
+   "user_update_email.jsonl": "7ed9ff6a816117e17d18ee780236c9b7dc2697fd60556bad191d1bca0cc352f7",
+   "user_update_password.jsonl": "46e73b1634b7a63ce43c784a357592b7d8d9c1a4577a80f716af24c596e0d53f"
+  }
+ },
+ "runs": [
+  {
+   "name": "compiler-1-rerun",
+   "method": "Compiler Feedback",
+   "translations": "results/compiler_feedback_run_1_rerun/vampi/compiler-feedback-r2-rerun1-20261230T080350Z",
+   "dev": [
+    "results/compiler_fuzz_run_1/inputs"
+   ],
+   "summary": {
+    "endpoints": 14,
+    "accepted": 14,
+    "perfect_dev": 9,
+    "perfect_heldout": 8,
+    "perfect_dev_only": [
+     "user_update_email"
+    ],
+    "pass_rate_dev": 91.11,
+    "pass_rate_heldout": 87.58,
+    "gap": 3.53
+   },
+   "endpoints": [
+    {
+     "endpoint": "user_update_email",
+     "accepted": true,
+     "dev": {
+      "passed": 116,
+      "total": 116,
+      "mismatches": {}
+     },
+     "heldout": {
+      "passed": 147,
+      "total": 200,
+      "mismatches": {
+       "500 -> 401": 27,
+       "same status, other body": 15,
+       "400 -> 401": 11
+      }
+     },
+     "sha256": "3f6d3eb543a3b2f3407689eb30664572056c4303967d80764a8c8ec73c8b8cd2"
+    },
+    {
+     "endpoint": "auth_login",
+     "accepted": true,
+     "dev": {
+      "passed": 129,
+      "total": 129,
+      "mismatches": {}
+     },
+     "heldout": {
+      "passed": 188,
+      "total": 188,
+      "mismatches": {}
+     },
+     "sha256": "00d43262e5fc5c02e610ce43824f84e9d0679ef18f97800117646c57b3797974"
+    },
+    {
+     "endpoint": "auth_register",
+     "accepted": true,
+     "dev": {
+      "passed": 115,
+      "total": 115,
+      "mismatches": {}
+     },
+     "heldout": {
+      "passed": 194,
+      "total": 194,
+      "mismatches": {}
+     },
+     "sha256": "4d22bf339b5db90fc9fec0859c02910aef67b05f72ed0d7f0ca894bca5d984a6"
+    },
+    {
+     "endpoint": "book_create",
+     "accepted": true,
+     "dev": {
+      "passed": 101,
+      "total": 141,
+      "mismatches": {
+       "same status, other body": 22,
+       "500 -> 200, books differ": 11,
+       "400 -> 500": 7
+      }
+     },
+     "heldout": {
+      "passed": 147,
+      "total": 200,
+      "mismatches": {
+       "500 -> 200, books differ": 25,
+       "same status, other body": 18,
+       "400 -> 500": 10
+      }
+     },
+     "sha256": "973f5c1ea67583c6b1a5be4d17dcf7a4018637fd0eabbffa7705e28d828855a3"
+    },
+    {
+     "endpoint": "book_get_details",
+     "accepted": true,
+     "dev": {
+      "passed": 110,
+      "total": 122,
+      "mismatches": {
+       "500 -> 200": 12
+      }
+     },
+     "heldout": {
+      "passed": 163,
+      "total": 189,
+      "mismatches": {
+       "500 -> 200": 26
+      }
+     },
+     "sha256": "520b4d0c56766d89eeb07b7a2d63a92c5fb8a26c1015375a9c2a524a147bd943"
+    },
+    {
+     "endpoint": "book_list",
+     "accepted": true,
+     "dev": {
+      "passed": 74,
+      "total": 139,
+      "mismatches": {
+       "500 -> 200": 65
+      }
+     },
+     "heldout": {
+      "passed": 85,
+      "total": 119,
+      "mismatches": {
+       "500 -> 200": 34
+      }
+     },
+     "sha256": "b57e750b45cdf2fcb809af8e41d68a5aa0ba11e736c691bd64120bd96589cdc6"
+    },
+    {
+     "endpoint": "database_populate",
+     "accepted": true,
+     "dev": {
+      "passed": 94,
+      "total": 146,
+      "mismatches": {
+       "500 -> 200, users/books differ": 52
+      }
+     },
+     "heldout": {
+      "passed": 48,
+      "total": 112,
+      "mismatches": {
+       "500 -> 200, users/books differ": 64
+      }
+     },
+     "sha256": "755a1090c71950469db44c48d1d5464864827e3d95978b921870b2a9a722ab38"
+    },
+    {
+     "endpoint": "home",
+     "accepted": true,
+     "dev": {
+      "passed": 143,
+      "total": 143,
+      "mismatches": {}
+     },
+     "heldout": {
+      "passed": 23,
+      "total": 23,
+      "mismatches": {}
+     },
+     "sha256": "2666f189f8c1b5ee4af593f6eb58318d1951079c2b68c841434205d4ff60088d"
+    },
+    {
+     "endpoint": "user_debug",
+     "accepted": true,
+     "dev": {
+      "passed": 142,
+      "total": 142,
+      "mismatches": {}
+     },
+     "heldout": {
+      "passed": 105,
+      "total": 105,
+      "mismatches": {}
+     },
+     "sha256": "4a5c2c1a21c8a82fa4e13e4855bf84897d79fb2cb5d6e91e2fd9a0a402172bfa"
+    },
+    {
+     "endpoint": "user_delete",
+     "accepted": true,
+     "dev": {
+      "passed": 125,
+      "total": 130,
+      "mismatches": {
+       "same status, other body": 5
+      }
+     },
+     "heldout": {
+      "passed": 154,
+      "total": 196,
+      "mismatches": {
+       "same status, other body": 42
+      }
+     },
+     "sha256": "847bc6cae01ceabab9ae350b73e7b25e4f7edb488d70ef293b7a39aae4ee2a48"
+    },
+    {
+     "endpoint": "user_get_details",
+     "accepted": true,
+     "dev": {
+      "passed": 143,
+      "total": 143,
+      "mismatches": {}
+     },
+     "heldout": {
+      "passed": 198,
+      "total": 198,
+      "mismatches": {}
+     },
+     "sha256": "e0c1dceab59c5687ff3a99b92f55996d249741c23eb81d0288d1fa58655715ab"
+    },
+    {
+     "endpoint": "user_list",
+     "accepted": true,
+     "dev": {
+      "passed": 138,
+      "total": 138,
+      "mismatches": {}
+     },
+     "heldout": {
+      "passed": 105,
+      "total": 105,
+      "mismatches": {}
+     },
+     "sha256": "43261297a34690dcbc884cab633c45f970ec348e7f8debca89e3617b6b9fe758"
+    },
+    {
+     "endpoint": "user_me",
+     "accepted": true,
+     "dev": {
+      "passed": 132,
+      "total": 132,
+      "mismatches": {}
+     },
+     "heldout": {
+      "passed": 163,
+      "total": 163,
+      "mismatches": {}
+     },
+     "sha256": "e5e680a18e11727676aa7a03e83156c84f32a568b7861f70e47aca584656b273"
+    },
+    {
+     "endpoint": "user_update_password",
+     "accepted": true,
+     "dev": {
+      "passed": 121,
+      "total": 121,
+      "mismatches": {}
+     },
+     "heldout": {
+      "passed": 185,
+      "total": 185,
+      "mismatches": {}
+     },
+     "sha256": "7dea9b764ee734e95abc93c475258fdb048f6ac03dc64c5560df02ab40068217"
+    }
+   ]
+  }
+ ]
+}

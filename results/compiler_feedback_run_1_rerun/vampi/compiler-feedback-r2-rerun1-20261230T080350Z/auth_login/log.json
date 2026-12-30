@@ -1,0 +1,38 @@
+{
+ "endpoint": "auth_login",
+ "declaration": "VampiFormal.V1.handleLogin",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "reasoning_effort": "off",
+ "ok": true,
+ "rounds": 1,
+ "request_error": null,
+ "llm_seconds": 85,
+ "prompt_tokens": 9902,
+ "completion_tokens": 447,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 85,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 447,
+     "prompt_tokens": 9902,
+     "total_tokens": 10349,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 0
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "/home/seno/FormalWebAPI/results/raw_outputs/vampi_translate/compiler-feedback-r2-rerun1-20261230T080350Z/auth_login/Impl.lean:18:8: warning: unused variable `usernameStr`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+   "interface_errors": "/home/seno/FormalWebAPI/results/raw_outputs/vampi_translate/compiler-feedback-r2-rerun1-20261230T080350Z/auth_login/Interface.lean:18:8: warning: unused variable `usernameStr`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`"
+  }
+ ]
+}

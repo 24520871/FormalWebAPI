@@ -34,6 +34,14 @@
    ]
   },
   {
+   "name": "compiler-1-rerun",
+   "method": "Compiler Feedback",
+   "translations": "results/compiler_feedback_run_1_rerun/vampi/compiler-feedback-r2-rerun1-20261230T080350Z",
+   "dev": [
+    "results/compiler_fuzz_run_1/inputs"
+   ]
+  },
+  {
    "name": "compiler-2",
    "method": "Compiler Feedback",
    "translations": "results/compiler_feedback_run_2/vampi/compiler-feedback-r2-run2-20261224T141728Z-998a68",

@@ -1,0 +1,38 @@
+{
+ "endpoint": "book_list",
+ "declaration": "VampiFormal.V1.handleListBooks",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "reasoning_effort": "off",
+ "ok": true,
+ "rounds": 1,
+ "request_error": null,
+ "llm_seconds": 63,
+ "prompt_tokens": 9373,
+ "completion_tokens": 143,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 63,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 143,
+     "prompt_tokens": 9373,
+     "total_tokens": 9516,
+     "prompt_tokens_details": {
+      "cached_tokens": 235
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 0
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

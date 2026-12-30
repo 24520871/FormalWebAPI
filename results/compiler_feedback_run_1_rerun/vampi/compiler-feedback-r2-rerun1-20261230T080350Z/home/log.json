@@ -1,0 +1,38 @@
+{
+ "endpoint": "home",
+ "declaration": "VampiFormal.V1.handleHome",
+ "model": "qwen4-35b-a3b-agx",
+ "temperature": 0.2,
+ "max_tokens": 16384,
+ "reasoning_effort": "off",
+ "ok": true,
+ "rounds": 1,
+ "request_error": null,
+ "llm_seconds": 85,
+ "prompt_tokens": 9454,
+ "completion_tokens": 157,
+ "attempts": [
+  {
+   "round": 0,
+   "seconds": 85,
+   "meta": {
+    "finish_reason": "stop",
+    "usage": {
+     "completion_tokens": 157,
+     "prompt_tokens": 9454,
+     "total_tokens": 9611,
+     "prompt_tokens_details": {
+      "cached_tokens": 235
+     }
+    },
+    "model": "qwen4-35b-a3b",
+    "reasoning_characters": 0
+   },
+   "lake_ok": true,
+   "forbidden": [],
+   "interface_ok": true,
+   "errors": "",
+   "interface_errors": ""
+  }
+ ]
+}

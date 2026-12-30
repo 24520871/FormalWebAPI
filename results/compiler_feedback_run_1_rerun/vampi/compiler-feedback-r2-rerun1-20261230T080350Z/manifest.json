@@ -1,0 +1,50 @@
+{
+  "protocol": "v1",
+  "method": "Compiler Feedback",
+  "repairs": 2,
+  "max_rounds_per_endpoint": 3,
+  "model": "qwen4-35b-a3b-agx",
+  "temperature": 0.2,
+  "max_tokens": 16384,
+  "reasoning_effort": "off",
+  "config": "harness/config.qwen4.yaml",
+  "endpoints": [
+    "user_update_email",
+    "auth_login",
+    "auth_register",
+    "book_create",
+    "book_get_details",
+    "book_list",
+    "database_populate",
+    "home",
+    "user_debug",
+    "user_delete",
+    "user_get_details",
+    "user_list",
+    "user_me",
+    "user_update_password"
+  ],
+  "prompt_source": "harness/translate.py: SYSTEM + build_prompt(task)",
+  "system_sha256": "ecd7746b60a99f2423a5f1f91b90b38c32c69010fe47f750d64cc0099140006f",
+  "prompt_sha256": {
+    "user_update_email": "5aeb34626847c7f2c76bfac676222d394937af5be88fea7fae7ebd8224ebe9b1",
+    "auth_login": "c0953691c0780262fe55481b26cd868eef341c702fb05f1e64658fa06e7e6d14",
+    "auth_register": "4b6114f53cf0603efbbc6fbd759fdef75092f0b3c8033bc2e649870e5e5ec1a2",
+    "book_create": "5a22e7a0e25a63c305318e770402f3020d355e9721dfc50a058f1f0c036e67f3",
+    "book_get_details": "32b6375e8e23dd23d3cc87da218d14c66f30d9de6a1add97a59dd31cabc03bcd",
+    "book_list": "9fc2fd015fc80eb97334f3d8c89e88a83c39f614734d1854875711daa9757fdb",
+    "database_populate": "b4ef5a85f7f68662ef727b49ade8b05dc1defb264513de2d5efdce9c76d6195d",
+    "home": "f1f0a6e86bb110602398875b6c335690d6f1a30021c9b6651785af799ec28283",
+    "user_debug": "f987a964c6f85ea9a2c99db395b24ab9c0cbe2a7d7ac7f1139fe2948adcf0678",
+    "user_delete": "9abd20178360f8d5b5fc649c1f856818b69cfa3324397652821deb68d3d6c13d",
+    "user_get_details": "e96dfe4261b858e1e2f865219cb99f41e5c3daad21a4ec61b2fc58ef158aed8b",
+    "user_list": "ed9c316437aef3647914ceda568108ec37b07c293d3b249928f9cf2f0c2746df",
+    "user_me": "e630807c9d780c1e949a9a7118457b8e4f75357bda03ab8c2c2ff25757562404",
+    "user_update_password": "ae66fa882b0a84910d7a964fe3efb8dcfc063b8e349924b3f3bb0810508f03da"
+  },
+  "retried_endpoints": [
+    "book_create"
+  ],
+  "retry_source": "results/raw_outputs/vampi_translate/compiler-feedback-r2-rerun1-book_create-retry-20261230T082147Z",
+  "started_at": "2026-12-30T08:03:50Z"
+}
