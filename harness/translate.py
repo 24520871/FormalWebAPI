@@ -21,6 +21,7 @@ Each round is kept in <endpoint>/attempts/<n>/: messages.json (exact request), r
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -99,6 +100,34 @@ def build_prompt(task: dict) -> str:
     return "\n\n".join(parts)
 
 
+PROTOCOL = "v1"
+PROMPT_SOURCE = "harness/translate.py: SYSTEM + build_prompt(task)"
+
+
+def initial_messages(task: dict) -> list[dict]:
+    """The shared base prompt for one endpoint, before any method-specific feedback."""
+    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": build_prompt(task)}]
+
+
+def messages_sha256(messages: list[dict]) -> str:
+    payload = json.dumps(messages, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def prompt_sha256(task: dict) -> str:
+    return messages_sha256(initial_messages(task))
+
+
+def prompt_meta(tasks: dict[str, dict], endpoints: list[str]) -> dict:
+    """Shared prompt metadata written into every T1 method's manifest."""
+    return {
+        "protocol": PROTOCOL,
+        "prompt_source": PROMPT_SOURCE,
+        "system_sha256": hashlib.sha256(SYSTEM.encode("utf-8")).hexdigest(),
+        "prompt_sha256": {endpoint: prompt_sha256(tasks[endpoint]) for endpoint in endpoints},
+    }
+
+
 def make_client(settings: Settings) -> ChatClient:
     """The client shared by every T1 method (translate, verify, repeat), so they call the model the same way."""
     key = os.environ.get(settings.endpoint.api_key_env)
@@ -163,9 +192,8 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
     """`context`: messages kept after the task in every request (harness.verify: last translation + its mismatches)."""
     out.mkdir(parents=True, exist_ok=True)
     shutil.rmtree(out / "attempts", ignore_errors=True)     # same rule as Impl.lean and log.json: last run only
-    system = {"role": "system", "content": SYSTEM}
-    user = {"role": "user", "content": build_prompt(task)}
-    base = [system, user, *(context or [])]
+    initial = initial_messages(task)
+    base = [*initial, *(context or [])]
     messages, rounds, ok = base, [], False
     for number in range(repairs + 1):
         row = {"round": number}
@@ -205,7 +233,8 @@ def translate(client: ChatClient, task: dict, out: Path, repairs: int, timeout: 
     result = {"endpoint": task["endpoint"], "declaration": task["expected_output"]["declarations"][0],
               "model": client.model, "temperature": getattr(client, "temperature", None),
               "max_tokens": getattr(client, "max_tokens", None),
-              "reasoning_effort": getattr(client, "reasoning_effort", None), "ok": ok, "rounds": len(rounds),
+              "reasoning_effort": getattr(client, "reasoning_effort", None),
+              "prompt_sha256": messages_sha256(initial), "ok": ok, "rounds": len(rounds),
               "request_error": failed_call,
               "llm_seconds": sum(r.get("seconds", 0) for r in rounds),
               "prompt_tokens": sum(u.get("prompt_tokens", 0) for u in usage),
@@ -231,6 +260,25 @@ def main() -> int:
     if unknown:
         raise SystemExit(f"unknown endpoint(s): {unknown}; available: {sorted(tasks)}")
     args.out.mkdir(parents=True, exist_ok=True)
+    meta = prompt_meta(tasks, wanted)
+    manifest = {
+        "protocol": meta["protocol"],
+        "method": "Direct Generation" if args.repairs == 0 else "Compiler Feedback",
+        "repairs": args.repairs,
+        "max_rounds_per_endpoint": args.repairs + 1,
+        "model": client.model,
+        "temperature": client.temperature,
+        "max_tokens": client.max_tokens,
+        "reasoning_effort": getattr(client, "reasoning_effort", None),
+        "config": args.config.as_posix(),
+        "endpoints": wanted,
+        "prompt_source": meta["prompt_source"],
+        "system_sha256": meta["system_sha256"],
+        "prompt_sha256": meta["prompt_sha256"],
+        "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+    }
+    (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+                                             encoding="utf-8")
     for endpoint in wanted:
         print(f"=== {endpoint}", flush=True)
         result = translate(client, tasks[endpoint], args.out / endpoint, args.repairs, args.timeout)

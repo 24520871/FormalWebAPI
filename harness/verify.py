@@ -37,7 +37,7 @@ from pathlib import Path
 
 from .config import load_settings
 from .tasks import ROOT
-from .translate import BASE, FOOTER, HEADER, judge, load_tasks, make_client, read, translate
+from .translate import BASE, FOOTER, HEADER, judge, load_tasks, make_client, prompt_meta, read, translate
 
 DIFFERENTIAL = BASE / "verification/differential"
 PYTHON = BASE / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
@@ -250,11 +250,19 @@ def main() -> int:
     names = {(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in inputs}
     out.mkdir(parents=True)
-    setup = {"method": "Compiler + Semantic Feedback", "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+    meta = prompt_meta(tasks, wanted)
+    setup = {"protocol": meta["protocol"], "method": "Compiler + Semantic Feedback",
+             "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
              "rounds": args.rounds, "repairs": args.repairs, "max_calls": args.max_calls,
-             "start_from": start and (start.relative_to(ROOT) if start.is_relative_to(ROOT) else start).as_posix(), "model": client.model, "temperature": client.temperature,
-             "max_tokens": client.max_tokens, "inputs": names,
+             "start_from": start and (start.relative_to(ROOT) if start.is_relative_to(ROOT) else start).as_posix(),
+             "model": client.model, "temperature": client.temperature,
+             "max_tokens": client.max_tokens, "reasoning_effort": getattr(client, "reasoning_effort", None),
+             "config": args.config.as_posix(), "inputs": names,
+             "prompt_source": meta["prompt_source"], "system_sha256": meta["system_sha256"],
+             "prompt_sha256": meta["prompt_sha256"],
              "scope": "compile + signature/keyword check, and the dev cases used as feedback; not a frozen score or a proof"}
+    manifest = {**setup, "endpoints": wanted}
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"model {client.model}, output {out}", flush=True)
     rows = []
     for endpoint in wanted:
